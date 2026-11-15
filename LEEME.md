@@ -71,3 +71,6 @@ Con el perfil ya iniciado se salta el grado y empieza en «¿Qué quieres estudi
 
 ## Lista de estudiantes para el registro
 Ver `listas/LEEME.md`. Con la lista cargada, cada estudiante se busca y toca su nombre en el registro de su curso, también sin internet.
+
+## Panel del docente (seguimiento en línea)
+Ver `docente/LEEME.md`. Muestra por estudiante el período y la semana que hace, el avance, la nota parcial y la última actividad, y permite restablecer claves, cambiar notas, reiniciar clases y eliminar perfiles. Requiere pegar el nuevo `servidor/Code.gs` en Google y crear el usuario docente desde el menú de la hoja.

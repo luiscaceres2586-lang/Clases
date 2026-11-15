@@ -151,6 +151,8 @@
     return o;
   }
   function aplicar(rec, clave) {
+    /* El docente reinició esta clase: se borra el avance guardado en este equipo (solo las claves que el servidor indica) */
+    if (rec.reset && Array.isArray(rec.borrar)) rec.borrar.forEach(function (x) { x = String(x); if (x.indexOf('aula_') !== 0) { try { quitar(x); } catch (e) {} } });
     var k = renombrar(rec.k || {}, rec.n, nombreReal());
     Object.keys(k).forEach(function (x) { if (typeof k[x] === 'string') escribir(x, k[x]); });
     escribir('aula_t:' + clave, String(rec.t));

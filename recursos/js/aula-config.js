@@ -6,4 +6,5 @@
    AVATARES         → cuántos avatares se ofrecen (8 o 10). Súbelo a 10 SOLO después de volver a
                       implementar servidor/Code.gs (ya trae AVATARES: 10), si no el servidor los rechaza.
    =========================================================================== */
-window.AULA_CONFIG = { PERIODO_ACTUAL: 4, PERIODOS_LISTOS: [4], AVATARES: 8 };
+/* API_URL → dirección del servidor de Google (la usa el panel del docente). Debe ser la misma de index.html */
+window.AULA_CONFIG = { PERIODO_ACTUAL: 4, PERIODOS_LISTOS: [4], AVATARES: 8, API_URL: 'https://script.google.com/macros/s/AKfycbzMKGRiqGxS4BW0auW3qGmey5uA8cdUy5Ylssmtg2YMw67-xjIRip2fXZJ_kZWDv4_SQQ/exec' };

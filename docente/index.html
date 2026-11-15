@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Panel docente · Aula Gamificada</title>
+<style>
+:root{--n:#0b1a5c;--az:#2563ff;--ok:#16a34a;--am:#f59e0b;--ro:#dc2626}*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--n);background:linear-gradient(180deg,#e8f2ff,#cfe6ff) fixed;min-height:100vh}
+button,input,select{font:inherit}.hid{display:none!important}
+header{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:var(--n);color:#fff}
+header h1{margin:0;font-size:1.1rem;flex:1;min-width:180px}header small{opacity:.8}
+.b{cursor:pointer;border:2px solid var(--n);border-radius:999px;padding:5px 14px;font-weight:800;background:#fff;color:var(--n)}.b.p{background:var(--az);border-color:var(--az);color:#fff}.b.r{background:var(--ro);border-color:var(--ro);color:#fff}.b.g{background:var(--ok);border-color:var(--ok);color:#fff}.b.s{padding:2px 10px;font-size:.82rem}
+header .b{border-color:#fff}
+.w{max-width:1280px;margin:0 auto;padding:14px}
+.login{max-width:380px;margin:9vh auto;background:#fff;border-radius:22px;padding:22px;box-shadow:0 14px 34px rgba(10,50,140,.25);text-align:center}
+.login h2{margin:0 0 4px}.login input{width:100%;margin:6px 0;padding:10px 12px;border:3px solid var(--n);border-radius:12px}.login .b{width:100%;margin-top:8px;padding:10px}
+.err{color:var(--ro);font-weight:800;min-height:1.3em;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 6px 14px rgba(10,50,140,.15)}.kpi b{display:block;font-size:1.7rem}.kpi span{font-weight:700;opacity:.75;font-size:.85rem}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.barra select,.barra input{padding:6px 10px;border:2px solid var(--n);border-radius:10px;background:#fff}
+.tabs{display:flex;gap:6px;margin:6px 0 10px}.tabs .b.on{background:var(--n);color:#fff}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 14px rgba(10,50,140,.15);overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th{position:sticky;top:0;background:#eef4ff;text-align:left;padding:8px;white-space:nowrap;cursor:pointer}td{padding:7px 8px;border-top:1px solid #e3ebfb;vertical-align:middle}
+tbody tr.cl:hover{background:#f3f8ff;cursor:pointer}
+.pt{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#9aa7c7}.pt.on{background:var(--ok);box-shadow:0 0 0 3px #bbf7d0}.pt.rec{background:var(--am)}
+.ap{opacity:.7;font-size:.8rem}.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:900;font-size:.85rem;color:#fff;background:#9aa7c7}.chip.v{background:var(--ok)}.chip.a{background:var(--am);color:#3b2400}.chip.r{background:var(--ro)}
+.pb{width:90px;height:9px;border-radius:9px;background:#dbe5fb;overflow:hidden;display:inline-block;vertical-align:middle}.pb i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#16a34a)}
+.mx td.c{text-align:center;font-weight:800;min-width:62px}.mx td.k0{color:#9aa7c7}.mx td.k1{background:#fff4cc}.mx td.k2{background:#d9f7e3}.mx td.k3{background:#ffe0e0}
+.act{padding:8px 12px;border-top:1px solid #e3ebfb}.act time{opacity:.65;font-size:.82rem;margin-right:8px}
+.dw{position:fixed;top:0;right:0;bottom:0;width:min(860px,100%);background:#fff;z-index:30;box-shadow:-10px 0 30px rgba(0,0,0,.3);overflow:auto;padding:14px 16px}
+.dw h2{margin:0}.dw .acc{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.dw .msg{font-weight:800;margin:6px 0}.dw td{white-space:nowrap}.dw .nota{width:58px;padding:3px 6px;border:2px solid var(--n);border-radius:8px}
+.aviso{background:#fff7d6;border:2px solid #f2d36b;border-radius:12px;padding:8px 12px;font-weight:700;font-size:.88rem;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--n);color:#fff;padding:9px 18px;border-radius:99px;font-weight:800;z-index:50}
+@media(max-width:700px){td,th{padding:5px}.pb{width:50px}}
+</style></head><body>
+<header><h1>👩‍🏫 Panel docente · Aula Gamificada <small id="hora"></small></h1>
+<span id="ctl" class="hid"><button class="b s" id="ref">↻ Actualizar</button> <label><input type="checkbox" id="auto" checked> automático (20 s)</label> <button class="b s" id="csv">⬇ Notas (Excel)</button> <button class="b s" id="sal">Salir</button></span></header>
+<main class="w" id="login"><form class="login" id="fl"><h2>Entrar</h2><p>Solo para el docente.</p><input id="u" placeholder="Usuario" autocomplete="username" required><input id="c" type="password" placeholder="Clave" autocomplete="current-password" required><button class="b p" type="submit">Entrar</button><div class="err" id="le"></div></form></main>
+<main class="w hid" id="app">
+ <div class="kpis" id="kpis"></div>
+ <div class="barra"><select id="fg"><option value="">Todos los grados</option><option>4</option><option>5</option></select><select id="fc"><option value="">Todos los cursos</option></select><select id="fm"><option value="">Todas las materias</option><option>Aritmética</option><option>Tecnología</option></select><select id="fp"><option value="">Todos los períodos</option><option>1</option><option>2</option><option>3</option><option>4</option></select><input id="fb" type="search" placeholder="🔎 Buscar nombre o apodo"></div>
+ <div class="tabs"><button class="b on" data-t="est">👥 Estudiantes</button><button class="b" data-t="sem">📅 Semanas</button><button class="b" data-t="act">🕒 Actividad</button></div>
+ <div class="card" id="t-est"></div><div class="card hid" id="t-sem"></div><div class="card hid" id="t-act"></div>
+</main>
+<aside class="dw hid" id="dw"></aside><div class="toast hid" id="toast"></div>
+<script src="../recursos/js/aula-config.js"></script>
+<script>
+var API=(window.AULA_CONFIG||{}).API_URL,TK='aula_doc_token',D=null,timer=null,tab='est',sel=null;
+function $(i){return document.getElementById(i)}
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function api(accion,datos){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({accion:accion,token:sessionStorage.getItem(TK)},datos||{}))}).then(function(r){return r.json()}).then(function(j){
+  if(!j||j.ok!==true){var e=new Error((j&&j.error)||'Error inesperado.');e.codigo=j&&j.codigo;throw e}return j})}
+function toast(t){var b=$('toast');b.textContent=t;b.classList.remove('hid');clearTimeout(toast._t);toast._t=setTimeout(function(){b.classList.add('hid')},3500)}
+function sesionVencida(){sessionStorage.removeItem(TK);clearInterval(timer);$('app').classList.add('hid');$('ctl').classList.add('hid');$('dw').classList.add('hid');$('login').classList.remove('hid')}
+function manejar(e){if(e&&e.codigo==='sesion'){sesionVencida();$('le').textContent=e.message}else toast('⚠️ '+(e&&e.message||'Sin conexión'))}
+/* ---- inicio de sesión ---- */
+$('fl').addEventListener('submit',function(ev){ev.preventDefault();$('le').textContent='';
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'docLogin',usuario:$('u').value,clave:$('c').value})}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok)throw new Error(j.error||'No pude entrar.');$('c').value='';sessionStorage.setItem(TK,j.token);entrar()}).catch(function(e){$('le').textContent=e.message||'No pude conectar con el servidor.'})});
+function entrar(){$('login').classList.add('hid');$('app').classList.remove('hid');$('ctl').classList.remove('hid');cargar();clearInterval(timer);timer=setInterval(function(){if($('auto').checked&&!document.hidden&&!$('dw').matches(':hover'))cargar(true)},20000)}
+$('sal').onclick=sesionVencida;$('ref').onclick=function(){cargar()};
+function cargar(silencio){return api('docDatos').then(function(j){D=j;$('hora').textContent='· actualizado '+j.hora.slice(11);prepararFiltros();pintar();if(sel)ficha(sel,true)}).catch(function(e){if(!silencio)manejar(e);else if(e&&e.codigo==='sesion')manejar(e)})}
+/* ---- datos derivados ---- */
+function minutos(a,b){var f=function(s){var m=/(\d+)-(\d+)-(\d+) (\d+):(\d+)/.exec(s);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])/6e4:null};var x=f(a),y=f(b);return x==null||y==null?null:Math.round(x-y)}
+function hace(s){var m=minutos(D.hora,s);if(m==null)return '—';if(m<1)return 'ahora';if(m<60)return 'hace '+m+' min';if(m<1440)return 'hace '+Math.round(m/60)+' h';return 'hace '+Math.round(m/1440)+' d'}
+function filtros(){return{g:$('fg').value,c:$('fc').value,m:$('fm').value,p:$('fp').value,b:$('fb').value.trim().toLowerCase()}}
+function sin(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function filas(){var f=filtros(),porId={};D.notas.forEach(function(n){if((f.m&&n.materia!==f.m)||(f.p&&String(n.periodo)!==f.p))return;(porId[n.id]=porId[n.id]||[]).push(n)});
+  return D.jugadores.filter(function(j){return(!f.g||String(j.grado)===f.g)&&(!f.c||j.grupo===f.c)&&(!f.b||sin(j.nombre+' '+j.apodo).indexOf(f.b)>=0)}).map(function(j){
+    var cl=(porId[j.id]||[]).slice().sort(function(a,b){return a.ult<b.ult?1:-1}),u=cl[0]||null,con=cl.filter(function(c){return c.avance>0}),prom=con.length?con.reduce(function(s,c){return s+c.final},0)/con.length:null;
+    return{j:j,cl:cl,u:u,prom:prom,hechas:cl.filter(function(c){return c.avance>=100}).length}})}
+function prepararFiltros(){var s=$('fc'),v=s.value;if(s.options.length<=1){D.grupos.forEach(function(g){var o=h('option','',g);o.value=g;s.appendChild(o)});s.value=v}}
+['fg','fc','fm','fp'].forEach(function(i){$(i).addEventListener('change',pintar)});$('fb').addEventListener('input',pintar);
+[].forEach.call(document.querySelectorAll('.tabs .b'),function(b){b.onclick=function(){tab=b.getAttribute('data-t');[].forEach.call(document.querySelectorAll('.tabs .b'),function(x){x.classList.toggle('on',x===b)});['est','sem','act'].forEach(function(t){$('t-'+t).classList.toggle('hid',t!==tab)});pintar()}});
+function nChip(v,doc){var c=h('span','chip '+(v>=4?'v':v>=3?'a':'r'),v.toFixed(1)+(doc?' ✏️':''));return c}
+function pintar(){if(!D)return;var F=filas(),hoy=D.hora.slice(0,10);
+  var k=$('kpis');k.innerHTML='';[[F.length,'Estudiantes'],[F.filter(function(x){return x.j.enLinea}).length,'En línea ahora'],[F.filter(function(x){return x.j.ult.slice(0,10)===hoy}).length,'Activos hoy'],
+   [(function(){var a=F.filter(function(x){return x.prom!=null});return a.length?(a.reduce(function(s,x){return s+x.prom},0)/a.length).toFixed(1):'—'})(),'Promedio general'],[F.reduce(function(s,x){return s+x.hechas},0),'Clases completadas']].forEach(function(d){var e=h('div','kpi');e.appendChild(h('b','',d[0]));e.appendChild(h('span','',d[1]));k.appendChild(e)});
+  if(tab==='est')pintarEst(F);else if(tab==='sem')pintarSem(F);else pintarAct()}
+function th(t,orden){var e=h('th','',t);if(orden)e.onclick=function(){ordenE=ordenE===orden?'-'+orden:orden;pintar()};return e}
+var ordenE='nombre';
+function pintarEst(F){var box=$('t-est');box.innerHTML='';var o=ordenE,inv=o.charAt(0)==='-',kk=inv?o.slice(1):o;
+  F.sort(function(a,b){var x,y;if(kk==='nombre'){x=sin(a.j.nombre);y=sin(b.j.nombre)}else if(kk==='ult'){x=a.j.ult;y=b.j.ult}else if(kk==='nota'){x=a.u?a.u.final:-1;y=b.u?b.u.final:-1}else if(kk==='prom'){x=a.prom==null?-1:a.prom;y=b.prom==null?-1:b.prom}else{x=a.j.grupo;y=b.j.grupo}return(x<y?-1:x>y?1:0)*(inv?-1:1)});
+  var t=h('table'),hd=t.createTHead().insertRow();[['Estudiante','nombre'],['Curso','curso'],['Período · semana actual'],['Avance'],['Nota parcial','nota'],['Promedio','prom'],['Clases ✔'],['Última actividad','ult']].forEach(function(c){hd.appendChild(th(c[0],c[1]))});
+  var tb=t.createTBody();if(!F.length){var r0=tb.insertRow(),c0=r0.insertCell();c0.colSpan=8;c0.textContent='No hay estudiantes con esos filtros.';c0.style.padding='16px'}
+  F.forEach(function(x){var r=tb.insertRow();r.className='cl';r.onclick=function(){ficha(x.j.id)};var j=x.j;
+    var c=r.insertCell(),m=minutos(D.hora,j.ult),pt=h('span','pt'+(j.enLinea?' on':(m!=null&&m<=30?' rec':'')));pt.title=j.enLinea?'En línea ahora':(m!=null&&m<=30?'Activo en los últimos 30 min':'Sin conexión');c.appendChild(pt);c.appendChild(h('b','',j.nombre||j.apodo));c.appendChild(h('div','ap',j.apodo+(j.estado==='Bloqueado'?' · ⛔ bloqueado':'')));
+    r.insertCell().textContent=j.grupo;
+    var u=x.u;r.insertCell().textContent=u?('P'+(u.periodo||'?')+' · S'+u.semana+' · '+u.materia):'Sin iniciar';
+    var ca=r.insertCell();if(u){var pb=h('span','pb'),i=h('i');i.style.width=Math.min(100,u.avance)+'%';pb.appendChild(i);ca.appendChild(pb);ca.appendChild(h('span','ap',' '+u.avance+'%'))}else ca.textContent='—';
+    var cn=r.insertCell();if(u)cn.appendChild(nChip(u.final,u.docente!=null));else cn.textContent='—';
+    var cp=r.insertCell();if(x.prom!=null)cp.appendChild(nChip(x.prom));else cp.textContent='—';
+    r.insertCell().textContent=x.hechas+'/'+x.cl.length;r.insertCell().textContent=j.enLinea?'🟢 en línea':hace(j.ult)});
+  box.appendChild(t)}
+function pintarSem(F){var box=$('t-sem');box.innerHTML='';var f=filtros(),mat=f.m||'Aritmética',per=f.p||'4';
+  var aviso=h('div','aviso','Matriz de semanas · '+mat+' · período '+per+'  (usa los filtros de arriba para cambiar la materia y el período)');aviso.style.margin='8px';box.appendChild(aviso);
+  var sems=[1,2,3,4,5,6,7,8,9],t=h('table','mx'),hd=t.createTHead().insertRow();hd.appendChild(h('th','','Estudiante'));hd.appendChild(h('th','','Curso'));sems.forEach(function(s){hd.appendChild(h('th','','S'+s))});hd.appendChild(h('th','','Promedio'));
+  var tb=t.createTBody(),porId={};D.notas.forEach(function(n){if(n.materia===mat&&String(n.periodo)===per){(porId[n.id]=porId[n.id]||{})[n.semana]=n}});
+  D.jugadores.filter(function(j){return F.some(function(x){return x.j.id===j.id})}).sort(function(a,b){return sin(a.nombre)<sin(b.nombre)?-1:1}).forEach(function(j){var r=tb.insertRow();r.className='cl';r.onclick=function(){ficha(j.id)};r.insertCell().textContent=j.nombre||j.apodo;r.insertCell().textContent=j.grupo;
+    var s0=0,n0=0;sems.forEach(function(s){var c=r.insertCell(),n=(porId[j.id]||{})[s];c.className='c '+(!n?'k0':n.avance>=100?(n.final<3?'k3':'k2'):'k1');c.textContent=!n?'—':(n.avance>=100?n.final.toFixed(1):n.avance+'%');c.title=n?('Avance '+n.avance+'% · '+n.aciertos+'/'+n.preguntas+' aciertos · '+n.ult):'';if(n&&n.avance>0){s0+=n.final;n0++}});
+    var cp=r.insertCell();cp.className='c';cp.textContent=n0?(s0/n0).toFixed(1):'—'});box.appendChild(t)}
+function pintarAct(){var box=$('t-act');box.innerHTML='';if(!D.actividad.length){box.appendChild(h('div','act','Aún no hay actividad registrada.'));return}
+  D.actividad.forEach(function(a){var e=h('div','act');e.appendChild(h('time','',a.hora));e.appendChild(h('b','',a.apodo));e.appendChild(document.createTextNode(' · '+a.actividad+(a.xp?' (+'+a.xp+' XP)':'')));box.appendChild(e)})}
+/* ---- ficha del estudiante ---- */
+function ficha(id,refrescar){var j=D.jugadores.filter(function(x){return x.id===id})[0];if(!j){$('dw').classList.add('hid');sel=null;return}sel=id;var dw=$('dw');dw.classList.remove('hid');var msg=refrescar&&dw.querySelector('.msg')?dw.querySelector('.msg').textContent:'';dw.innerHTML='';
+  var top=h('div');top.style.cssText='display:flex;gap:10px;align-items:center';var x=h('button','b','✕ Cerrar');x.onclick=function(){sel=null;dw.classList.add('hid')};top.appendChild(h('h2','',j.nombre||j.apodo));var sp=h('span');sp.style.flex='1';top.appendChild(sp);top.appendChild(x);dw.appendChild(top);
+  dw.appendChild(h('div','ap','Apodo: '+j.apodo+' · Curso '+j.grupo+' · Nivel '+j.nivel+' · '+j.xp+' XP · racha '+j.racha+' · última actividad: '+(j.enLinea?'en línea ahora':hace(j.ult))+(j.estado==='Bloqueado'?' · ⛔ BLOQUEADO':'')));
+  var acc=h('div','acc'),pinB=h('button','b p s','🔑 Restablecer clave');pinB.onclick=function(){var p=prompt('Nueva clave de 4 números para '+j.apodo+':\n(Deja vacío para generar una al azar)','');if(p===null)return;p=p.trim()||String(Math.floor(1000+Math.random()*9000));
+    api('docPin',{id:j.id,pin:p}).then(function(){dw.querySelector('.msg').textContent='✅ Clave nueva de '+j.apodo+': '+p+'  (anótala: no se puede volver a ver)'}).catch(manejar)};acc.appendChild(pinB);
+  var bl=j.estado==='Bloqueado',blB=h('button','b s',bl?'✅ Activar perfil':'⛔ Bloquear perfil');blB.onclick=function(){if(!confirm((bl?'Activar':'Bloquear')+' a '+j.apodo+'?'))return;api('docEstado',{id:j.id,estado:bl?'Activo':'Bloqueado'}).then(function(){toast('Listo');cargar()}).catch(manejar)};acc.appendChild(blB);
+  var del=h('button','b r s','🗑 Eliminar perfil');del.onclick=function(){var t=prompt('Se borrará el perfil, las notas y el progreso de '+j.apodo+'. No se puede deshacer.\nEscribe el apodo para confirmar:');if(t!==j.apodo)return;api('docEliminar',{id:j.id}).then(function(){sel=null;dw.classList.add('hid');toast('Perfil eliminado');cargar()}).catch(manejar)};acc.appendChild(del);dw.appendChild(acc);
+  dw.appendChild(h('div','msg',msg));dw.appendChild(h('div','aviso','🔒 Las claves de los estudiantes se guardan cifradas: no se pueden ver, pero sí restablecer. La nota del docente (✏️) reemplaza a la automática.'));
+  var cl=D.notas.filter(function(n){return n.id===id}).sort(function(a,b){return a.periodo-b.periodo||(a.materia<b.materia?-1:1)||a.semana-b.semana}),card=h('div','card');
+  if(!cl.length){card.appendChild(h('div','act','Todavía no ha abierto ninguna clase.'))}else{var t=h('table'),hd=t.createTHead().insertRow();['Per.','Materia','Sem.','Avance','Aciertos','Auto','Nota docente','Final','Última vez','Reiniciar'].forEach(function(c){hd.appendChild(h('th','',c))});var tb=t.createTBody();
+    cl.forEach(function(n){var r=tb.insertRow();r.insertCell().textContent='P'+(n.periodo||'?');r.insertCell().textContent=n.materia;r.insertCell().textContent='S'+n.semana;r.insertCell().textContent=n.avance+'%';r.insertCell().textContent=n.aciertos+'/'+n.preguntas;r.insertCell().textContent=n.nota.toFixed(1);
+      var cd=r.insertCell(),inp=h('input','nota');inp.type='number';inp.min=0;inp.max=5;inp.step=0.1;inp.value=n.docente==null?'':n.docente;cd.appendChild(inp);var g=h('button','b s g','✔');g.title='Guardar nota del docente';g.onclick=function(){var v=inp.value===''?null:Number(inp.value);api('docNota',{id:id,clave:n.clave,nota:v}).then(function(){toast('Nota guardada');cargar()}).catch(manejar)};cd.appendChild(g);
+      var cf=r.insertCell();cf.appendChild(nChip(n.final,n.docente!=null));r.insertCell().textContent=hace(n.ult);var cr=r.insertCell(),rs=h('button','b s','↺');rs.title='Reiniciar esta clase: borra su nota y su avance';rs.onclick=function(){if(!confirm('¿Reiniciar S'+n.semana+' '+n.materia+' de '+j.apodo+'? Empezará de cero.'))return;api('docResetClase',{id:id,clave:n.clave}).then(function(r){toast('Clase reiniciada');dw.querySelector('.msg').textContent=r.mensaje;cargar()}).catch(manejar)};cr.appendChild(rs)});card.appendChild(t)}
+  dw.appendChild(card)}
+/* ---- exportar ---- */
+$('csv').onclick=function(){if(!D)return;var f=filtros(),L=[['Curso','Nombre','Apodo','Materia','Período','Semana','Avance %','Aciertos','Preguntas','Nota automática','Nota docente','Nota final','Última vez']];
+  var ids={};filas().forEach(function(x){ids[x.j.id]=x.j});D.notas.forEach(function(n){var j=ids[n.id];if(!j||(f.m&&n.materia!==f.m)||(f.p&&String(n.periodo)!==f.p))return;L.push([j.grupo,j.nombre,j.apodo,n.materia,n.periodo,n.semana,n.avance,n.aciertos,n.preguntas,n.nota,n.docente==null?'':n.docente,n.final,n.ult])});
+  var csv='\ufeff'+L.map(function(r){return r.map(function(c){c=String(c);return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='notas-aula-gamificada.csv';document.body.appendChild(a);a.click();a.remove()};
+if(sessionStorage.getItem(TK))entrar();
+</script></body></html>

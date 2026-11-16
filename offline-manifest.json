@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 101172
+"s": 101170
 },
 {
 "u": "listas/lista.js",
@@ -522,7 +522,7 @@
 },
 {
 "u": "recursos/js/aula-config.js",
-"s": 1046
+"s": 1044
 },
 {
 "u": "recursos/js/aula-contexto.js",

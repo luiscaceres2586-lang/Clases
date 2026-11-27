@@ -190,10 +190,32 @@ function guardarJugador(j) {
   hoja(CFG.HOJA_PERFILES).getRange(j.filaP, 1, 1, NC_P).setValues([j.p]);
   j.s[S.PROG] = JSON.stringify(j.prog);
   hoja(CFG.HOJA_SEG).getRange(j.filaS, 1, 1, NC_S).setValues([j.s]);
-  cache().remove('rk');
+  // OJO: aquí NO se borra el caché del ranking ('rk'). Con 30+ ingresos a la vez obligaba a releer toda la hoja en cada uno.
+  // El ranking se renueva solo cada CFG.CACHE_RANKING_SEG segundos.
 }
+// Busca el ID de un estudiante por apodo o por grupo+lista SIN carga pesada (se usa antes de tomar el bloqueo).
+function idPorApodo(apodo) {
+  var clave = sinTildes(apodo), filas = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P);
+  for (var i = 0; i < filas.length; i++) if (String(filas[i][P.ID]) && sinTildes(filas[i][P.APODO]) === clave) return String(filas[i][P.ID]);
+  return null;
+}
+function idPorLista(grupo, lista) {
+  var g = String(grupo || '').trim(), n = Math.floor(Number(lista));
+  if (!g || !(n >= 1)) return null;
+  var filas = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P);
+  for (var i = 0; i < filas.length; i++) if (String(filas[i][P.GRUPO]) === g && Number(filas[i][P.LISTA]) === n) return String(filas[i][P.ID]);
+  return null;
+}
+// El historial "Avances" solo se agrega al final de la hoja: no necesita el bloqueo.
+// Si _avDif es una lista, las filas se guardan y se escriben DESPUÉS de soltar el bloqueo (ver volcarAvDif).
+var _avDif = null;
 function registrarAvance(j, mundo, actividad, xp) {
-  hoja(CFG.HOJA_AVANCES).appendRow([horaStr(), String(j.p[P.ID]), String(j.p[P.APODO]), mundo, actividad, xp]);
+  var fila = [horaStr(), String(j.p[P.ID]), String(j.p[P.APODO]), mundo, actividad, xp];
+  if (_avDif) _avDif.push(fila); else hoja(CFG.HOJA_AVANCES).appendRow(fila);
+}
+function volcarAvDif() {
+  var f = _avDif; _avDif = null;
+  if (f && f.length) { var h = hoja(CFG.HOJA_AVANCES); f.forEach(function (x) { h.appendRow(x); }); }
 }
 function perfilPropio(j) {
   var hoy = hoyStr(), vis = {};
@@ -341,10 +363,15 @@ function accionRegistrar(req) {
 
 function accionEntrar(req) {
   var pin = validarPin(req.pin);
-  return conLock(function () {
-    var j = req.id ? cargarJugador(String(req.id))
-          : (req.grupo && req.lista) ? cargarPorLista(req.grupo, req.lista)
-          : cargarPorApodo(String(req.apodo || ''));
+  // Búsqueda del perfil (solo lectura) ANTES del bloqueo: así la fila de espera avanza más rápido.
+  var idPre = req.id ? String(req.id)
+            : (req.grupo && req.lista) ? idPorLista(req.grupo, req.lista)
+            : idPorApodo(String(req.apodo || ''));
+  if (!idPre) throw new ErrorApi('No encontré ese perfil. Revisa tu grupo y tu número de lista.', 'no_existe');
+  _avDif = [];
+  var res;
+  try { res = conLock(function () {
+    var j = cargarJugador(idPre);
     if (!j || j.p[P.ESTADO] === 'Bloqueado') throw new ErrorApi('No encontré ese perfil. Revisa tu grupo y tu número de lista.', 'no_existe');
     if (Number(j.s[S.BLOQ]) > ahora()) {
       var min = Math.ceil((Number(j.s[S.BLOQ]) - ahora()) / 60000);
@@ -358,6 +385,7 @@ function accionEntrar(req) {
       if (intentos >= CFG.MAX_INTENTOS) throw new ErrorApi('PIN incorrecto muchas veces. El perfil se bloqueó ' + CFG.BLOQUEO_MIN + ' minutos por seguridad.', 'bloqueado');
       throw new ErrorApi('PIN incorrecto. Te ' + (restan === 1 ? 'queda 1 intento' : 'quedan ' + restan + ' intentos') + '.', 'pin_incorrecto');
     }
+    var hayCambio = Number(j.s[S.INT]) !== 0 || Number(j.s[S.BLOQ]) !== 0;
     j.s[S.INT] = 0; j.s[S.BLOQ] = 0;
     if (j.p[P.ESTADO] === 'Pendiente') {
       // Primer ingreso (o PIN restablecido por el Profe): todavía no tiene sesión completa
@@ -365,20 +393,24 @@ function accionEntrar(req) {
         hoja(CFG.HOJA_SEG).getRange(j.filaS, 1, 1, NC_S).setValues([j.s]);
         throw new ErrorApi('El primer ingreso está cerrado por ahora. Pídele al Profe que lo abra.', 'cerrado');
       }
-      hoja(CFG.HOJA_SEG).getRange(j.filaS, 1, 1, NC_S).setValues([j.s]);
+      if (hayCambio) hoja(CFG.HOJA_SEG).getRange(j.filaS, 1, 1, NC_S).setValues([j.s]);   // si no cambió nada, no se escribe
       return { ok: true, pendiente: true, token: crearToken(String(j.p[P.ID]), String(j.s[S.VER])),
         nombre: String(j.p[P.NOMBRE] || ''), apodo: String(j.p[P.APODO] || ''), avatar: Number(j.p[P.AVATAR]) || 1, grupo: String(j.p[P.GRUPO]) };
     }
     var bono = abrirSesion(j);
-    return { ok: true, token: crearToken(String(j.p[P.ID]), String(j.s[S.VER])), perfil: perfilPropio(j), bono: bono, ranking: construirRanking() };
-  });
+    return { ok: true, token: crearToken(String(j.p[P.ID]), String(j.s[S.VER])), perfil: perfilPropio(j), bono: bono };
+  }); } finally { volcarAvDif(); }
+  if (res && res.ok && !res.pendiente) res.ranking = construirRanking();   // fuera del bloqueo (usa caché)
+  return res;
 }
 
 // Primer ingreso: elige apodo (si aún no tiene) y cambia el PIN inicial por uno propio
 function accionActivar(req) {
   var pin = validarPin(req.pinNuevo);
   if (pin === CFG.PIN_INICIAL) throw new ErrorApi('Elige un PIN diferente al inicial.', 'pin');
-  return conLock(function () {
+  _avDif = [];
+  var res;
+  try { res = conLock(function () {
     var j = autenticar(req.token, true);
     if (j.p[P.ESTADO] !== 'Pendiente') throw new ErrorApi('Tu perfil ya está activado.', 'ya_activo');
     var apodo = String(j.p[P.APODO] || '').trim();
@@ -399,8 +431,11 @@ function accionActivar(req) {
     j.s[S.SAL] = sal; j.s[S.HASH] = hashPin(pin, sal); j.s[S.VER] = Number(j.s[S.VER]) + 1;
     registrarAvance(j, '-', 'Primer ingreso', 0);
     var bono = abrirSesion(j);
-    return { ok: true, token: crearToken(String(j.p[P.ID]), String(j.s[S.VER])), perfil: perfilPropio(j), bono: bono, ranking: construirRanking() };
-  });
+    try { cache().remove('lpi:' + String(j.p[P.GRUPO])); } catch (e1) {}   // ya no está "pendiente": sale de la lista de nombres
+    return { ok: true, token: crearToken(String(j.p[P.ID]), String(j.s[S.VER])), perfil: perfilPropio(j), bono: bono };
+  }); } finally { volcarAvDif(); }
+  res.ranking = construirRanking();   // fuera del bloqueo (usa caché)
+  return res;
 }
 
 function accionSincronizar(req) {
@@ -585,6 +620,8 @@ function accionListaPrimerIngreso(req) {
   var g = String(req.grupo || '');
   if (CFG.GRUPOS.indexOf(g) < 0) throw new ErrorApi('Grupo no válido.', 'grupo');
   if (props().getProperty('PRIMER_INGRESO') === 'cerrado') throw new ErrorApi('El primer ingreso está cerrado por ahora. Pídele al Profe que lo abra.', 'cerrado');
+  var ck = 'lpi:' + g, memo = cache().get(ck);
+  if (memo) { try { return JSON.parse(memo); } catch (e0) {} }
   var filas = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P), out = [], usados = {};
   filas.forEach(function (f) {
     if (!f[P.ID] || String(f[P.GRUPO]) !== g || f[P.ESTADO] !== 'Pendiente' || String(f[P.APODO]).trim()) return;
@@ -593,7 +630,9 @@ function accionListaPrimerIngreso(req) {
   });
   out.forEach(function (o) { if (usados[o.n] > 1) o.n += ' · N° ' + o.lista; });
   out.sort(function (a, b) { return a.n.localeCompare(b.n, 'es'); });
-  return { ok: true, estudiantes: out.map(function (o) { return { id: o.id, n: o.n }; }) };
+  var resp = { ok: true, estudiantes: out.map(function (o) { return { id: o.id, n: o.n }; }) };
+  try { cache().put(ck, JSON.stringify(resp), 15); } catch (e1) {}
+  return resp;
 }
 
 var RUTAS = {
@@ -745,6 +784,7 @@ function cargarLista() {
       hp.getRange(hp.getLastRow() + 1, 1, nuevosP.length, NC_P).setValues(nuevosP);
       hs.getRange(hs.getLastRow() + 1, 1, nuevosS.length, NC_S).setValues(nuevosS);
       cache().remove('rk');
+      CFG.GRUPOS.forEach(function (gg) { cache().remove('lpi:' + gg); });
     }
     try { actualizarResumen(SpreadsheetApp.getActiveSpreadsheet()); } catch (e1) {}
     var msg = '✅ Estudiantes nuevos: ' + nuevosP.length + (repetidos ? '\nYa existían (se omitieron): ' + repetidos : '') +
@@ -770,6 +810,7 @@ function reiniciarPinSeleccion() {
       j.p[P.ESTADO] = 'Pendiente';
       guardarJugador(j); n++;
     });
+    CFG.GRUPOS.forEach(function (gg) { cache().remove('lpi:' + gg); cache().remove('rk'); });
     return 'PIN restablecido a ' + CFG.PIN_INICIAL + ' para ' + n + ' estudiante(s). Al entrar deberán crear un PIN nuevo.';
   });
 }

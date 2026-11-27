@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 101172
+"s": 101557
 },
 {
 "u": "listas/lista.js",
@@ -546,7 +546,7 @@
 },
 {
 "u": "recursos/js/aula-sync.js",
-"s": 14075
+"s": 14490
 },
 {
 "u": "recursos/js/confetti.browser.js",

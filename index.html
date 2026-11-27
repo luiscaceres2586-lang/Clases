@@ -721,15 +721,18 @@ function llamar(accion,datos,o){
   o=o||{};
   if(!API)return Promise.reject(mkErr('Falta conectar el servidor.','config'));
   var intentos=(o.reintentos||0)+1;
+  var ocup=0,maxOcup=(o.ocupado==null?4:o.ocupado);   // si el servidor responde "ocupado" (mucha gente a la vez), espera un rato al azar y vuelve a intentar solo
   function una(n){
     var ctrl=('AbortController' in window)?new AbortController():null;
-    var tm=setTimeout(function(){if(ctrl)ctrl.abort()},o.timeout||25000);
+    var tm=setTimeout(function(){if(ctrl)ctrl.abort()},o.timeout||40000);
     enVuelo++;
     return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({accion:accion},datos||{})),signal:ctrl?ctrl.signal:undefined})
       .then(function(r){return r.json()})
       .then(function(j){clearTimeout(tm);enVuelo--;if(!j||j.ok!==true)throw mkErr((j&&j.error)||'Error inesperado.',(j&&j.codigo)||'servidor');return j})
       .catch(function(e){
-        clearTimeout(tm);if(e&&e.codigo&&e.message&&!(e.name==='AbortError'))return Promise.reject(e);
+        clearTimeout(tm);
+        if(e&&e.codigo==='ocupado'&&ocup<maxOcup){ocup++;return new Promise(function(ok){setTimeout(ok,1000+Math.random()*2500*ocup)}).then(function(){return una(n)})}
+        if(e&&e.codigo&&e.message&&!(e.name==='AbortError'))return Promise.reject(e);
         enVuelo=Math.max(0,enVuelo-1);
         var abort=e&&e.name==='AbortError';
         if(n<intentos)return una(n+1);
@@ -1065,7 +1068,7 @@ function iniciar(j,saludo){
 }
 function loginPerfil(p){
   abrirPin({titulo:'PIN de '+p.apodo,sub:'Escribe tus 4 números secretos',avatar:p.avatar,cb:function(pin){
-    return llamar('entrar',{id:p.id,pin:pin}).then(function(j){
+    return llamar('entrar',{id:p.id,pin:pin},{reintentos:2}).then(function(j){
       if(j.pendiente){ACT={token:j.token,nombre:j.nombre,apodo:j.apodo,avatar:j.avatar};mostrarAct()}
       else iniciar(j,'¡Hola de nuevo, ')})}});
 }
@@ -1073,7 +1076,7 @@ function cargarNombres(){
   var box=$('nNombresBox'),lst=$('nNombres'),g=reg.grupo;
   if(!g){box.style.display='none';return}
   box.style.display='';lst.innerHTML='';lst.appendChild(el('p','nota','Buscando tu nombre…'));
-  llamar('listaPrimerIngreso',{grupo:g}).then(function(j){
+  llamar('listaPrimerIngreso',{grupo:g},{reintentos:2}).then(function(j){
     if(reg.grupo!==g)return;lst.innerHTML='';
     if(!j.estudiantes.length){lst.appendChild(el('p','nota','No quedan nombres pendientes en este grupo. Si ya hiciste tu primer ingreso, vuelve y toca "Ya tengo perfil".'));return}
     j.estudiantes.forEach(function(e){var b=el('button','pn',e.n);b.type='button';b.addEventListener('click',function(){primerIngreso(e)});lst.appendChild(b)});
@@ -1081,7 +1084,7 @@ function cargarNombres(){
 }
 function primerIngreso(e){
   abrirPin({titulo:'PIN inicial',sub:'Escribe el PIN que te dio el Profe',alCancelar:function(){panel('nuevo')},cb:function(pin){
-    return llamar('entrar',{id:e.id,pin:pin}).then(function(j){
+    return llamar('entrar',{id:e.id,pin:pin},{reintentos:2}).then(function(j){
       if(j.pendiente){ACT={token:j.token,nombre:j.nombre,apodo:j.apodo,avatar:j.avatar};mostrarAct()}
       else iniciar(j,'¡Hola de nuevo, ')})}});
 }

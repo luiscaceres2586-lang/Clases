@@ -34,13 +34,21 @@
   function llamar(accion, datos, op) {
     var s = ses(); op = op || {};
     if (!s) return Promise.reject(Object.assign(new Error('sin-sesion'), { codigo: 'sesion' }));
-    var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var tm = setTimeout(function () { if (ctrl) ctrl.abort(); }, op.timeout || 20000);
-    return fetch(s.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: !!op.keepalive,
-      body: JSON.stringify(Object.assign({ accion: accion, token: s.token }, datos || {})), signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { clearTimeout(tm); if (!j || j.ok !== true) { var e = new Error((j && j.error) || 'error'); e.codigo = j && j.codigo; throw e; } return j; })
-      .catch(function (e) { clearTimeout(tm); throw e; });
+    function una(k) {
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var tm = setTimeout(function () { if (ctrl) ctrl.abort(); }, op.timeout || 30000);
+      return fetch(s.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: !!op.keepalive,
+        body: JSON.stringify(Object.assign({ accion: accion, token: s.token }, datos || {})), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { clearTimeout(tm); if (!j || j.ok !== true) { var e = new Error((j && j.error) || 'error'); e.codigo = j && j.codigo; throw e; } return j; })
+        .catch(function (e) {
+          clearTimeout(tm);
+          /* servidor "ocupado" (muchos a la vez): no se ejecutó nada, así que es seguro esperar un rato al azar y repetir */
+          if (e && e.codigo === 'ocupado' && k < 3 && !op.keepalive) return new Promise(function (ok) { setTimeout(ok, 1200 + Math.random() * 2500 * k); }).then(function () { return una(k + 1); });
+          throw e;
+        });
+    }
+    return una(1);
   }
 
   var S = ses();

@@ -7,6 +7,16 @@
    - canon:     rondas:[{q, ops:[..], ok:índice_correcto}] */
 window.AULA_MINIJUEGOS = {
 
+  /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
+  'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
+    instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',
+    rondas: [
+      { q: '¿Qué parte sirve para ESCRIBIR letras y números?', ops: ['Mouse', 'Teclado', 'Pantalla'], ok: 1 },
+      { q: '¿Qué parte MUESTRA lo que hace el computador?', ops: ['Pantalla', 'Teclado', 'Cable de poder'], ok: 0 },
+      { q: '¿Con qué mueves el puntero y haces clic?', ops: ['Teclado', 'Parlante', 'Mouse'], ok: 2 },
+      { q: '¿Qué le da ENERGÍA al computador?', ops: ['Cable de poder', 'Mouse', 'Pantalla'], ok: 0 }
+    ] },
+
   /* ================= ARITMÉTICA 4° · PERÍODO 4 ================= */
   'mat4_p4_s1': { juego: 'atrapa', titulo: 'Atrapa el decimal',
     instr: 'Caen números decimales. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!',

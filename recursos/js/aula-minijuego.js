@@ -43,7 +43,7 @@
     '#mj-box{width:min(760px,100%);height:min(640px,100%);background:linear-gradient(180deg,#0e1a4d,#0a1233);border:3px solid #FFB800;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;color:#fff}' +
     '#mj-top{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#152B6B;border-bottom:2px solid #FFB80088;flex-shrink:0}' +
     '#mj-tit{font-family:"Fredoka One",system-ui,sans-serif;font-size:1.05rem;color:#FFD700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-    '#mj-info{font-weight:800;font-size:.95rem;white-space:nowrap}' +
+    '@media(max-width:480px){.mj-tt{display:none}}#mj-info{font-weight:800;font-size:.95rem;white-space:nowrap}' +
     '.mj-btn{font-family:"Fredoka One",system-ui,sans-serif;font-size:1rem;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;color:#0A1633;background:linear-gradient(#FFD34D,#FFB800);box-shadow:0 4px 0 #b57f00;touch-action:manipulation}' +
     '.mj-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b57f00}' +
     '.mj-btn.sec{background:#2a3a7a;color:#fff;box-shadow:0 4px 0 #14214f;font-size:.85rem;padding:6px 12px}' +
@@ -288,7 +288,7 @@
     var ov = el('div'); ov.id = 'mj-ov';
     var box = el('div'); box.id = 'mj-box';
     var top = el('div'); top.id = 'mj-top';
-    var tit = el('div'); tit.id = 'mj-tit'; tit.textContent = '🎮 ' + (D.titulo || 'Minijuego');
+    var tit = el('div'); tit.id = 'mj-tit'; tit.innerHTML = '🎮<span class="mj-tt"></span>'; tit.lastChild.textContent = ' ' + (D.titulo || 'Minijuego');
     var inf = el('div'); inf.id = 'mj-info';
     var skip = el('button', 'mj-btn sec', 'Saltar ⏭'); skip.type = 'button';
     top.appendChild(tit); top.appendChild(inf); top.appendChild(skip);
@@ -326,11 +326,17 @@
   }
 
   /* ---------- gancho: al pulsar «Siguiente» en el Quiz 1 ---------- */
+  /* Slide actual: clases con SL/st globales, o (p. ej. Período 1, motor dentro de una función) leída del DOM */
+  function slideActual() {
+    try { var a = SL[st.slide]; if (a) return a; } catch (x) {}
+    var g = document.getElementById('stage');
+    return (g && g.dataset && g.dataset.slide) ? { id: g.dataset.slide, type: g.dataset.tipo } : null;
+  }
   var reabriendo = false;
   document.addEventListener('click', function (e) {
     if (reabriendo) return;
     var b = e.target && e.target.closest && e.target.closest('#btn-next'); if (!b) return;
-    var s; try { s = SL[st.slide]; } catch (x) { return; }
+    var s = slideActual(); if (!s) return;
     if (!s || !(s.qKey === 'quiz1' || (D.despues && s.id === D.despues))) return;
     try { if (typeof puedeAvanzar === 'function' && !puedeAvanzar(s)) return; } catch (x) {}
     if (yaJugado()) return;

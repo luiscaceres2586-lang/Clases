@@ -361,6 +361,42 @@
 "s": 72526
 },
 {
+"u": "recursos/imagenes/minijuegos/mj_boli-celebra.webp",
+"s": 13572
+},
+{
+"u": "recursos/imagenes/minijuegos/mj_boli-quieto.webp",
+"s": 7204
+},
+{
+"u": "recursos/imagenes/minijuegos/mj_boli-salta.webp",
+"s": 9012
+},
+{
+"u": "recursos/imagenes/minijuegos/mj_cofre.webp",
+"s": 5776
+},
+{
+"u": "recursos/imagenes/minijuegos/mj_escudo.webp",
+"s": 7242
+},
+{
+"u": "recursos/imagenes/minijuegos/mj_pocion.webp",
+"s": 7892
+},
+{
+"u": "recursos/imagenes/minijuegos/mj_proyectil-azul.webp",
+"s": 8416
+},
+{
+"u": "recursos/imagenes/minijuegos/mj_proyectil-dorado.webp",
+"s": 8440
+},
+{
+"u": "recursos/imagenes/minijuegos/mj_reloj-arena.webp",
+"s": 8248
+},
+{
 "u": "recursos/imagenes/periodos/periodos_calendario-semana.png",
 "s": 114399
 },
@@ -537,6 +573,14 @@
 "s": 5162
 },
 {
+"u": "recursos/js/aula-minijuego-datos.js",
+"s": 13995
+},
+{
+"u": "recursos/js/aula-minijuego.js",
+"s": 26077
+},
+{
 "u": "recursos/js/aula-offline.js",
 "s": 4535
 },
@@ -707,27 +751,27 @@
 },
 {
 "u": "periodo-4/aritmetica-4/semana1_mat4_p4.html",
-"s": 390332
+"s": 390482
 },
 {
 "u": "periodo-4/aritmetica-4/semana2_mat4_p4.html",
-"s": 395907
+"s": 396057
 },
 {
 "u": "periodo-4/aritmetica-4/semana3_mat4_p4.html",
-"s": 381064
+"s": 381214
 },
 {
 "u": "periodo-4/aritmetica-4/semana4_mat4_p4.html",
-"s": 432932
+"s": 433082
 },
 {
 "u": "periodo-4/aritmetica-4/semana5_mat4_p4.html",
-"s": 441722
+"s": 441872
 },
 {
 "u": "periodo-4/aritmetica-4/semana6_mat4_p4.html",
-"s": 435090
+"s": 435240
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",
@@ -1413,31 +1457,31 @@
 },
 {
 "u": "periodo-4/aritmetica-5/semana1_mat5_p4.html",
-"s": 388775
+"s": 388925
 },
 {
 "u": "periodo-4/aritmetica-5/semana2_mat5_p4.html",
-"s": 388366
+"s": 388516
 },
 {
 "u": "periodo-4/aritmetica-5/semana3_mat5_p4.html",
-"s": 388541
+"s": 388691
 },
 {
 "u": "periodo-4/aritmetica-5/semana4_mat5_p4.html",
-"s": 443549
+"s": 443699
 },
 {
 "u": "periodo-4/aritmetica-5/semana5_mat5_p4.html",
-"s": 411699
+"s": 411849
 },
 {
 "u": "periodo-4/aritmetica-5/semana6_mat5_p4.html",
-"s": 414775
+"s": 414925
 },
 {
 "u": "periodo-4/aritmetica-5/semana7_mat5_p4.html",
-"s": 424332
+"s": 424482
 },
 {
 "u": "recursos/imagenes/incrustadas/00e400f17bd15e.webp",
@@ -2279,31 +2323,31 @@
 },
 {
 "u": "periodo-4/tecnologia-4/semana1_tec4_p4.html",
-"s": 381997
+"s": 382147
 },
 {
 "u": "periodo-4/tecnologia-4/semana2_tec4_p4.html",
-"s": 387898
+"s": 388048
 },
 {
 "u": "periodo-4/tecnologia-4/semana3_tec4_p4.html",
-"s": 387018
+"s": 387168
 },
 {
 "u": "periodo-4/tecnologia-4/semana4_tec4_p4.html",
-"s": 434043
+"s": 434193
 },
 {
 "u": "periodo-4/tecnologia-4/semana5_tec4_p4.html",
-"s": 438114
+"s": 438264
 },
 {
 "u": "periodo-4/tecnologia-4/semana6_tec4_p4.html",
-"s": 420993
+"s": 421143
 },
 {
 "u": "periodo-4/tecnologia-4/semana7_tec4_p4.html",
-"s": 427426
+"s": 427576
 },
 {
 "u": "recursos/imagenes/incrustadas/001cf7caac649e.webp",
@@ -2993,23 +3037,23 @@
 },
 {
 "u": "periodo-4/tecnologia-5/semana1_tec5_p4.html",
-"s": 384806
+"s": 384956
 },
 {
 "u": "periodo-4/tecnologia-5/semana2_tec5_p4.html",
-"s": 393687
+"s": 393837
 },
 {
 "u": "periodo-4/tecnologia-5/semana3_tec5_p4.html",
-"s": 414636
+"s": 414786
 },
 {
 "u": "periodo-4/tecnologia-5/semana4_tec5_p4.html",
-"s": 461266
+"s": 461416
 },
 {
 "u": "periodo-4/tecnologia-5/semana5_tec5_p4.html",
-"s": 471792
+"s": 471942
 },
 {
 "u": "recursos/imagenes/incrustadas/00079957204209.webp",

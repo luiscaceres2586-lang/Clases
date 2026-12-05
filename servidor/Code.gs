@@ -14,7 +14,8 @@
  *  Seguridad:
  *   - El navegador NUNCA toca la hoja: solo habla con este servidor.
  *   - El PIN se guarda cifrado (SHA-256 + sal + secreto que no está en la hoja).
- *   - 5 intentos fallidos bloquean el perfil 15 minutos.
+ *   - 5 intentos fallidos bloquean el perfil 15 minutos (al entrar y también al cambiar el PIN).
+ *   - Al elegir PIN se rechazan los muy fáciles (1111, 0000, 1234, 4321, 1212...).
  *   - La sesión es un token firmado (HMAC) que vence a los 60 días.
  *   - El XP lo calcula el servidor (el estudiante no puede inventarlo) y tiene topes.
  *   - Para registrarse hace falta el "código de registro" que da el Profe.
@@ -318,6 +319,24 @@ function validarPin(pin) {
   if (!/^\d{4}$/.test(pin)) throw new ErrorApi('El PIN debe tener exactamente 4 números.', 'pin');
   return pin;
 }
+// PINs que cualquier compañero adivina enseguida (los apodos se ven en el ranking): 1111, 0000, 1234, 4321, 1212...
+// Solo se rechazan al ELEGIR un PIN nuevo; quien ya tiene uno así puede seguir entrando y se le pedirá cambiarlo.
+var PINES_FACILES = ['1212', '2121', '1010', '0101', '1122', '2211', '6969', '2580', '0852', '1357', '2468', '1004', '2000', '2001'];
+function esPinDebil(pin) {
+  if (pin === CFG.PIN_INICIAL) return true;
+  if (/^(\d)\1{3}$/.test(pin)) return true;                      // 0000, 7777
+  var d = pin.split('').map(Number), sube = true, baja = true;
+  for (var i = 1; i < 4; i++) {
+    if (d[i] !== (d[i - 1] + 1) % 10) sube = false;               // 1234, 7890
+    if (d[i] !== (d[i - 1] + 9) % 10) baja = false;               // 4321, 3210
+  }
+  return sube || baja || PINES_FACILES.indexOf(pin) >= 0;
+}
+function validarPinNuevo(pin) {
+  pin = validarPin(pin);
+  if (esPinDebil(pin)) throw new ErrorApi('Ese PIN es muy fácil de adivinar (como 1111, 0000 o 1234). Elige otro que solo tú recuerdes.', 'pin_debil');
+  return pin;
+}
 
 /* =============================== ACCIONES ================================ */
 function accionEstado() {
@@ -333,7 +352,7 @@ function accionRegistrar(req) {
   var codigo = String(req.codigo || '').trim().toUpperCase();
   var esperado = String(props().getProperty('CODIGO_REGISTRO') || '').toUpperCase();
   if (!esperado || !igualSeguro(codigo, esperado)) throw new ErrorApi('El código de registro no es correcto. Pídeselo al Profe Luis.', 'codigo');
-  var apodo = validarApodo(req.apodo), pin = validarPin(req.pin);
+  var apodo = validarApodo(req.apodo), pin = validarPinNuevo(req.pin);
   var grupo = String(req.grupo || '');
   if (CFG.GRUPOS.indexOf(grupo) < 0) throw new ErrorApi('Elige tu grupo.', 'grupo');
   var avatar = Math.floor(Number(req.avatar));
@@ -406,8 +425,7 @@ function accionEntrar(req) {
 
 // Primer ingreso: elige apodo (si aún no tiene) y cambia el PIN inicial por uno propio
 function accionActivar(req) {
-  var pin = validarPin(req.pinNuevo);
-  if (pin === CFG.PIN_INICIAL) throw new ErrorApi('Elige un PIN diferente al inicial.', 'pin');
+  var pin = validarPinNuevo(req.pinNuevo);   // rechaza el PIN inicial y los muy fáciles (0000, 1234...)
   _avDif = [];
   var res;
   try { res = conLock(function () {
@@ -495,10 +513,23 @@ function accionPerfilActualizar(req) {
 }
 
 function accionCambiarPin(req) {
-  var actual = validarPin(req.pinActual), nuevo = validarPin(req.pinNuevo);
+  var actual = validarPin(req.pinActual), nuevo = validarPinNuevo(req.pinNuevo);
   return conLock(function () {
     var j = autenticar(req.token);
-    if (!igualSeguro(hashPin(actual, String(j.s[S.SAL])), String(j.s[S.HASH]))) throw new ErrorApi('Tu PIN actual no es correcto.', 'pin_incorrecto');
+    // Mismo límite de intentos que al entrar: antes, con una sesión abierta se podía probar PINs sin límite.
+    if (Number(j.s[S.BLOQ]) > ahora()) {
+      var min = Math.ceil((Number(j.s[S.BLOQ]) - ahora()) / 60000);
+      throw new ErrorApi('Perfil bloqueado por seguridad. Intenta de nuevo en ' + min + ' minuto' + (min === 1 ? '' : 's') + ' o pide ayuda al Profe.', 'bloqueado');
+    }
+    if (!igualSeguro(hashPin(actual, String(j.s[S.SAL])), String(j.s[S.HASH]))) {
+      var intentos = Number(j.s[S.INT]) + 1, restan = CFG.MAX_INTENTOS - intentos;
+      if (intentos >= CFG.MAX_INTENTOS) { j.s[S.INT] = 0; j.s[S.BLOQ] = ahora() + CFG.BLOQUEO_MIN * 60000; }
+      else { j.s[S.INT] = intentos; }
+      hoja(CFG.HOJA_SEG).getRange(j.filaS, 1, 1, NC_S).setValues([j.s]);
+      if (intentos >= CFG.MAX_INTENTOS) throw new ErrorApi('PIN incorrecto muchas veces. El perfil se bloqueó ' + CFG.BLOQUEO_MIN + ' minutos por seguridad.', 'bloqueado');
+      throw new ErrorApi('Tu PIN actual no es correcto. Te ' + (restan === 1 ? 'queda 1 intento' : 'quedan ' + restan + ' intentos') + '.', 'pin_incorrecto');
+    }
+    j.s[S.INT] = 0; j.s[S.BLOQ] = 0;
     var sal = 's' + aleatorio(16);
     j.s[S.SAL] = sal; j.s[S.HASH] = hashPin(nuevo, sal); j.s[S.VER] = Number(j.s[S.VER]) + 1;
     guardarJugador(j);

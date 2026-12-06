@@ -7,6 +7,15 @@
    - canon:     rondas:[{q, ops:[..], ok:índice_correcto}] */
 window.AULA_MINIJUEGOS = {
 
+  /* ================= ARITMÉTICA 4° · PERÍODO 1 ================= */
+  'mat4_p1_s1': { juego: 'atrapa', titulo: 'Atrapa el número', despues: 't08',
+    instr: 'Caen números de varias cifras. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!',
+    rondas: [
+      { q: 'Atrapa los que tienen un 3 en las CENTENAS DE MIL', buenas: ['372.000', '315.400', '398.100', '341.000'], malas: ['37.200', '231.400', '83.100', '43.100'] },
+      { q: 'Atrapa los números MAYORES que 500.000', buenas: ['500.001', '612.000', '999.999', '750.300'], malas: ['499.999', '89.000', '100.000', '50.000'] },
+      { q: 'Atrapa los números de SEIS cifras', buenas: ['100.000', '345.678', '999.999', '204.050'], malas: ['99.999', '45.600', '8.450', '10.000'] }
+    ] },
+
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
   'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
     instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',

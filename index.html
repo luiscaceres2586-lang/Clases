@@ -1094,14 +1094,24 @@ $('aGo').addEventListener('click',function(){
   if(!ACT.apodo&&ap.length<3){msg.textContent='Escribe un apodo de al menos 3 letras.';$('aApodo').focus();return}
   msg.textContent='';
   function volver(){panel('act')}
-  abrirPin({titulo:'Crea tu PIN nuevo',sub:'Elige 4 números que recuerdes. No uses 1111. ¡No se los digas a nadie!',avatar:reg.avatar,alCancelar:volver,cb:function(p1){
-    if(p1==='1111')return Promise.reject(mkErr('Elige un PIN diferente al inicial.','pin'));
+  abrirPin({titulo:'Crea tu PIN nuevo',sub:'Elige 4 números que recuerdes. Evita 1111, 0000 o 1234. ¡No se los digas a nadie!',avatar:reg.avatar,alCancelar:volver,cb:function(p1){
+    if(pinFacil(p1))return Promise.reject(mkErr(MSG_PIN_FACIL,'pin'));
     setTimeout(function(){abrirPin({titulo:'Repite tu PIN',sub:'Escríbelo otra vez para confirmar',avatar:reg.avatar,alCancelar:volver,cb:function(p2){
       if(p2!==p1)return Promise.reject(mkErr('Los PIN no son iguales. Inténtalo otra vez.','pin'));
       return llamar('activar',{token:ACT.token,apodo:ap,pinNuevo:p2,avatar:reg.avatar}).then(function(j){ACT=null;iniciar(j,'¡Bienvenido, ')}).catch(function(e){
         if(['apodo','apodo_repetido'].indexOf(e.codigo)>=0){cerrarPin();msg.textContent=e.message;return}throw e})}})},260);
     return Promise.resolve()}});
 });
+
+/* PIN demasiado fáciles de adivinar (misma regla que servidor/Code.gs: esPinDebil) */
+var MSG_PIN_FACIL='Ese PIN es muy fácil de adivinar (como 1111, 0000 o 1234). Elige otro que solo tú recuerdes.';
+var PINES_FACILES=['1111','1212','2121','1010','0101','1122','2211','6969','2580','0852','1357','2468','1004','2000','2001'];
+function pinFacil(p){
+  p=String(p);if(PINES_FACILES.indexOf(p)>=0||/^(\d)\1{3}$/.test(p))return true;
+  var d=p.split('').map(Number),sube=true,baja=true;
+  for(var i=1;i<4;i++){if(d[i]!==(d[i-1]+1)%10)sube=false;if(d[i]!==(d[i-1]+9)%10)baja=false}
+  return sube||baja;
+}
 
 /* ============ mi jugador ============ */
 function abrirMp(){
@@ -1120,7 +1130,8 @@ $('mpOut').addEventListener('click',function(){cerrarMp();cerrarSesionLocal();to
 $('mpPin').addEventListener('click',function(){
   cerrarMp();var actual='';
   abrirPin({titulo:'Tu PIN actual',sub:'Escríbelo para cambiarlo',avatar:YO.avatar,cb:function(p0){actual=p0;
-    setTimeout(function(){abrirPin({titulo:'PIN nuevo',sub:'Elige 4 números nuevos',avatar:YO.avatar,cb:function(p1){
+    setTimeout(function(){abrirPin({titulo:'PIN nuevo',sub:'Elige 4 números nuevos. Evita 1111, 0000 o 1234.',avatar:YO.avatar,cb:function(p1){
+      if(pinFacil(p1))return Promise.reject(mkErr(MSG_PIN_FACIL,'pin'));
       setTimeout(function(){abrirPin({titulo:'Repite el PIN nuevo',sub:'Confírmalo',avatar:YO.avatar,cb:function(p2){
         if(p2!==p1)return Promise.reject(mkErr('Los PIN no son iguales.','pin'));
         return llamar('cambiarPin',{token:SES.token,pinActual:actual,pinNuevo:p2}).then(function(j){SES.token=j.token;guardarSes(SES);toast('🔑 ¡PIN cambiado!')})}})},260);return Promise.resolve()}})},260);return Promise.resolve()}});

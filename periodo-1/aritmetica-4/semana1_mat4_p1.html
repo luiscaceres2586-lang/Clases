@@ -50,6 +50,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.delta-vis{opacity:1}}
 .img-apoyo{display:block;max-width:100%;max-height:230px;margin:10px auto;border-radius:12px;object-fit:contain}
 </style>
+<link rel="stylesheet" href="../../recursos/css/aula-juego-v38.css">
 </head>
 <body>
 <div id="fx-intro" role="dialog" aria-label="Inicio de la misión">
@@ -156,11 +157,42 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
    "id": "t03",
    "type": "info",
    "titulo": "Misión 1 · Las posiciones de las cifras",
-   "texto": "Un número de seis cifras va desde 100.000 hasta 999.999. De derecha a izquierda, las posiciones son: unidades, decenas, centenas, unidades de mil, decenas de mil y centenas de mil. Cada posición vale 10 veces la que tiene a su derecha. El punto separa los miles.",
+   "texto": "Un número de seis cifras va desde 100.000 hasta 999.999: cada cifra vale según el lugar que ocupa.",
    "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
    "ejemplo": "En 345.678 el 3 está en las centenas de mil, así que vale 300.000.",
    "imagen": "../../recursos/imagenes/mat4-p1/mat4p1_posiciones.svg",
-   "alt": "Tabla de posiciones del número 345.678 con el valor de cada cifra"
+   "alt": "Tabla de posiciones del número 345.678 con el valor de cada cifra",
+   "previa": {
+    "q": "En el número 555.555 todas las cifras son 5. ¿Valen lo mismo?",
+    "ops": [
+     "Sí, todas valen 5",
+     "No, cada 5 vale distinto según su posición",
+     "Solo valen igual las dos primeras"
+    ],
+    "ok": 1,
+    "porQue": "Cada posición vale 10 veces la de su derecha, ¡por eso un 5 puede valer 5 o 500.000!"
+   },
+   "pasos": [
+    {
+     "t": "Las seis posiciones",
+     "d": "De derecha a izquierda: unidades, decenas, centenas, unidades de mil, decenas de mil y centenas de mil."
+    },
+    {
+     "t": "Cada lugar vale 10 veces más",
+     "d": "Diez unidades forman una decena, diez decenas una centena, y así hasta llegar a las centenas de mil.",
+     "ej": "1 · 10 · 100 · 1.000 · 10.000 · 100.000"
+    },
+    {
+     "t": "El punto separa los miles",
+     "d": "Escribimos un punto para separar los miles y leer más fácil.",
+     "ej": "345.678"
+    },
+    {
+     "t": "Valor de una cifra",
+     "d": "Multiplica la cifra por el valor de su posición.",
+     "ej": "En 345.678: 3 × 100.000 = 300.000"
+    }
+   ]
   },
   {
    "id": "t04",
@@ -362,18 +394,76 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
    "id": "t09",
    "type": "info",
    "titulo": "Misión 2 · Leer y escribir números",
-   "texto": "Para leer un número de seis cifras, lee primero los miles y después las centenas, decenas y unidades. Si una posición está vacía, escribimos 0 para guardar el lugar.",
-   "ejemplo": "345.678 se lee «trescientos cuarenta y cinco mil seiscientos setenta y ocho». «Cien mil cinco» se escribe 100.005."
+   "texto": "Se lee primero la parte de los miles y después lo que sigue; los lugares vacíos se escriben con 0.",
+   "ejemplo": "345.678 se lee «trescientos cuarenta y cinco mil seiscientos setenta y ocho». «Cien mil cinco» se escribe 100.005.",
+   "previa": {
+    "q": "¿Cómo se lee 30.500?",
+    "ops": [
+     "Tres mil quinientos",
+     "Treinta mil quinientos",
+     "Trescientos mil cinco"
+    ],
+    "ok": 1,
+    "porQue": "30.500 son 30 miles y 500: «treinta mil quinientos»."
+   },
+   "pasos": [
+    {
+     "t": "Lee primero los miles",
+     "d": "Mira lo que hay antes del punto y léelo como un número normal, seguido de «mil».",
+     "ej": "345 → «trescientos cuarenta y cinco mil»"
+    },
+    {
+     "t": "Luego lee lo que sigue",
+     "d": "Después del punto lees las centenas, decenas y unidades.",
+     "ej": "678 → «seiscientos setenta y ocho»"
+    },
+    {
+     "t": "Si falta un lugar, escribe 0",
+     "d": "Para escribir «cien mil cinco» pon un 0 en cada posición vacía.",
+     "ej": "100.005"
+    },
+    {
+     "t": "Comprueba en voz alta",
+     "d": "Léelo otra vez y revisa que cada cifra esté en su lugar."
+    }
+   ]
   },
   {
    "id": "t10",
    "type": "info",
    "titulo": "El cero, guardián del lugar",
-   "texto": "El 0 no suma nada, pero mantiene cada cifra en su posición. Sin él, 305.020 sería 3.552 y el número cambiaría por completo. Por eso nunca se quita un cero que está en medio de un número.",
+   "texto": "El cero no suma nada, pero mantiene cada cifra en su lugar.",
    "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
    "ejemplo": "305.020 tiene un 0 en las decenas de mil, otro en las centenas y otro en las unidades.",
    "imagen": "../../recursos/imagenes/mat4-p1/mat4p1_descomposicion.svg",
-   "alt": "Descomposición de 503.040 mostrando los ceros que guardan el lugar"
+   "alt": "Descomposición de 503.040 mostrando los ceros que guardan el lugar",
+   "previa": {
+    "q": "Si quitas los ceros de 305.020 queda 352. ¿Es el mismo número?",
+    "ops": [
+     "Sí, los ceros no valen nada",
+     "No, los ceros mantienen las cifras en su lugar",
+     "Sí, solo cambia la forma de escribirlo"
+    ],
+    "ok": 1,
+    "porQue": "Sin los ceros, el 3 pasaría de valer 300.000 a valer solo 300."
+   },
+   "pasos": [
+    {
+     "t": "Cero = lugar vacío",
+     "d": "Cuando una posición no tiene cantidad, escribimos 0.",
+     "ej": "305.020: no hay decenas de mil, ni centenas, ni unidades"
+    },
+    {
+     "t": "Nunca lo quites",
+     "d": "Si lo quitas, las demás cifras se corren y el número cambia por completo.",
+     "ej": "305.020 ≠ 352"
+    },
+    {
+     "t": "Al leer no se nombra",
+     "d": "Los ceros no se dicen en voz alta.",
+     "ej": "305.020 → «trescientos cinco mil veinte»"
+    }
+   ]
   },
   {
    "id": "t11",
@@ -426,10 +516,41 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
    "id": "t13",
    "type": "info",
    "titulo": "Misión 3 · Descomponer números",
-   "texto": "Descomponer es separar un número según el valor de cada cifra y escribirlo como una suma. Las posiciones con 0 no se escriben, porque no suman nada.",
+   "texto": "Descomponer es separar un número según el valor de cada cifra y escribirlo como una suma.",
    "ejemplo": "345.678 = 300.000 + 40.000 + 5.000 + 600 + 70 + 8. Y 502.040 = 500.000 + 2.000 + 40.",
    "imagen": "../../recursos/imagenes/mat4-p1/mat4p1_descomposicion.svg",
-   "alt": "Ejemplo de descomposición de un número de seis cifras"
+   "alt": "Ejemplo de descomposición de un número de seis cifras",
+   "previa": {
+    "q": "¿Cuánto es 300.000 + 40.000 + 5.000?",
+    "ops": [
+     "345.000",
+     "3.450",
+     "300.450"
+    ],
+    "ok": 0,
+    "porQue": "Al sumar cada cifra con su valor armas el número: 345.000."
+   },
+   "pasos": [
+    {
+     "t": "Mira cada cifra",
+     "d": "Identifica en qué posición está cada cifra."
+    },
+    {
+     "t": "Escribe su valor",
+     "d": "Cada cifra vale su número por su posición.",
+     "ej": "3 → 300.000 · 4 → 40.000 · 5 → 5.000"
+    },
+    {
+     "t": "Júntalas con +",
+     "d": "Une todos los valores con signos de suma.",
+     "ej": "300.000 + 40.000 + 5.000 + 600 + 70 + 8"
+    },
+    {
+     "t": "Salta los ceros",
+     "d": "Las posiciones con 0 no se escriben, porque no suman nada.",
+     "ej": "502.040 = 500.000 + 2.000 + 40"
+    }
+   ]
   },
   {
    "id": "t14",
@@ -632,11 +753,42 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
    "id": "t18",
    "type": "info",
    "titulo": "Misión 4 · Comparar números",
-   "texto": "Para comparar dos números, mira primero cuántas cifras tienen: el que tiene más cifras es mayor. Si tienen las mismas, compara de izquierda a derecha hasta la primera cifra distinta. Usamos los signos < (menor que), > (mayor que) e = (igual a).",
+   "texto": "Comparar es decidir cuál número es mayor, menor o si son iguales, mirando sus cifras en orden.",
    "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
    "ejemplo": "345.678 y 345.687: las cifras son iguales hasta las centenas; en las decenas 7 es menor que 8, entonces 345.678 < 345.687.",
    "imagen": "../../recursos/imagenes/mat4-p1/mat4p1_comparar.svg",
-   "alt": "Comparación de dos números de seis cifras cifra por cifra"
+   "alt": "Comparación de dos números de seis cifras cifra por cifra",
+   "previa": {
+    "q": "¿Cuál es mayor: 99.999 o 100.000?",
+    "ops": [
+     "99.999, porque tiene más nueves",
+     "100.000, porque tiene más cifras",
+     "Son iguales"
+    ],
+    "ok": 1,
+    "porQue": "100.000 tiene seis cifras y 99.999 solo cinco: el que tiene más cifras es mayor."
+   },
+   "pasos": [
+    {
+     "t": "Cuenta las cifras",
+     "d": "El número con más cifras es el mayor.",
+     "ej": "100.000 > 99.999"
+    },
+    {
+     "t": "Si empatan, compara de izquierda a derecha",
+     "d": "Empieza por la posición más grande y avanza hacia la derecha."
+    },
+    {
+     "t": "Para en la primera cifra distinta",
+     "d": "La primera diferencia decide cuál es mayor.",
+     "ej": "345.678 y 345.687 → en las decenas: 7 < 8"
+    },
+    {
+     "t": "Escribe el signo",
+     "d": "< menor que · > mayor que · = igual a",
+     "ej": "345.678 < 345.687"
+    }
+   ]
   },
   {
    "id": "t19",
@@ -739,9 +891,36 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
    "id": "t22",
    "type": "info",
    "titulo": "Misión 5 · Ordenar números",
-   "texto": "Para ordenar varios números, compáralos de dos en dos. De menor a mayor, empiezas por el más pequeño. De mayor a menor, empiezas por el más grande. Ordenar números te sirve para hacer listas y ranking.",
+   "texto": "Ordenar es poner varios números en fila, del menor al mayor o del mayor al menor.",
    "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
-   "ejemplo": "120.500 < 125.000 < 210.000: de menor a mayor."
+   "ejemplo": "120.500 < 125.000 < 210.000: de menor a mayor.",
+   "previa": {
+    "q": "Para ordenar 450.000, 45.000 y 405.000, ¿qué haces primero?",
+    "ops": [
+     "Los comparo de dos en dos",
+     "Los sumo",
+     "Los leo al revés"
+    ],
+    "ok": 0,
+    "porQue": "Comparando de dos en dos, con lo que ya sabes, encuentras el menor y el mayor."
+   },
+   "pasos": [
+    {
+     "t": "Busca el menor",
+     "d": "Compara de dos en dos hasta encontrar el más pequeño.",
+     "ej": "45.000"
+    },
+    {
+     "t": "Busca el que sigue",
+     "d": "Repite con los números que quedan.",
+     "ej": "405.000"
+    },
+    {
+     "t": "Revisa con los signos",
+     "d": "Comprueba la fila completa.",
+     "ej": "45.000 < 405.000 < 450.000"
+    }
+   ]
   },
   {
    "id": "t23",
@@ -2921,6 +3100,100 @@ window.addEventListener('beforeunload', save); document.addEventListener('visibi
 setInterval(save, 20000);
 
 /* ── API para pruebas (59) ── */
+// ═══ v38 · DISEÑO DE JUEGO A PANTALLA COMPLETA ═══
+// Mapa de misión (izquierda) · escenario ancho · panel de ARIA con meta (derecha)
+// + «pregunta previa» antes de explicar + explicación por pasos. Solo presentación: no cambia la nota.
+(function () {
+  'use strict';
+  const ICONO = { intro: '🚀', tf: '🤔', info: '📘', fill: '✏️', enlazar: '🔗', memoria: '🃏', abierta: '✍️', quiz: '📝', ordenar: '🔢', relampago: '⚡', drag: '🧲', sopa: '🔎', minijuego: '🎮', evalFinal: '🏆', candado: '🔐', final: '🏁' };
+  const CONSEJO = {
+    intro: '¡Hola! Soy ARIA. Hoy superamos misiones, ganamos 🪙 y abrimos cofres. ¡Vamos!',
+    tf: 'Calentamos el cerebro: no pasa nada si dudas, ¡así se aprende!',
+    info: 'Primero respondes la pregunta de arranque; luego te explico paso a paso.',
+    fill: 'Escribe la respuesta y pulsa «Verificar». Si fallas, te explico por qué.',
+    enlazar: 'Toca un elemento de cada columna para unirlos.',
+    memoria: 'Voltea dos cartas. ¡Si hacen pareja, se quedan!',
+    abierta: 'Cuéntalo con tus palabras: tu docente lo va a leer.',
+    quiz: 'Respira, piensa y elige. Aquí cuenta tu nota.',
+    ordenar: 'Usa las flechas ▲ ▼ para dejar todo en orden.',
+    relampago: '¡Rápido! Cada acierto suma puntos y racha.',
+    drag: 'Toca una ficha y luego la zona donde va.',
+    sopa: 'Lee la pista y busca la palabra en la sopa.',
+    minijuego: '¡Carrera! Elige la respuesta antes de que se acabe el tiempo.',
+    evalFinal: 'Reto final: demuestra todo lo que aprendiste.',
+    candado: 'Cada acertijo te da un dígito del candado.',
+    final: '¡Misión cumplida! Eres un crack.'
+  };
+  const app = $('app'), stage = $('stage');
+  document.body.classList.add('v38'); document.documentElement.classList.add('v38');
+
+  /* ── paneles laterales ── */
+  const mapa = document.createElement('aside'); mapa.id = 'mapa-v38'; mapa.className = 'v38-panel'; mapa.setAttribute('aria-label', 'Mapa de la misión');
+  const aria = document.createElement('aside'); aria.id = 'aria-v38'; aria.className = 'v38-panel'; aria.setAttribute('aria-live', 'polite');
+  app.insertBefore(mapa, stage); app.appendChild(aria);
+  const ARIA_IMG = '../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp', IMG = '../../recursos/imagenes/juego-v38/';
+  const tituloCorto = s => String(s.titulo || '').replace(/^(Misión\s*\d+\s*·\s*)/, '').replace(/^(Quiz\s*\d+:\s*)/, 'Quiz: ').slice(0, 44);
+  const maxVisto = () => Math.max(0, ...SL.map((s, i) => (st.seen.has(s.id) ? i : -1)));
+
+  function pintarMapa() {
+    const mv = maxVisto(), hecha = (s, i) => i < st.slide || (st.seen.has(s.id) && i !== st.slide && puedeAvanzar(s));
+    mapa.innerHTML = '<h3><img src="' + IMG + 'bandera-meta.webp" alt="">Mapa de la misión</h3><ol>' + SL.map((s, i) => {
+      const act = i === st.slide, ok = !act && hecha(s, i), bloq = i > mv + 1 && !act;
+      const hito = s.type === 'quiz' || s.type === 'evalFinal' || s.type === 'candado';
+      return '<li class="' + (act ? 'actual ' : '') + (ok ? 'hecho ' : '') + (bloq ? 'bloq ' : '') + (hito ? 'hito' : '') + '"><button type="button" data-v38-ir="' + i + '"' + (bloq ? ' disabled' : '') + '><span class="ic">' + (ok ? '✓' : bloq ? '🔒' : (ICONO[s.type] || '⭐')) + '</span><span>' + esc(tituloCorto(s)) + '</span></button></li>';
+    }).join('') + '</ol>';
+    const a = mapa.querySelector('li.actual'); if (a) { const ol = mapa.querySelector('ol'); ol.scrollTop = Math.max(0, a.offsetTop - ol.clientHeight / 2); }
+  }
+  mapa.addEventListener('click', e => { const b = e.target.closest('[data-v38-ir]'); if (!b || b.disabled) return; irA(+b.dataset.v38Ir); });
+
+  function pintarAria() {
+    const s = SL[st.slide], pct = Math.round((st.slide + 1) / TOT * 100);
+    const razon = (typeof razonBloqueo === 'function') ? razonBloqueo(s) : '';
+    aria.innerHTML = '<img class="aria-img" src="' + ARIA_IMG + '" alt="ARIA">' +
+      '<div class="burbuja">' + esc(s.tip || CONSEJO[s.type] || '¡Tú puedes!') + '</div>' +
+      '<div class="meta">' + (razon ? '🎯 <b>Para seguir:</b> ' + esc(razon.replace(/^[^\wÁÉÍÓÚÜÑ¡¿]+/, '')) : '✅ <b>¡Listo!</b> Pulsa «Siguiente».') + '</div>' +
+      '<div class="fila"><span class="chip-v38"><img src="' + IMG + 'moneda.webp" alt="">' + esc(String(st.xp || 0)) + ' XP' + '</span><span class="chip-v38">📍 ' + (st.slide + 1) + '/' + TOT + '</span><span class="chip-v38">⚡ ' + pct + '%</span></div>';
+  }
+
+  /* ── pregunta previa + explicación por pasos (diapositivas «info») ── */
+  RENDER.info = function (s) {
+    const pv = s.previa, r = st.acts['previa_' + s.id];
+    let h = '<h2>' + esc(s.titulo) + '</h2>';
+    if (pv) {
+      h += '<div class="v38-previa" data-test="previa"><span class="et">🧠 Antes de empezar</span><div class="q">' + esc(pv.q) + '</div>';
+      if (r == null) {
+        h += '<div class="ops">' + pv.ops.map((o, i) => '<button type="button" class="btn" data-test="previa-op" data-accion="v38-previa" data-i="' + i + '">' + esc(o) + '</button>').join('') + '</div>' +
+          '<p class="sin-nota">Elige lo que crees. No tiene nota: ¡es para activar tu cerebro!</p>';
+      } else {
+        h += '<div class="ops">' + pv.ops.map((o, i) => '<button type="button" class="btn" disabled' + (i === pv.ok ? ' style="border-color:#1FAF55;background:#d9f9e3"' : (i === r.i ? ' style="background:#fff3df"' : '')) + '>' + esc(o) + '</button>').join('') + '</div>' +
+          '<div class="fbk ' + (r.ok ? 'ok' : 'mal') + '">' + (r.ok ? '✅ ¡Muy bien pensado! ' : '💡 Buena idea, mira cómo funciona: ') + esc(pv.porQue) + '</div>';
+      }
+      h += '</div>';
+    }
+    if (pv && r == null) return h;   // la explicación aparece después de pensar
+    if (s.texto) h += '<p class="v38-lead">' + esc(s.texto) + '</p>';
+    if (s.pasos) h += '<ol class="v38-pasos" data-test="pasos">' + s.pasos.map(p => '<li><span class="t">' + esc(p.t) + '</span><span class="d">' + esc(p.d) + '</span>' + (p.ej ? '<span class="ej">' + esc(p.ej) + '</span>' : '') + '</li>').join('') + '</ol>';
+    if (s.ejemplo) h += '<div class="v38-ejemplo" data-test="ejemplo"><strong>📘 Ejemplo resuelto:</strong> ' + esc(s.ejemplo) + '</div>';
+    h += imgApoyo(s);
+    return h;
+  };
+  stage.addEventListener('click', e => {
+    const b = e.target.closest('[data-accion="v38-previa"]'); if (!b || b.disabled) return;
+    const s = SL[st.slide]; if (!s.previa || st.acts['previa_' + s.id] != null) return;
+    const i = +b.dataset.i, ok = i === s.previa.ok; st.acts['previa_' + s.id] = { i, ok };
+    sumarXP(ok ? 6 : 3); Juego.evento(ok ? 'acierto' : 'casi'); save(); render(false);
+  });
+  const puedeAvanzar0 = puedeAvanzar;
+  puedeAvanzar = function (s) { if (s && s.type === 'info' && s.previa && !st.modoAdmin && !st.acts['previa_' + s.id]) return false; return puedeAvanzar0(s); };
+  const razonBloqueo0 = razonBloqueo;
+  razonBloqueo = function (s) { if (s && s.type === 'info' && s.previa && !st.modoAdmin && !st.acts['previa_' + s.id]) return '🧠 Responde la pregunta de arranque para ver la explicación.'; return razonBloqueo0(s); };
+
+  /* ── repintar los paneles en cada pantalla ── */
+  const render0 = render;
+  render = function (entrando) { render0(entrando); try { pintarMapa(); pintarAria(); } catch (e) { /* lo visual nunca rompe la clase */ } };
+  new MutationObserver(() => { try { pintarAria(); } catch (e) {} }).observe($('razon-bloqueo'), { childList: true, characterData: true, subtree: true });
+})();
+
 window.CLASE_API = { MOTOR_VERSION, SL, ERRORES, claseId: CLASE_ID, semana: CONFIG_CLASE.semana, SKEY, IKEY, Juego, GENERADORES, GENERAR: (g, seed) => GENERADORES[g](rngDe(seed), { id: 'x', dba: 'x', nivel: 'x' }),
   estado: () => JSON.parse(JSON.stringify({ slide: st.slide, aciertos: st.aciertos, intentos: st.intentos, vidasUsadas: st.vidasUsadas, mejorNota: st.mejorNota, reintentoActivo: st.reintentoActivo, xp: st.xp, monedas: v35Monedas(), monedasPosibles: v35Posibles(), premio: CONFIG_CLASE.premio || null, tema: CONFIG_CLASE.tema || null, cofres: v35Cofres().map(c => c.umbral), total: TOT, tipo: SL[st.slide].type, acts: st.acts })),
   notaHud: () => $('nota-hud').textContent, notaOficial, calcTotal, razonBloqueo: () => razonBloqueo(SL[st.slide]), rescate: () => usarRescate(SL[st.slide].id), puedeAvanzar: () => puedeAvanzar(SL[st.slide]),

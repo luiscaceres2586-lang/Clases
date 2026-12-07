@@ -1,0 +1,1861 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITULO_PAGINA__</title>
+<style>
+:root{--mundo-primario:#4F46E5;--mundo-acento:#FFB800;--mundo-fondo:#0F0B3D;--ok:#22C55E;--casi:#F59E0B;--texto:#1b1448;--tarjeta:#fff;--contorno:#2B1B6B;--font-ui:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--font-ui);color:var(--texto)}
+body{background:radial-gradient(ellipse at 50% 0,var(--mundo-luz,#3a2a9a) 0,var(--mundo-fondo) 70%) fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff6,transparent),radial-gradient(2px 2px at 120px 90px,#fff5,transparent);background-size:180px 140px;opacity:.5}
+#app{position:relative;max-width:820px;margin:0 auto;padding:8px 12px 24px}
+#barra{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#ffffff14;border:3px solid var(--contorno);border-radius:18px;padding:8px 12px;color:#fff;backdrop-filter:blur(4px)}
+.hud-nota{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.hud-nota-label{font-size:.7rem;font-weight:900;letter-spacing:.08em;opacity:.8}
+.hud-nota-valor{font-size:1.5rem;font-weight:900;color:#ffe27a;display:inline-block}.hud-nota-max,.hud-nota-aciertos,.hud-nota-sub{font-size:.75rem;opacity:.85}
+.hud-nota-delta{font-size:.85rem;font-weight:900;color:#8cf0a0;opacity:0;pointer-events:none}
+.hud-pulso{animation:hudPulso .6s ease}.delta-vis{animation:deltaUp 1.6s ease forwards}
+@keyframes hudPulso{0%{transform:scale(1)}40%{transform:scale(1.35);color:#8cf0a0}100%{transform:scale(1)}}
+@keyframes deltaUp{0%{opacity:0;transform:translateY(6px)}15%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+#vidas-hud img,#xp-hud img{width:22px;height:22px;vertical-align:middle}#xp-hud{font-weight:800;font-size:.85rem}
+#progreso{height:10px;margin:8px 4px;border-radius:99px;background:#ffffff22;overflow:hidden;border:2px solid var(--contorno)}#progreso i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5eeaff,#a855f7,#ffd23f);transition:width .4s}
+#stage{background:var(--tarjeta);border:4px solid var(--contorno);border-radius:22px;padding:16px;margin:10px 0;box-shadow:0 8px 0 #1d1450;min-height:300px;outline:none}
+#stage.fx-in{animation:fxIn .4s cubic-bezier(.2,.9,.3,1) both}@keyframes fxIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1,h2{margin:.2em 0 .4em;line-height:1.15}h2{font-size:1.35rem}p,li{font-size:1.05rem;line-height:1.5}
+.btn{font-family:inherit;font-weight:900;font-size:1rem;min-height:48px;padding:10px 18px;border-radius:16px;border:4px solid var(--contorno);cursor:pointer;color:#fff;background:linear-gradient(#6FA8FF,#2A5BE0);box-shadow:0 5px 0 #17338F;transition:transform .08s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #17338F}.btn:disabled,.btn[aria-disabled=true]{filter:grayscale(.7) brightness(.8);cursor:not-allowed}
+.btn.verde{background:linear-gradient(#8CF0A0,#1FAF55);box-shadow:0 5px 0 #0F6A32}.btn.dorado{background:linear-gradient(#FFE97A,#F2A100);color:#4b2e00;box-shadow:0 5px 0 #8A5A00}
+.opcion{display:block;width:100%;text-align:left;margin:8px 0;color:var(--texto);background:#f3f0ff;box-shadow:0 4px 0 #cfc7f7}
+.opcion.ok{background:#d9f9e3;border-color:#1FAF55}.opcion.mal{background:#fff3df;border-color:#F59E0B}
+#pie{position:sticky;bottom:0;padding:8px 0 4px}.nav{display:flex;gap:10px;justify-content:space-between}
+.razon-bloqueo{font-size:.85rem;text-align:center;margin:6px 0;min-height:1.2em;color:#fff;opacity:.9}.razon-bloqueo.razon-ok{color:#8cf0a0;font-weight:900}
+.rescate-wrap{text-align:center;margin:6px 0}.btn-rescate{min-height:44px;padding:10px 16px;border-radius:12px;border:3px solid var(--mundo-acento);background:#fff8dc;color:#4b2e00;font-family:inherit;font-weight:900;cursor:pointer}
+.aviso-guardado{background:#fff0f0;border:3px solid #E01F4D;color:#8F1030;border-radius:12px;padding:10px 14px;margin:8px auto;max-width:520px;text-align:center;font-weight:800}
+.tarjeta-reto{background:#f3f0ff;border:3px dashed var(--mundo-primario);border-radius:14px;padding:10px 14px;margin:8px 0}.tarjeta-reto p{margin:.25em 0;font-size:.98rem}
+.fb-act{border-radius:12px;padding:10px 14px;margin:10px 0;font-size:.95rem}.fb-ok{background:#e8fff0;border:2px solid var(--ok)}.fb-mal{background:#fff8e1;border:2px solid var(--mundo-acento)}
+.fb-item{background:#fff;border-left:4px solid var(--casi);border-radius:0 8px 8px 0;padding:6px 10px;margin:6px 0}.fb-item p{margin:.15em 0}
+.chip,.zona{margin:4px;min-height:48px}.chip.sel{outline:4px solid var(--mundo-acento)}.chip.puesto{opacity:.55}
+.zonas{display:flex;gap:8px;flex-wrap:wrap}.zona{flex:1;min-width:130px;background:#ece8ff;color:var(--texto);box-shadow:0 4px 0 #cfc7f7}
+.zona .dentro{display:block;font-size:.85rem;margin-top:4px}
+input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px solid var(--contorno);border-radius:12px;min-width:140px}
+.retro-bloque{text-align:left;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.95rem}.retro-tu{background:#fff3df}.retro-buena{background:#e8fff0}.retro-porque{background:#eef2ff}.retro-como{background:#f3f0ff}.retro-nota{font-weight:900;margin:10px 0}
+#modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}#modal[hidden]{display:none}
+#modal-cuerpo{background:#fff;border:4px solid var(--contorno);border-radius:20px;padding:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#1b1448;color:#fff;border:3px solid var(--mundo-acento);border-radius:99px;padding:8px 16px;font-weight:800;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s}#toast.ver{opacity:1}
+#fx-capa{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}.fx-chispa{position:absolute;width:10px;height:10px;border-radius:50%;animation:chispa .9s ease-out forwards}
+@keyframes chispa{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+.aria-esquina{position:fixed;right:8px;bottom:84px;width:150px;z-index:45;pointer-events:none;animation:fxIn .3s both}
+#fx-intro{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;color:#fff;padding:20px;background:radial-gradient(ellipse at 50% 40%,#2a1470 0,#0b0630 60%,#030115 100%)}#fx-intro[hidden]{display:none}
+#fx-intro h1{font-size:2rem;color:#ffe27a;text-shadow:0 4px 0 #2B1B6B}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.delta-vis{opacity:1}}
+.img-apoyo{display:block;max-width:100%;max-height:230px;margin:10px auto;border-radius:12px;object-fit:contain}
+</style>
+<link rel="stylesheet" href="../../recursos/css/aula-juego-v38.css">
+</head>
+<body>
+<div id="fx-intro" role="dialog" aria-label="Inicio de la misión">
+  <img src="../../recursos/imagenes/incrustadas/e5a1e009449c39.webp" alt="ARIA saluda" width="170" height="auto">
+  <h1>__H1__</h1><p>__SUB__</p>
+  <button class="btn dorado" id="btn-empezar" data-test="empezar" type="button">▶ Presiona para empezar</button>
+</div>
+<div id="app">
+  <header id="barra" data-test="barra">
+    <div id="hud-nota" class="hud-nota" aria-live="polite">
+      <span class="hud-nota-label">NOTA</span>
+      <span id="nota-hud" class="hud-nota-valor" data-test="nota">0.0</span><span class="hud-nota-max">/5.0</span>
+      <span id="nota-delta" class="hud-nota-delta" aria-hidden="true"></span>
+      <span id="aciertos-hud" class="hud-nota-aciertos">0/0 ✅</span>
+      <span id="nota-intento-hud" class="hud-nota-sub"></span>
+    </div>
+    <div id="vidas-hud" aria-label="Oportunidades de práctica" data-test="vidas"></div>
+    <div id="xp-hud" data-test="xp"></div>
+  </header>
+  <div id="progreso" role="progressbar" aria-label="Avance de la misión"><i></i></div>
+  <main id="stage" tabindex="-1" data-test="stage"></main>
+  <footer id="pie">
+    <div id="razon-bloqueo" class="razon-bloqueo" aria-live="polite" data-test="razon"></div>
+    <div id="rescate-wrap" class="rescate-wrap" data-test="rescate"></div>
+    <div id="aviso-guardado" class="aviso-guardado" role="alert" style="display:none" data-test="aviso-guardado"></div>
+    <div class="nav">
+      <button class="btn" id="btn-prev" data-test="anterior" type="button">⬅ Anterior</button>
+      <button class="btn verde" id="btn-next" data-test="siguiente" type="button">Siguiente ➡</button>
+    </div>
+  </footer>
+</div>
+<div id="modal" hidden role="dialog" aria-modal="true"><div id="modal-cuerpo" data-test="modal"></div></div>
+<div id="toast" role="status"></div>
+<div id="fx-capa"></div>
+
+<script type="application/json" id="datos-clase">
+__DATOS__
+</script>
+
+<script>
+(function () {
+'use strict';
+/* ═══════ MOTOR DE REFERENCIA · v26 — NO se reescribe: cada clase nueva solo cambia #datos-clase, los assets y los colores ═══════ */
+const MOTOR_VERSION = '37.0';   // sube cuando cambie el motor; las clases guardan sus datos aparte y se reconstruyen con construir_clase.py --datos-de
+const TEST = window.__TEST__ || null, FACTOR = (TEST && TEST.factor) || 1, ANTI_DOBLE = (TEST && TEST.antiDobleMs) || 350;   // ms mínimos entre dos respuestas de quiz (evita contestar dos por un doble toque)
+const DATOS = JSON.parse(document.getElementById('datos-clase').textContent);
+const CONFIG_CLASE = DATOS.meta, CLASE_ID = CONFIG_CLASE.claseId, SL = DATOS.slides, TOT = SL.length;
+const TIPOS_EVALUABLES = ['quiz', 'evalFinal'], TIPOS_LECTURA = ['info'], MAX_VIDAS = 2;
+const NIVELES = ['Explorador', 'Aprendiz', 'Constructor', 'Estratega', 'Campeón'], UMBRAL = [0, 60, 140, 240, 360];
+const qs = new URLSearchParams(location.search);
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+/* memoria de respaldo de almacen(): se declara ANTES de la identidad, que ya usa almacen() */
+const memoria = {}; let usandoMemoria = false;
+// Identidad: si el estudiante entró por la portada del Aula (sesión «aula_sesion_v1») manda la sesión; si no, ?est=&grupo= (pruebas o uso suelto).
+// Nunca se adivina desde otras claves del navegador: en una sala compartida mezclaría estudiantes.
+const _SES = (() => { try { const x = JSON.parse(almacen().getItem('aula_sesion_v1') || 'null'); return x && x.token && (x.nombre || x.apodo) ? x : null; } catch (e) { return null; } })();
+const NOMBRE = ((_SES && (_SES.nombre || _SES.apodo)) || qs.get('est') || 'Invitado').trim(), GRUPO = ((_SES && _SES.grupo) || qs.get('grupo') || '000').trim();
+const NOMBRE_NORM = norm(NOMBRE), GRUPO_NORM = norm(GRUPO);
+const SKEY = 'aula:' + CLASE_ID + ':' + GRUPO_NORM + ':' + NOMBRE_NORM, IKEY = 'aula_progreso_v2';
+const ERRORES = []; window.addEventListener('error', e => ERRORES.push(String(e.message)));
+const $ = id => document.getElementById(id);
+/* Imágenes del pack: SIEMPRE tokens completos y literales (el empaquetador los reemplaza). Prohibido concatenar el prefijo con un nombre. */
+const IMG = { corazon: '../../recursos/imagenes/incrustadas/6c1faf7d278f40.svg', corazonVacio: '../../recursos/imagenes/incrustadas/03cdaf9d7d3146.svg', estrella: '../../recursos/imagenes/incrustadas/469bbbc388a8b1.svg',
+  ariaCorrecto: '../../recursos/imagenes/incrustadas/600c2b37eed69b.webp', ariaGenial: '../../recursos/imagenes/incrustadas/c9a70468251706.webp', ariaDificil: '../../recursos/imagenes/incrustadas/90377608e86108.webp', ariaListo: '../../recursos/imagenes/incrustadas/418ad9bc49f339.webp' };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ── almacenamiento (única puerta a localStorage) ── */
+function almacen() {
+  try { const ls = window.localStorage, k = '__t'; ls.setItem(k, '1'); ls.removeItem(k); usandoMemoria = false; return ls; }
+  catch (e) { usandoMemoria = true; return { getItem: k => (k in memoria ? memoria[k] : null), setItem: (k, v) => { memoria[k] = String(v); }, removeItem: k => { delete memoria[k]; } }; }
+}
+
+/* ── estado ── */
+function estadoEnCero() { return { slide: 0, seen: new Set(), acts: {}, aciertos: 0, intentos: 1, vidasUsadas: 0, mejorNota: 0, mejorAciertos: 0, mejorIntento: 1, historialIntentos: [], reintentoActivo: false, xp: 0, modoAdmin: false, name: NOMBRE }; }
+let st = estadoEnCero();
+const totalPreguntasReales = () => SL.filter(s => TIPOS_EVALUABLES.includes(s.type)).reduce((a, s) => a + (s.preguntas ? s.preguntas.length : 0), 0);
+function recalcularAciertosDesdeContadores() { let n = 0; Object.keys(st.acts).forEach(k => { if (k.startsWith('quiz_resps_')) (st.acts[k] || []).forEach(r => { if (r.correcta) n++; }); }); st.aciertos = n; }
+function calcTotal() { const t = totalPreguntasReales(); recalcularAciertosDesdeContadores(); return t ? Math.min(5, Math.max(0, (st.aciertos / t) * 5)) : 0; }
+function actualizarMejorNota() { const a = calcTotal(); if (a > (st.mejorNota || 0) + 1e-9) { st.mejorNota = a; st.mejorAciertos = st.aciertos; st.mejorIntento = st.intentos; } }
+function notaOficial() { return Math.max(calcTotal(), st.mejorNota || 0); }
+function calcularSemaforoParticipacion() { const n = Object.keys(st.acts).filter(k => /_done_|completado_|ws_min_/.test(k)).length; return n >= 3 ? 'verde' : n >= 1 ? 'amarillo' : 'rojo'; }
+function checarHitoNotaDocente() { /* gancho para avisos del docente (18-D); sin efecto en la clase de referencia */ }
+
+// ═══ v23 · 39 — NADIE SE QUEDA ATRAPADO: se completa INTENTANDO, no acertando ═══
+
+// Clave de "hecho" por tipo de actividad NO evaluable (una sola tabla; nunca literales sueltos por el código)
+const CLAVE_HECHO = {
+  drag: 'drag_done_', match: 'match_done_', fill: 'fill_done_', tf: 'tf_done_', orden: 'orden_done_',
+  wordsearch: 'ws_min_', interactive: 'exp_min_', minijuego: 'mj_done_', historia: 'historia_done_'
+};
+const TIPOS_ACTIVIDAD = Object.keys(CLAVE_HECHO);
+const T_RESCATE_S = (typeof window !== 'undefined' && window.__TEST__ && window.__TEST__.rescateS) || 25;   // a los 25 s aparece "🆘 No me sale" en TODA actividad no evaluable (en pruebas: window.__TEST__.rescateS)
+
+// modo: 'acierto' | 'intento' | 'solucion' | 'rescate'. NUNCA toca nota, gemas ni XP. NUNCA se usa en quiz/evalFinal.
+function marcarActividadHecha(sId, modo) {
+  const s = SL.find(x => x.id === sId);
+  if (!s || TIPOS_EVALUABLES.includes(s.type)) return false;
+  const k = CLAVE_HECHO[s.type];
+  if (!k) return false;
+  if (!st.acts[k + sId]) {                         // idempotente: doble clic no repite nada
+    st.acts[k + sId] = true;
+    st.acts['modo_' + sId] = modo || 'intento';
+    if (modo === 'rescate' || modo === 'solucion') st.acts['ayuda_' + sId] = true;   // dato para el Panel Docente
+  }
+  save();                                          // 8-B: en el mismo clic
+  aplicarEstadoAvance(s);
+  try { v35Cofre(); } catch (e) { /* v35: las monedas nunca rompen la clase */ }
+  return true;
+}
+
+// Cierre universal de un "Verificar": SIEMPRE desbloquea, acierte o no. Devuelve qué mostrar.
+// resultado: { aciertos, total, detalle:[{ ok, tuRespuesta, correcta, porQue }] }
+function cerrarVerificacion(sId, resultado) {
+  st.acts['intentos_' + sId] = (st.acts['intentos_' + sId] || 0) + 1;
+  const total = resultado && resultado.total || 0;
+  const perfecto = total > 0 && resultado.aciertos >= total;
+  marcarActividadHecha(sId, perfecto ? 'acierto' : 'intento');
+  return { perfecto, intento: st.acts['intentos_' + sId], mostrarSolucion: !perfecto };
+}
+
+// Tarjeta de retroalimentación de cualquier actividad sin nota: dice QUÉ falló, CUÁL era la correcta y POR QUÉ
+function htmlFeedbackActividad(resultado) {
+  const det = (resultado && resultado.detalle) || [];
+  const malas = det.filter(d => !d.ok);
+  if (!malas.length) return '<div class="fb-act fb-ok">🎉 ¡Todo bien! Ya puedes continuar.</div>';
+  return `<div class="fb-act fb-mal">
+    <p class="fb-tit">💡 Casi. Mira cómo se resuelve:</p>
+    ${malas.map(d => `<div class="fb-item">
+      <p>❌ Tu respuesta: <strong>${d.tuRespuesta || '(vacía)'}</strong></p>
+      <p>✅ La correcta: <strong>${d.correcta}</strong></p>
+      ${d.porQue ? `<p>🔎 ${d.porQue}</p>` : ''}</div>`).join('')}
+    <p class="fb-pie">No pasa nada: equivocarse ayuda a aprender. Ya puedes continuar →</p></div>`;
+}
+
+// Minijuegos: ctx.terminar() de 35.3 llama a esto (ganando, perdiendo o saltando)
+function finalizarMinijuego(sId, resultado) {
+  const e = (resultado && resultado.estrellas) || 0;
+  return marcarActividadHecha(sId, e > 0 ? 'acierto' : 'intento');
+}
+// Historia (34-C): al completar el último beat (cualquier respuesta cuenta)
+function finalizarHistoria(sId) { return marcarActividadHecha(sId, 'acierto'); }
+
+// ═══ Rescate universal: ninguna actividad sin nota puede retener a nadie más de T_RESCATE_S ═══
+let rescateMarca = null;
+window.__rescateTimeout = null;
+function activarRescate(s) {
+  if (!s || !TIPOS_ACTIVIDAD.includes(s.type)) return;
+  if (rescateMarca && rescateMarca.id === s.id) return;                 // idempotente
+  rescateMarca = { id: s.id, inicio: Date.now() };
+  window.__rescateTimeout = setTimeout(() => mostrarBotonRescate(s.id), T_RESCATE_S * 1000);
+}
+function desactivarRescate() {
+  if (window.__rescateTimeout) { clearTimeout(window.__rescateTimeout); window.__rescateTimeout = null; }
+  rescateMarca = null;
+  const w = document.getElementById('rescate-wrap'); if (w) w.innerHTML = '';
+}
+function mostrarBotonRescate(sId) {
+  const s = SL[st.slide];
+  const w = document.getElementById('rescate-wrap');
+  if (!w || !s || s.id !== sId || puedeAvanzar(s)) return;
+  w.innerHTML = `<button class="btn-rescate" onclick="usarRescate('${sId}')">🆘 No me sale: ver la respuesta y seguir</button>`;
+}
+function usarRescate(sId) {
+  const s = SL.find(x => x.id === sId);
+  if (!s) return;
+  try { if (typeof mostrarSolucionActividad === 'function') mostrarSolucionActividad(s); } catch (e) { console.warn('solución:', e); }
+  marcarActividadHecha(sId, 'rescate');
+  try { showToast('👍 Sin problema: así se resuelve. ¡Sigamos!'); } catch (e) {}
+}
+
+// ═══ Razón de bloqueo: "Siguiente" apagado SIEMPRE dice por qué y qué falta ═══
+function razonBloqueo(s) {
+  if (!s || puedeAvanzar(s)) return '';
+  switch (s.type) {
+    case 'info': case 'repaso': case 'repaso2': case 'practica': return '⏱️ Lee con calma: en unos segundos podrás seguir.';
+    case 'historia':   return st.acts['historia_done_' + s.id] ? '⏳ Un momento más y podrás seguir.' : '👆 Toca los objetos y elige para avanzar la historia.';
+    case 'minijuego':  return '🎮 Termina la partida (¡aunque falles!) o pulsa «No me sale».';
+    case 'quiz': case 'evalFinal': return '✍️ Responde todas las preguntas (si te equivocas, igual sigues).';
+    case 'drag':       return '👆 Suelta al menos 2 fichas en una zona (no importa si no es la correcta).';
+    case 'match':      return '🔗 Une algunos pares y pulsa «Verificar».';
+    case 'fill':       return '✏️ Escribe lo que creas y pulsa «Verificar».';
+    case 'tf':         return '👍 Elige verdadero o falso en cada frase.';
+    case 'orden':      return '🔢 Ordena como creas y pulsa «Verificar».';
+    case 'wordsearch': return '🔍 Encuentra 1 palabra, o espera y pulsa «No me sale».';
+    case 'interactive':return '👆 Toca al menos 1 elemento de la imagen.';
+    case 'editor':     return '🖋️ Aplica el formato pedido y pulsa «Revisar» (o «No me sale»).';
+    case 'tabla':      return '📊 Completa las celdas y pulsa «Revisar» (o «No me sale»).';
+    case 'detective':  return '🕵️ Marca las señales sospechosas y pulsa «Revisar» (o «No me sale»).';
+    case 'fraccion':   return '🍕 Pinta las partes y pulsa «Verificar» (o «No me sale»).';
+    case 'cuadricula': return '🟨 Sombrea los cuadritos y pulsa «Verificar» (o «No me sale»).';
+    case 'recta':      return '📏 Toca una marca de la recta y pulsa «Verificar» (o «No me sale»).';
+    case 'comparar':   return '⚖️ Elige <, > o = y pulsa «Verificar» (o «No me sale»).';
+    case 'podio':      return '🏅 Elige los puestos y pulsa «Verificar» (o «No me sale»).';
+    case 'abierta':     return '✍️ Escribe tus respuestas y pulsa «Guardar respuesta».';
+    case 'cuaderno':    return '📓 Marca la casilla cuando hayas hecho la hoja en tu cuaderno.';
+    default: return CLAVE_HECHO[s.type] ? '🎮 Termina el juego (acierte o no) o pulsa «No me sale».' : '';
+  }
+}
+function pintarRazonBloqueo(s) {
+  const el = document.getElementById('razon-bloqueo');
+  if (!el) return;
+  s = s || SL[st.slide];
+  const r = razonBloqueo(s);
+  el.textContent = r || '🔓 ¡Listo! Ya puedes continuar.';
+  el.classList.toggle('razon-ok', !r);
+}
+
+// ═══ puedeAvanzar(s) — versión ÚNICA v23 (reemplaza la de 8-O: ahora cubre historia y minijuego) ═══
+function puedeAvanzar(s) {
+  if (!s) return true;
+  if (st.modoAdmin) return true;
+  if (st.reintentoActivo && !TIPOS_EVALUABLES.includes(s.type)) return true;
+  switch (s.type) {
+    case 'info': case 'repaso': case 'repaso2': case 'practica':
+      return !!st.acts['leido_' + s.id];
+    case 'quiz': case 'evalFinal':
+      return st.acts['completado_' + s.id] === true;            // responder (bien o mal) basta
+    case 'historia':
+      return !!st.acts['historia_done_' + s.id] && (Date.now() - (st.acts['historia_t0_' + s.id] || 0) >= 10000);
+    case 'minijuego':  return !!st.acts['mj_done_'     + s.id];
+    case 'drag':       return !!st.acts['drag_done_'   + s.id];
+    case 'match':      return !!st.acts['match_done_'  + s.id];
+    case 'fill':       return !!st.acts['fill_done_'   + s.id];
+    case 'tf':         return !!st.acts['tf_done_'     + s.id];
+    case 'orden':      return !!st.acts['orden_done_'  + s.id];
+    case 'wordsearch': return !!st.acts['ws_min_'      + s.id];
+    case 'interactive':return !!st.acts['exp_min_'     + s.id];
+    default: { const k = CLAVE_HECHO[s.type]; return k ? !!st.acts[k + s.id] : true; }   // tipos nuevos (v27) por tabla; intro y final libres
+  }
+}
+
+// ═══ aplicarEstadoAvance(s) — versión v23: igual que 8-O + razón visible + rescate ═══
+function aplicarEstadoAvance(s) {
+  s = s || SL[st.slide];
+  if (!s) return;
+  if (puedeAvanzar(s)) { detenerCronometroLectura(); habilitarBtnNext(); desactivarRescate(); pintarRazonBloqueo(s); return; }
+  deshabilitarBtnNext();
+  if (TIPOS_LECTURA.includes(s.type)) activarCronometroLectura(s.id, 12);   // lectura: la libera el cronómetro, no el rescate
+  if (TIPOS_ACTIVIDAD.includes(s.type)) activarRescate(s);
+  pintarRazonBloqueo(s);
+}
+
+// ═══ v23 · 40 — RETROALIMENTACIÓN QUE EDUCA (quiz): qué marcaste, cuál era, por qué falló, cómo se resuelve ═══
+function registrarRespuestaQuiz(s, v, op, idxNum, correcta) {
+  const buena = (v.preg.opciones || []).find(o => o.correcta) || {};
+  if (!st.acts['quiz_resps_' + s.id]) st.acts['quiz_resps_' + s.id] = [];
+  st.acts['quiz_resps_' + s.id].push({
+    pregIdx: idxNum, pregId: v.preg.id || ('p' + idxNum), opId: op.id, correcta,
+    retro: v.preg.retroalimentacion || '',
+    tuTexto: op.texto || '', buenaTexto: buena.texto || '',
+    porQue: correcta ? '' : (op.porQue || v.preg.errorComun || '')
+  });
+}
+function htmlRetroQuiz(sId) {
+  const idxPend = st.acts['quiz_retro_pend_' + sId];
+  const r = (st.acts['quiz_resps_' + sId] || []).find(x => x.pregIdx === idxPend);
+  if (!r) return '';
+  const cerroQuiz = st.acts['completado_' + sId] === true;
+  const nota = calcTotal().toFixed(1);
+  const cuerpoMal = `
+    <div class="retro-bloque retro-tu">Tu respuesta: <strong>${r.tuTexto || '—'}</strong></div>
+    <div class="retro-bloque retro-buena">✅ La correcta: <strong>${r.buenaTexto || '—'}</strong></div>
+    ${r.porQue ? `<div class="retro-bloque retro-porque">🔎 ¿En qué te equivocaste? ${r.porQue}</div>` : ''}`;
+  return `<div data-retro-quiz="1" style="text-align:center;padding:10px 0">
+    <div style="font-size:3rem;margin-bottom:8px">${r.correcta ? '✅' : '❌'}</div>
+    <h2 style="font-family:var(--font-ui);font-size:1.1rem;color:${r.correcta ? 'var(--success)' : 'var(--error)'};margin-bottom:10px">
+      ${r.correcta ? '¡Muy bien! +1 ⭐' : 'Esta vez no era esa. ¡Mira cómo se resuelve!'}</h2>
+    ${r.correcta ? '' : cuerpoMal}
+    ${r.retro ? `<div class="retro-bloque retro-como"><strong>💡 Así se resuelve:</strong><br>${r.retro}</div>` : ''}
+    <div class="retro-nota">⭐ Nota de este intento: <strong>${nota}</strong> / 5.0</div>
+    <button class="mbtn" onclick="closeModal()" style="width:100%">
+      ${cerroQuiz ? '📊 Ver mi resultado' : (r.correcta ? '🚀 Siguiente pregunta' : '➡️ Entendido, continuar')}</button>
+  </div>`;
+}
+
+// ═══ v23 · 41 — NOTA EN VIVO: el HUD muestra el INTENTO EN CURSO y, aparte, la mejor nota ═══
+window.__notaMostrada = null;
+function notaPrincipalHud() {
+  // 1.er intento: nota oficial == nota del intento. En reintento: el intento en curso (la que sube con cada acierto).
+  return (st.intentos || 1) > 1 ? calcTotal() : notaOficial();
+}
+function pintarNota() {
+  try {
+    const el = document.getElementById('nota-hud');
+    if (!el) { window.__hudFaltante = true; return false; }          // el auditor exige que el HUD exista (41)
+    const principal = notaPrincipalHud();
+    const prev = window.__notaMostrada;
+    el.textContent = principal.toFixed(1);
+    const ac = document.getElementById('aciertos-hud');
+    if (ac) ac.textContent = `${st.aciertos || 0}/${totalPreguntasReales()} ✅`;
+    const sub = document.getElementById('nota-intento-hud');
+    if (sub) {
+      const mejor = st.mejorNota || 0;
+      sub.textContent = ((st.intentos || 1) > 1 && mejor > 0) ? `🏅 Mejor nota: ${mejor.toFixed(1)} (es la que cuenta)` : '';
+    }
+    if (prev !== null && principal > prev + 1e-9) {
+      const d = document.getElementById('nota-delta');
+      if (d) {
+        d.textContent = '+' + (principal - prev).toFixed(2);
+        d.classList.remove('delta-vis'); void d.offsetWidth; d.classList.add('delta-vis');   // reinicia la animación
+      }
+      el.classList.remove('hud-pulso'); void el.offsetWidth; el.classList.add('hud-pulso');
+    }
+    window.__notaMostrada = principal;
+    return true;
+  } catch (e) { console.warn('pintarNota:', e); return false; }
+}
+function updScore() {                                                   // versión v23: pinta y luego avisa al docente
+  actualizarMejorNota();
+  pintarNota();
+  try { checarHitoNotaDocente(); } catch (e) {}
+}
+function repararHudNota() {                                             // vigilante: si la pantalla no coincide con el estado, repinta
+  const el = document.getElementById('nota-hud');
+  if (!el) return;
+  if (el.textContent !== notaPrincipalHud().toFixed(1)) pintarNota();
+}
+
+// ═══ v23 · 42 — GUARDADO QUE NO FALLA EN SILENCIO + ÍNDICE CON TODO EL AVANCE ═══
+let fallosGuardado = 0;
+function reportarFalloGuardado(e) {
+  fallosGuardado++;
+  console.warn('Error al guardar:', e);
+  if (fallosGuardado >= 2) {
+    const b = document.getElementById('aviso-guardado');
+    if (b) b.textContent = '⚠️ No se pudo guardar tu avance en este equipo. Avísale al profe Luis (no cierres la pestaña).';
+    if (b) b.style.display = 'block';
+  }
+}
+function guardadoExitoso() {
+  fallosGuardado = 0;
+  const b = document.getElementById('aviso-guardado'); if (b) b.style.display = 'none';
+}
+function preguntasRespondidasTotal() {
+  let n = 0;
+  Object.keys(st.acts).forEach(k => { if (k.startsWith('quiz_resps_')) n += (st.acts[k] || []).length; });
+  return n;
+}
+function preguntasFalladasIds() {                                        // ids únicos de preguntas falladas (máx. 40)
+  const out = [];
+  Object.keys(st.acts).forEach(k => { if (k.startsWith('quiz_resps_')) (st.acts[k] || []).forEach(r => { if (!r.correcta && r.pregId && !out.includes(r.pregId)) out.push(r.pregId); }); });
+  return out.slice(0, 40);
+}
+// v24 (44): mensaje de crecimiento — compara contigo mismo, nunca con otros
+function mensajeMejora() {
+  const h = st.historialIntentos || [];
+  if (!h.length) return '';
+  const ant = h[h.length - 1].nota, ahora = calcTotal();
+  if (ahora > ant + 1e-9) return `📈 ¡Mejoraste ${(ahora - ant).toFixed(1)} frente a tu intento anterior!`;
+  if (ahora >= ant - 1e-9) return '💪 Igualaste tu intento anterior. ¡Vas firme!';
+  return '🌱 Todavía estás aprendiendo este tema. Tu mejor nota sigue segura.';
+}
+function construirEntradaEstudiante() {
+  const tot = TOT;                                                       // = SL.length (8-O), nunca un número escrito a mano
+  const vistas = st.seen.size;
+  const completada = vistas >= tot || (SL[st.slide] && SL[st.slide].type === 'final');
+  return {
+    studentUser: NOMBRE_NORM, studentName: st.name,
+    nota: notaOficial(),                                                 // la mejor nota (8-U): es la oficial
+    notaIntentoActual: calcTotal(),                                      // la del intento en curso
+    mejorNota: st.mejorNota || 0, mejorIntento: st.mejorIntento || 1, intentos: st.intentos || 1,
+    porcentajeAvance: Math.min(100, Math.round((vistas / tot) * 100)),
+    slideActual: (st.slide || 0) + 1, totalSlides: tot,                  // v23: "Slide 12 de 23" que pide la tarjeta del index
+    preguntasRespondidas: preguntasRespondidasTotal(), totalPreguntas: totalPreguntasReales(),
+    completada: !!completada,                                            // v23: el index ya no tiene que adivinarlo
+    actividadesConAyuda: Object.keys(st.acts).filter(k => k.startsWith('ayuda_')).length,
+    preguntasFalladas: preguntasFalladasIds(),                           // v24: el docente ve qué preguntas se fallan más
+    xp: st.xp || 0, medallas: st.badges || [], semaforo: calcularSemaforoParticipacion(),
+    ultimoAcceso: new Date().toISOString(), vidasUsadas: st.vidasUsadas || 0,
+    semana: CONFIG_CLASE.semana, grupo: GRUPO_NORM, claseId: CLASE_ID, version: 2
+  };
+}
+// Lado del index: tolera entradas v1 (sin los campos nuevos) y v2
+function normalizarEntradaIndex(d) {
+  if (!d || typeof d !== 'object') return null;
+  const nota = Number(d.nota);
+  if (!(nota >= 0 && nota <= 5)) return null;
+  const pct = Number(d.porcentajeAvance != null ? d.porcentajeAvance : d.porcentaje);
+  return {
+    nota, notaIntentoActual: d.notaIntentoActual != null ? Number(d.notaIntentoActual) : nota,
+    pct: pct >= 0 && pct <= 100 ? pct : 0,
+    slideActual: d.slideActual || null, totalSlides: d.totalSlides || null,
+    completada: d.completada != null ? !!d.completada : pct >= 100,
+    vidasUsadas: d.vidasUsadas || 0, intentos: d.intentos || 1, fecha: d.ultimoAcceso || d.fecha || ''
+  };
+}
+
+// ═══ v23 · 42 — Sesión válida: SELLO ESTRICTO (reemplaza sesionGuardadaEsValida de 8-V) ═══
+function sesionGuardadaEsValida(d) {
+  if (!d || typeof d !== 'object') return false;
+  return d.studentId === NOMBRE_NORM && d.grupo === GRUPO_NORM &&
+         Number(d.semana) === Number(CONFIG_CLASE.semana) && d.claseId === CLASE_ID;   // sin sello completo = inválido (cuarentena)
+}
+function esEstudianteNuevo() { return almacen().getItem(SKEY) === null; }
+
+// ═══ v25 · 52 — MOTOR CENTRAL DE EFECTOS «Juego»: todo evento del juego pasa por aquí (nunca efectos sueltos por el código) ═══
+const Juego = (function () {
+  const cfg = { sonido: true, movimiento: true, maxSimultaneos: 3 };
+  let activos = 0, combo = 0, ej = {};                         // ej = ejecutores reales, inyectados por la clase
+  // Tabla de efectos por evento. prio: 3 = nunca se descarta, 1 = se descarta si hay saturación.
+  const TABLA = {
+    acierto:    { prio: 1, sfx: 'acierto', burst: 'chico',  hud: 'pulso',                    aria: 'correcto',      ms: 900  },
+    combo3:     { prio: 2, sfx: 'racha',   burst: 'medio',  hud: 'pulso', toast: '🔥 ¡Combo x3!', aria: 'genial',    ms: 1300 },
+    combo5:     { prio: 2, sfx: 'racha',   burst: 'medio',  confeti: true, toast: '🔥 ¡Combo x5!', aria: 'genial',    ms: 1500 },
+    casi:       { prio: 2, sfx: 'casi',                                                       aria: 'parece-dificil', ms: 700  },   // fallo: suave, SIN sacudida ni rojo
+    pista:      { prio: 1, sfx: 'pista',                                                      ms: 400  },
+    actividad:  { prio: 2, sfx: 'listo',   burst: 'chico',  toast: '✅ ¡Actividad completada!', aria: 'listo',      ms: 1000 },
+    hito:       { prio: 3, sfx: 'hito',    burst: 'grande', confeti: true, aria: 'genial',      ms: 1800 },
+    nivel:      { prio: 3, sfx: 'nivel',   burst: 'grande', confeti: true, aria: 'correcto', pantalla: 'nivel', ms: 2200 },
+    desbloqueo: { prio: 2, sfx: 'cofre',   burst: 'medio',  ms: 1200 },
+    jefe_golpe: { prio: 2, sfx: 'golpe',   burst: 'medio',  boss: 'golpe',                     ms: 800  },
+    jefe_final: { prio: 3, sfx: 'nivel',   burst: 'grande', confeti: true, boss: 'derrota', aria: 'correcto', ms: 2500 }
+  };
+  function usar(ejecutores) { ej = ejecutores || {}; }
+  function ajustar(o) { Object.assign(cfg, o || {}); }
+  function correr(tipo, valor, e) {                           // un solo efecto; jamás lanza error ni bloquea
+    try { if (typeof ej[tipo] === 'function') ej[tipo](valor, e); } catch (x) { /* un efecto roto no rompe la clase */ }
+  }
+  function evento(nombre, datos) {
+    const fx = TABLA[nombre]; const lanzados = [];
+    if (!fx) return lanzados;
+    // combo silencioso: sube con cada acierto y se reinicia sin castigo visual
+    if (nombre === 'acierto') { combo++; if (combo === 3) setTimeout0(() => evento('combo3')); if (combo === 5) setTimeout0(() => evento('combo5')); }
+    if (nombre === 'casi') combo = 0;
+    if (activos >= cfg.maxSimultaneos && fx.prio < 3) return lanzados;   // presupuesto: no saturar equipos lentos
+    const visuales = ['burst', 'hud', 'confeti', 'boss', 'pantalla'];
+    Object.keys(fx).forEach(k => {
+      if (['prio', 'ms'].includes(k)) return;
+      if (k === 'sfx' && !cfg.sonido) return;                  // sin sonido: todo mensaje importante sigue siendo texto
+      if (visuales.includes(k) && !cfg.movimiento) return;     // «reducir movimiento»: sin partículas ni pulsos
+      correr(k, fx[k], datos); lanzados.push(k);
+    });
+    activos++; setTimeout0(() => { activos = Math.max(0, activos - 1); }, fx.ms);
+    return lanzados;
+  }
+  let setTimeout0 = (f, ms) => setTimeout(f, ms || 0);
+  return { evento, usar, ajustar, _cfg: cfg, _tabla: TABLA, _reloj(f) { setTimeout0 = f; }, _estado: () => ({ activos, combo }) };
+})();
+
+// ═══ Sonidos sintetizados (sin archivos de audio: 0 KB) ═══
+function crearSfx(ctxFactory) {
+  const tonos = { acierto: [[660, .08], [880, .12]], racha: [[660, .06], [880, .06], [1100, .12]], casi: [[330, .12], [294, .14]],
+                  pista: [[740, .08]], listo: [[523, .08], [659, .08], [784, .14]], hito: [[523, .1], [659, .1], [784, .1], [1047, .22]],
+                  nivel: [[392, .1], [523, .1], [659, .1], [784, .1], [1047, .3]], cofre: [[300, .08], [600, .1], [900, .16]], golpe: [[180, .1], [120, .14]] };
+  return function sfx(nombre) {
+    const ctx = ctxFactory(); if (!ctx || !tonos[nombre]) return false;
+    let t = ctx.currentTime;
+    tonos[nombre].forEach(([f, d]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + d + .02); t += d * .9;
+    });
+    return true;
+  };
+}
+
+
+/* ── guardado (8-B, 42) ── */
+function syncIndex(a) {
+  let mapa = {}; try { mapa = JSON.parse(a.getItem(IKEY) || '{}') || {}; } catch (e) { mapa = {}; }
+  mapa[CLASE_ID + '|' + GRUPO_NORM + '|' + NOMBRE_NORM] = construirEntradaEstudiante(); a.setItem(IKEY, JSON.stringify(mapa));
+}
+function save() {
+  try {
+    const d = { schema: 2, studentId: NOMBRE_NORM, grupo: GRUPO_NORM, semana: CONFIG_CLASE.semana, claseId: CLASE_ID, slide: st.slide, seen: [...st.seen], acts: st.acts,
+      aciertos: st.aciertos, intentos: st.intentos, vidasUsadas: st.vidasUsadas, mejorNota: st.mejorNota, mejorAciertos: st.mejorAciertos, mejorIntento: st.mejorIntento,
+      historialIntentos: st.historialIntentos, reintentoActivo: st.reintentoActivo, xp: st.xp, t: Date.now() };
+    const a = almacen(); a.setItem(SKEY, JSON.stringify(d)); syncIndex(a);
+    if (usandoMemoria) throw new Error('sin almacenamiento persistente'); guardadoExitoso();
+  } catch (e) { reportarFalloGuardado(e); }
+}
+function load() {
+  let d = null; try { d = JSON.parse(almacen().getItem(SKEY) || 'null'); } catch (e) { d = null; }
+  if (!sesionGuardadaEsValida(d)) return false;
+  st = Object.assign(estadoEnCero(), { slide: Math.min(Math.max(0, d.slide | 0), TOT - 1), seen: new Set(d.seen || []), acts: d.acts || {}, aciertos: d.aciertos | 0, intentos: d.intentos || 1,
+    vidasUsadas: d.vidasUsadas | 0, mejorNota: d.mejorNota || 0, mejorAciertos: d.mejorAciertos | 0, mejorIntento: d.mejorIntento || 1, historialIntentos: d.historialIntentos || [],
+    reintentoActivo: !!d.reintentoActivo, xp: d.xp | 0 });
+  return true;
+}
+
+/* ── botones y temporizadores ── */
+let tLectura = null, tMj = null;
+function habilitarBtnNext() { const b = $('btn-next'); b.disabled = false; b.setAttribute('aria-disabled', 'false'); }
+function deshabilitarBtnNext() { const b = $('btn-next'); b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
+function detenerCronometroLectura() { if (tLectura) { clearTimeout(tLectura); tLectura = null; } }
+function activarCronometroLectura(id, seg) {
+  if (tLectura) return;
+  tLectura = setTimeout(() => { tLectura = null; st.acts['leido_' + id] = true; save(); if (SL[st.slide].id === id) aplicarEstadoAvance(SL[st.slide]); }, seg * 1000 * FACTOR);
+}
+function limpiarTimers() { detenerCronometroLectura(); if (tMj) { clearTimeout(tMj); tMj = null; } desactivarRescate(); }
+let toastT = null;
+function showToast(t) { const e = $('toast'); e.textContent = t; e.classList.add('ver'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('ver'), 1800 * FACTOR + 30); }
+function showModal(html) { $('modal-cuerpo').innerHTML = html; $('modal').hidden = false; }
+function closeModal() {
+  $('modal').hidden = true; const s = SL[st.slide];
+  if (s && st.acts['quiz_retro_pend_' + s.id] !== undefined) { delete st.acts['quiz_retro_pend_' + s.id]; save(); }
+}
+window.closeModal = closeModal; window.usarRescate = usarRescate;   // los onclick="" en texto necesitan funciones globales
+
+/* ── efectos reales conectados al motor Juego (52) ── */
+function crearAudio() { try { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; if (!crearAudio.ctx) crearAudio.ctx = new C(); return crearAudio.ctx; } catch (e) { return null; } }
+const sfxReal = crearSfx(() => (sonidoActivo ? crearAudio() : null));
+let sonidoActivo = true, ultimaAria = 0;
+function burstReal(t) { const capa = $('fx-capa'), n = t === 'grande' ? 18 : t === 'medio' ? 10 : 5, cols = ['#ffd23f', '#5eeaff', '#a855f7', '#ff5d8f'];
+  for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.className = 'fx-chispa'; e.style.cssText = 'left:' + (30 + Math.random() * 40) + '%;top:' + (35 + Math.random() * 20) + '%;background:' + cols[i % 4] + ';--dx:' + (Math.random() * 240 - 120) + 'px;--dy:' + (Math.random() * -200 - 20) + 'px'; capa.appendChild(e); setTimeout(() => e.remove(), 1000 * FACTOR + 30); } }
+Juego.usar({
+  sfx: v => sfxReal(v),
+  burst: burstReal,
+  hud: () => { const e = $('nota-hud'); e.classList.remove('hud-pulso'); void e.offsetWidth; e.classList.add('hud-pulso'); },
+  confeti: () => burstReal('grande'),
+  toast: showToast,
+  aria: v => { const ahora = Date.now(); if (ahora - ultimaAria < 8000 * FACTOR) return; ultimaAria = ahora;
+    const mapa = { correcto: IMG.ariaCorrecto, genial: IMG.ariaGenial, 'parece-dificil': IMG.ariaDificil, listo: IMG.ariaListo }; if (!mapa[v]) return;
+    const prev = document.querySelector('.aria-esquina'); if (prev) prev.remove();
+    const im = document.createElement('img'); im.className = 'aria-esquina'; im.src = mapa[v]; im.alt = 'ARIA reacciona'; document.body.appendChild(im); setTimeout(() => im.remove(), 3000 * FACTOR + 30); },
+  boss: () => {}, pantalla: () => showToast('⬆️ ¡Subiste de nivel!')
+});
+Juego.ajustar({ movimiento: !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && !(TEST && TEST.sinMovimiento) });
+
+/* ── HUD, XP, vidas ── */
+function nivelActual() { let n = 0; UMBRAL.forEach((u, i) => { if (st.xp >= u) n = i; }); return n; }
+function sumarXP(n) { const antes = nivelActual(); st.xp += n; if (nivelActual() > antes) Juego.evento('nivel'); }
+function pintarHud() {
+  const v = $('vidas-hud'); let h = ''; for (let i = 0; i < MAX_VIDAS; i++) h += '<img src="' + (i < MAX_VIDAS - st.vidasUsadas ? IMG.corazon : IMG.corazonVacio) + '" alt="' + (i < MAX_VIDAS - st.vidasUsadas ? 'oportunidad disponible' : 'oportunidad usada') + '">'; v.innerHTML = h;
+  $('xp-hud').innerHTML = '<img src="' + IMG.estrella + '" alt="XP"> ' + st.xp + ' XP · ' + NIVELES[nivelActual()];
+  $('progreso').firstElementChild.style.width = Math.round(((st.slide + 1) / TOT) * 100) + '%'; $('progreso').setAttribute('aria-valuenow', String(Math.round(((st.slide + 1) / TOT) * 100)));
+  try { v35Cofre(); } catch (e) { /* el incentivo nunca rompe la clase */ }
+}
+function actualizarUIGeneral() { pintarHud(); }
+
+/* ── generadores paramétricos (61): preguntas nuevas en cada intento, siempre con UNA sola correcta ── */
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rngDe(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function barajar(arr, rng) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fmt(c) { const e = Math.floor(c / 100), f = c % 100; return f === 0 ? String(e) : (f % 10 === 0 ? e + ',' + (f / 10) : e + ',' + String(f).padStart(2, '0')); }
+const GENERADORES = {
+  comparar(rng, base) {
+    const ent = 1 + Math.floor(rng() * 30), d = 2 + Math.floor(rng() * 7), k = Math.floor(rng() * 4);
+    const mayor = ent * 100 + d * 10, x1 = ent * 100 + (d - 1) * 10 + 5 + k, x2 = ent * 100 + 5, x3 = (ent - 1) * 100 + 90 + d;
+    const ops = [{ t: fmt(mayor), ok: true }, { t: fmt(x1), p: fmt(x1) + ' tiene más cifras, pero no es mayor: compara décima con décima (' + (d - 1) + ' < ' + d + ').' },
+      { t: fmt(x2), p: 'Solo miraste las centésimas; primero se comparan las décimas.' }, { t: fmt(x3), p: 'Tiene una parte entera menor (' + (ent - 1) + ' < ' + ent + ').' }];
+    return Object.assign({}, base, { enunciado: '¿Cuál es el mayor?', retroalimentacion: 'Igualamos cifras: ' + fmt(mayor) + ' = ' + (mayor % 100 ? fmt(mayor) : fmt(mayor) + '0') + '. Comparamos décimas: ' + d + ' es mayor que ' + (d - 1) + '.',
+      errorComun: 'Primero compara la parte entera, luego las décimas, luego las centésimas.', opciones: ops.map((o, i) => ({ id: 'o' + i, texto: o.t, correcta: !!o.ok, porQue: o.ok ? undefined : o.p })) });
+  },
+  suma(rng, base) {
+    const a = 150 + Math.floor(rng() * 1800), b = 120 + Math.floor(rng() * 1400), c = a + b;
+    const ops = [{ t: fmt(c), ok: true }, { t: fmt(c + 100), p: 'Te pasaste una unidad al llevar de las décimas.' }, { t: fmt(c * 10), p: 'La coma quedó en el lugar equivocado: alinea coma con coma.' }, { t: fmt(c - 10), p: 'Te faltó una décima al sumar.' }];
+    return Object.assign({}, base, { enunciado: 'Calcula ' + fmt(a) + ' + ' + fmt(b), retroalimentacion: 'Alineamos la coma y sumamos: ' + fmt(a) + ' + ' + fmt(b) + ' = ' + fmt(c) + '.',
+      errorComun: 'Escribe ceros para igualar cifras y alinea la coma.', opciones: ops.map((o, i) => ({ id: 'o' + i, texto: o.t, correcta: !!o.ok, porQue: o.ok ? undefined : o.p })) });
+  }
+};
+const cacheVista = {};
+function vistaPregunta(s, idx) {
+  const base = s.preguntas[idx], clave = s.id + ':' + idx + ':' + st.intentos; if (cacheVista[clave]) return cacheVista[clave];
+  const seed = hash([CLASE_ID, NOMBRE_NORM, GRUPO_NORM, st.intentos, s.id, idx].join('|')), rng = rngDe(seed);
+  const q = base.gen ? GENERADORES[base.gen](rng, base) : base;
+  const v = { preg: q, opcs: barajar(q.opciones, rng) }; cacheVista[clave] = v; return v;
+}
+
+/* ── quiz y evaluación (8-P) ── */
+function rQuiz(s) {
+  const idx = st.acts['quiz_idx_' + s.id] || 0;
+  if (idx >= s.preguntas.length) return rResumen(s);
+  const v = vistaPregunta(s, idx);
+  return '<h2>' + esc(s.titulo) + '</h2><p><strong>Pregunta ' + (idx + 1) + ' de ' + s.preguntas.length + '</strong></p><p data-test="enunciado">' + esc(v.preg.enunciado) + '</p>' + imgApoyo(v.preg) +
+    '<div role="group" aria-label="Opciones">' + v.opcs.map(o => '<button type="button" class="btn opcion" data-test="opcion" data-accion="opcion" data-q="' + idx + '" data-op="' + esc(o.id) + '">' + esc(o.texto) + '</button>').join('') + '</div>';
+}
+function rResumen(s) {
+  const resps = st.acts['quiz_resps_' + s.id] || [], buenas = resps.filter(r => r.correcta).length, malas = resps.filter(r => !r.correcta);
+  return '<h2>¡Terminaste ' + esc(s.titulo) + '!</h2><p data-test="resumen">Acertaste <strong>' + buenas + ' de ' + resps.length + '</strong>. Nota de este intento: <strong>' + calcTotal().toFixed(1) + '</strong> / 5.0</p>' +
+    (malas.length ? '<div class="fb-act fb-mal"><p class="fb-tit"><strong>💡 Así se resuelven las que faltaron:</strong></p>' + malas.map(r => '<div class="fb-item"><p>Tu respuesta: <strong>' + esc(r.tuTexto) + '</strong></p><p>✅ La correcta: <strong>' + esc(r.buenaTexto) + '</strong></p>' + (r.porQue ? '<p>🔎 ' + esc(r.porQue) + '</p>' : '') + '<p>' + esc(r.retro) + '</p></div>').join('') + '</div>' : '<div class="fb-act fb-ok">🎉 ¡Todas bien!</div>') +
+    '<p data-test="mejora">' + esc(mensajeMejora()) + '</p>';
+}
+let ultimaRespuesta = 0;
+function responderQuiz(sId, qIdx, opId) {
+  const s = SL.find(x => x.id === sId); if (!s || SL[st.slide].id !== sId) return;
+  const ahora = Date.now(); if (ahora - ultimaRespuesta < ANTI_DOBLE) return; ultimaRespuesta = ahora;     // doble toque rápido: la 2.ª pulsación (que caería sobre la pregunta siguiente) se ignora
+  const idx = st.acts['quiz_idx_' + sId] || 0; if (idx !== qIdx || idx >= s.preguntas.length) return;      // botón viejo: se ignora
+  const v = vistaPregunta(s, idx), op = v.opcs.find(o => o.id === opId); if (!op) return;
+  const correcta = !!op.correcta;
+  registrarRespuestaQuiz(s, v, op, idx, correcta);
+  st.acts['quiz_idx_' + sId] = idx + 1; st.acts['quiz_retro_pend_' + sId] = idx;
+  if (idx + 1 >= s.preguntas.length) st.acts['completado_' + sId] = true;
+  recalcularAciertosDesdeContadores(); actualizarMejorNota(); sumarXP(correcta ? 15 : 5);
+  save(); pintarNota(); aplicarEstadoAvance(s);
+  Juego.evento(correcta ? 'acierto' : 'casi');
+  if (st.acts['completado_' + sId]) Juego.evento('hito');
+  showModal(htmlRetroQuiz(sId)); pintarHud(); render(false);
+  try { checarHitoNotaDocente(); } catch (e) {}
+}
+
+/* ── actividades sin nota ── */
+const tarjeta = (m, c, p, g) => {
+  const tipo = SL[st.slide] && SL[st.slide].type, nuevo = !SL.some(x => x.type === tipo && st.acts[(CLAVE_HECHO[x.type] || '#') + x.id]);   // la ayuda se abre sola solo la primera vez de cada tipo
+  return '<details class="tarjeta-reto"' + (nuevo ? ' open' : '') + '><summary><span class="tr-m">🎯 <strong>Misión:</strong> ' + m + '<span class="tr-ver">ℹ️ Toca para ver cómo se juega</span></span><span class="tr-g">📊 <span data-test="prog">' + g + '</span></span></summary><p>👆 <strong>Cómo:</strong> ' + c + '</p><p>✅ <strong>Para seguir:</strong> ' + p + '</p></details>';
+};
+const imgApoyo = o => o && o.imagen ? '<img class="img-apoyo" data-test="img-apoyo" src="' + esc(o.imagen) + '" alt="' + esc(o.alt || 'Imagen de apoyo') + '">' : '';
+function rInfo(s) { return '<h2>' + esc(s.titulo) + '</h2><p>' + esc(s.texto) + '</p>' + imgApoyo(s) + (s.aria ? '<img src="' + esc(s.aria) + '" alt="ARIA explica" width="190">' : ''); }
+function rIntro(s) { return '<h1>' + esc(s.titulo) + '</h1><ul>' + s.mision.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul><p>Jugador: <strong>' + esc(NOMBRE) + '</strong> · Grupo ' + esc(GRUPO) + '</p>'; }
+function rTF(s) {
+  const r = st.acts['tf_resps_' + s.id] || {};
+  return '<h2>' + esc(s.titulo) + '</h2>' + tarjeta('Decide si cada frase es verdadera o falsa.', 'Toca ✔ Verdadero o ✖ Falso.', 'Responde todas las frases (¡aunque dudes!).', Object.keys(r).length + ' de ' + s.items.length) +
+    s.items.map((it, i) => '<div class="fb-item"><p>' + esc(it.t) + '</p>' + (r[i] ? '<p>' + (r[i].ok ? '✅ ¡Eso!' : '💡 Casi: era <strong>' + (it.v ? 'Verdadero' : 'Falso') + '</strong>.') + ' ' + esc(it.porQue) + '</p>'
+      : '<button type="button" class="btn verde" data-test="tf" data-accion="tf" data-i="' + i + '" data-v="1">✔ Verdadero</button> <button type="button" class="btn" data-test="tf" data-accion="tf" data-i="' + i + '" data-v="0">✖ Falso</button>') + '</div>').join('');
+}
+function rFill(s) {
+  const fb = st.acts['fill_fb_' + s.id];
+  return '<h2>' + esc(s.titulo) + '</h2>' + tarjeta('Completa cada frase.', 'Escribe la palabra y pulsa «Verificar».', 'Pulsa «Verificar» (aunque no estés seguro).', (st.acts['intentos_' + s.id] || 0) + ' intento(s)') +
+    s.items.map((it, i) => '<p>' + esc(it.antes) + ' <input type="text" data-test="fill-input" data-i="' + i + '" aria-label="Respuesta ' + (i + 1) + '" value="' + esc((st.acts['fill_val_' + s.id] || [])[i] || '') + '"> ' + esc(it.despues) + '</p>').join('') +
+    '<button type="button" class="btn dorado" data-test="verificar" data-accion="verificar-fill">Verificar</button><div id="fb" data-test="fb">' + (fb || '') + '</div>';
+}
+function rDrag(s) {
+  const d = st.acts['drag_' + s.id] || { puestos: {}, errores: {}, sel: null }, n = Object.keys(d.puestos).length;
+  return '<h2>' + esc(s.titulo) + '</h2>' + tarjeta('Ubica cada cifra en su lugar.', 'Toca una ficha y luego toca su zona.', 'Ubica al menos 2 fichas (no importa si te equivocas).', n + ' de ' + s.chips.length) +
+    '<div>' + s.chips.map((c, i) => '<button type="button" class="btn chip' + (d.sel === i ? ' sel' : '') + (d.puestos[i] ? ' puesto' : '') + '" data-test="chip" data-accion="chip" data-i="' + i + '"' + (d.puestos[i] ? ' disabled' : '') + '>' + esc(c.t) + '</button>').join('') + '</div>' +
+    '<div class="zonas">' + s.zonas.map(z => '<button type="button" class="btn zona" data-test="zona" data-accion="zona" data-z="' + z.id + '">' + esc(z.nombre) + '<span class="dentro">' + s.chips.map((c, i) => d.puestos[i] === z.id ? '✔ ' + esc(c.t) : '').filter(Boolean).join(' · ') + '</span></button>').join('') + '</div><div id="fb" data-test="fb">' + (st.acts['drag_fb_' + s.id] || '') + '</div>';
+}
+function rMinijuego(s) {
+  const m = st.acts['mj_' + s.id] || { r: 0, ac: 0, resp: null };
+  if (m.r >= s.rondas.length) { const est = m.ac >= s.rondas.length ? 3 : m.ac >= Math.ceil(s.rondas.length / 2) ? 2 : m.ac > 0 ? 1 : 0;
+    return '<h2>' + esc(s.titulo) + '</h2><p data-test="mj-fin">¡Partida terminada! Aciertos: <strong>' + m.ac + ' de ' + s.rondas.length + '</strong> · ' + '⭐'.repeat(est) + '☆'.repeat(3 - est) + '</p><p>Ya puedes continuar →</p>'; }
+  const R = s.rondas[m.r];
+  return '<h2>' + esc(s.titulo) + '</h2>' + tarjeta('Elige la respuesta correcta en cada ronda.', 'Toca la tarjeta que creas correcta.', 'Termina la partida (¡aunque falles!) o pulsa «No me sale».', 'Ronda ' + (m.r + 1) + ' de ' + s.rondas.length) +
+    '<p data-test="enunciado"><strong>' + esc(R.q) + '</strong></p>' + R.ops.map((o, i) => '<button type="button" class="btn opcion' + (m.resp !== null ? (i === R.ok ? ' ok' : (i === m.resp ? ' mal' : '')) : '') + '" data-test="mj-op" data-accion="mj-op" data-i="' + i + '"' + (m.resp !== null ? ' disabled' : '') + '>' + esc(o) + '</button>').join('') +
+    (m.resp !== null ? '<p data-test="mj-fb">' + (m.resp === R.ok ? '✅ ¡Eso!' : '💡 Casi: era <strong>' + esc(R.ops[R.ok]) + '</strong>.') + ' ' + esc(R.porQue) + '</p>' : '');
+}
+function rFinal(s) {
+  st.reintentoActivo = false;
+  const puede = st.vidasUsadas < MAX_VIDAS && notaOficial() < 5;
+  return '<h1>' + esc(s.titulo) + '</h1><p data-test="final-nota">Tu nota oficial: <strong>' + notaOficial().toFixed(1) + '</strong> / 5.0 ' + (st.intentos > 1 ? '(mejor de ' + st.intentos + ' intentos)' : '') + '</p>' +
+    '<p>' + esc(mensajeMejora()) + '</p><p>Nivel: <strong>' + NIVELES[nivelActual()] + '</strong> · ' + st.xp + ' XP</p>' +
+    (puede ? '<p>Te quedan <strong>' + (MAX_VIDAS - st.vidasUsadas) + '</strong> oportunidad(es) de práctica para mejorar tu nota. Solo se repiten los quizzes.</p><button type="button" class="btn dorado" data-test="reintentar" data-accion="reintentar">🔁 Practicar de nuevo</button>' : '<p>¡Gran trabajo! Sigue practicando en tu cuaderno.</p>');
+}
+const RENDER = { intro: rIntro, info: rInfo, tf: rTF, fill: rFill, drag: rDrag, minijuego: rMinijuego, quiz: rQuiz, evalFinal: rQuiz, final: rFinal };
+// ═══ v27 · 65 — ACTIVIDADES VISUALES TIPO «PROCESO DE NIVELACIÓN» ═══
+// Tipos nuevos: cuadricula · recta · comparar · podio (con 2 intentos + pista por punto) · abierta · cuaderno
+// + «ejemplo resuelto → ahora tú» (campo `ejemplo`) en cualquier actividad.
+// Regla del motor que se mantiene: NINGUNA de estas actividades toca la nota del quiz ni retiene a nadie.
+// Los puntos (1 · 0,5 · 0) quedan en st.acts['pts_<id>'] solo como dato para el docente.
+
+Object.assign(CLAVE_HECHO, { fraccion: 'frac_done_', cuadricula: 'cuad_done_', recta: 'recta_done_', comparar: 'cmp_done_', podio: 'podio_done_', abierta: 'abierta_done_', cuaderno: 'cuaderno_done_' });
+['fraccion', 'cuadricula', 'recta', 'comparar', 'podio', 'abierta', 'cuaderno'].forEach(t => { if (!TIPOS_ACTIVIDAD.includes(t)) TIPOS_ACTIVIDAD.push(t); });
+
+(function () {
+  const css = document.createElement('style');
+  css.textContent = '.v27-it{border:2px solid rgba(127,127,127,.35);border-radius:14px;padding:10px 12px;margin:10px 0}' +
+    '.v27-it.ok{border-color:#22c55e}.v27-it.mal{border-color:#f59e0b}' +
+    '.v27-cuad{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:340px;margin:8px 0}' +
+    '.v27-cuad button{aspect-ratio:1;border:1px solid #64748b;background:#fff;border-radius:3px;cursor:pointer;padding:0}' +
+    '.v27-cuad button.on{background:#fbbf24}.v27-cuad button:disabled{cursor:default}' +
+    '.v27-it svg path:focus{outline:3px solid #fbbf24}' +
+    '.v27-recta{display:flex;gap:3px;align-items:flex-end;margin:8px 0;padding-bottom:4px}' +
+    '.v27-recta button{flex:1 1 0;min-width:0;border:2px solid #64748b;background:#fff;border-radius:8px;padding:10px 0;cursor:pointer;font-size:.72rem;color:#1f2937}' +
+    '.v27-recta button.on{background:#fbbf24;border-color:#b45309}' +
+    '.v27-ex{background:#eef6ff;border-left:5px solid #3b82f6;border-radius:10px;padding:10px 12px;margin:10px 0;color:#1e293b}' +
+    '.v27-cmp button{font-size:1.4rem;min-width:56px;margin:0 4px}.v27-cmp button.on{outline:3px solid #fbbf24}' +
+    '.v27-abierta textarea{width:100%;min-height:90px;border-radius:10px;border:2px solid #94a3b8;padding:8px;font:inherit}' +
+    '.v27-cuaderno{background:#fffbeb;border:2px dashed #d97706;border-radius:12px;padding:12px;margin:10px 0;color:#1f2937}' +
+    '@media print{.v27-noprint{display:none!important}}';
+  document.head.appendChild(css);
+})();
+
+const v27N = x => String(x).replace(/\s/g, '').replace(',', '.');
+// Valor numérico de «0,75» · «3/4» · «25 %» (fracciones y porcentajes incluidos)
+const v27Val = x => { const t = String(x).trim(), pc = t.endsWith('%'), u = t.replace('%', '').replace(/\s/g, ''); let v; if (u.includes('/')) { const [a, b] = u.split('/'); v = parseFloat(a.replace(',', '.')) / parseFloat(b.replace(',', '.')); } else v = parseFloat(u.replace(',', '.')); return pc ? v / 100 : v; };
+const v27Fmt = n => String(Math.round(n * 1000) / 1000).replace('.', ',');
+const v27Est = s => { const k = 'v27_' + s.id; if (!st.acts[k]) st.acts[k] = {}; return st.acts[k]; };
+const v27Item = (s, i) => { const e = v27Est(s); if (!e[i]) e[i] = { v: null, t: 0, r: null, h: 0 }; return e[i]; };
+const v27Items = s => s.type === 'fraccion' || s.type === 'cuadricula' || s.type === 'recta' || s.type === 'comparar' || s.type === 'podio' ? s.items : [];
+
+// ── por tipo: qué se muestra, qué es correcto, pista y solución ──
+const V27 = {
+  fraccion: {
+    vacio: it => !(it.v && it.v.length),
+    ok: (s, i, v) => v.length === s.items[i].objetivo,
+    pista: (s, i) => s.items[i].pista || 'El todo está dividido en ' + s.items[i].partes + ' partes iguales: pinta las que indica el numerador.',
+    sol: (s, i) => 'Había que pintar ' + s.items[i].objetivo + ' de ' + s.items[i].partes + ' partes.',
+    ctl: (s, i, it, bloq) => { const x = s.items[i], n = x.partes, sel = it.v || [], barra = x.forma === 'barra', mk = (c, d) => '<path data-test="frac-parte" data-accion="v27-celda" data-i="' + i + '" data-c="' + c + '" d="' + d + '" fill="' + (sel.includes(c) ? '#fbbf24' : '#fff') + '" stroke="#475569" stroke-width="2" ' + (bloq ? '' : 'tabindex="0" role="button" style="cursor:pointer" ') + 'aria-label="Parte ' + (c + 1) + ' de ' + n + (sel.includes(c) ? ' pintada' : '') + '"/>';
+      let g = ''; if (barra) { const w = 240 / n; for (let c = 0; c < n; c++) g += mk(c, 'M' + (c * w + 4) + ' 14h' + w + 'v52h-' + w + 'Z'); return '<svg viewBox="0 0 248 80" width="260" role="group" aria-label="Barra dividida en ' + n + ' partes">' + g + '</svg><p>Pintadas: <strong>' + sel.length + '</strong> de ' + n + '</p>'; }
+      for (let c = 0; c < n; c++) { const a0 = -Math.PI / 2 + c * 2 * Math.PI / n, a1 = a0 + 2 * Math.PI / n, X = a => (62 + 56 * Math.cos(a)).toFixed(2), Y = a => (62 + 56 * Math.sin(a)).toFixed(2); g += mk(c, 'M62 62L' + X(a0) + ' ' + Y(a0) + 'A56 56 0 0 1 ' + X(a1) + ' ' + Y(a1) + 'Z'); }
+      return '<svg viewBox="0 0 124 124" width="170" role="group" aria-label="Pizza dividida en ' + n + ' partes">' + g + '</svg><p>Pintadas: <strong>' + sel.length + '</strong> de ' + n + '</p>'; }
+  },
+  cuadricula: {
+    vacio: it => !(it.v && it.v.length),
+    ok: (s, i, v) => v.length === s.items[i].objetivo,
+    pista: (s, i) => s.items[i].pista || 'Cuenta cuántos cuadritos necesitas y sombréalos.',
+    sol: (s, i) => 'Había que sombrear ' + s.items[i].objetivo + ' cuadritos.',
+    ctl: (s, i, it, bloq) => { const n = s.items[i].total || 100, sel = it.v || [];
+      return '<div class="v27-cuad" role="group" aria-label="Cuadrícula">' + Array.from({ length: n }, (_, c) => '<button type="button" data-test="cuad-celda" data-accion="v27-celda" data-i="' + i + '" data-c="' + c + '" class="' + (sel.includes(c) ? 'on' : '') + '" aria-label="Cuadrito ' + (c + 1) + '"' + (bloq ? ' disabled' : '') + '></button>').join('') + '</div><p>Sombreados: <strong>' + sel.length + '</strong></p>'; }
+  },
+  recta: {
+    vacio: it => it.v == null,
+    marca: (s, i) => { const x = s.items[i], p = x.paso || 0.1; return Math.round((x.valor - (x.inicio || 0)) / p); },
+    ok(s, i, v) { return v === this.marca(s, i); },
+    pista: (s, i) => s.items[i].pista || 'Cada marca vale ' + v27Fmt(s.items[i].paso || 0.1) + '. Cuenta las marcas desde ' + v27Fmt(s.items[i].inicio || 0) + '.',
+    sol(s, i) { return 'Era la marca ' + v27Fmt(s.items[i].valor) + '.'; },
+    ctl: (s, i, it, bloq) => { const x = s.items[i], p = x.paso || 0.1, d = x.divisiones || 10, a = x.inicio || 0;
+      return '<div class="v27-recta" role="group" aria-label="Recta numérica">' + Array.from({ length: d + 1 }, (_, m) => '<button type="button" data-test="marca" data-accion="v27-marca" data-i="' + i + '" data-m="' + m + '" class="' + (it.v === m ? 'on' : '') + '"' + (bloq ? ' disabled' : '') + '>' + ((m === 0 || m === d || m % 5 === 0) ? v27Fmt(a + m * p) : '·') + '</button>').join('') + '</div>'; }
+  },
+  comparar: {
+    vacio: it => it.v == null,
+    signo: x => x.signo || (Math.abs(v27Val(x.a) - v27Val(x.b)) < 1e-9 ? '=' : v27Val(x.a) < v27Val(x.b) ? '<' : '>'),
+    ok(s, i, v) { return v === this.signo(s.items[i]); },
+    pista: (s, i) => s.items[i].pista || 'Compara primero la parte entera; si es igual, las décimas, luego las centésimas. Iguala las cifras con ceros.',
+    sol(s, i) { return s.items[i].a + ' ' + this.signo(s.items[i]) + ' ' + s.items[i].b; },
+    ctl: (s, i, it, bloq) => '<span class="v27-cmp">' + ['<', '=', '>'].map(sg => '<button type="button" class="btn ' + (it.v === sg ? 'on' : '') + '" data-test="cmp" data-accion="v27-signo" data-i="' + i + '" data-v="' + sg + '"' + (bloq ? ' disabled' : '') + '>' + (sg === '<' ? '&lt;' : sg === '>' ? '&gt;' : '=') + '</button>').join('') + '</span>'
+  },
+  podio: {
+    vacio: it => it.v == null || it.v === '',
+    ok: (s, i, v) => +v === s.items[i].puesto,
+    pista: (s, i) => s.items[i].pista || 'Compara los valores: el puesto 1 es el primero según la regla del enunciado.',
+    sol: (s, i) => 'Iba en el puesto ' + s.items[i].puesto + '.',
+    ctl: (s, i, it, bloq) => '<select data-test="puesto" data-accion="v27-puesto" data-i="' + i + '" aria-label="Puesto"' + (bloq ? ' disabled' : '') + '><option value="">Puesto…</option>' + s.items.map((_, p) => '<option value="' + (p + 1) + '"' + (+it.v === p + 1 ? ' selected' : '') + '>' + (p + 1) + '.º</option>').join('') + '</select>'
+  }
+};
+const v27Texto = (s, i) => { const x = s.items[i]; return s.type === 'comparar' ? '<strong>' + esc(x.a) + '</strong> ___ <strong>' + esc(x.b) + '</strong>' : s.type === 'podio' ? esc(x.texto) : esc(x.enunciado || ''); };
+
+function rItems27(s) {
+  const e = v27Est(s), n = s.items.length, hechos = s.items.filter((_, i) => v27Item(s, i).r !== null).length, T = V27[s.type];
+  const misiones = { fraccion: 'Pinta las partes que indica cada fracción.', cuadricula: 'Sombrea la cantidad de cuadritos que pide cada punto.', recta: 'Toca la marca de la recta que corresponde a cada número.', comparar: 'Elige el signo &lt;, &gt; o = para cada pareja.', podio: 'Elige el puesto de cada participante.' };
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta(misiones[s.type], 'Cada punto tiene <strong>2 intentos</strong> y un botón 💡 Pista.', 'Resuelve cada punto (¡aunque dudes!) o pulsa «No me sale».', hechos + ' de ' + n + ' puntos') +
+    s.items.map((x, i) => { const it = v27Item(s, i), bloq = it.r !== null, ok = it.r === 1 || it.r === 0.5;
+      const fb = it.r === 1 ? '✅ ¡Eso! ' + esc(x.porQue || '') : it.r === 0.5 ? '✅ ¡Lo lograste en el 2.º intento! ' + esc(x.porQue || '') : it.r === 0 ? '💡 Así se resuelve: ' + esc(T.sol(s, i)) + ' ' + esc(x.porQue || '') : (it.t === 1 ? '🔁 Casi. Prueba otra vez (te queda 1 intento).' : '');
+      return '<div class="v27-it ' + (bloq ? (ok ? 'ok' : 'mal') : '') + '" data-i="' + i + '"><p>' + v27Texto(s, i) + '</p>' + T.ctl(s, i, it, bloq) +
+        (bloq ? '' : '<button type="button" class="btn dorado" data-test="verificar-item" data-accion="v27-verificar" data-i="' + i + '">✔ Verificar</button> <button type="button" class="btn" data-test="pista-item" data-accion="v27-pista" data-i="' + i + '">💡 Pista</button>') +
+        (it.h ? '<p data-test="pista-txt">💡 ' + esc(T.pista(s, i)) + '</p>' : '') + '<p data-test="item-fb">' + fb + '</p></div>'; }).join('');
+}
+
+function rAbierta(s) {
+  const txt = st.acts['abierta_txt_' + s.id] || [], min = s.minPalabras || 5, ok = !!st.acts['abierta_done_' + s.id];
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta('Escribe con tus propias palabras.', 'Responde cada punto (mínimo ' + min + ' palabras) y pulsa «Guardar respuesta».', 'Guarda tus respuestas (tu docente las revisa).', ok ? 'guardado' : 'sin guardar') +
+    '<div class="v27-abierta">' + s.prompts.map((p, j) => '<p><strong>' + (j + 1) + '.</strong> ' + esc(p) + '</p><textarea data-test="abierta-txt" data-accion="v27-texto" data-j="' + j + '" aria-label="Respuesta ' + (j + 1) + '">' + esc(txt[j] || '') + '</textarea><p><small>Palabras: <span data-wc="' + j + '">' + ((txt[j] || '').trim() ? (txt[j] || '').trim().split(/\s+/).length : 0) + '</span> / ' + min + '</small></p>').join('') + '</div>' +
+    '<button type="button" class="btn dorado" data-test="abierta-guardar" data-accion="v27-guardar-abierta">💾 Guardar respuesta</button><p data-test="abierta-fb">' + (ok ? '✅ Respuesta guardada. Tu docente la revisará.' : '') + '</p>';
+}
+
+function rCuaderno(s) {
+  const ok = !!st.acts['cuaderno_ok_' + s.id];
+  return '<h2>' + esc(s.titulo) + '</h2><div class="v27-cuaderno"><strong>📓 Esta hoja se hace a mano, en tu cuaderno.</strong> Escribe arriba: <em>' + esc(s.encabezado || (CONFIG_CLASE.titulo + ' · tu nombre y la fecha')) + '</em>. Usa lápiz, letra clara y deja visibles tus operaciones.</div>' +
+    s.partes.map(p => '<div class="v27-cuaderno"><h3>' + esc(p.titulo) + '</h3>' + (p.instrucciones ? '<p>' + esc(p.instrucciones) + '</p>' : '') + '<ol>' + p.puntos.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>').join('') +
+    '<label class="v27-noprint"><input type="checkbox" data-test="cuaderno-ok" data-accion="v27-cuaderno" aria-label="Hice la hoja en mi cuaderno"' + (ok ? ' checked' : '') + '> ✅ Hice la hoja a mano en mi cuaderno y la entregaré a mi docente.</label> ' +
+    '<button type="button" class="btn v27-noprint" data-test="imprimir" data-accion="v27-imprimir">🖨 Imprimir esta hoja</button>';
+}
+
+// «ejemplo resuelto → ahora tú» en cualquier actividad con campo `ejemplo`
+const v27Ejemplo = html => s => { const h = html(s); if (!s.ejemplo) return h; const box = '<div class="v27-ex" data-test="ejemplo"><strong>📘 Ejemplo resuelto:</strong> ' + esc(s.ejemplo) + '<br><strong>✏️ Ahora tú:</strong> es lo mismo, solo cambian los datos.</div>', k = h.indexOf('</h2>'); if (s.type === 'info') return h + box; return k < 0 ? box + h : h.slice(0, k + 5) + box + h.slice(k + 5); };   // lectura: primero el concepto, luego el ejemplo
+Object.assign(RENDER, { fraccion: rItems27, cuadricula: rItems27, recta: rItems27, comparar: rItems27, podio: rItems27, abierta: rAbierta, cuaderno: rCuaderno });
+Object.keys(RENDER).forEach(t => { if (!['intro', 'final', 'quiz', 'evalFinal'].includes(t)) RENDER[t] = v27Ejemplo(RENDER[t]); });
+
+// ── eventos ──
+function v27Cerrar(s) {
+  const n = s.items.length, ps = s.items.map((_, i) => v27Item(s, i).r);
+  if (ps.some(r => r === null)) return;
+  st.acts['pts_' + s.id] = ps.reduce((a, r) => a + r, 0);
+  marcarActividadHecha(s.id, ps.every(r => r === 1) ? 'acierto' : 'intento'); sumarXP(10); Juego.evento('actividad');
+}
+$('stage').addEventListener('click', e => {
+  const b = e.target.closest('[data-accion^="v27-"]'); if (!b || b.disabled) return; const s = SL[st.slide], a = b.dataset.accion, i = +b.dataset.i;
+  if (a === 'v27-celda') { const it = v27Item(s, i); if (it.r !== null) return; const sel = it.v || (it.v = []), c = +b.dataset.c, k = sel.indexOf(c); k < 0 ? sel.push(c) : sel.splice(k, 1); save(); return render(false); }
+  if (a === 'v27-marca') { const it = v27Item(s, i); if (it.r !== null) return; it.v = +b.dataset.m; save(); return render(false); }
+  if (a === 'v27-signo') { const it = v27Item(s, i); if (it.r !== null) return; it.v = b.dataset.v; save(); return render(false); }
+  if (a === 'v27-pista') { v27Item(s, i).h = 1; save(); return render(false); }
+  if (a === 'v27-verificar') { const it = v27Item(s, i), T = V27[s.type]; if (it.r !== null) return; if (T.vacio(it)) { showToast('👆 Primero responde'); return; }
+    it.t++; const ok = T.ok(s, i, it.v); if (ok) { it.r = it.t === 1 ? 1 : 0.5; sumarXP(it.t === 1 ? 8 : 5); } else if (it.t >= 2) it.r = 0;
+    Juego.evento(ok ? 'acierto' : 'casi'); v27Cerrar(s); save(); return render(false); }
+  if (a === 'v27-guardar-abierta') { const min = s.minPalabras || 5, txt = st.acts['abierta_txt_' + s.id] || [];
+    const faltan = s.prompts.filter((_, j) => ((txt[j] || '').trim().split(/\s+/).filter(Boolean).length) < min).length;
+    if (faltan) { showToast('✍️ Escribe al menos ' + min + ' palabras en cada punto'); return; }
+    st.acts['abierta_ok_' + s.id] = true; st.acts['abierta_env_' + s.id] = s.prompts.map((_, j) => String(txt[j] || '').trim()); st.acts['abierta_ts_' + s.id] = Date.now();   // instantánea: lo que ve el docente (los borradores no se envían)
+    marcarActividadHecha(s.id, 'acierto'); sumarXP(10); Juego.evento('actividad'); save(); if (typeof v34Abiertas === 'function') v34Abiertas(); return render(false); }
+  if (a === 'v27-imprimir') { window.print(); return; }
+});
+$('stage').addEventListener('input', e => {
+  const t = e.target; if (!t || t.dataset.accion !== 'v27-texto') return; const s = SL[st.slide], j = +t.dataset.j;
+  const arr = st.acts['abierta_txt_' + s.id] = st.acts['abierta_txt_' + s.id] || []; arr[j] = t.value;
+  const w = t.value.trim() ? t.value.trim().split(/\s+/).length : 0, c = document.querySelector('[data-wc="' + j + '"]'); if (c) c.textContent = w;
+});
+$('stage').addEventListener('change', e => {
+  const t = e.target; if (!t || !t.dataset || !t.dataset.accion) return; const s = SL[st.slide];
+  if (t.dataset.accion === 'v27-puesto') { const it = v27Item(s, +t.dataset.i); if (it.r !== null) return; it.v = t.value; save(); }
+  if (t.dataset.accion === 'v27-cuaderno') { st.acts['cuaderno_ok_' + s.id] = t.checked; if (t.checked) { st.acts['cuaderno_ts_' + s.id] = Date.now(); marcarActividadHecha(s.id, 'acierto'); sumarXP(10); Juego.evento('actividad'); } save(); if (typeof v34Abiertas === 'function') v34Abiertas(); render(false); }
+});
+$('stage').addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.dataset && t.dataset.test === 'frac-parte') { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+
+// ═══ v28 · 66 — JUEGOS DE APLICACIÓN: enlazar · ordenar · memoria · relampago · sopa · candado ═══
+// Misma regla de oro que v27: NO tocan la nota del quiz, nadie se queda atrapado («No me sale» a los 25 s),
+// y todo funciona con un dedo (tocar–tocar) además de arrastrar. Sin reloj obligatorio: «relampago» tiene interruptor ⏱.
+
+Object.assign(CLAVE_HECHO, { enlazar: 'enl_done_', ordenar: 'ord_done_', memoria: 'mem_done_', relampago: 'rel_done_', sopa: 'sopa_done_', candado: 'cand_done_' });
+['enlazar', 'ordenar', 'memoria', 'relampago', 'sopa', 'candado'].forEach(t => { if (!TIPOS_ACTIVIDAD.includes(t)) TIPOS_ACTIVIDAD.push(t); });
+
+(function () {
+  const c = document.createElement('style');
+  c.textContent = '@keyframes v28sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}' +
+    '@keyframes v28pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}@keyframes v28bar{from{width:100%}to{width:0}}' +
+    '.v28-sh{animation:v28sh .35s}.v28-pop{animation:v28pop .35s}' +
+    '@media (prefers-reduced-motion:reduce){.v28-sh,.v28-pop{animation:none}.v28-barra i{animation:none!important}}' +
+    '.v28-enl{position:relative;display:flex;gap:18%;justify-content:space-between;margin:10px 0}.v28-enl .col{flex:1;display:flex;flex-direction:column;gap:10px;z-index:2}' +
+    '.v28-enl button{min-height:46px;padding:8px;border:2px solid #64748b;border-radius:12px;background:#fff;color:#1f2937;font:inherit;font-size:.9rem;cursor:pointer;touch-action:manipulation}' +
+    '.v28-enl button.sel{outline:4px solid #fbbf24}.v28-enl button.hecho{cursor:default;color:#fff;border-color:transparent}' +
+    '.v28-enl svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}' +
+    '.v28-ord{list-style:none;padding:0;margin:10px 0}.v28-ord li{display:flex;gap:6px;align-items:center;margin:6px 0}' +
+    '.v28-ord .it{flex:1;min-height:46px;text-align:left;padding:8px 10px;border:2px solid #64748b;border-radius:12px;background:#fff;color:#1f2937;font:inherit;cursor:pointer}' +
+    '.v28-ord .it.sel{outline:4px solid #fbbf24}.v28-ord .it.bien{border-color:#22c55e;background:#dcfce7}.v28-ord .it.mal{border-color:#f59e0b;background:#fef3c7}' +
+    '.v28-ord .n{min-width:28px;height:28px;border-radius:50%;background:#6d28d9;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}' +
+    '.v28-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}' +
+    '.v28-mem button{aspect-ratio:1/1.05;border:3px solid #6d28d9;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#3b82f6);color:#fff;font:inherit;font-size:1.6rem;cursor:pointer;padding:4px;touch-action:manipulation}' +
+    '.v28-mem button.vista{background:#fff;color:#1f2937;font-size:.8rem;font-weight:600}.v28-mem button.par{background:#dcfce7;color:#14532d;border-color:#22c55e;font-size:.8rem;font-weight:600;cursor:default}' +
+    '.v28-hud{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:6px 0}.v28-barra{height:12px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin:6px 0}' +
+    '.v28-barra i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);border-radius:8px}' +
+    '.v28-rel .grande{display:block;width:100%;min-height:58px;margin:8px 0;font-size:1.1rem}.v28-rel .enun{font-size:1.2rem;text-align:center;padding:14px 6px}' +
+    '.v28-sopa{display:grid;gap:2px;margin:8px auto;max-width:360px;touch-action:manipulation}.v28-sopa button{aspect-ratio:1;border:1px solid #94a3b8;background:#fff;color:#1f2937;font:inherit;font-weight:700;font-size:.85rem;padding:0;border-radius:4px;cursor:pointer}' +
+    '.v28-sopa button.ini{background:#fde68a;outline:2px solid #b45309}.v28-sopa button.hall{background:#bbf7d0;color:#14532d}' +
+    '.v28-cand .acer{border:2px solid rgba(127,127,127,.35);border-radius:14px;padding:10px;margin:8px 0}.v28-cand .acer.ok{border-color:#22c55e}' +
+    '.v28-cand .slot{display:inline-flex;width:44px;height:56px;margin:0 4px;border:3px solid #92400e;border-radius:10px;background:#fffbeb;color:#92400e;font-size:1.8rem;font-weight:800;align-items:center;justify-content:center}' +
+    '.v28-cand .teclas button{min-width:52px;min-height:48px;margin:3px}.v28-cand .tesoro{background:#fef3c7;border:3px solid #f59e0b;border-radius:14px;padding:14px;text-align:center;font-size:1.1rem;margin:10px 0}';
+  document.head.appendChild(c);
+})();
+
+const v28G = s => { const k = 'v28_' + s.id; if (!st.acts[k]) st.acts[k] = {}; return st.acts[k]; };
+function v28Rng(seed) { let h = 1779033703 ^ String(seed).length; for (let i = 0; i < String(seed).length; i++) { h = Math.imul(h ^ String(seed).charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } let a = h >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function v28Mezcla(n, seed, evitarOrden) { const r = v28Rng(seed), a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if (evitarOrden && a.every((v, i) => v === i)) a.push(a.shift()); return a; }
+const v28Norm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-ZÑ]/g, '');
+function v28Fin(s, perfecto, xp) { marcarActividadHecha(s.id, perfecto ? 'acierto' : 'intento'); sumarXP(xp || 12); Juego.evento('actividad'); }
+const v28Pal = ['#7c3aed', '#0891b2', '#16a34a', '#db2777', '#ea580c', '#2563eb'];
+
+// ───────── 1 · ENLAZAR (une con líneas) ─────────
+function rEnlazar(s) {
+  const g = v28G(s); if (!g.ord) { g.ord = v28Mezcla(s.pares.length, s.id + 'e', true); g.hechos = {}; g.err = 0; }
+  const n = s.pares.length, hechos = Object.keys(g.hechos).length, sh = g.sh ? ' v28-sh' : ''; g.sh = false;
+  setTimeout(v28Lineas, 0);
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta('Une cada elemento con su pareja.', 'Toca uno de la izquierda y su pareja de la derecha (o arrastra de uno al otro).', 'Une todas las parejas (¡aunque te equivoques!) o pulsa «No me sale».', hechos + ' de ' + n + ' parejas') +
+    '<div class="v28-enl' + sh + '" id="v28-enl"><div class="col">' + s.pares.map((p, i) => '<button type="button" data-test="enl-izq" data-accion="v28-enl" data-lado="i" data-i="' + i + '" class="' + (g.hechos[i] !== undefined ? 'hecho' : (g.sel && g.sel.l === 'i' && g.sel.i === i ? 'sel' : '')) + '" style="' + (g.hechos[i] !== undefined ? 'background:' + v28Pal[i % 6] : '') + '"' + (g.hechos[i] !== undefined ? ' disabled' : '') + '>' + esc(p.izq) + '</button>').join('') + '</div>' +
+    '<div class="col">' + g.ord.map(k => '<button type="button" data-test="enl-der" data-accion="v28-enl" data-lado="d" data-k="' + k + '" class="' + (g.hechos[k] !== undefined ? 'hecho' : (g.sel && g.sel.l === 'd' && g.sel.i === k ? 'sel' : '')) + '" style="' + (g.hechos[k] !== undefined ? 'background:' + v28Pal[k % 6] : '') + '"' + (g.hechos[k] !== undefined ? ' disabled' : '') + '>' + esc(s.pares[k].der) + '</button>').join('') + '</div><svg id="v28-svg" aria-hidden="true"></svg></div>' +
+    '<p data-test="enl-fb">' + (g.fb || '') + '</p>';
+}
+function v28Lineas() {
+  const box = document.getElementById('v28-enl'), svg = document.getElementById('v28-svg'), s = SL[st.slide]; if (!box || !svg || !s || s.type !== 'enlazar') return;
+  const g = v28G(s), R = box.getBoundingClientRect(); svg.setAttribute('viewBox', '0 0 ' + R.width + ' ' + R.height);
+  svg.innerHTML = Object.keys(g.hechos || {}).map(i => { const a = box.querySelector('[data-lado="i"][data-i="' + i + '"]'), b = box.querySelector('[data-lado="d"][data-k="' + i + '"]'); if (!a || !b) return ''; const A = a.getBoundingClientRect(), B = b.getBoundingClientRect();
+    return '<line x1="' + (A.right - R.left) + '" y1="' + (A.top + A.height / 2 - R.top) + '" x2="' + (B.left - R.left) + '" y2="' + (B.top + B.height / 2 - R.top) + '" stroke="' + v28Pal[i % 6] + '" stroke-width="6" stroke-linecap="round"/>'; }).join('');
+}
+window.addEventListener('resize', v28Lineas);
+function v28EnlTocar(s, lado, idx) {
+  const g = v28G(s); if (g.hechos[lado === 'i' ? idx : idx] !== undefined) return;
+  if (!g.sel || g.sel.l === lado) { g.sel = { l: lado, i: idx }; g.fb = ''; save(); return render(false); }
+  const i = lado === 'i' ? idx : g.sel.i, k = lado === 'd' ? idx : g.sel.i; g.sel = null;
+  if (i === k) { g.hechos[i] = k; g.fb = '✅ ¡Pareja! ' + esc(s.pares[i].porQue || ''); Juego.evento('acierto'); sumarXP(4); if (Object.keys(g.hechos).length === s.pares.length) v28Fin(s, g.err === 0); }
+  else { g.err++; g.sh = true; g.fb = '🔁 Casi: esas dos no van juntas. Prueba otra vez.'; Juego.evento('casi'); }
+  save(); render(false);
+}
+
+// ───────── 2 · ORDENAR (secuencia, estilo «x de n en su lugar») ─────────
+function rOrdenar(s) {
+  const g = v28G(s); if (!g.ord) { g.ord = v28Mezcla(s.items.length, s.id + 'o', true); g.intentos = 0; g.res = null; }
+  const n = s.items.length, ok = !!st.acts['ord_done_' + s.id];
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta(s.instruccion || 'Pon los pasos en el orden correcto.', 'Toca un paso y luego otro para cambiarlos de lugar, o usa ▲ ▼. Luego pulsa «Comprobar».', 'Ordénalos (o pulsa «No me sale»).', ok ? 'completo' : (g.res === null ? 'sin comprobar' : g.res + ' de ' + n + ' en su lugar')) +
+    '<ol class="v28-ord">' + g.ord.map((k, p) => '<li><span class="n">' + (p + 1) + '</span><button type="button" class="it' + (g.sel === p ? ' sel' : '') + (g.res !== null && g.ver ? (k === p ? ' bien' : ' mal') : '') + '" data-test="ord-item" data-accion="v28-ord" data-p="' + p + '" data-k="' + k + '"' + (ok ? ' disabled' : '') + '>' + esc(s.items[k]) + '</button>' +
+      (ok ? '' : '<button type="button" class="btn" data-test="ord-sube" data-accion="v28-ord-mov" data-p="' + p + '" data-d="-1" aria-label="Subir">▲</button><button type="button" class="btn" data-test="ord-baja" data-accion="v28-ord-mov" data-p="' + p + '" data-d="1" aria-label="Bajar">▼</button>') + '</li>').join('') + '</ol>' +
+    (ok ? '<p data-test="ord-fb">✅ ¡Secuencia perfecta! ' + esc(s.porQue || '') + '</p>' : '<button type="button" class="btn dorado" data-test="ord-comprobar" data-accion="v28-ord-ver">✔ Comprobar orden</button><p data-test="ord-fb">' + (g.res !== null ? '🔁 ' + g.res + ' de ' + n + ' en su lugar. ¡Ya casi! (verde = bien, amarillo = cambia de sitio)' : '') + '</p>');
+}
+
+// ───────── 3 · MEMORIA (parejas de cartas) ─────────
+function rMemoria(s) {
+  const g = v28G(s), n = s.pares.length; if (!g.cartas) { g.cartas = v28Mezcla(2 * n, s.id + 'm', false); g.vol = []; g.hechos = []; g.jug = 0; }
+  const estrellas = g.hechos.length === n ? (g.jug <= n + 2 ? 3 : g.jug <= 2 * n ? 2 : 1) : 0;
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta('Encuentra las parejas ocultas.', 'Toca dos cartas: si son pareja se quedan descubiertas.', 'Descubre todas las parejas (o «No me sale»).', 'Jugadas: ' + g.jug + ' · Parejas: ' + g.hechos.length + '/' + n) +
+    '<div class="v28-mem">' + g.cartas.map((c, i) => { const p = c % n, cara = c < n ? 'a' : 'b', par = g.hechos.includes(p), vis = par || g.vol.includes(i);
+      return '<button type="button" data-test="mem-carta" data-accion="v28-mem" data-i="' + i + '" data-p="' + p + '" data-l="' + cara + '" class="' + (par ? 'par' : vis ? 'vista' : '') + '"' + (par ? ' disabled' : '') + ' aria-label="' + (vis ? esc(s.pares[p][cara]) : 'Carta oculta') + '">' + (vis ? esc(s.pares[p][cara]) : '❓') + '</button>'; }).join('') + '</div>' +
+    (g.hechos.length === n ? '<p data-test="mem-fb">🎉 ¡Todas las parejas! ' + '⭐'.repeat(estrellas) + '☆'.repeat(3 - estrellas) + ' en ' + g.jug + ' jugadas.</p>' : '<p data-test="mem-fb">' + (g.fb || '') + '</p>');
+}
+
+// ───────── 4 · RELÁMPAGO (ronda rápida con vidas, racha y reloj opcional) ─────────
+let v28Tok = 0;
+function rRelampago(s) {
+  const g = v28G(s), V = s.vidas || 3, seg = s.segundos || 8;
+  if (g.i === undefined) { g.i = 0; g.vidas = V; g.pts = 0; g.racha = 0; g.mejor = 0; g.ac = 0; g.resp = null; g.sinReloj = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  const n = s.items.length, fin = g.resp === null && (g.i >= n || g.vidas <= 0);
+  if (fin) { if (!st.acts['rel_done_' + s.id]) v28Fin(s, g.ac === n, 14);
+    return '<h2>' + esc(s.titulo) + '</h2><div class="v28-rel" data-test="rel-fin"><p class="enun">' + (g.vidas <= 0 ? '💔 Se acabaron las vidas.' : '🏁 ¡Ronda terminada!') + '</p><p>Aciertos: <strong>' + g.ac + ' de ' + n + '</strong> · Puntos: <strong>' + g.pts + '</strong> · Mejor racha: <strong>' + g.mejor + '</strong> 🔥</p><p>Ya puedes continuar →</p></div>'; }
+  const it = s.items[g.i], tok = ++v28Tok, idx = g.i;
+  if (!g.sinReloj && g.resp === null) setTimeout(() => { if (tok !== v28Tok || !SL[st.slide] || SL[st.slide].id !== s.id || g.i !== idx || g.resp !== null) return; v28Resp(s, -1); }, seg * 1000);
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta('Responde lo más rápido que puedas.', 'Toca la opción correcta para cada frase.', 'Termina la ronda (¡acierte o no!) o pulsa «No me sale».', (g.i + 1) + ' de ' + n) +
+    '<div class="v28-rel"><div class="v28-hud"><span data-test="rel-vidas">' + '❤️'.repeat(g.vidas) + '🖤'.repeat(Math.max(0, V - g.vidas)) + '</span><span>⚡ Racha ' + g.racha + '</span><span>⭐ ' + g.pts + '</span></div>' +
+    (g.sinReloj ? '' : '<div class="v28-barra" aria-hidden="true"><i ' + (g.resp === null ? 'style="animation:v28bar ' + seg + 's linear forwards"' : 'style="width:0"') + '></i></div>') +
+    '<p class="enun" data-test="rel-enun"><strong>' + esc(it.texto) + '</strong></p>' +
+    s.opciones.map((o, k) => '<button type="button" class="btn grande' + (g.resp !== null ? (k === it.correcta ? ' ok' : (k === g.resp ? ' mal' : '')) : '') + '" data-test="rel-op" data-accion="v28-rel" data-k="' + k + '"' + (g.resp !== null ? ' disabled' : '') + '>' + esc(o) + '</button>').join('') +
+    (g.resp !== null ? '<p data-test="rel-fb">' + (g.resp === it.correcta ? '✅ ¡Eso!' : (g.resp === -1 ? '⏱ Se acabó el tiempo.' : '💡 Casi.') + ' Era «' + esc(s.opciones[it.correcta]) + '».') + ' ' + esc(it.porQue || '') + '</p><button type="button" class="btn dorado" data-test="rel-sig" data-accion="v28-rel-sig">Siguiente ➜</button>' : '') +
+    '<p><label><input type="checkbox" data-accion="v28-rel-reloj" aria-label="Jugar sin reloj"' + (g.sinReloj ? ' checked' : '') + '> ⏱ Jugar sin reloj</label></p></div>';
+}
+function v28Resp(s, k) {
+  const g = v28G(s), it = s.items[g.i]; if (g.resp !== null) return; g.resp = k;
+  if (k === it.correcta) { g.ac++; g.racha++; g.mejor = Math.max(g.mejor, g.racha); g.pts += 10 + 2 * (g.racha - 1); Juego.evento('acierto'); sumarXP(3); }
+  else { g.vidas--; g.racha = 0; Juego.evento('casi'); }
+  save(); render(false); const idx = g.i, tok = v28Tok; setTimeout(() => { if (SL[st.slide] && SL[st.slide].id === s.id && g.i === idx && g.resp !== null) v28Sig(s); }, 2600);
+}
+function v28Sig(s) { const g = v28G(s); if (g.resp === null) return; g.i++; g.resp = null; save(); render(false); }
+
+// ───────── 5 · SOPA DE LETRAS (palabras por pista) ─────────
+function v28Sopa(s) {
+  const tam = s.tam || 10, r = v28Rng(s.id + 's'), dirs = [[0, 1], [1, 0], [1, 1]], G = Array.from({ length: tam }, () => Array(tam).fill('')), pos = {};
+  s.palabras.map(p => v28Norm(p.palabra)).sort((a, b) => b.length - a.length).forEach(w => {
+    for (let t = 0; t < 400; t++) { const d = dirs[Math.floor(r() * 3)], r0 = Math.floor(r() * tam), c0 = Math.floor(r() * tam), r1 = r0 + d[0] * (w.length - 1), c1 = c0 + d[1] * (w.length - 1); if (r1 >= tam || c1 >= tam) continue;
+      let ok = true; for (let i = 0; i < w.length; i++) { const x = G[r0 + d[0] * i][c0 + d[1] * i]; if (x && x !== w[i]) { ok = false; break; } } if (!ok) continue;
+      for (let i = 0; i < w.length; i++) G[r0 + d[0] * i][c0 + d[1] * i] = w[i]; pos[w] = [r0, c0, d[0], d[1], w.length]; return; } });
+  const abc = 'ABCDEFGHIJLMNOPQRSTUVXZ'; for (let i = 0; i < tam; i++) for (let j = 0; j < tam; j++) if (!G[i][j]) G[i][j] = abc[Math.floor(r() * abc.length)];
+  return { G, pos, tam };
+}
+window.V28 = { sopa: v28Sopa };
+function rSopa(s) {
+  const g = v28G(s), S = v28Sopa(s); if (!g.hall) { g.hall = []; g.ini = null; }
+  const ws = s.palabras.map(p => v28Norm(p.palabra)), ocup = new Set(); g.hall.forEach(w => { const [r0, c0, dr, dc, L] = S.pos[w]; for (let i = 0; i < L; i++) ocup.add((r0 + dr * i) + ',' + (c0 + dc * i)); });
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta('Encuentra las palabras escondidas.', 'Toca la primera letra y luego la última (en línea recta →, ↓ o ↘), o arrastra el dedo.', 'Encuéntralas todas (o pulsa «No me sale»).', g.hall.length + ' de ' + ws.length + ' palabras') +
+    '<ul>' + s.palabras.map((p, i) => '<li data-test="sopa-pista">' + (g.hall.includes(ws[i]) ? '✅ <strong>' + esc(ws[i]) + '</strong>' : '🔎 ' + esc(p.pista) + ' <small>(' + ws[i].length + ' letras)</small>') + '</li>').join('') + '</ul>' +
+    '<div class="v28-sopa" style="grid-template-columns:repeat(' + S.tam + ',1fr)">' + S.G.map((fila, i) => fila.map((ch, j) => '<button type="button" data-test="sopa-celda" data-accion="v28-sopa" data-r="' + i + '" data-c="' + j + '" class="' + (ocup.has(i + ',' + j) ? 'hall' : (g.ini && g.ini[0] === i && g.ini[1] === j ? 'ini' : '')) + '" aria-label="Letra ' + ch + '">' + ch + '</button>').join('')).join('') + '</div><p data-test="sopa-fb">' + (g.fb || '') + '</p>';
+}
+function v28SopaTocar(s, r, c) {
+  const g = v28G(s), S = v28Sopa(s); if (!g.ini) { g.ini = [r, c]; g.fb = ''; save(); return render(false); }
+  const [r0, c0] = g.ini; g.ini = null; if (r0 === r && c0 === c) { save(); return render(false); }
+  const dr = Math.sign(r - r0), dc = Math.sign(c - c0), L = Math.max(Math.abs(r - r0), Math.abs(c - c0)) + 1; let txt = '';
+  if ((r - r0 === 0 || c - c0 === 0 || Math.abs(r - r0) === Math.abs(c - c0))) for (let i = 0; i < L; i++) txt += S.G[r0 + dr * i][c0 + dc * i];
+  const w = Object.keys(S.pos).find(k => (k === txt) && !g.hall.includes(k));
+  if (w) { g.hall.push(w); g.fb = '✅ ¡Encontraste ' + w + '!'; Juego.evento('acierto'); sumarXP(4); if (g.hall.length === s.palabras.length) v28Fin(s, true); }
+  else { g.fb = '🔁 Esa línea no forma una palabra de la lista. Prueba otra.'; Juego.evento('casi'); }
+  save(); render(false);
+}
+
+// ───────── 6 · CANDADO SECRETO (escape room: cada acertijo da un dígito) ─────────
+function rCandado(s) {
+  const g = v28G(s); if (!g.ok) { g.ok = {}; g.cod = ''; g.err = 0; g.abierto = false; }
+  const n = s.acertijos.length, resueltos = Object.keys(g.ok).length, cl = s.acertijos.map(a => a.digito).join(''), sh = g.sh ? ' v28-sh' : ''; g.sh = false;
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta('Resuelve los acertijos para descubrir el código del candado.', 'Cada acertijo correcto te da un dígito 🔑. Luego escribe el código en el candado.', 'Abre el candado (o pulsa «No me sale»).', resueltos + ' de ' + n + ' dígitos') +
+    '<div class="v28-cand">' + s.acertijos.map((a, j) => '<div class="acer' + (g.ok[j] ? ' ok' : '') + '"><p><strong>' + (j + 1) + '.</strong> ' + esc(a.q) + '</p>' +
+      (g.ok[j] ? '<p data-test="cand-digito">🔑 Dígito: <strong>' + a.digito + '</strong> — ' + esc(a.porQue || '') + '</p>' : a.ops.map((o, k) => '<button type="button" class="btn" data-test="cand-op" data-accion="v28-cand-op" data-j="' + j + '" data-o="' + k + '">' + esc(o) + '</button>').join(' ') + ((g.fbj === j) ? '<p>🔁 Casi. Prueba otra opción.</p>' : '')) + '</div>').join('') +
+    '<div class="' + sh.trim() + '" style="text-align:center;margin:12px 0"><div>' + Array.from({ length: n }, (_, i) => '<span class="slot" data-test="cand-slot">' + (g.abierto ? cl[i] : (g.cod[i] || '·')) + '</span>').join('') + '</div>' +
+    (g.abierto ? '<div class="tesoro" data-test="cand-tesoro">🔓 ¡Candado abierto! 🎁 ' + esc(s.tesoro || '¡Lo lograste!') + '</div>' :
+      '<div class="teclas">' + '1234567890'.split('').map(d => '<button type="button" class="btn" data-test="cand-tecla" data-accion="v28-cand-tecla" data-d="' + d + '">' + d + '</button>').join('') + '<button type="button" class="btn" data-test="cand-borrar" data-accion="v28-cand-borrar" aria-label="Borrar">⌫</button></div><button type="button" class="btn dorado" data-test="cand-abrir" data-accion="v28-cand-abrir">🔓 Abrir candado</button>') +
+    '<p data-test="cand-fb">' + (g.fb || '') + '</p></div></div>';
+}
+
+// ───────── eventos ─────────
+let v28Down = null;
+$('stage').addEventListener('pointerdown', e => { const b = e.target.closest('[data-accion^="v28-"]'); v28Down = b && !b.disabled ? b : null; });
+$('stage').addEventListener('pointerup', e => {
+  const a = v28Down; v28Down = null; if (!a) return; const s = SL[st.slide], f = document.elementFromPoint(e.clientX, e.clientY), b = f && f.closest ? f.closest('[data-accion^="v28-"]') : null; if (!b || b === a || b.disabled) return;
+  if (a.dataset.accion === 'v28-enl' && b.dataset.accion === 'v28-enl' && a.dataset.lado !== b.dataset.lado) { v28EnlTocar(s, a.dataset.lado, +(a.dataset.lado === 'i' ? a.dataset.i : a.dataset.k)); v28EnlTocar(s, b.dataset.lado, +(b.dataset.lado === 'i' ? b.dataset.i : b.dataset.k)); e.preventDefault(); }
+  if (a.dataset.accion === 'v28-sopa' && b.dataset.accion === 'v28-sopa') { v28SopaTocar(s, +a.dataset.r, +a.dataset.c); v28SopaTocar(s, +b.dataset.r, +b.dataset.c); e.preventDefault(); }
+});
+$('stage').addEventListener('click', e => {
+  const b = e.target.closest('[data-accion^="v28-"]'); if (!b || b.disabled) return; const s = SL[st.slide], a = b.dataset.accion, g = v28G(s);
+  if (a === 'v28-enl') return v28EnlTocar(s, b.dataset.lado, +(b.dataset.lado === 'i' ? b.dataset.i : b.dataset.k));
+  if (a === 'v28-ord') { const p = +b.dataset.p; if (g.sel === undefined || g.sel === null) g.sel = p; else { if (g.sel !== p) { [g.ord[g.sel], g.ord[p]] = [g.ord[p], g.ord[g.sel]]; g.res = null; g.ver = false; } g.sel = null; } save(); return render(false); }
+  if (a === 'v28-ord-mov') { const p = +b.dataset.p, q = p + +b.dataset.d; if (q >= 0 && q < g.ord.length) { [g.ord[p], g.ord[q]] = [g.ord[q], g.ord[p]]; g.res = null; g.ver = false; g.sel = null; save(); render(false); } return; }
+  if (a === 'v28-ord-ver') { g.intentos++; g.res = g.ord.filter((k, p) => k === p).length; g.ver = true; if (g.res === s.items.length) { v28Fin(s, g.intentos === 1); Juego.evento('acierto'); } else Juego.evento('casi'); save(); return render(false); }
+  if (a === 'v28-mem') { if (g.bloq) return; const i = +b.dataset.i; if (g.vol.includes(i)) return; g.vol.push(i);
+    if (g.vol.length === 2) { g.jug++; const n = s.pares.length, [x, y] = g.vol, px = g.cartas[x] % n, py = g.cartas[y] % n;
+      if (px === py) { g.hechos.push(px); g.vol = []; g.fb = '✅ ¡Pareja! ' + esc(s.pares[px].porQue || ''); Juego.evento('acierto'); sumarXP(4); if (g.hechos.length === n) v28Fin(s, g.jug <= n + 2); }
+      else { g.bloq = true; g.fb = '🔁 No son pareja. ¡Recuerda dónde están!'; Juego.evento('casi'); setTimeout(() => { g.vol = []; g.bloq = false; if (SL[st.slide] && SL[st.slide].id === s.id) { save(); render(false); } }, 900); } }
+    save(); return render(false); }
+  if (a === 'v28-rel') return v28Resp(s, +b.dataset.k);
+  if (a === 'v28-rel-sig') return v28Sig(s);
+  if (a === 'v28-sopa') return v28SopaTocar(s, +b.dataset.r, +b.dataset.c);
+  if (a === 'v28-cand-op') { const j = +b.dataset.j, a2 = s.acertijos[j]; if (+b.dataset.o === a2.ok) { g.ok[j] = true; g.fbj = -1; Juego.evento('acierto'); sumarXP(3); } else { g.fbj = j; g.err++; Juego.evento('casi'); } save(); return render(false); }
+  if (a === 'v28-cand-tecla') { if (g.cod.length < s.acertijos.length) g.cod += b.dataset.d; g.fb = ''; save(); return render(false); }
+  if (a === 'v28-cand-borrar') { g.cod = g.cod.slice(0, -1); save(); return render(false); }
+  if (a === 'v28-cand-abrir') { const n = s.acertijos.length, cl = s.acertijos.map(x => x.digito).join('');
+    if (Object.keys(g.ok).length < n) { g.fb = '🔎 Primero resuelve todos los acertijos para tener todos los dígitos.'; g.sh = true; }
+    else if (g.cod === cl) { g.abierto = true; g.fb = ''; v28Fin(s, g.err === 0, 15); Juego.evento('hito'); }
+    else { g.fb = '🔁 Ese código no abre. ¿Pusiste los dígitos en el orden de los acertijos?'; g.cod = ''; g.sh = true; Juego.evento('casi'); }
+    save(); return render(false); }
+});
+$('stage').addEventListener('change', e => { const t = e.target; if (t && t.dataset && t.dataset.accion === 'v28-rel-reloj') { const s = SL[st.slide], g = v28G(s); g.sinReloj = t.checked; v28Tok++; save(); render(false); } });
+
+Object.assign(RENDER, { enlazar: rEnlazar, ordenar: rOrdenar, memoria: rMemoria, relampago: rRelampago, sopa: rSopa, candado: rCandado });
+['enlazar', 'ordenar', 'memoria', 'relampago', 'sopa', 'candado'].forEach(t => { const f = RENDER[t]; RENDER[t] = s => { const h = f(s); if (!s.ejemplo) return h; const k = h.indexOf('</h2>'), box = '<div class="v27-ex" data-test="ejemplo"><strong>📘 Ejemplo resuelto:</strong> ' + esc(s.ejemplo) + '<br><strong>✏️ Ahora tú:</strong> es lo mismo, solo cambian los datos.</div>'; return k < 0 ? box + h : h.slice(0, k + 5) + box + h.slice(k + 5); }; });
+
+// ═══ v29 · 67 — MAPA DE MISIÓN + PANTALLA FINAL DE CELEBRACIÓN ═══
+// 1) «Ruta» bajo la barra de avance: un nodo por slide con el ícono del juego (✔ si ya pasó, resaltado el actual).
+//    Solo informa (no navega): el estudiante ve qué juegos vienen y siente que avanza por un mapa.
+// 2) Final de celebración: medalla según la nota (siempre ≥ bronce), ARIA, ⭐, juegos completados, XP, nivel,
+//    «lo que lograste hoy» (campo `aprendiste`), «próxima misión» (campo `siguiente`) e insignia imprimible con el nombre.
+// Regla del motor que se mantiene: no cambia notas ni bloquea; si algo falla aquí, la clase sigue igual.
+
+const V29_ICO = { intro: '🚀', info: '📘', tf: '🕵️', fill: '✏️', drag: '🧲', minijuego: '🎯', quiz: '❓', evalFinal: '🏆', cuadricula: '🟨', recta: '📏', comparar: '⚖️', podio: '🏅', abierta: '✍️', cuaderno: '📓', enlazar: '🔗', ordenar: '🔢', memoria: '🃏', relampago: '⚡', sopa: '🔎', candado: '🔐', detective: '🕵️', tabla: '📊', editor: '🖋️', fraccion: '🍕', final: '🏁' };
+
+(function () {
+  const c = document.createElement('style');
+  c.textContent = '#v29-ruta{display:flex;gap:0;align-items:center;overflow-x:auto;scrollbar-width:none;margin:6px 4px 10px;padding:4px 2px;position:relative}#v29-ruta::-webkit-scrollbar{display:none}' +
+    '#v29-ruta .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;background:rgba(255,255,255,.12);color:#cbd5e1;border:2px solid rgba(255,255,255,.18);position:relative;margin-right:10px}' +
+    '#v29-ruta .n:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:10px;height:2px;background:rgba(255,255,255,.25)}' +
+    '#v29-ruta .n.ok{background:#16a34a;border-color:#86efac;color:#fff}#v29-ruta .n.ya{background:#fbbf24;border-color:#fff;color:#1f2937;transform:scale(1.25);box-shadow:0 0 10px #fbbf24;margin-right:12px}' +
+    '@media (prefers-reduced-motion:no-preference){#v29-ruta .n.ya{animation:v28pop .5s}}' +
+    '.v29-cel{text-align:center;margin:8px 0}.v29-cel .fila{display:flex;justify-content:center;align-items:flex-end;gap:10px}.v29-cel img{max-height:130px;width:auto}' +
+    '.v29-est{font-size:2rem;letter-spacing:6px;margin:4px 0}.v29-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}' +
+    '.v29-chips span{background:#eef2ff;color:#312e81;border-radius:20px;padding:6px 12px;font-weight:700;font-size:.9rem}' +
+    '.v29-logro{text-align:left;background:#f0fdf4;border-left:5px solid #22c55e;border-radius:10px;padding:8px 14px;margin:10px 0;color:#14532d}.v29-logro ul{margin:4px 0 0 18px}' +
+    '.v29-sig{background:#fef3c7;border-radius:12px;padding:8px 12px;margin:10px 0;color:#78350f;text-align:left}' +
+    '.v29-cert{border:4px double #b45309;border-radius:16px;background:#fffbeb;color:#78350f;padding:14px;margin:12px 0;text-align:center}.v29-cert h3{margin:2px 0}' +
+    '@media print{body *{visibility:hidden}.v29-cert,.v29-cert *{visibility:visible}.v29-cert{position:absolute;left:0;top:0;width:100%}}';
+  document.head.appendChild(c);
+})();
+
+function v29Ruta() {
+  const prog = document.getElementById('progreso'); if (!prog) return;
+  let r = document.getElementById('v29-ruta'); if (!r) { r = document.createElement('div'); r.id = 'v29-ruta'; r.setAttribute('role', 'img'); prog.insertAdjacentElement('afterend', r); }
+  r.setAttribute('aria-label', 'Mapa de la misión: paso ' + (st.slide + 1) + ' de ' + TOT);
+  r.setAttribute('data-test', 'ruta');
+  r.innerHTML = SL.map((s, i) => '<span class="n ' + (i < st.slide ? 'ok' : i === st.slide ? 'ya' : '') + '" aria-hidden="true" data-i="' + i + '">' + (i < st.slide ? '✔' : (V29_ICO[s.type] || '•')) + '</span>').join('');
+  const cur = r.querySelector('.ya'); if (cur) r.scrollLeft = cur.offsetLeft - r.clientWidth / 2 + 13;
+}
+(function () { const _render = render; render = function () { const out = _render.apply(this, arguments); try { v29Ruta(); } catch (e) { /* el mapa nunca rompe la clase */ } return out; }; })();
+
+let v29Celebrado = false;
+const v29Final0 = RENDER.final;
+RENDER.final = function (s) {
+  const base = v29Final0(s), nota = notaOficial(), est = nota >= 4.5 ? 3 : nota >= 3.5 ? 2 : 1;
+  const med = est === 3 ? '../../recursos/imagenes/incrustadas/030d91076a7c75.webp' : est === 2 ? '../../recursos/imagenes/incrustadas/67cafd7d821687.webp' : '../../recursos/imagenes/incrustadas/6a1fb9cb67e323.webp', nom = ['', 'Bronce', 'Plata', 'Oro'][est];
+  const juegos = SL.filter(x => CLAVE_HECHO[x.type]), hechos = juegos.filter(x => st.acts[CLAVE_HECHO[x.type] + x.id]).length;
+  const nombre = (NOMBRE || 'Explorador'), fecha = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+  const cel = '<div class="v29-cel" data-test="celebracion"><div class="fila"><img src="../../recursos/imagenes/incrustadas/c9a70468251706.webp" alt="ARIA celebra" width="120"><img src="' + med + '" alt="Medalla de ' + nom + '" width="110" data-test="medalla"></div>' +
+    '<p><strong>¡Felicitaciones, ' + esc(nombre) + '!</strong></p><div class="v29-est" data-test="estrellas" aria-label="' + est + ' de 3 estrellas">' + '⭐'.repeat(est) + '☆'.repeat(3 - est) + '</div>' +
+    '<div class="v29-chips"><span data-test="chip-juegos">🎮 ' + hechos + ' de ' + juegos.length + ' juegos</span><span>⭐ ' + st.xp + ' XP</span><span data-test="chip-monedas">🪙 ' + v35Monedas() + ' monedas</span><span>🏅 ' + NIVELES[nivelActual()] + '</span></div></div>' +
+    v35FinalHtml() +
+    (s.aprendiste && s.aprendiste.length ? '<div class="v29-logro" data-test="logros"><strong>🧠 Lo que lograste hoy:</strong><ul>' + s.aprendiste.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') +
+    (s.siguiente ? '<div class="v29-sig" data-test="siguiente-mision">🚀 <strong>Próxima misión:</strong> ' + esc(s.siguiente) + '</div>' : '') +
+    '<div class="v29-cert" data-test="insignia"><div>🏅</div><h3>Insignia de misión</h3><p><strong>' + esc(nombre) + '</strong><br>completó «' + esc(CONFIG_CLASE.titulo) + '»<br>' + esc(CONFIG_CLASE.materia) + ' ' + CONFIG_CLASE.grado + '.° · Medalla de ' + nom + '<br><small>' + fecha + '</small>' + v35InsigniaHtml() + '</p></div>' +
+    '<button type="button" class="btn" data-test="imprimir-insignia" data-accion="v29-imprimir">🖨 Imprimir mi insignia</button>';
+  if (!v29Celebrado) { v29Celebrado = true; try { Juego.evento('hito'); } catch (e) { /* sin efectos no pasa nada */ } }
+  const k = base.indexOf('</h1>'); return k < 0 ? cel + base : base.slice(0, k + 5) + cel + base.slice(k + 5);
+};
+$('stage').addEventListener('click', e => { const b = e.target.closest('[data-accion="v29-imprimir"]'); if (b) window.print(); });
+try { v29Ruta(); } catch (e) { /* ruta inicial */ }
+
+// ═══ v31 · 69 — JUEGO «DETECTIVE»: encuentra las señales sospechosas en un correo, mensaje o sitio web ═══
+// El estudiante toca las partes que parecen sospechosas (🚩) y pulsa «Revisar». Cada revisión dice cuántas pistas
+// encontró y cuántas señales eran falsas alarmas, SIN decir cuáles. 1.ª revisión perfecta = 1 punto · 2.ª = 0,5 ·
+// si no lo logra en 2 revisiones se muestran todas las pistas con su explicación (0). No toca la nota ni retiene a nadie.
+
+CLAVE_HECHO.detective = 'det_done_';
+if (!TIPOS_ACTIVIDAD.includes('detective')) TIPOS_ACTIVIDAD.push('detective');
+
+(function () {
+  const c = document.createElement('style');
+  c.textContent = '.v31-msg{border:2px solid #94a3b8;border-radius:14px;background:#fff;color:#1f2937;padding:10px 12px;margin:10px 0}.v31-msg .ctx{font-weight:800;color:#475569;margin-bottom:6px}' +
+    '.v31-lin{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.v31-fijo{font-weight:700;color:#64748b}' +
+    '.v31-seg{border:2px dashed #94a3b8;background:#f8fafc;color:#1f2937;border-radius:10px;padding:6px 9px;font:inherit;font-size:.92rem;cursor:pointer;text-align:left;touch-action:manipulation}' +
+    '.v31-seg.sel{border:2px solid #dc2626;background:#fee2e2}.v31-seg.sel::before{content:"🚩 "}.v31-seg.ok{border:2px solid #16a34a;background:#dcfce7}.v31-seg.ok::before{content:"✅ "}' +
+    '.v31-seg.miss{border:2px solid #f59e0b;background:#fef3c7}.v31-seg.miss::before{content:"🔎 "}.v31-seg.falsa{border:2px solid #94a3b8;background:#f1f5f9}.v31-seg.falsa::before{content:"👍 "}.v31-seg:disabled{cursor:default}' +
+    '.v31-por{background:#eef6ff;border-left:5px solid #3b82f6;border-radius:10px;padding:8px 12px;margin:10px 0;color:#1e293b}.v31-por li{margin:4px 0}';
+  document.head.appendChild(c);
+})();
+
+const v31G = s => { const k = 'v31_' + s.id; if (!st.acts[k]) st.acts[k] = { sel: [], rev: 0, r: null, h: 0 }; return st.acts[k]; };
+const v31Claves = (s, soloPistas) => { const o = []; s.lineas.forEach((l, i) => l.forEach((p, j) => { if (!p.fijo && (!soloPistas || p.s)) o.push(i + ',' + j); })); return o; };
+
+function rDetective(s) {
+  const g = v31G(s), pistas = v31Claves(s, true), fin = g.r !== null, enc = g.sel.filter(k => pistas.includes(k)).length;
+  const fb = fin ? (g.r === 1 ? '🕵️ ¡Detective de primera! Encontraste todas las pistas sin falsas alarmas.' : g.r === 0.5 ? '🕵️ ¡Lo lograste en la 2.ª revisión!' : '💡 Aquí tienes todas las pistas. ¡La próxima las encuentras!') : (g.rev === 1 ? '🔁 Encontraste ' + g.ult[0] + ' de ' + pistas.length + ' pistas' + (g.ult[1] ? ' y ' + g.ult[1] + ' señal(es) que en realidad estaban bien' : '') + '. Prueba otra vez (te queda 1 revisión).' : '');
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta('Encuentra las ' + pistas.length + ' señales sospechosas.', 'Toca las partes que te parezcan sospechosas 🚩 y pulsa «Revisar» (tienes 2 revisiones y un botón 💡 Pista).', 'Revisa (acierte o no) o pulsa «No me sale».', fin ? 'terminado' : g.sel.length + ' marcadas') +
+    '<div class="v31-msg" data-test="det-msg"><div class="ctx">' + esc(s.contexto || 'Mensaje') + '</div>' + s.lineas.map((l, i) => '<div class="v31-lin">' + l.map((p, j) => {
+      if (p.fijo) return '<span class="v31-fijo">' + esc(p.t) + '</span>';
+      const k = i + ',' + j, m = g.sel.includes(k); let cl = m ? 'sel' : '';
+      if (fin) cl = p.s ? (m ? 'ok' : 'miss') : (m ? 'falsa' : '');
+      return '<button type="button" class="v31-seg ' + cl + '" data-test="det-seg" data-accion="v31-seg" data-k="' + k + '" data-s="' + (p.s ? 1 : 0) + '" aria-pressed="' + m + '"' + (fin ? ' disabled' : '') + '>' + esc(p.t) + '</button>'; }).join('') + '</div>').join('') + '</div>' +
+    (fin ? '<div class="v31-por" data-test="det-porque"><strong>🔎 Las pistas eran:</strong><ul>' + s.lineas.flat().filter(p => p.s).map(p => '<li><strong>' + esc(p.t) + '</strong>: ' + esc(p.porQue) + '</li>').join('') + '</ul></div>' :
+      '<button type="button" class="btn dorado" data-test="det-revisar" data-accion="v31-revisar">🔎 Revisar</button> <button type="button" class="btn" data-test="det-pista" data-accion="v31-pista">💡 Pista</button>' + (g.h ? '<p data-test="det-pista-txt">💡 ' + esc(s.pista || 'Mira con calma el remitente, el asunto, los enlaces y si te meten prisa o piden datos.') + '</p>' : '')) +
+    '<p data-test="det-fb">' + fb + '</p>';
+}
+
+$('stage').addEventListener('click', e => {
+  const b = e.target.closest('[data-accion^="v31-"]'); if (!b || b.disabled) return; const s = SL[st.slide], g = v31G(s), a = b.dataset.accion; if (g.r !== null) return;
+  if (a === 'v31-seg') { const k = b.dataset.k, i = g.sel.indexOf(k); i < 0 ? g.sel.push(k) : g.sel.splice(i, 1); save(); return render(false); }
+  if (a === 'v31-pista') { g.h = 1; save(); return render(false); }
+  if (a === 'v31-revisar') {
+    const pistas = v31Claves(s, true), enc = g.sel.filter(k => pistas.includes(k)).length, fal = g.sel.length - enc;
+    if (!g.sel.length) { showToast('👆 Primero marca lo que te parezca sospechoso'); return; }
+    if (fal === 0 && enc === pistas.length) { g.r = g.rev === 0 ? 1 : 0.5; sumarXP(g.r === 1 ? 14 : 9); Juego.evento('acierto'); }
+    else { g.rev++; g.ult = [enc, fal]; Juego.evento('casi'); if (g.rev >= 2) { g.r = 0; } }
+    if (g.r !== null) { st.acts['pts_' + s.id] = g.r; marcarActividadHecha(s.id, g.r === 1 ? 'acierto' : 'intento'); Juego.evento('actividad'); }
+    save(); return render(false);
+  }
+});
+
+RENDER.detective = s => { const h = rDetective(s); if (!s.ejemplo) return h; const k = h.indexOf('</h2>'), box = '<div class="v27-ex" data-test="ejemplo"><strong>📘 Ejemplo resuelto:</strong> ' + esc(s.ejemplo) + '<br><strong>✏️ Ahora tú:</strong> es lo mismo, solo cambian los datos.</div>'; return k < 0 ? box + h : h.slice(0, k + 5) + box + h.slice(k + 5); };
+
+// ═══ v32 · 71 — ACTIVIDAD «TABLA»: completa las celdas vacías (proporcionalidad, conversiones, tablas de valores) ═══
+// El estudiante escribe en las celdas vacías y pulsa «Revisar». Las celdas correctas se marcan ✅ y se bloquean; las demás se pueden
+// corregir. 2 revisiones: 1.ª perfecta = 1 punto · 2.ª = 0,5 · tras 2 fallos se muestran los valores (0). Acepta «3,5», «3.5», «7/2», «50 %».
+// No toca la nota del quiz ni retiene a nadie («No me sale»).
+
+CLAVE_HECHO.tabla = 'tab_done_';
+if (!TIPOS_ACTIVIDAD.includes('tabla')) TIPOS_ACTIVIDAD.push('tabla');
+
+(function () {
+  const c = document.createElement('style');
+  c.textContent = '.v32-tab{border-collapse:separate;border-spacing:0;margin:10px auto;max-width:100%;font-size:1.05rem;color:#1f2937}' +
+    '.v32-tab th{background:#6d28d9;color:#fff;padding:8px 12px;font-weight:800}.v32-tab th:first-child{border-radius:10px 0 0 0}.v32-tab th:last-child{border-radius:0 10px 0 0}' +
+    '.v32-tab td{border:2px solid #cbd5e1;padding:6px 10px;text-align:center;background:#fff;font-weight:700;min-width:76px}' +
+    '.v32-tab input{width:84px;font:inherit;font-weight:800;text-align:center;border:3px solid #6d28d9;border-radius:8px;padding:6px 4px;background:#faf5ff;color:#1f2937}' +
+    '.v32-tab input.ok{border-color:#16a34a;background:#dcfce7}.v32-tab input.rev{border-color:#f59e0b;background:#fef3c7}.v32-rel{background:#eef6ff;border-left:5px solid #3b82f6;border-radius:10px;padding:8px 12px;margin:8px 0;color:#1e293b}';
+  document.head.appendChild(c);
+})();
+
+const v32G = s => { const k = 'v32_' + s.id; if (!st.acts[k]) st.acts[k] = { v: {}, ok: {}, rev: 0, r: null, h: 0 }; return st.acts[k]; };
+const v32Blancos = s => { const o = []; s.filas.forEach((f, i) => f.forEach((x, j) => { if (x !== null && typeof x === 'object') o.push({ k: i + ',' + j, r: x.r }); })); return o; };
+const v32Txt = x => typeof x === 'number' ? v27Fmt(x) : String(x);
+
+function rTabla(s) {
+  const g = v32G(s), bl = v32Blancos(s), fin = g.r !== null, buenas = Object.keys(g.ok).length;
+  const fb = fin ? (g.r === 1 ? '✅ ¡Toda la tabla bien a la primera!' : g.r === 0.5 ? '✅ ¡Lo lograste en la 2.ª revisión!' : '💡 Estos son los valores. Mira la regla y vuelve a intentarlo la próxima vez.') :
+    (g.rev === 1 ? '🔁 Acertaste ' + g.ult + ' de ' + bl.length + ' celdas (las verdes ya están bien). Corrige las demás (te queda 1 revisión).' : '');
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta('Completa las celdas vacías de la tabla.', 'Escribe el número que falta en cada celda y pulsa «Revisar» (2 revisiones y un botón 💡 Pista).', 'Revisa (acierte o no) o pulsa «No me sale».', fin ? 'terminada' : buenas + ' de ' + bl.length + ' celdas') +
+    (s.relacion ? '<div class="v32-rel" data-test="tabla-relacion">' + esc(s.relacion) + '</div>' : '') +
+    '<table class="v32-tab" data-test="tabla"><thead><tr>' + s.columnas.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+    s.filas.map((f, i) => '<tr>' + f.map((x, j) => {
+      if (x === null || typeof x !== 'object') return '<td>' + esc(v32Txt(x)) + '</td>';
+      const k = i + ',' + j, ok = !!g.ok[k], rev = fin && !ok, val = ok || rev ? v27Fmt(x.r) : (g.v[k] || '');
+      return '<td><input type="text" inputmode="decimal" autocomplete="off" data-test="tabla-in" data-accion="v32-in" data-k="' + k + '" class="' + (ok ? 'ok' : rev ? 'rev' : '') + '" value="' + esc(val) + '" aria-label="' + esc(s.columnas[j]) + ', fila ' + (i + 1) + '"' + (ok || fin ? ' disabled' : '') + '></td>'; }).join('') + '</tr>').join('') + '</tbody></table>' +
+    (fin ? '' : '<button type="button" class="btn dorado" data-test="tabla-revisar" data-accion="v32-revisar">🔎 Revisar</button> <button type="button" class="btn" data-test="tabla-pista" data-accion="v32-pista">💡 Pista</button>' + (g.h ? '<p data-test="tabla-pista-txt">💡 ' + esc(s.pista || 'Mira cómo cambia una columna cuando cambia la otra: ¿se multiplica, se divide o se suma?') + '</p>' : '')) +
+    (fin && s.porQue ? '<div class="v31-por" data-test="tabla-porque"><strong>🔎 La regla:</strong> ' + esc(s.porQue) + '</div>' : '') + '<p data-test="tabla-fb">' + fb + '</p>';
+}
+
+$('stage').addEventListener('input', e => { const t = e.target; if (t && t.dataset && t.dataset.accion === 'v32-in') { const s = SL[st.slide]; v32G(s).v[t.dataset.k] = t.value; } });
+$('stage').addEventListener('keydown', e => { const t = e.target; if (e.key === 'Enter' && t && t.dataset && t.dataset.accion === 'v32-in') { e.preventDefault(); const b = document.querySelector('[data-accion="v32-revisar"]'); if (b) b.click(); } });
+$('stage').addEventListener('click', e => {
+  const b = e.target.closest('[data-accion^="v32-"]'); if (!b || b.disabled) return; const s = SL[st.slide], g = v32G(s), a = b.dataset.accion; if (g.r !== null) return;
+  if (a === 'v32-pista') { g.h = 1; save(); return render(false); }
+  if (a === 'v32-revisar') {
+    const bl = v32Blancos(s); if (!bl.some(x => (g.v[x.k] || '').trim() !== '' || g.ok[x.k])) { showToast('✍️ Escribe algún número en la tabla'); return; }
+    bl.forEach(x => { const t = (g.v[x.k] || '').trim(); if (!g.ok[x.k] && t !== '') { const v = v27Val(t); if (!isNaN(v) && Math.abs(v - x.r) < 1e-9) g.ok[x.k] = true; } });
+    const buenas = Object.keys(g.ok).length;
+    if (buenas === bl.length) { g.r = g.rev === 0 ? 1 : 0.5; sumarXP(g.r === 1 ? 14 : 9); Juego.evento('acierto'); }
+    else { g.rev++; g.ult = buenas; Juego.evento('casi'); if (g.rev >= 2) g.r = 0; }
+    if (g.r !== null) { st.acts['pts_' + s.id] = g.r; marcarActividadHecha(s.id, g.r === 1 ? 'acierto' : 'intento'); Juego.evento('actividad'); }
+    save(); return render(false);
+  }
+});
+
+RENDER.tabla = s => { const h = rTabla(s); if (!s.ejemplo) return h; const k = h.indexOf('</h2>'), box = '<div class="v27-ex" data-test="ejemplo"><strong>📘 Ejemplo resuelto:</strong> ' + esc(s.ejemplo) + '<br><strong>✏️ Ahora tú:</strong> es lo mismo, solo cambian los datos.</div>'; return k < 0 ? box + h : h.slice(0, k + 5) + box + h.slice(k + 5); };
+
+// ═══ v33 · 72 — JUEGO «EDITOR»: aplica formato (negrita, cursiva, subrayado, color) a las palabras que pide cada instrucción ═══
+// Mini procesador de texto: el estudiante TOCA una palabra y luego un botón de formato (N, K, S, A). Sigue las instrucciones y pulsa «Revisar».
+// Cada revisión dice cuántas instrucciones cumplió y cuántas palabras tienen formato que no se pidió, SIN decir cuáles. 2 revisiones:
+// 1.ª perfecta = 1 punto · 2.ª = 0,5 · tras 2 fallos se muestra el resultado correcto (0). No toca la nota ni retiene a nadie («No me sale»).
+
+CLAVE_HECHO.editor = 'edit_done_';
+if (!TIPOS_ACTIVIDAD.includes('editor')) TIPOS_ACTIVIDAD.push('editor');
+
+const V33_HERR = { negrita: ['N', 'Negrita'], cursiva: ['K', 'Cursiva'], subrayado: ['S', 'Subrayado'], color: ['A', 'Color rojo'] };
+
+(function () {
+  const c = document.createElement('style');
+  c.textContent = '.v33-bar{display:flex;gap:6px;margin:8px 0;padding:6px;background:#e0e7ff;border-radius:12px;position:sticky;top:4px;z-index:3}' +
+    '.v33-bar button{min-width:46px;min-height:46px;border:2px solid #4338ca;border-radius:10px;background:#fff;color:#1e1b4b;font:inherit;font-size:1.15rem;cursor:pointer;touch-action:manipulation}' +
+    '.v33-bar button.on{background:#4338ca;color:#fff}.v33-bar button[data-t=negrita]{font-weight:900}.v33-bar button[data-t=cursiva]{font-style:italic}.v33-bar button[data-t=subrayado]{text-decoration:underline}.v33-bar button[data-t=color]{color:#dc2626;font-weight:800}' +
+    '.v33-hoja{background:#fff;color:#111827;border:2px solid #94a3b8;border-radius:10px;padding:14px;margin:8px 0;font-size:1.25rem;line-height:2.1;box-shadow:inset 0 0 0 4px #f1f5f9}' +
+    '.v33-pal{display:inline-block;border:2px dashed transparent;border-radius:6px;padding:0 3px;margin:0 1px;background:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}' +
+    '.v33-pal.sel{border-color:#4338ca;background:#e0e7ff}.v33-pal.f-negrita{font-weight:900}.v33-pal.f-cursiva{font-style:italic}.v33-pal.f-subrayado{text-decoration:underline}.v33-pal.f-color{color:#dc2626}' +
+    '.v33-pal.rev{border-color:#f59e0b;background:#fef3c7}.v33-pal.ok{border-color:#16a34a;background:#dcfce7}' +
+    '.v33-ins{margin:6px 0 6px 18px}.v33-ins li{margin:3px 0}';
+  document.head.appendChild(c);
+})();
+
+const v33G = s => { const k = 'v33_' + s.id; if (!st.acts[k]) st.acts[k] = { f: {}, sel: null, rev: 0, r: null, h: 0 }; return st.acts[k]; };
+const v33Set = (g, i) => new Set(g.f[i] || []);
+const v33Meta = s => { const o = {}; s.objetivos.forEach(x => { o[x.palabra] = x.formatos; }); return o; };
+function v33Eval(s, g) { const m = v33Meta(s); let cumplidas = 0, sobrantes = 0;
+  s.objetivos.forEach(x => { const a = v33Set(g, x.palabra); if (a.size === x.formatos.length && x.formatos.every(f => a.has(f))) cumplidas++; });
+  s.texto.forEach((_, i) => { if (!(i in m) && v33Set(g, i).size) sobrantes++; }); return [cumplidas, sobrantes]; }
+
+function rEditor(s) {
+  const g = v33G(s), fin = g.r !== null, m = v33Meta(s), herr = s.herramientas || ['negrita', 'cursiva', 'subrayado', 'color'];
+  const fb = fin ? (g.r === 1 ? '✅ ¡Todas las instrucciones, sin formato de más!' : g.r === 0.5 ? '✅ ¡Lo lograste en la 2.ª revisión!' : '💡 Así debía quedar el texto (marcado en amarillo). ¡La próxima lo logras!') :
+    (g.rev === 1 ? '🔁 Cumpliste ' + g.ult[0] + ' de ' + s.objetivos.length + ' instrucciones' + (g.ult[1] ? ' y hay ' + g.ult[1] + ' palabra(s) con formato que no se pedía' : '') + '. Prueba otra vez (te queda 1 revisión).' : '');
+  return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
+    tarjeta('Dale formato al texto siguiendo las instrucciones.', 'Toca una palabra y luego un botón de formato. Pulsa «Revisar» cuando termines (2 revisiones y 💡 Pista).', 'Revisa (acierte o no) o pulsa «No me sale».', fin ? 'terminado' : 'en práctica') +
+    '<ol class="v33-ins" data-test="ed-instr">' + s.objetivos.map(x => '<li>' + esc(x.instr) + '</li>').join('') + '</ol>' +
+    '<div class="v33-bar" role="toolbar" aria-label="Formato">' + herr.map(t => '<button type="button" data-test="ed-tool" data-accion="v33-tool" data-t="' + t + '" class="' + (g.sel !== null && v33Set(g, g.sel).has(t) ? 'on' : '') + '" aria-label="' + V33_HERR[t][1] + '" aria-pressed="' + (g.sel !== null && v33Set(g, g.sel).has(t)) + '"' + (fin ? ' disabled' : '') + '>' + V33_HERR[t][0] + '</button>').join('') + '</div>' +
+    '<div class="v33-hoja" data-test="ed-hoja">' + s.texto.map((w, i) => {
+      const a = fin && g.r === 0 ? new Set(i in m ? m[i] : []) : v33Set(g, i), cl = ['v33-pal'].concat([...a].map(t => 'f-' + t)); if (g.sel === i && !fin) cl.push('sel'); if (fin && g.r === 0 && i in m) cl.push('rev');
+      return '<button type="button" class="' + cl.join(' ') + '" data-test="ed-pal" data-accion="v33-pal" data-i="' + i + '"' + (fin ? ' disabled' : '') + '>' + esc(w) + '</button>'; }).join(' ') + '</div>' +
+    (fin ? (s.porQue ? '<div class="v31-por" data-test="ed-porque"><strong>🔎 Recuerda:</strong> ' + esc(s.porQue) + '</div>' : '') : '<button type="button" class="btn dorado" data-test="ed-revisar" data-accion="v33-revisar">🔎 Revisar</button> <button type="button" class="btn" data-test="ed-pista" data-accion="v33-pista">💡 Pista</button>' + (g.h ? '<p data-test="ed-pista-txt">💡 ' + esc(s.pista || 'Primero toca la palabra (se encierra en un recuadro) y después el botón de formato. Si te equivocas, vuelve a tocar el botón para quitarlo.') + '</p>' : '')) +
+    '<p data-test="ed-fb">' + fb + '</p>';
+}
+
+$('stage').addEventListener('click', e => {
+  const b = e.target.closest('[data-accion^="v33-"]'); if (!b || b.disabled) return; const s = SL[st.slide], g = v33G(s), a = b.dataset.accion; if (g.r !== null) return;
+  if (a === 'v33-pal') { const i = +b.dataset.i; g.sel = g.sel === i ? null : i; save(); return render(false); }
+  if (a === 'v33-tool') { if (g.sel === null) { showToast('👆 Primero toca una palabra'); return; } const t = b.dataset.t, set = v33Set(g, g.sel); set.has(t) ? set.delete(t) : set.add(t); g.f[g.sel] = [...set]; save(); return render(false); }
+  if (a === 'v33-pista') { g.h = 1; save(); return render(false); }
+  if (a === 'v33-revisar') {
+    if (!Object.values(g.f).some(x => x.length)) { showToast('✍️ Aplica algún formato antes de revisar'); return; }
+    const [cum, sob] = v33Eval(s, g);
+    if (cum === s.objetivos.length && sob === 0) { g.r = g.rev === 0 ? 1 : 0.5; sumarXP(g.r === 1 ? 14 : 9); Juego.evento('acierto'); }
+    else { g.rev++; g.ult = [cum, sob]; Juego.evento('casi'); if (g.rev >= 2) g.r = 0; }
+    if (g.r !== null) { st.acts['pts_' + s.id] = g.r; marcarActividadHecha(s.id, g.r === 1 ? 'acierto' : 'intento'); Juego.evento('actividad'); }
+    save(); return render(false);
+  }
+});
+
+RENDER.editor = s => { const h = rEditor(s); if (!s.ejemplo) return h; const k = h.indexOf('</h2>'), box = '<div class="v27-ex" data-test="ejemplo"><strong>📘 Ejemplo resuelto:</strong> ' + esc(s.ejemplo) + '<br><strong>✏️ Ahora tú:</strong> es lo mismo, solo cambian los datos.</div>'; return k < 0 ? box + h : h.slice(0, k + 5) + box + h.slice(k + 5); };
+
+// ═══ v34 · 73 — CONEXIÓN CON EL AULA (servidor del Profe: hoja «Notas y avance») ═══
+// El motor define window.AULA_RESUMEN() con el contrato que lee aula-sync.js:
+//   {materia, semana, avance 0-100, aciertos, preguntas, nota 0-5}  (+ campos extra que el servidor ignora y sirven para depurar).
+// aula-sync.js (si la clase lo carga con meta.aula=true) copia al servidor TODO lo que esta clase guarda en el navegador,
+// incluidos los puntos de los juegos y las respuestas «abiertas». Si el aula no está, esta función no se llama: no cambia nada.
+window.AULA_RESUMEN = function () {
+  const vistos = st.seen ? (st.seen.size !== undefined ? st.seen.size : st.seen.length) : 0, pregs = totalPreguntasReales();
+  const juegos = SL.filter(x => CLAVE_HECHO[x.type]), hechos = juegos.filter(x => st.acts[CLAVE_HECHO[x.type] + x.id]).length; let pts = 0;
+  SL.forEach(x => { const p = st.acts['pts_' + x.id]; if (typeof p === 'number') pts += p; });
+  return { materia: (CONFIG_CLASE.materia + ' ' + CONFIG_CLASE.grado + '°').slice(0, 40), semana: CONFIG_CLASE.semana, avance: Math.min(100, Math.round(vistos / TOT * 100)),
+    aciertos: Math.min(st.aciertos || 0, pregs), preguntas: pregs, nota: Math.round(notaOficial() * 10) / 10, juegos: hechos, juegosTotal: juegos.length, puntosJuegos: pts };
+};
+
+// ── Respuestas abiertas para el docente ──────────────────────────────────────────────────────────────────────────────
+// Al guardar una respuesta abierta (o marcar el cuaderno) el motor deja en el navegador la clave «abiertas:<clase>:<grupo>:<nombre>» con
+// {v:1, c:<clase>, g:<grupo>, a:[{s:slide, i:n.º, p:pregunta, r:respuesta, t:hora, tipo?}]}. aula-sync.js la copia al servidor como
+// cualquier otra clave y el servidor (Abiertas.gs) la convierte en filas de la hoja «Respuestas abiertas». Solo se envía lo que el
+// estudiante GUARDÓ (no los borradores). Si no hay aula, la clave queda en el navegador y no pasa nada.
+// <clase> se calcula IGUAL que en aula-sync.js (nombre del archivo): así coincide aunque meta.claseId sea distinto.
+const v34Stem = () => { let n = ''; try { n = decodeURIComponent((location.pathname.split('/').pop() || 'index').replace(/\.html?$/i, '')); } catch (e) { n = 'index'; } return n.replace(/[^A-Za-z0-9_.-]/g, '_').slice(0, 44); };
+function v34Abiertas() {
+  try {
+    const a = [];
+    SL.forEach(s => {
+      if (s.type === 'abierta') { const env = st.acts['abierta_env_' + s.id]; if (env) s.prompts.forEach((p, i) => { if ((env[i] || '').trim()) a.push({ s: s.id, i, p: String(p).slice(0, 300), r: String(env[i]).slice(0, 1500), t: st.acts['abierta_ts_' + s.id] || 0 }); }); }
+      if (s.type === 'cuaderno' && st.acts['cuaderno_ok_' + s.id]) a.push({ s: s.id, i: 0, tipo: 'cuaderno', p: String(s.titulo).slice(0, 300), r: 'El estudiante marcó que hizo la hoja a mano y la entregará.', t: st.acts['cuaderno_ts_' + s.id] || 0 });
+    });
+    if (!a.length) return;
+    const stem = v34Stem(), clave = 'abiertas:' + stem + ':' + GRUPO_NORM + ':' + NOMBRE_NORM;
+    let cargado = JSON.stringify({ v: 1, c: stem, g: GRUPO, a: a.slice(0, 12) }), tope = 1500;
+    while (cargado.length > 28000 && tope > 200) { tope = Math.floor(tope * 0.7); cargado = JSON.stringify({ v: 1, c: stem, g: GRUPO, a: a.slice(0, 12).map(x => Object.assign({}, x, { r: x.r.slice(0, tope) })) }); }
+    const ls = almacen(); if (ls.getItem(clave) !== cargado) ls.setItem(clave, cargado);   // única puerta al almacenamiento (si está bloqueado, no pasa nada)
+  } catch (e) { /* nunca rompe la clase */ }
+}
+setTimeout(v34Abiertas, 2000);   // al abrir: si ya había respuestas guardadas (otro equipo), vuelve a dejar el paquete
+
+// ═══ v35 · INCENTIVO PARA LA PRÁCTICA SIN NOTA: monedas 🪙 y cofres que se abren ═══
+// Las actividades sin nota (tf, fill, drag, enlazar, memoria, sopa, abierta…) dan MONEDAS al terminarse:
+//   acertar todo = 10 · intentarlo = 5 · pedir ayuda («No me sale») = 2   → intentar siempre suma, acertar suma el doble.
+// La barra dorada del encabezado se llena y abre 5 cofres (coleccionables); el último abre el «premio de la clase»
+// que fija el docente (meta.premio). Los cofres pueden llevar el tema de la clase (meta.cofres).
+// REGLAS DEL MOTOR QUE SE MANTIENEN: no toca la nota, no bloquea nada y no guarda estado propio:
+// las monedas se CALCULAN desde st.acts (lo ya guardado), así una semana nueva arranca en cero sola.
+// Si algo falla aquí, la clase sigue igual (todo va envuelto en try/catch donde lo llaman).
+
+const V35_VALOR = { acierto: 10, intento: 5, solucion: 2, rescate: 2 };
+const V35_COFRES0 = [
+  { icono: '🧢', nombre: 'Gorra de explorador' }, { icono: '🔭', nombre: 'Lupa de detective' }, { icono: '🚀', nombre: 'Cohete de práctica' },
+  { icono: '👑', nombre: 'Corona del saber' }, { icono: '🏆', nombre: 'Trofeo de la misión' }
+];
+const V35_FRAC = [0.2, 0.4, 0.6, 0.8, 0.95];      // fracción de las monedas posibles que pide cada cofre
+let v35Prev = null, v35Abiertos = null, v35TimerToast = null;
+
+function v35Actividades() { return SL.filter(x => CLAVE_HECHO[x.type]); }
+function v35Posibles() { return v35Actividades().length * V35_VALOR.acierto; }
+function v35Monedas() {
+  let n = 0;
+  v35Actividades().forEach(x => { if (st.acts[CLAVE_HECHO[x.type] + x.id]) n += V35_VALOR[st.acts['modo_' + x.id]] || V35_VALOR.intento; });
+  return n;
+}
+function v35Cofres() {
+  const meta = CONFIG_CLASE.cofres, lista = (Array.isArray(meta) && meta.length === 5) ? meta : V35_COFRES0, pos = v35Posibles();
+  let previo = 0;
+  return lista.map((c, i) => { const u = Math.max(previo + 5, Math.round(pos * V35_FRAC[i] / 5) * 5); previo = u; return { icono: String(c.icono), nombre: String(c.nombre), umbral: u }; });
+}
+
+(function () {
+  const c = document.createElement('style');
+  c.textContent = '#v35-cofre{flex:1 1 100%;margin-top:4px;position:relative}' +
+    '#v35-cofre .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.78rem;font-weight:800;color:#fde68a}' +
+    '#v35-cofre .mon{font-size:1rem;color:#ffe27a}#v35-cofre .xp{font-weight:800;color:#fff;opacity:.95}#v35-cofre .prox{opacity:.9;font-weight:700;color:#fff;text-align:right}' +
+    '#v35-cofre .barra{position:relative;height:11px;margin:10px 16px 12px;border-radius:99px;background:#ffffff22;border:2px solid var(--contorno)}' +
+    '#v35-cofre .barra>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#f59e0b,#fde047);transition:width .5s}' +
+    '#v35-cofre .c{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;background:#334155;border:2px solid #94a3b8;filter:grayscale(.7);opacity:.85}' +
+    '#v35-cofre .c.ab{background:#fbbf24;border-color:#fff;filter:none;opacity:1;box-shadow:0 0 10px #fbbf24;transform:translate(-50%,-50%) scale(1.15)}' +
+    '#v35-cofre .pop{position:absolute;right:6px;top:-6px;font-weight:900;color:#fde047;pointer-events:none;animation:v35pop 1.3s ease forwards}' +
+    '@keyframes v35pop{0%{opacity:0;transform:translateY(8px) scale(.8)}20%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-18px)}}' +
+    '#v35-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:40;max-width:92vw;background:#fef3c7;color:#78350f;border:3px solid #f59e0b;border-radius:16px;padding:10px 16px;font-weight:900;box-shadow:0 6px 0 #b45309;text-align:center;pointer-events:none}' +
+    '#v35-toast.peq{background:#ecfdf5;color:#065f46;border-color:#34d399;box-shadow:0 4px 0 #047857;font-size:.9rem;padding:6px 14px}#v35-toast[hidden]{display:none}' +
+    '.v35-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
+    '.v35-final{background:#fffbeb;border:3px solid #f59e0b;border-radius:16px;padding:10px 12px;margin:10px 0;color:#78350f;text-align:center}' +
+    '.v35-final .fila{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}' +
+    '.v35-final .it{display:flex;flex-direction:column;align-items:center;font-size:.72rem;font-weight:800;width:74px}' +
+    '.v35-final .it b{font-size:1.7rem}.v35-final .it.no{filter:grayscale(1);opacity:.45}' +
+    '.v35-premio{background:#dcfce7;border:3px solid #16a34a;border-radius:14px;padding:8px 12px;margin-top:8px;color:#14532d;font-weight:800}';
+  document.head.appendChild(c);
+})();
+
+function v35Cofre() {
+  const cont = document.getElementById('barra'); if (!cont || v35Actividades().length < 3) return;
+  const mon = v35Monedas(), cofres = v35Cofres(), max = cofres[4].umbral, pct = Math.min(100, Math.round(mon / max * 100));
+  const abiertos = cofres.filter(x => mon >= x.umbral).length, prox = cofres.find(x => mon < x.umbral);
+  cont.classList.add('v35on');                                   // el XP se muestra aquí y se oculta su fila aparte
+  let el = document.getElementById('v35-cofre');
+  if (!el) { el = document.createElement('div'); el.id = 'v35-cofre'; el.setAttribute('data-test', 'cofre'); cont.appendChild(el); }
+  el.innerHTML = '<div class="top"><span class="mon" data-test="monedas">🪙 ' + mon + '</span><span class="xp" data-test="xp-compacto">⭐ ' + st.xp + ' XP · ' + NIVELES[nivelActual()] + '</span><span class="prox">' +
+      (prox ? 'Próximo: ' + esc(prox.icono) + ' a ' + prox.umbral + ' 🪙' : '¡Todos abiertos!') + '</span></div>' +
+    '<div class="barra" role="progressbar" aria-label="Cofres de práctica: ' + abiertos + ' de 5 abiertos" aria-valuemin="0" aria-valuemax="' + max + '" aria-valuenow="' + Math.min(mon, max) + '">' +
+      '<i style="width:' + pct + '%"></i>' +
+      cofres.map((x, i) => '<span class="c' + (mon >= x.umbral ? ' ab' : '') + '" style="left:' + Math.round(x.umbral / max * 100) + '%" data-test="cofre-item" data-abierto="' + (mon >= x.umbral ? 1 : 0) + '" title="' + esc(x.nombre) + '">' + (mon >= x.umbral ? esc(x.icono) : '🔒') + '</span>').join('') +
+    '</div><span class="v35-sr" aria-live="polite" id="v35-live"></span>';
+  if (v35Prev !== null && mon > v35Prev) {                       // ganó monedas ahora (no al recargar la página)
+    const p = document.createElement('span'); p.className = 'pop'; p.setAttribute('aria-hidden', 'true'); p.textContent = '+' + (mon - v35Prev) + ' 🪙'; el.appendChild(p); setTimeout(() => p.remove(), 1400);
+    const live = document.getElementById('v35-live'); if (live) live.textContent = 'Ganaste ' + (mon - v35Prev) + ' monedas. Llevas ' + mon + '.';
+    if (v35Abiertos !== null && abiertos > v35Abiertos) v35Toast(cofres[abiertos - 1], abiertos);
+    else v35Aviso('+' + (mon - v35Prev) + ' 🪙' + (prox ? ' · ' + prox.icono + ' ' + mon + '/' + prox.umbral : ''), true);   // visible aunque la barra quede fuera de pantalla
+  }
+  v35Prev = mon; v35Abiertos = abiertos;
+}
+
+function v35Aviso(texto, pequeno) {
+  let t = document.getElementById('v35-toast');
+  if (!t) { t = document.createElement('div'); t.id = 'v35-toast'; t.setAttribute('role', 'status'); t.setAttribute('data-test', 'cofre-toast'); document.body.appendChild(t); }
+  t.className = pequeno ? 'peq' : ''; t.hidden = false; t.textContent = texto;
+  clearTimeout(v35TimerToast); v35TimerToast = setTimeout(() => { t.hidden = true; }, pequeno ? 2200 : 3800);
+}
+function v35Toast(cofre, n) {
+  v35Aviso('🔓 ¡Cofre ' + n + ' abierto! ' + cofre.icono + ' ' + cofre.nombre, false);
+  try { Juego.evento('hito'); } catch (e) { /* sin efectos no pasa nada */ }
+}
+
+// Pantalla final: colección + premio del docente (solo si abrió todos los cofres)
+function v35FinalHtml() {
+  if (v35Actividades().length < 3) return '';
+  const mon = v35Monedas(), cofres = v35Cofres(), abiertos = cofres.filter(x => mon >= x.umbral).length, premio = CONFIG_CLASE.premio;
+  return '<div class="v35-final" data-test="cofres-final"><strong>🪙 ' + mon + ' monedas · ' + abiertos + ' de 5 cofres abiertos</strong><div class="fila">' +
+    cofres.map(x => '<div class="it' + (mon >= x.umbral ? '' : ' no') + '"><b>' + (mon >= x.umbral ? esc(x.icono) : '🔒') + '</b>' + esc(x.nombre) + '</div>').join('') + '</div>' +
+    (premio && abiertos === 5 ? '<div class="v35-premio" data-test="premio">🎁 Premio de la clase: ' + esc(premio) + '<br><small>Muéstrale tu insignia a tu docente para reclamarlo.</small></div>' : '') +
+    (premio && abiertos < 5 ? '<p style="margin:8px 0 0"><small>🎁 Abre los 5 cofres para ganar el premio de la clase.</small></p>' : '') + '</div>';
+}
+
+// Insignia imprimible: deja constancia de las monedas, los cofres y el premio para mostrárselo al docente
+function v35InsigniaHtml() {
+  if (v35Actividades().length < 3) return '';
+  const mon = v35Monedas(), cofres = v35Cofres(), abiertos = cofres.filter(x => mon >= x.umbral).length, premio = CONFIG_CLASE.premio;
+  return '<br>🪙 ' + mon + ' monedas · 🔓 ' + abiertos + ' de 5 cofres' + (premio && abiertos === 5 ? '<br><strong>🎁 Premio: ' + esc(premio) + '</strong>' : '');
+}
+
+// ═══ v36 · MEJORAS VISUALES (celular primero): etapas de color, temas por clase, mascota en la intro ═══
+// 1) CINTA DE ETAPA sobre cada slide: dice en qué punto del ciclo de aprendizaje va el estudiante
+//    (Aprende → Lo hacemos juntos → Ahora tú → ¡A jugar! → Comprueba) y le da un color a cada tipo de pantalla,
+//    para que la clase no se vea como una sola pantalla repetida. Sale sola según el tipo; `etapa` en la slide la cambia.
+// 2) TEMA DE COLOR por clase (meta.tema): 6 paletas ya revisadas para que el texto siempre se lea.
+// 3) Mascota ARIA en la introducción, y cuadros de respuesta de `fill` EN LÍNEA con la frase.
+// 4) Encabezado más compacto en celular (el XP pasa a la fila de las monedas) y la caja «Misión/Cómo/Para seguir»
+//    plegable (ver tarjeta() en la plantilla): así la actividad ocupa casi toda la pantalla.
+// Todo esto es SOLO presentación: no toca la nota, el avance ni lo guardado. Si falla, la clase sigue igual.
+
+const V36_ETAPAS = {
+  mision: ['🚀', 'Tu misión', '#6d28d9'], calienta: ['🔥', 'Calentamiento', '#c2410c'], aprende: ['🧠', 'Aprende', '#1d4ed8'],
+  juntos: ['🤝', 'Lo hacemos juntos', '#047857'], tu: ['💪', 'Ahora tú', '#a16207'], juego: ['🎮', '¡A jugar!', '#be185d'],
+  comprueba: ['🧪', 'Comprueba lo que sabes', '#6d28d9'], explica: ['✍️', 'Explica con tus palabras', '#0e7490'],
+  reto: ['🏆', 'Reto final', '#b91c1c'], repaso: ['🔁', 'Repaso', '#4d7c0f'], final: ['🏁', 'Misión cumplida', '#a16207']
+};
+const V36_POR_TIPO = {
+  intro: 'mision', info: 'aprende', tf: 'juntos', fill: 'juntos', drag: 'tu', ordenar: 'tu', tabla: 'tu', enlazar: 'tu', fraccion: 'tu',
+  cuadricula: 'tu', recta: 'tu', comparar: 'tu', podio: 'tu', editor: 'tu', memoria: 'juego', relampago: 'juego', minijuego: 'juego',
+  sopa: 'juego', detective: 'juego', candado: 'juego', quiz: 'comprueba', evalFinal: 'reto', abierta: 'explica', cuaderno: 'explica', final: 'final'
+};
+// fondo = color base · luz = resplandor de arriba · primario = bordes y botones · acento = detalles · contorno = bordes oscuros
+const V36_TEMAS = {
+  espacio:  { fondo: '#0F0B3D', luz: '#3a2a9a', primario: '#4F46E5', acento: '#FFB800', contorno: '#2B1B6B' },
+  oceano:   { fondo: '#031c33', luz: '#0b5a8a', primario: '#0284c7', acento: '#fbbf24', contorno: '#0a3556' },
+  bosque:   { fondo: '#08210f', luz: '#1f6b3b', primario: '#15803d', acento: '#fde047', contorno: '#14532d' },
+  volcan:   { fondo: '#260707', luz: '#8a2a1a', primario: '#dc2626', acento: '#fbbf24', contorno: '#5b1111' },
+  dulce:    { fondo: '#2f0a33', luz: '#86198f', primario: '#c026d3', acento: '#fde047', contorno: '#581c87' },
+  desierto: { fondo: '#281604', luz: '#92400e', primario: '#c2410c', acento: '#fde68a', contorno: '#78350f' }
+};
+let v36TemaListo = false;
+
+(function () {
+  const c = document.createElement('style');
+  c.textContent =
+    // cinta de etapa: una «pestaña» pegada a la tarjeta
+    '.v36-etapa{display:inline-flex;align-items:center;gap:6px;margin:0 0 -3px 16px;padding:4px 14px 5px;border-radius:12px 12px 0 0;color:#fff;font-weight:900;font-size:.8rem;letter-spacing:.02em;border:3px solid var(--contorno);border-bottom:0;position:relative;z-index:1;text-shadow:0 1px 0 #0004}' +
+    '.v36-hero{display:flex;justify-content:center;margin:2px 0 6px}.v36-hero img{height:128px;width:auto;filter:drop-shadow(0 4px 0 #0002);animation:v36flota 3s ease-in-out infinite}' +
+    '@keyframes v36flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}' +
+    // frases de completar: el cuadro va EN LÍNEA con la oración
+    'input[data-test=fill-input]{display:inline-block !important;width:8.5em !important;min-width:0 !important;max-width:100%;margin:2px 4px;vertical-align:baseline;text-align:center}' +
+    // encabezado compacto: el XP vive en la fila de las monedas
+    '#barra.v35on #xp-hud{display:none}#barra{padding:6px 12px}' +
+    // caja «Misión / Cómo / Para seguir» plegable
+    '.tarjeta-reto{padding:6px 12px}.tarjeta-reto summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;font-weight:800;font-size:.98rem}' +
+    '.tarjeta-reto summary::-webkit-details-marker{display:none}.tarjeta-reto .tr-g{white-space:nowrap;font-size:.8rem;background:#fff;border:2px solid var(--mundo-primario);border-radius:99px;padding:1px 9px}' +
+    '.tarjeta-reto .tr-ver{display:block;font-size:.78rem;font-weight:700;color:var(--mundo-primario);margin-top:2px}.tarjeta-reto[open] .tr-ver{display:none}' +
+    '.tarjeta-reto p{margin:.3em 0 .1em}' +
+    '@media (prefers-reduced-motion:reduce){.v36-hero img{animation:none}}';
+  document.head.appendChild(c);
+})();
+
+function v36Tema() {
+  const t = V36_TEMAS[CONFIG_CLASE.tema]; if (!t) return;
+  const r = document.documentElement.style;
+  r.setProperty('--mundo-fondo', t.fondo); r.setProperty('--mundo-luz', t.luz); r.setProperty('--mundo-primario', t.primario);
+  r.setProperty('--mundo-acento', t.acento); r.setProperty('--contorno', t.contorno);
+}
+
+function v36Etapa(s) {
+  if (!v36TemaListo) { v36TemaListo = true; v36Tema(); }
+  const clave = (s.etapa && V36_ETAPAS[s.etapa]) ? s.etapa : (V36_POR_TIPO[s.type] || 'aprende'), e = V36_ETAPAS[clave], stage = $('stage');
+  stage.insertAdjacentHTML('afterbegin', '<div class="v36-etapa" data-test="etapa" data-etapa="' + clave + '" style="background:' + e[2] + '"><span aria-hidden="true">' + e[0] + '</span> ' + esc(e[1]) + '</div>');
+  if (s.type === 'intro') {
+    const h = stage.querySelector('h1,h2');
+    if (h) h.insertAdjacentHTML('afterend', '<div class="v36-hero" data-test="hero"><img src="' + IMG.ariaListo + '" alt="ARIA, tu mascota, lista para empezar la misión contigo"></div>');
+  }
+}
+
+// ═══ v37 · MODO JUEGO: lo que ya funciona en el juego de las tablas (Ninja Multiplicación), llevado a las clases ═══
+// Origen de cada pieza (repositorio del juego → clase):
+//   engine/ui/rendimiento-2026.js   → v37Rendimiento(): modo ahorro automático (html.fx-low) para los PC lentos del laboratorio
+//   engine/fx-engine.js (weather)   → v37Clima(): partículas de ambiente según meta.tema (estrellas, burbujas, luciérnagas, brasas…)
+//   engine/ui/interaccion-2026.js   → v37Toques(): chispas al tocar botones y opciones
+//   engine/ui/transicion-2026.js    → v37Portal(): portal de color del tema al cambiar de pantalla
+//   engine/combate/racha.js         → v37Racha(): «🔥 Racha ×N» que crece con cada acierto seguido
+//   engine/combate/jefe-cinematica  → v37Jefe(): el «Reto final» es un JEFE con barra de vida que baja con cada acierto
+// REGLAS (iguales a v36): es SOLO presentación. No toca nota, avance ni lo guardado (st). No bloquea: todo es pointer-events:none.
+// Si algo falla, la clase sigue igual (cada pieza va en try/catch). Con «reducir movimiento» o en modo ahorro se apaga lo pesado.
+// Forzar el modo ahorro a mano: ?fx=low  ·  forzar efectos completos: ?fx=high  ·  automático: ?fx=auto
+
+const V37_CLIMA = {   // partícula por tema: color y forma (todo con CSS, sin imágenes: 0 KB)
+  espacio:  { color: '#ffffff', forma: 'estrella', n: 16 },
+  oceano:   { color: '#bfe9ff', forma: 'burbuja',  n: 14 },
+  bosque:   { color: '#e9ff7a', forma: 'luz',      n: 14 },
+  volcan:   { color: '#ff9a3c', forma: 'brasa',    n: 16 },
+  dulce:    { color: '#ffd1f0', forma: 'confeti',  n: 14 },
+  desierto: { color: '#f5d9a0', forma: 'arena',    n: 16 }
+};
+const V37_FONDO = '../../recursos/imagenes/incrustadas/99ea24e51fc26a.webp';   // construir_clase.py lo cambia por el fondo del tema de ESTA clase (o '' si no hay tema)
+const V37_AVATARES = [   // miniaturas del banco (personajes/avatares): el estudiante elige su compañero y lo lleva en la tarjeta
+  ['../../recursos/imagenes/incrustadas/3718678e90e21f.webp', 'Niña con trenzas'], ['../../recursos/imagenes/incrustadas/bb17461035cbfd.webp', 'Niño con gafas'], ['../../recursos/imagenes/incrustadas/04d971aaf399f8.webp', 'Niña con coletas'], ['../../recursos/imagenes/incrustadas/5b9cd5236c08c2.webp', 'Niño con audífonos'], ['../../recursos/imagenes/incrustadas/b885fc75625819.webp', 'Niña con diadema'],
+  ['../../recursos/imagenes/incrustadas/6d9debf8a3378f.webp', 'Niño con gorra'], ['../../recursos/imagenes/incrustadas/278aaf05cdc165.webp', 'Niña con cabello afro'], ['../../recursos/imagenes/incrustadas/dccfc82e5043f2.webp', 'Niño pelirrojo con pecas'], ['../../recursos/imagenes/incrustadas/9d5455f60190de.webp', 'Niña con rizos y gafas'], ['../../recursos/imagenes/incrustadas/2f65cb36285849.webp', 'Niño astronauta']
+];
+let v37Av = -1, v37AvImg = null, v37RachaMax = 0, v37Listo = false, v37Racha_n = 0, v37UltSlide = -1, v37Activos = 0, v37Cine = {};
+
+(function () {
+  const c = document.createElement('style');
+  c.textContent =
+    // fondo ilustrado: montañas del juego en el borde inferior (imagen quieta: barata aun en modo ahorro)
+    '#v37-fondo{position:fixed;left:0;right:0;bottom:0;height:min(30vh,260px);z-index:0;pointer-events:none;background-repeat:repeat-x;background-position:center bottom;background-size:auto 100%;opacity:.7;-webkit-mask-image:linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to top,#000 55%,transparent)}' +
+    '#fx-intro .v37-fondo-intro{position:absolute;left:0;right:0;bottom:0;height:26vh;pointer-events:none;background-repeat:repeat-x;background-position:center bottom;background-size:auto 100%;opacity:.95;-webkit-mask-image:linear-gradient(to top,#000 60%,transparent);mask-image:linear-gradient(to top,#000 60%,transparent)}' +
+    // logros de la pantalla final
+    '.v37-logros{margin:10px 0;padding:10px;border-radius:14px;background:#f5f0ff;border:3px solid #b45cff}.v37-logros h3{margin:0 0 8px;font-size:1rem}' +
+    '.v37-logros ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}' +
+    '.v37-logros li{text-align:center;font-size:.74rem;font-weight:800;line-height:1.15;padding:6px 4px;border-radius:10px;background:#fff;border:2px solid #d9c9ff}' +
+    '.v37-logros li img{width:44px;height:44px;display:block;margin:0 auto 4px}.v37-logros li small{display:block;font-weight:600;opacity:.85}' +
+    '.v37-logros li.ok{border-color:#FFB800;box-shadow:0 0 10px #ffb80088}.v37-logros li.no img{filter:grayscale(1) opacity(.45)}.v37-logros li.no{color:#555}' +
+    // selector de compañero (bienvenida) y su insignia en la tarjeta
+    '#v37-avatares{max-width:94vw;text-align:center}#v37-avatares p{margin:0 0 6px;font-weight:900;font-size:.9rem;color:#ffe27a}' +
+    '#v37-avatares .fila{display:flex;gap:8px;overflow-x:auto;padding:4px 6px;scroll-snap-type:x proximity;justify-content:flex-start}' +
+    '#v37-avatares button{flex:0 0 auto;width:56px;height:56px;border-radius:50%;border:3px solid #ffffff55;background:#3a2a8a;padding:0;cursor:pointer;scroll-snap-align:center}' +
+    '#v37-avatares button img{width:100%;height:100%;border-radius:50%;display:block}#v37-avatares button[aria-checked=true]{border-color:#FFD54A;box-shadow:0 0 12px #FFD54A;transform:scale(1.1)}' +
+    '#v37-avatares button:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+    '#v37-ajustes .av{width:46px;height:46px;border-radius:50%;border:3px solid #FFD54A;background:#3a2a8a;margin-top:-4px;box-shadow:0 3px 0 #0006}' +
+    // opciones de respuesta como «teclas» de juego: letra, relieve, y respuesta clara al acertar o fallar
+    '#stage .opcion{position:relative;padding-left:56px;min-height:54px;background:linear-gradient(180deg,#fff,#efeaff);border-radius:16px;transition:transform .12s,box-shadow .12s}' +
+    '#stage .opcion[data-letra]::before{content:attr(data-letra);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.95rem;color:#fff;background:linear-gradient(180deg,#7c4dff,#5b2fd6);box-shadow:0 2px 0 #3a1c9a}' +
+    '@media (hover:hover){#stage .opcion:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 0 #cfc7f7}}#stage .opcion:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #cfc7f7}' +
+    '#stage .opcion.ok{background:linear-gradient(180deg,#eafff1,#c9f5da);animation:v37acierto .45s ease-out}#stage .opcion.ok[data-letra]::before{background:linear-gradient(180deg,#34d399,#16a34a);box-shadow:0 2px 0 #0b6b2e}' +
+    '#stage .opcion.mal{background:linear-gradient(180deg,#fff7e8,#ffe7c2);animation:v37casi .4s ease-out}#stage .opcion.mal[data-letra]::before{background:linear-gradient(180deg,#fbbf24,#d97706);box-shadow:0 2px 0 #8a4a00}' +
+    '@keyframes v37acierto{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}@keyframes v37casi{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}60%{transform:translateX(5px)}}' +
+    'html.fx-low #stage .opcion{animation:none!important;transition:none}' +
+    // cuadro de respuesta (retroalimentación): el botón «.mbtn» no tenía estilo y salía gris de fábrica; ahora es como el resto de botones
+    '#modal-cuerpo{border-radius:24px;box-shadow:0 8px 0 #1d1450}#modal:not([hidden]) #modal-cuerpo{animation:v37modal .3s cubic-bezier(.2,1.2,.3,1)}' +
+    '@keyframes v37modal{from{opacity:0;transform:scale(.88) translateY(12px)}to{opacity:1;transform:none}}' +
+    '#modal-cuerpo .mbtn,#modal-cuerpo>button:not([class]){display:block;width:100%;margin-top:12px;font-family:inherit;font-weight:900;font-size:1.05rem;min-height:52px;padding:10px 18px;border-radius:16px;border:4px solid var(--contorno);cursor:pointer;color:#fff;text-shadow:0 1px 0 #0006;background:linear-gradient(#8CF0A0,#1FAF55);box-shadow:0 5px 0 #0F6A32;transition:transform .08s}' +
+    '#modal-cuerpo .mbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #0F6A32}#modal-cuerpo .mbtn:focus-visible{outline:3px solid #FFD54A;outline-offset:3px}' +
+    'html.fx-low #modal-cuerpo{animation:none!important}' +
+    // ajustes (sonido y efectos) + latido de los corazones
+    '#stage{position:relative}#v37-ajustes{position:absolute;top:-17px;right:12px;z-index:5;display:flex;gap:6px}' +
+    '#v37-ajustes button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;background:#1d1450;color:#fff;font-size:1rem;line-height:1;cursor:pointer;box-shadow:0 3px 0 #0006;padding:0}' +
+    '#v37-ajustes button[aria-pressed=false]{background:#555a;opacity:.85}#v37-ajustes button:focus-visible{outline:3px solid #FFD54A;outline-offset:2px}' +
+    '#vidas-hud img[alt="oportunidad disponible"]{animation:v37corazon 1.7s ease-in-out infinite}' +
+    '@keyframes v37corazon{0%,60%,100%{transform:scale(1)}72%{transform:scale(1.18)}84%{transform:scale(1)}92%{transform:scale(1.1)}}' +
+    'html.fx-low #vidas-hud img{animation:none!important}@media print{#v37-ajustes{display:none}}' +
+    // capa de clima (detrás de la tarjeta, nunca tapa nada)
+    '#app{z-index:1}#v37-clima{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}' +
+    '#v37-clima i{position:absolute;top:-5vh;left:var(--x);width:var(--s);height:var(--s);background:var(--c);opacity:0;animation:v37cae var(--d) linear var(--r) infinite}' +
+    '#v37-clima i.estrella{border-radius:50%;box-shadow:0 0 6px var(--c);animation-name:v37titila}' +
+    '#v37-clima i.burbuja{border-radius:50%;background:transparent;border:2px solid var(--c);top:auto;bottom:-6vh;animation-name:v37sube}' +
+    '#v37-clima i.luz{border-radius:50%;box-shadow:0 0 10px 2px var(--c);animation-name:v37flota}' +
+    '#v37-clima i.brasa{border-radius:50%;box-shadow:0 0 8px 2px var(--c);top:auto;bottom:-6vh;animation-name:v37sube}' +
+    '#v37-clima i.confeti{border-radius:3px;animation-name:v37cae}' +
+    '#v37-clima i.arena{border-radius:50%;animation-name:v37viento;top:var(--y)}' +
+    '@keyframes v37cae{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.8}90%{opacity:.6}100%{opacity:0;transform:translateY(108vh) rotate(300deg)}}' +
+    '@keyframes v37sube{0%{opacity:0;transform:translateY(0) translateX(0)}15%{opacity:.7}100%{opacity:0;transform:translateY(-108vh) translateX(var(--w))}}' +
+    '@keyframes v37titila{0%,100%{opacity:.1;top:var(--y)}50%{opacity:.9;top:var(--y)}}' +
+    '@keyframes v37flota{0%,100%{opacity:.15;transform:translate(0,0);top:var(--y)}50%{opacity:.95;transform:translate(var(--w),-3vh);top:var(--y)}}' +
+    '@keyframes v37viento{0%{opacity:0;transform:translateX(-8vw)}15%{opacity:.6}100%{opacity:0;transform:translateX(112vw)}}' +
+    // chispas al tocar
+    '.v37-chispa{position:fixed;z-index:80;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:v37chispa .6s ease-out forwards}' +
+    '@keyframes v37chispa{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2)}}' +
+    // portal entre pantallas (el color sale del tema de la clase)
+    '#v37-portal{position:fixed;inset:0;z-index:35;pointer-events:none;background:radial-gradient(circle at 50% 55%,transparent 0,var(--mundo-primario) 55%,var(--mundo-fondo) 100%);animation:v37portal .55s ease-out forwards}' +
+    '@keyframes v37portal{0%{opacity:0;clip-path:circle(0% at 50% 55%)}30%{opacity:.85}100%{opacity:0;clip-path:circle(95% at 50% 55%)}}' +
+    // tarjeta: franja del color de la etapa + textura suave (la clase deja de verse como una sola tarjeta blanca)
+    '#stage{background-image:radial-gradient(circle at 1px 1px,rgba(60,40,140,.07) 1px,transparent 0);background-size:16px 16px;box-shadow:0 8px 0 #1d1450,inset 0 7px 0 var(--etapa,transparent)}' +
+    // «Siguiente» llama la atención cuando se habilita (3 latidos y se calma)
+    '#btn-next:not(:disabled):not([aria-disabled=true]){animation:v37latido 1.3s ease-in-out 3}' +
+    '@keyframes v37latido{0%,100%{transform:scale(1)}40%{transform:scale(1.07)}}' +
+    // racha
+    '#v37-racha{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 52px);transform:translateX(-50%) scale(.8);z-index:55;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;' +
+    'font-weight:900;font-size:.95rem;color:#fff;padding:5px 14px;border-radius:99px;background:linear-gradient(90deg,#FF6A00,#FF2E2E);border:3px solid #FFD54A;box-shadow:0 0 16px #FF7A00;text-shadow:0 1px 0 #0006}' +
+    '#v37-racha.on{opacity:1;transform:translateX(-50%) scale(1)}#v37-racha.pop{animation:v37pop .35s ease-out}' +
+    '@keyframes v37pop{0%{transform:translateX(-50%) scale(1.5)}100%{transform:translateX(-50%) scale(1)}}' +
+    '#stage.v37-fuego{box-shadow:0 8px 0 #1d1450,inset 0 7px 0 var(--etapa,transparent),0 0 0 3px #FFB800,0 0 22px #ff7a00}' +
+    // jefe final
+    '.v37-jefe{margin:6px 0 10px;padding:8px 12px;border-radius:14px;background:#2a0a3d;color:#fff;border:3px solid #b45cff}' +
+    '.v37-jefe-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;letter-spacing:.04em}.v37-jefe-cab small{font-size:.78rem;opacity:.9}' +
+    '.v37-hp{height:14px;margin-top:6px;border-radius:99px;background:#0006;border:2px solid #b45cff;overflow:hidden}.v37-hp i{display:block;height:100%;background:linear-gradient(90deg,#ff3b5c,#ff9a3c);transition:width .5s}' +
+    '.v37-jefe.muerto{background:#0b3d1d;border-color:#22c55e}.v37-jefe.muerto .v37-hp i{width:0!important}' +
+    '#v37-cine{position:fixed;inset:0;z-index:48;pointer-events:none;color:#fff;animation:v37cine 1.7s ease forwards}' +
+    '#v37-cine::before,#v37-cine::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000}#v37-cine::before{top:0}#v37-cine::after{bottom:0}' +
+    '#v37-cine b{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:clamp(1.6rem,8vw,3rem);text-shadow:0 0 16px #b45cff,0 4px 0 #000;background:linear-gradient(90deg,transparent,#2a0a3dcc,transparent);padding:10px 0}' +
+    '@keyframes v37cine{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}' +
+    // sin movimiento o equipo lento: se apaga lo decorativo (lo importante sigue siendo texto)
+    'html.fx-low #v37-clima,html.fx-low #v37-portal,html.fx-low #v37-cine{display:none}html.fx-low #btn-next{animation:none!important}' +
+    '@media (prefers-reduced-motion:reduce){#modal-cuerpo{animation:none!important}#stage .opcion{animation:none!important;transition:none}#v37-clima,#v37-portal,#v37-cine,.v37-chispa{display:none}#vidas-hud img{animation:none!important}}';
+  document.head.appendChild(c);
+})();
+
+function v37SinMovimiento() {
+  return (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !!(TEST && TEST.sinMovimiento) || document.documentElement.classList.contains('fx-low');
+}
+
+// ── 1) Rendimiento: pista rápida del equipo + medición real de fotogramas (se recuerda en este navegador) ──
+function v37Rendimiento() {
+  const H = document.documentElement, KEY = 'clase_fx_v1';
+  const set = m => H.classList.toggle('fx-low', m === 'low');
+  const get = () => { try { return almacen().getItem(KEY) || ''; } catch (e) { return ''; } };
+  const save = v => { try { v ? almacen().setItem(KEY, v) : almacen().removeItem(KEY); } catch (e) { /* sin almacenamiento: no pasa nada */ } };
+  const q = ((location.search.match(/[?&]fx=(low|high|auto)/) || [])[1]) || '';
+  const n = navigator, cx = n.connection || {};
+  const pista = !TEST && ((n.hardwareConcurrency && n.hardwareConcurrency <= 2) || (n.deviceMemory && n.deviceMemory <= 2) || cx.saveData === true);   // en las pruebas automáticas la pista de hardware no cuenta: el resultado no depende de la máquina
+  if (q === 'low' || q === 'high') { save(q); set(q); return; }
+  if (q === 'auto') save('');
+  const g = get(); set(g || (pista ? 'low' : ''));
+  if (g || TEST || typeof requestAnimationFrame !== 'function') return;   // ya medido, o pruebas automáticas: no medir
+  setTimeout(() => {
+    const dts = []; let last = 0, t0 = 0;
+    const f = t => {
+      if (document.hidden) return;
+      if (last) { const d = t - last; if (d < 250) dts.push(d); } last = t; t0 = t0 || t;
+      if (t - t0 < 3000) return requestAnimationFrame(f);
+      if (dts.length < 30) return;
+      dts.sort((a, b) => a - b); const med = dts[dts.length >> 1], p90 = dts[Math.floor(dts.length * .9)], lento = med > 26 || p90 > 45;
+      if (lento) { set('low'); save('low'); } else save('high');
+      window.__fxInfo = { medianaMs: Math.round(med * 10) / 10, p90Ms: Math.round(p90 * 10) / 10, modo: lento ? 'low' : 'high' };
+    };
+    requestAnimationFrame(f);
+  }, 4000);
+}
+
+// ── 2) Clima de ambiente por tema ──
+function v37Clima() {
+  const cfg = V37_CLIMA[CONFIG_CLASE.tema]; let capa = document.getElementById('v37-clima');
+  if (!cfg || v37SinMovimiento()) { if (capa) capa.remove(); return; }
+  if (capa) return;
+  capa = document.createElement('div'); capa.id = 'v37-clima'; capa.setAttribute('aria-hidden', 'true');
+  let h = '';
+  for (let i = 0; i < cfg.n; i++) {   // posiciones repartidas (sin azar): la clase se ve igual en cada equipo
+    const x = (i * 37 + 11) % 100, s = 3 + (i * 5) % 7, d = 9 + (i * 7) % 11, r = -((i * 3) % 12), w = ((i % 2) ? 1 : -1) * (3 + (i * 2) % 9);
+    h += '<i class="' + cfg.forma + '" style="--x:' + x + 'vw;--y:' + ((i * 23 + 7) % 88) + 'vh;--s:' + s + 'px;--c:' + cfg.color + ';--d:' + d + 's;--r:' + r + 's;--w:' + w + 'vw"></i>';
+  }
+  capa.innerHTML = h; document.body.insertBefore(capa, document.body.firstChild);
+}
+
+// ── 2b) Fondo ilustrado del tema (una sola vez; no depende de las partículas) ──
+function v37Fondo() {
+  if (!V37_FONDO || document.getElementById('v37-fondo')) return;
+  const f = document.createElement('div'); f.id = 'v37-fondo'; f.setAttribute('aria-hidden', 'true'); f.style.backgroundImage = 'url(' + V37_FONDO + ')';
+  document.body.insertBefore(f, document.body.firstChild);
+  const intro = document.getElementById('fx-intro');   // la pantalla de bienvenida también estrena las montañas
+  if (intro) { const g = document.createElement('div'); g.className = 'v37-fondo-intro'; g.setAttribute('aria-hidden', 'true'); g.style.backgroundImage = 'url(' + V37_FONDO + ')'; intro.insertBefore(g, intro.firstChild); }
+}
+
+// ── 3) Chispas al tocar ──
+function v37Toques() {
+  const cols = ['#ffd23f', '#5eeaff', '#a855f7', '#ff5d8f', '#8cf0a0'];
+  document.addEventListener('pointerdown', e => {
+    if (v37SinMovimiento()) return;
+    const b = e.target && e.target.closest && e.target.closest('.btn,.opcion,.chip,.zona'); if (!b || b.disabled || v37Activos > 24) return;
+    for (let i = 0; i < 6; i++) {
+      const el = document.createElement('i'), a = (i / 6) * 6.283 + Math.random() * .6, d = 28 + Math.random() * 26; el.className = 'v37-chispa';
+      el.style.cssText = 'left:' + e.clientX + 'px;top:' + e.clientY + 'px;background:' + cols[i % cols.length] + ';--dx:' + Math.round(Math.cos(a) * d) + 'px;--dy:' + Math.round(Math.sin(a) * d) + 'px';
+      document.body.appendChild(el); v37Activos++; setTimeout(() => { el.remove(); v37Activos--; }, 650);
+    }
+  }, { capture: true, passive: true });
+}
+
+// ── 4) Portal entre pantallas ──
+function v37Portal() {
+  if (v37SinMovimiento()) return;
+  const prev = document.getElementById('v37-portal'); if (prev) prev.remove();
+  const p = document.createElement('div'); p.id = 'v37-portal'; p.setAttribute('aria-hidden', 'true'); document.body.appendChild(p); setTimeout(() => p.remove(), 600);
+}
+
+// ── 5) Racha: se alimenta de los mismos eventos del motor Juego (acierto suma, «casi» reinicia sin castigo) ──
+function v37Racha(nombre) {
+  let b = document.getElementById('v37-racha');
+  if (!b) { b = document.createElement('div'); b.id = 'v37-racha'; b.setAttribute('aria-live', 'polite'); document.body.appendChild(b); }
+  if (nombre === 'acierto') { v37Racha_n++; if (v37Racha_n > v37RachaMax) v37RachaMax = v37Racha_n; } else if (nombre === 'casi') v37Racha_n = 0; else return;
+  const stage = document.getElementById('stage'), n = v37Racha_n;
+  if (n >= 2) { b.textContent = '🔥 Racha ×' + n; b.classList.add('on'); if (!v37SinMovimiento()) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } } else b.classList.remove('on');
+  if (stage) stage.classList.toggle('v37-fuego', n >= 3 && !v37SinMovimiento());
+}
+(function () {   // se engancha UNA vez al motor Juego sin cambiarle nada: llama al original y después observa
+  if (typeof Juego === 'undefined' || Juego._v37) return;
+  const original = Juego.evento; Juego._v37 = true;
+  Juego.evento = function (nombre, datos) { const r = original.call(Juego, nombre, datos); try { v37Racha(nombre); } catch (e) { /* la racha nunca rompe la clase */ } return r; };
+})();
+
+// ── 6) Jefe final: el evalFinal muestra la vida del jefe (= preguntas que faltan por acertar) ──
+function v37Jefe(s) {
+  if (s.type !== 'evalFinal') return;
+  const total = (s.preguntas || []).length; if (!total) return;
+  const buenas = (st.acts['quiz_resps_' + s.id] || []).filter(r => r.correcta).length, hp = Math.max(0, total - buenas), stage = $('stage');
+  const html = '<div class="v37-jefe' + (hp === 0 ? ' muerto' : '') + '" data-test="jefe"><div class="v37-jefe-cab"><span>👑 JEFE FINAL</span><small>' +
+    (hp === 0 ? '¡Derrotado! 🎉' : buenas + ' de ' + total + ' golpes') + '</small></div><div class="v37-hp" role="progressbar" aria-label="Vida del jefe" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + hp + '"><i style="width:' + Math.round((hp / total) * 100) + '%"></i></div></div>';
+  const cinta = stage.querySelector('.v36-etapa'); if (cinta) cinta.insertAdjacentHTML('afterend', html); else stage.insertAdjacentHTML('afterbegin', html);
+  if (!v37Cine[s.id] && buenas === 0 && !v37SinMovimiento()) {   // entrada dramática solo la primera vez (en memoria: no se guarda nada)
+    v37Cine[s.id] = true; const c = document.createElement('div'); c.id = 'v37-cine'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<b>👑 ¡JEFE FINAL!</b>'; document.body.appendChild(c); setTimeout(() => c.remove(), 1750);
+  }
+}
+
+// ── 7) Logros coleccionables en la pantalla final (de achievements.js): dan una meta clara para volver a intentarlo ──
+// Se calculan con lo que YA está guardado (vidas, juegos hechos, quiz, monedas, nota) y con la racha de esta sesión. No suman nada.
+function v37Logros() {
+  const juegos = SL.filter(x => CLAVE_HECHO[x.type]), hechos = juegos.filter(x => st.acts[CLAVE_HECHO[x.type] + x.id]).length;
+  const ef = SL.find(x => x.type === 'evalFinal'), buenas = ef ? (st.acts['quiz_resps_' + ef.id] || []).filter(r => r.correcta).length : 0;
+  const cofres = v35Cofres(), todos = v35Monedas() >= cofres[4].umbral;
+  const L = [
+    { id: 'sin-perder', img: '../../recursos/imagenes/incrustadas/3a2c959dd32dfa.svg', nom: 'Sin perder vidas', pista: 'Termina sin gastar oportunidades', ok: st.vidasUsadas === 0 },
+    { id: 'racha', img: '../../recursos/imagenes/incrustadas/ea638b517658d4.svg', nom: 'Imparable', pista: '5 aciertos seguidos', ok: v37RachaMax >= 5 },
+    { id: 'juegos', img: '../../recursos/imagenes/incrustadas/527c7ce97733e9.svg', nom: 'Todos los juegos', pista: 'Completa todos los juegos', ok: juegos.length > 0 && hechos === juegos.length },
+    { id: 'cofres', img: '../../recursos/imagenes/incrustadas/e3c8169cd926fe.svg', nom: 'Coleccionista', pista: 'Abre los 5 cofres', ok: todos },
+    { id: 'jefe', img: '../../recursos/imagenes/incrustadas/096833cb3b9530.svg', nom: 'Rompe-jefes', pista: 'Derrota al jefe final', ok: !!ef && buenas === ef.preguntas.length },
+    { id: 'nota', img: '../../recursos/imagenes/incrustadas/469bbbc388a8b1.svg', nom: 'Nota de oro', pista: 'Llega a 4.5 o más', ok: notaOficial() >= 4.5 }
+  ], n = L.filter(x => x.ok).length;
+  return '<div class="v37-logros" data-test="logros-v37"><h3>🏆 Tus logros: ' + n + ' de ' + L.length + '</h3><ul>' +
+    L.map(x => '<li class="' + (x.ok ? 'ok' : 'no') + '" data-test="logro-v37" data-logro="' + x.id + '" data-ok="' + (x.ok ? 1 : 0) + '"><img src="' + x.img + '" alt=""><span>' + esc(x.nom) + '</span><small>' + (x.ok ? '¡Conseguido!' : esc(x.pista)) + '</small></li>').join('') + '</ul></div>';
+}
+const v37Final0 = RENDER.final;
+RENDER.final = function (s) {
+  const base = v37Final0(s); try { const k = base.indexOf('<div class="v29-cert"'); const h = v37Logros(); return k < 0 ? base + h : base.slice(0, k) + h + base.slice(k); } catch (e) { return base; }
+};
+
+// ── 8) Ajustes del estudiante: silenciar y apagar efectos (en un laboratorio con 40 equipos el sonido molesta y los PC lentos lo agradecen) ──
+let v37Aj = null;
+function v37Ajustes() {
+  const stage = document.getElementById('stage');
+  if (v37Aj) { if (stage && v37Aj.parentNode !== stage) stage.appendChild(v37Aj); return; }
+  const KS = 'clase_sonido_v1', KF = 'clase_fx_v1', H = document.documentElement;
+  const leer = k => { try { return almacen().getItem(k) || ''; } catch (e) { return ''; } };
+  const poner = (k, v) => { try { almacen().setItem(k, v); } catch (e) { /* sin almacenamiento: el ajuste vale solo en esta sesión */ } };
+  if (leer(KS) === 'off') sonidoActivo = false;
+  const box = document.createElement('div'); box.id = 'v37-ajustes'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Ajustes');
+  const bs = document.createElement('button'), bf = document.createElement('button'); bs.type = bf.type = 'button';
+  bs.setAttribute('data-test', 'ajuste-sonido'); bf.setAttribute('data-test', 'ajuste-efectos');
+  const pintar = () => {
+    bs.textContent = sonidoActivo ? '🔊' : '🔇'; bs.setAttribute('aria-pressed', String(sonidoActivo)); bs.setAttribute('aria-label', 'Sonido: ' + (sonidoActivo ? 'activado' : 'apagado')); bs.title = 'Sonido';
+    const fx = !H.classList.contains('fx-low'); bf.textContent = fx ? '✨' : '💤'; bf.setAttribute('aria-pressed', String(fx)); bf.setAttribute('aria-label', 'Efectos visuales: ' + (fx ? 'activados' : 'apagados')); bf.title = 'Efectos';
+  };
+  bs.addEventListener('click', () => { sonidoActivo = !sonidoActivo; poner(KS, sonidoActivo ? 'on' : 'off'); pintar(); });
+  bf.addEventListener('click', () => {
+    const low = !H.classList.contains('fx-low'); H.classList.toggle('fx-low', low); poner(KF, low ? 'low' : 'high'); pintar();
+    if (low) { const c = document.getElementById('v37-clima'); if (c) c.remove(); } else { try { v37Clima(); } catch (e) { /* idem */ } }
+  });
+  v37AvImg = document.createElement('img'); v37AvImg.className = 'av'; v37AvImg.alt = ''; v37AvImg.setAttribute('data-test', 'avatar-puesto'); v37AvImg.hidden = true; box.appendChild(v37AvImg);
+  box.appendChild(bs); box.appendChild(bf); v37Aj = box; (stage || document.body).appendChild(box); pintar(); v37AvPintar();
+}
+
+// ── 9) Compañero: el estudiante elige un avatar en la bienvenida y lo lleva en la tarjeta (se recuerda por estudiante en este navegador) ──
+function v37AvClave() { return 'clase_avatar_v1:' + CLASE_ID + ':' + GRUPO_NORM + ':' + NOMBRE_NORM; }
+function v37AvPintar() {
+  document.querySelectorAll('#v37-avatares button').forEach((b, i) => b.setAttribute('aria-checked', String(i === v37Av)));
+  if (!v37AvImg) return;
+  if (v37Av < 0) { v37AvImg.hidden = true; return; }
+  v37AvImg.src = V37_AVATARES[v37Av][0]; v37AvImg.alt = 'Tu compañero: ' + V37_AVATARES[v37Av][1].toLowerCase(); v37AvImg.hidden = false;
+}
+function v37Avatares() {
+  try { const g = parseInt(almacen().getItem(v37AvClave()), 10); v37Av = g >= 0 && g < V37_AVATARES.length ? g : -1; } catch (e) { v37Av = -1; }
+  const intro = document.getElementById('fx-intro'), ir = document.getElementById('btn-empezar'); if (!intro || !ir || document.getElementById('v37-avatares')) return;
+  const box = document.createElement('div'); box.id = 'v37-avatares'; box.setAttribute('role', 'radiogroup'); box.setAttribute('aria-label', 'Elige tu compañero');
+  box.innerHTML = '<p>Elige tu compañero</p><div class="fila">' + V37_AVATARES.map((a, i) => '<button type="button" role="radio" aria-checked="false" data-test="avatar-opcion" aria-label="' + esc(a[1]) + '"><img src="' + a[0] + '" alt=""></button>').join('') + '</div>';
+  box.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('button'); if (!b) return;
+    v37Av = Array.prototype.indexOf.call(box.querySelectorAll('button'), b);
+    try { almacen().setItem(v37AvClave(), String(v37Av)); } catch (er) { /* sin almacenamiento: vale en esta sesión */ }
+    v37AvPintar();
+  });
+  intro.insertBefore(box, ir); v37AvPintar();
+}
+
+// ── 10) Letras A, B, C… en las opciones de respuesta (solo de la vista: el texto de la opción no cambia) ──
+function v37Letras(s) {
+  if (!['quiz', 'evalFinal', 'minijuego'].includes(s.type)) return;
+  const grupos = new Map();
+  $('stage').querySelectorAll('.opcion').forEach(o => { const g = grupos.get(o.parentNode) || []; g.push(o); grupos.set(o.parentNode, g); });
+  grupos.forEach(g => g.forEach((o, i) => { if (i < 26) o.setAttribute('data-letra', String.fromCharCode(65 + i)); }));
+}
+
+// ── enganche único desde render(): arranca lo que falta la primera vez y coordina lo de cada pantalla ──
+function v37Escena(s, entrando) {
+  if (!v37Listo) {
+    v37Listo = true;
+    try { v37Rendimiento(); } catch (e) { /* sin esto la clase funciona igual */ }
+    try { v37Toques(); } catch (e) { /* idem */ }
+    try { v37Avatares(); } catch (e) { /* idem */ }
+  }
+  try { v37Ajustes(); } catch (e) { /* idem */ }
+  try { v37Fondo(); } catch (e) { /* idem */ }
+  try { v37Clima(); } catch (e) { /* idem */ }
+  try { const c = document.querySelector('#stage .v36-etapa'); if (c) $('stage').style.setProperty('--etapa', c.style.background || ''); } catch (e) { /* idem */ }
+  try { v37Jefe(s); } catch (e) { /* idem */ }
+  try { v37Letras(s); } catch (e) { /* idem */ }
+  try { if (entrando && v37UltSlide >= 0 && v37UltSlide !== st.slide) v37Portal(); } catch (e) { /* idem */ }
+  v37UltSlide = st.slide;
+}
+
+
+/* ── solución para «No me sale» ── */
+function mostrarSolucionActividad(s) {
+  if (s.type === 'fill') { st.acts['fill_val_' + s.id] = s.items.map(i => i.ans[0]); st.acts['fill_fb_' + s.id] = '<div class="fb-act fb-mal"><p>💡 Así se completa: ' + s.items.map(i => esc(i.antes) + ' <strong>' + esc(i.ans[0]) + '</strong>').join(' · ') + '</p></div>'; }
+  if (s.type === 'tf') { const r = {}; s.items.forEach((it, i) => { r[i] = { ok: false }; }); st.acts['tf_resps_' + s.id] = Object.assign(r, st.acts['tf_resps_' + s.id] || {}); }
+  if (s.type === 'drag') { const d = st.acts['drag_' + s.id] || { puestos: {}, errores: {}, sel: null }; s.chips.forEach((c, i) => { d.puestos[i] = c.z; }); d.sel = null; st.acts['drag_' + s.id] = d; }
+  if (s.type === 'minijuego') { const m = st.acts['mj_' + s.id] || { r: 0, ac: 0, resp: null }; m.r = s.rondas.length; st.acts['mj_' + s.id] = m; }
+  render(false);
+}
+window.mostrarSolucionActividad = mostrarSolucionActividad;
+
+/* ── navegación y render ── */
+function siguienteIndice() { if (st.reintentoActivo) { for (let i = st.slide + 1; i < TOT; i++) if (TIPOS_EVALUABLES.includes(SL[i].type) || SL[i].type === 'final') return i; } return Math.min(TOT - 1, st.slide + 1); }
+function irA(i) { st.slide = Math.max(0, Math.min(TOT - 1, i)); limpiarTimers(); render(true); }
+function render(entrando) {
+  const s = SL[st.slide], stage = $('stage'); stage.dataset.tipo = s.type; stage.dataset.slide = s.id;
+  stage.innerHTML = RENDER[s.type](s);
+  try { v36Etapa(s); } catch (e) { /* lo visual nunca rompe la clase */ }
+  try { v37Escena(s, entrando); } catch (e) { /* idem: el modo juego es solo presentación */ }
+  if (entrando) { stage.classList.remove('fx-in'); void stage.offsetWidth; stage.classList.add('fx-in'); st.seen.add(s.id); if (s.type === 'historia' && !st.acts['historia_t0_' + s.id]) st.acts['historia_t0_' + s.id] = Date.now(); }
+  actualizarUIGeneral(); pintarNota(); aplicarEstadoAvance(s);
+  $('btn-prev').disabled = st.slide === 0; $('btn-next').style.visibility = s.type === 'final' ? 'hidden' : 'visible';
+  if (entrando) { save(); if (TIPOS_EVALUABLES.includes(s.type) && st.acts['quiz_retro_pend_' + s.id] !== undefined) showModal(htmlRetroQuiz(s.id)); }
+}
+function iniciarNuevoIntento() {
+  actualizarMejorNota(); st.historialIntentos.push({ nota: calcTotal(), aciertos: st.aciertos, intento: st.intentos });
+  SL.filter(x => TIPOS_EVALUABLES.includes(x.type)).forEach(x => ['quiz_resps_', 'quiz_idx_', 'completado_', 'quiz_retro_pend_'].forEach(k => delete st.acts[k + x.id]));
+  st.aciertos = 0; st.vidasUsadas++; st.intentos++; st.reintentoActivo = true; window.__notaMostrada = null;
+  closeModal(); irA(SL.findIndex(x => TIPOS_EVALUABLES.includes(x.type))); updScore(); save();
+}
+
+/* ── eventos ── */
+$('stage').addEventListener('click', e => {
+  const b = e.target.closest('[data-accion]'); if (!b || b.disabled) return; const s = SL[st.slide], a = b.dataset.accion;
+  if (a === 'opcion') return responderQuiz(s.id, +b.dataset.q, b.dataset.op);
+  if (a === 'tf') { const r = st.acts['tf_resps_' + s.id] = st.acts['tf_resps_' + s.id] || {}, i = +b.dataset.i; if (r[i]) return; const ok = (b.dataset.v === '1') === s.items[i].v; r[i] = { ok };
+    Juego.evento(ok ? 'acierto' : 'casi'); sumarXP(ok ? 8 : 3); if (Object.keys(r).length >= s.items.length) { sumarXP(10); marcarActividadHecha(s.id, Object.values(r).every(x => x.ok) ? 'acierto' : 'intento'); Juego.evento('actividad'); } save(); return render(false); }
+  if (a === 'verificar-fill') { const vals = [...document.querySelectorAll('[data-test="fill-input"]')].map(i => i.value.trim()); st.acts['fill_val_' + s.id] = vals;
+    const det = s.items.map((it, i) => { const t = norm(vals[i] || ''), ok = it.ans.some(x => norm(x) === t); return { ok, tuRespuesta: esc(vals[i] || ''), correcta: esc(it.ans[0]), porQue: esc(it.porQue) }; });
+    const res = { aciertos: det.filter(d => d.ok).length, total: det.length, detalle: det }; st.acts['fill_fb_' + s.id] = htmlFeedbackActividad(res);
+    const r = cerrarVerificacion(s.id, res); sumarXP(10); Juego.evento(r.perfecto ? 'acierto' : 'casi'); Juego.evento('actividad'); save(); return render(false); }
+  if (a === 'chip' || a === 'zona') { const d = st.acts['drag_' + s.id] = st.acts['drag_' + s.id] || { puestos: {}, errores: {}, sel: null };
+    if (a === 'chip') { d.sel = +b.dataset.i; return render(false); }
+    if (d.sel === null) { showToast('👆 Primero toca una ficha'); return; }
+    const i = d.sel, c = s.chips[i], z = b.dataset.z;
+    if (c.z === z) { d.puestos[i] = z; d.sel = null; st.acts['drag_fb_' + s.id] = '<div class="fb-act fb-ok">✅ ¡Eso! ' + esc(c.porQue) + '</div>'; Juego.evento('acierto'); }
+    else { d.errores[i] = (d.errores[i] || 0) + 1; if (d.errores[i] >= 2) { d.puestos[i] = c.z; d.sel = null; st.acts['drag_fb_' + s.id] = '<div class="fb-act fb-mal">💡 Va aquí: ' + esc(c.porQue) + '</div>'; } else st.acts['drag_fb_' + s.id] = '<div class="fb-act fb-mal">💡 Casi. Pista: piensa en dónde está respecto de la coma.</div>'; Juego.evento('casi'); }
+    if (Object.keys(d.puestos).length >= 2) { const todas = Object.keys(d.puestos).length >= s.chips.length; marcarActividadHecha(s.id, todas ? 'acierto' : 'intento'); if (todas) { sumarXP(10); Juego.evento('actividad'); } }
+    save(); return render(false); }
+  if (a === 'mj-op') { const m = st.acts['mj_' + s.id] = st.acts['mj_' + s.id] || { r: 0, ac: 0, resp: null }; if (m.resp !== null) return; const i = +b.dataset.i, R = s.rondas[m.r], ok = i === R.ok;
+    m.resp = i; if (ok) m.ac++; Juego.evento(ok ? 'acierto' : 'casi'); sumarXP(ok ? 8 : 3); save(); render(false);
+    tMj = setTimeout(() => { tMj = null; m.r++; m.resp = null; if (m.r >= s.rondas.length) { finalizarMinijuego(s.id, { estrellas: m.ac }); sumarXP(10); Juego.evento('actividad'); } save(); render(false); }, 1100 * FACTOR); return; }
+  if (a === 'reintentar') { showModal('<h2>¿Practicar de nuevo?</h2><p>Usarás <strong>1 oportunidad de práctica</strong>. Solo se repiten los quizzes y <strong>tu mejor nota se queda segura</strong>.</p><button type="button" class="btn verde" data-test="confirmar-reintento" data-accion="confirmar-reintento">Sí, ¡vamos!</button> <button type="button" class="btn" data-test="cancelar" onclick="closeModal()">Ahora no</button>'); return; }
+});
+$('modal').addEventListener('click', e => { const b = e.target.closest('[data-accion="confirmar-reintento"]'); if (b) iniciarNuevoIntento(); });
+$('btn-next').addEventListener('click', () => { const s = SL[st.slide]; if (!puedeAvanzar(s)) { pintarRazonBloqueo(s); showToast(razonBloqueo(s)); return; } irA(siguienteIndice()); });
+$('btn-prev').addEventListener('click', () => { if (st.slide > 0) irA(st.slide - 1); });
+$('btn-empezar').addEventListener('click', () => { $('fx-intro').hidden = true; crearAudio(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
+window.addEventListener('beforeunload', save); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); }); window.addEventListener('pagehide', save);
+setInterval(save, 20000);
+
+/* ── API para pruebas (59) ── */
+window.CLASE_API = { MOTOR_VERSION, SL, ERRORES, claseId: CLASE_ID, semana: CONFIG_CLASE.semana, SKEY, IKEY, Juego, GENERADORES, GENERAR: (g, seed) => GENERADORES[g](rngDe(seed), { id: 'x', dba: 'x', nivel: 'x' }),
+  estado: () => JSON.parse(JSON.stringify({ slide: st.slide, aciertos: st.aciertos, intentos: st.intentos, vidasUsadas: st.vidasUsadas, mejorNota: st.mejorNota, reintentoActivo: st.reintentoActivo, xp: st.xp, monedas: v35Monedas(), monedasPosibles: v35Posibles(), premio: CONFIG_CLASE.premio || null, tema: CONFIG_CLASE.tema || null, cofres: v35Cofres().map(c => c.umbral), total: TOT, tipo: SL[st.slide].type, acts: st.acts })),
+  notaHud: () => $('nota-hud').textContent, notaOficial, calcTotal, razonBloqueo: () => razonBloqueo(SL[st.slide]), rescate: () => usarRescate(SL[st.slide].id), puedeAvanzar: () => puedeAvanzar(SL[st.slide]),
+  actividadesConAyuda: () => Object.keys(st.acts).filter(k => k.startsWith('ayuda_')).length, irA,
+  opcionCorrectaActual: () => { const s = SL[st.slide]; if (!TIPOS_EVALUABLES.includes(s.type)) return null; const idx = st.acts['quiz_idx_' + s.id] || 0; if (idx >= s.preguntas.length) return null; const o = vistaPregunta(s, idx).preg.opciones.find(x => x.correcta); return { id: o.id, texto: o.texto }; } };
+
+/* ── arranque ── */
+const habiaSesion = load(); render(true);
+if (TEST && TEST.sinIntro) $('fx-intro').hidden = true;
+})();
+</script>
+<script src="../../recursos/js/aula-minijuego-datos.js?v=20261205a"></script>
+<script src="../../recursos/js/aula-minijuego.js?v=20261205a"></script>
+</body>
+</html>

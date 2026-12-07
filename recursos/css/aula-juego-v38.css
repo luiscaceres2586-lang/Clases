@@ -1,0 +1,139 @@
+/* Aula Gamificada · Diseño de juego v38 — pantalla completa
+   Mapa de misión (izq.) · escenario ancho (centro) · ARIA y metas (der.)
+   Recursos de arte tomados del juego (Luis): fondos, cristales, monedas, insignias. */
+:root{--v38-img:../../recursos/imagenes/juego-v38/;--v38-oro:#FFC933;--v38-vidrio:rgba(14,10,60,.72);--v38-borde:#7C5CFF}
+html.v38,body.v38{min-height:100%}
+body.v38{
+  background:
+    url('../imagenes/juego-v38/fondo-noche.webp') center bottom/cover no-repeat fixed,
+    radial-gradient(ellipse at 50% -10%,#4b34c9 0,#1a1054 45%,#070b2e 100%) fixed;
+  background-blend-mode:normal;
+}
+body.v38::before{opacity:.9}
+/* cristales decorativos que flotan al fondo */
+body.v38::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    url('../imagenes/juego-v38/cristal-morado-a.webp') left 1.5% bottom 4%/clamp(60px,7vw,110px) no-repeat,
+    url('../imagenes/juego-v38/cristal-azul.webp') right 2% bottom 3%/clamp(60px,7vw,115px) no-repeat,
+    url('../imagenes/juego-v38/cristal-morado-b.webp') right 24% bottom 1%/clamp(40px,4.5vw,76px) no-repeat;
+  animation:v38Flota 7s ease-in-out infinite alternate}
+@keyframes v38Flota{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+
+/* ===== distribución a pantalla completa ===== */
+body.v38 #app{position:relative;z-index:1;max-width:none;width:100%;min-height:100vh;min-height:100dvh;margin:0;
+  padding:8px clamp(8px,1.4vw,22px) 10px;display:grid;gap:10px clamp(10px,1.2vw,20px);
+  grid-template-columns:clamp(220px,19vw,300px) minmax(0,1fr) clamp(210px,17vw,280px);
+  grid-template-rows:auto auto auto 1fr auto}
+body.v38 #app>*{grid-column:1/-1}
+body.v38 #barra{grid-row:1}
+body.v38 #progreso{grid-row:2;margin:0 4px}
+body.v38 #mapa-v38{grid-column:1;grid-row:3/6}
+body.v38 #stage{grid-column:2;grid-row:4;margin:0}
+body.v38 #pie{grid-column:2;grid-row:5;margin:0}
+body.v38 #aria-v38{grid-column:3;grid-row:3/6}
+/* la tira de puntos (si existe) queda sobre el escenario */
+body.v38 #app>:not(#barra):not(#progreso):not(#mapa-v38):not(#stage):not(#pie):not(#aria-v38){grid-column:2;grid-row:3}
+
+/* ===== HUD tipo videojuego ===== */
+body.v38 #barra{background:linear-gradient(180deg,#2a1d86,#150f55);border:3px solid var(--v38-borde);border-radius:18px;box-shadow:0 4px 0 #0a0630,0 0 22px #7C5CFF55;padding:8px 16px}
+body.v38 .hud-nota-valor{font-size:1.9rem;text-shadow:0 0 14px #ffe27a99}
+body.v38 #progreso{height:14px;border:3px solid #0a0630;background:#0b0840}
+body.v38 #progreso i{box-shadow:0 0 14px #ffe27a}
+
+/* ===== escenario ancho ===== */
+body.v38 #stage{border:4px solid var(--v38-oro);border-radius:24px;padding:clamp(14px,2vw,30px);min-height:clamp(380px,62vh,900px);
+  background:linear-gradient(180deg,#ffffff 0,#f4f1ff 100%);box-shadow:0 8px 0 #7a5a00,0 0 0 4px #1b1448,0 18px 40px #0008;position:relative;overflow:visible}
+body.v38 #stage h1{font-size:clamp(1.7rem,3vw,2.6rem)}
+body.v38 #stage h2{font-size:clamp(1.4rem,2.2vw,2rem);margin-top:0}
+body.v38 #stage p,body.v38 #stage li{font-size:clamp(1.05rem,1.35vw,1.3rem)}
+body.v38 #stage .btn{font-size:clamp(1rem,1.2vw,1.2rem)}
+body.v38 #stage .opcion{font-size:clamp(1.05rem,1.3vw,1.25rem);padding:14px 18px}
+body.v38 #stage input[type=text]{font-size:clamp(1.1rem,1.4vw,1.3rem)}
+body.v38 .img-apoyo{max-height:clamp(220px,34vh,420px);width:100%}
+body.v38 #pie{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,#070b2eaa 40%);padding:10px 0 4px;z-index:5}
+body.v38 #pie .nav .btn{min-width:clamp(130px,14vw,200px);font-size:1.1rem}
+
+/* ===== paneles laterales (vidrio) ===== */
+.v38-panel{background:var(--v38-vidrio);border:3px solid var(--v38-borde);border-radius:20px;color:#fff;backdrop-filter:blur(6px);
+  box-shadow:0 0 22px #7C5CFF44,inset 0 0 18px #ffffff10;padding:12px;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.v38-panel h3{margin:0 0 8px;font-size:1.05rem;color:#ffe27a;display:flex;align-items:center;gap:8px}
+.v38-panel h3 img{width:26px;height:26px}
+#mapa-v38 ol{list-style:none;margin:0;padding:0 4px 0 0;overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:#7C5CFF transparent;max-height:calc(100vh - 190px)}
+#mapa-v38 li{margin:0}
+#mapa-v38 button{width:100%;display:flex;align-items:center;gap:8px;text-align:left;font:inherit;font-size:.92rem;font-weight:800;color:#e9e4ff;
+  background:transparent;border:2px solid transparent;border-radius:12px;padding:7px 8px;cursor:pointer;line-height:1.2}
+#mapa-v38 button .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;background:#ffffff1c;border:2px solid #ffffff44}
+#mapa-v38 li.hecho button .ic{background:#16a34a;border-color:#8cf0a0}
+#mapa-v38 li.actual button{background:linear-gradient(90deg,#FFC93333,#7C5CFF33);border-color:var(--v38-oro);color:#fff}
+#mapa-v38 li.actual button .ic{background:var(--v38-oro);border-color:#fff;color:#3a2600;animation:v38Pulso 1.6s infinite}
+#mapa-v38 li.bloq button{opacity:.45;cursor:not-allowed}
+#mapa-v38 li.hito button{margin-top:6px;color:#ffe27a}
+@keyframes v38Pulso{50%{box-shadow:0 0 0 7px #FFC93344}}
+#aria-v38{align-items:center;text-align:center;gap:10px}
+#aria-v38 .aria-img{width:min(100%,190px);height:auto;filter:drop-shadow(0 8px 10px #0009);animation:v38Flota 3.5s ease-in-out infinite alternate}
+#aria-v38 .burbuja{position:relative;background:#fff;color:#1b1448;border:3px solid var(--v38-oro);border-radius:16px;padding:10px 12px;font-weight:800;font-size:.98rem;line-height:1.35;text-align:left}
+#aria-v38 .burbuja::before{content:"";position:absolute;top:-12px;left:50%;margin-left:-10px;border:10px solid transparent;border-bottom-color:var(--v38-oro);border-top:0}
+#aria-v38 .meta{width:100%;text-align:left;background:#ffffff14;border:2px dashed #ffffff55;border-radius:14px;padding:8px 10px;font-size:.9rem;font-weight:800}
+#aria-v38 .meta b{color:#ffe27a}
+#aria-v38 .fila{display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap}
+#aria-v38 .chip-v38{display:flex;align-items:center;gap:6px;background:#ffffff1c;border:2px solid #ffffff44;border-radius:99px;padding:4px 10px;font-weight:900;font-size:.9rem}
+#aria-v38 .chip-v38 img{width:20px;height:20px}
+.aria-esquina{display:none!important}
+
+/* ===== pregunta previa (antes de explicar) ===== */
+.v38-previa{border:4px solid #F59E0B;border-radius:20px;background:linear-gradient(135deg,#fff8dc,#ffeab8);padding:16px 18px;margin:10px 0 14px;position:relative}
+.v38-previa .et{display:inline-block;background:#F59E0B;color:#fff;font-weight:900;border-radius:99px;padding:3px 12px;font-size:.85rem;margin-bottom:8px}
+.v38-previa .q{font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:900;margin:4px 0 10px;color:#4b2e00}
+.v38-previa .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.v38-previa .ops .btn{margin:0;color:#1b1448;background:#fff;box-shadow:0 4px 0 #d9a441;border-color:#8a5a00;text-align:center}
+.v38-previa .fbk{margin-top:10px;font-weight:800;border-radius:12px;padding:8px 12px}
+.v38-previa .fbk.ok{background:#e8fff0;border:2px solid var(--ok)}.v38-previa .fbk.mal{background:#fff3df;border:2px solid #F59E0B}
+.v38-previa .sin-nota{font-size:.85rem;opacity:.8;margin:6px 0 0}
+
+/* ===== explicación por pasos ===== */
+.v38-lead{font-weight:800;color:#2b1b6b;background:#eef2ff;border-left:6px solid var(--v38-borde);border-radius:0 14px 14px 0;padding:10px 14px;margin:8px 0 12px}
+.v38-pasos{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));counter-reset:paso}
+.v38-pasos li{position:relative;counter-increment:paso;background:#fff;border:3px solid #cfc7f7;border-radius:18px;padding:14px 14px 14px 62px;box-shadow:0 5px 0 #cfc7f7;margin:0}
+.v38-pasos li::before{content:counter(paso);position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.3rem;color:#fff;background:linear-gradient(#8b5cf6,#4F46E5);border:3px solid #1b1448}
+.v38-pasos .t{display:block;font-weight:900;font-size:clamp(1.05rem,1.4vw,1.25rem);color:#2b1b6b;margin-bottom:2px}
+.v38-pasos .d{display:block;font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.45}
+.v38-pasos .ej{display:block;margin-top:6px;font-weight:900;color:#166534;background:#e8fff0;border-radius:10px;padding:4px 8px}
+.v38-ejemplo{background:#e8fff0;border:3px solid #1FAF55;border-radius:16px;padding:10px 14px;margin:10px 0;font-size:clamp(1.05rem,1.3vw,1.2rem)}
+.v38-ejemplo strong{color:#166534}
+.v38-fila-img{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.v38-fila-img>*{flex:1 1 280px}
+
+/* ===== pantallas medianas y celulares ===== */
+@media (max-width:1100px){
+  body.v38 #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto}
+  body.v38 #app>*{grid-column:1}
+  body.v38 #mapa-v38{display:none}
+  body.v38 #barra{grid-row:1}body.v38 #progreso{grid-row:2}
+  body.v38 #stage{grid-column:1;grid-row:3;min-height:60vh}
+  body.v38 #aria-v38{grid-column:1;grid-row:4;flex-direction:row;align-items:center;padding:8px}
+  body.v38 #aria-v38 .aria-img{width:64px;animation:none}
+  body.v38 #aria-v38 .burbuja{flex:1}
+  body.v38 #aria-v38 .burbuja::before,body.v38 #aria-v38 .fila,body.v38 #aria-v38 .meta{display:none}
+  body.v38 #pie{grid-column:1;grid-row:5}
+  body.v38 #app>:not(#barra):not(#progreso):not(#mapa-v38):not(#stage):not(#pie):not(#aria-v38){grid-column:1;grid-row:auto}
+}
+@media (max-width:560px){
+  body.v38 #stage{padding:12px;border-width:3px}
+    .v38-pasos li{padding-left:56px}
+}
+@media (prefers-reduced-motion:reduce){body.v38::after,#aria-v38 .aria-img,#mapa-v38 li.actual button .ic{animation:none!important}}
+
+/* ===== «app» de pantalla completa: no hay scroll de página, scrollea solo el escenario ===== */
+.v38-previa .ops .btn:disabled{opacity:1;filter:none;color:#1b1448}
+body.v38 #barra{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;padding:6px 14px}
+body.v38 #hud-nota{order:1;flex:none}body.v38 #xp-hud{order:2;flex:1;min-width:0}body.v38 #vidas-hud{order:3;flex:none}
+body.v38 .hud-nota-valor{font-size:1.5rem}
+@media (min-width:1101px){
+  html.v38,body.v38{height:100%;overflow:hidden}
+  body.v38 #app{height:100vh;height:100dvh;min-height:0;grid-template-rows:auto auto auto minmax(0,1fr) auto;padding-bottom:6px}
+  body.v38 #stage{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#7C5CFF #efeaff}
+  body.v38 #mapa-v38,body.v38 #aria-v38{min-height:0}
+  body.v38 #mapa-v38 ol{max-height:none}
+  body.v38 #pie{position:static;background:none;padding:0}
+}
+body.v38 #v37-ajustes{top:10px!important;right:14px!important;z-index:3}
+body.v38 #stage>h1,body.v38 #stage>h2{padding-right:96px}

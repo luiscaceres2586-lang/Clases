@@ -1,0 +1,1261 @@
+{
+ "ruta": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
+ "tituloPagina": "Semana 1 · Los números de seis cifras · Aritmética 4° · Período 1",
+ "h1": "Misión: los números de seis cifras",
+ "sub": "Aritmética 4° · Semana 1",
+ "meta": {
+  "claseId": "semana1_mat4_p1",
+  "semana": 1,
+  "grado": 4,
+  "materia": "Aritmética",
+  "titulo": "Misión: los números de seis cifras",
+  "dba": "DBA: Lee, escribe, descompone y compara números de hasta seis cifras según el valor posicional de sus cifras",
+  "cofres": [
+   {
+    "icono": "🧩",
+    "nombre": "Posiciones"
+   },
+   {
+    "icono": "🔢",
+    "nombre": "Leer y escribir"
+   },
+   {
+    "icono": "🧱",
+    "nombre": "Descomponer"
+   },
+   {
+    "icono": "⚖️",
+    "nombre": "Comparar"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Número maestro"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: los números de seis cifras!",
+   "mision": [
+    "🎯 Aprenderás: a leer, escribir, descomponer y comparar números de hasta seis cifras.",
+    "👆 Harás: juegos de unir, ordenar, memoria, sopa de letras, un cañón con física y un candado secreto.",
+    "🏆 Ganarás: 🪙 monedas por cada actividad, 5 cofres y estrellas."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿qué crees tú?",
+   "etapa": "calienta",
+   "items": [
+    {
+     "t": "El número 345.678 tiene seis cifras.",
+     "v": true,
+     "porQue": "Cuenta: 3, 4, 5, 6, 7 y 8. Son seis cifras."
+    },
+    {
+     "t": "En 52.341 el 5 vale 5 unidades.",
+     "v": false,
+     "porQue": "Está en las decenas de mil, así que vale 50.000."
+    },
+    {
+     "t": "El número que sigue a 99.999 es 100.000.",
+     "v": true,
+     "porQue": "99.999 + 1 = 100.000, el primer número de seis cifras."
+    }
+   ]
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · Las posiciones de las cifras",
+   "texto": "Un número de seis cifras va desde 100.000 hasta 999.999: cada cifra vale según el lugar que ocupa.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "En 345.678 el 3 está en las centenas de mil, así que vale 300.000.",
+   "imagen": "../../recursos/imagenes/mat4-p1/mat4p1_posiciones.svg",
+   "alt": "Tabla de posiciones del número 345.678 con el valor de cada cifra",
+   "previa": {
+    "q": "En el número 555.555 todas las cifras son 5. ¿Valen lo mismo?",
+    "ops": [
+     "Sí, todas valen 5",
+     "No, cada 5 vale distinto según su posición",
+     "Solo valen igual las dos primeras"
+    ],
+    "ok": 1,
+    "porQue": "Cada posición vale 10 veces la de su derecha, ¡por eso un 5 puede valer 5 o 500.000!"
+   },
+   "pasos": [
+    {
+     "t": "Las seis posiciones",
+     "d": "De derecha a izquierda: unidades, decenas, centenas, unidades de mil, decenas de mil y centenas de mil."
+    },
+    {
+     "t": "Cada lugar vale 10 veces más",
+     "d": "Diez unidades forman una decena, diez decenas una centena, y así hasta llegar a las centenas de mil.",
+     "ej": "1 · 10 · 100 · 1.000 · 10.000 · 100.000"
+    },
+    {
+     "t": "El punto separa los miles",
+     "d": "Escribimos un punto para separar los miles y leer más fácil.",
+     "ej": "345.678"
+    },
+    {
+     "t": "Valor de una cifra",
+     "d": "Multiplica la cifra por el valor de su posición.",
+     "ej": "En 345.678: 3 × 100.000 = 300.000"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "fill",
+   "titulo": "Lo hacemos juntos: completa",
+   "items": [
+    {
+     "antes": "En 482.915, el 4 está en las",
+     "ans": [
+      "centenas"
+     ],
+     "despues": "de mil.",
+     "porQue": "El 4 es la primera cifra de la izquierda: centenas de mil, vale 400.000."
+    },
+    {
+     "antes": "En 482.915, el 8 está en las",
+     "ans": [
+      "decenas"
+     ],
+     "despues": "de mil.",
+     "porQue": "El 8 es la segunda cifra: decenas de mil, vale 80.000."
+    },
+    {
+     "antes": "El número que sigue a 99.999 es",
+     "ans": [
+      "100.000",
+      "100000"
+     ],
+     "despues": ".",
+     "porQue": "99.999 + 1 = 100.000."
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "enlazar",
+   "titulo": "Ahora tú: une cada cifra con su valor",
+   "intro": "En 358.462 cada cifra vale según su posición.",
+   "ejemplo": "En 358.462 el 3 se une con 300.000 porque está en las centenas de mil.",
+   "pares": [
+    {
+     "izq": "El 3",
+     "der": "300.000",
+     "porQue": "Centenas de mil: 3 × 100.000."
+    },
+    {
+     "izq": "El 5",
+     "der": "50.000",
+     "porQue": "Decenas de mil: 5 × 10.000."
+    },
+    {
+     "izq": "El 8",
+     "der": "8.000",
+     "porQue": "Unidades de mil: 8 × 1.000."
+    },
+    {
+     "izq": "El 4",
+     "der": "400",
+     "porQue": "Centenas: 4 × 100."
+    },
+    {
+     "izq": "El 6",
+     "der": "60",
+     "porQue": "Decenas: 6 × 10."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "memoria",
+   "titulo": "Memoria de posiciones",
+   "intro": "Voltea las cartas y une cada posición con su valor.",
+   "pares": [
+    {
+     "a": "5 decenas de mil",
+     "b": "50.000",
+     "porQue": "5 × 10.000 = 50.000."
+    },
+    {
+     "a": "4 unidades de mil",
+     "b": "4.000",
+     "porQue": "4 × 1.000 = 4.000."
+    },
+    {
+     "a": "2 centenas",
+     "b": "200",
+     "porQue": "2 × 100 = 200."
+    },
+    {
+     "a": "9 decenas",
+     "b": "90",
+     "porQue": "9 × 10 = 90."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«El 5 de 5.000 vale cinco mil, pero el 5 de 50.000 vale cincuenta mil porque está una posición más a la izquierda».",
+   "prompts": [
+    "¿Por qué el 5 vale distinto en 5.000 que en 50.000? Explícalo con tus palabras."
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "quiz",
+   "titulo": "Quiz 1: posiciones y valor",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Valor posicional",
+     "nivel": "recordar",
+     "enunciado": "¿Cuántas cifras tiene el número 482.915?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "5 cifras",
+       "correcta": false,
+       "porQue": "Cuenta otra vez: 4, 8, 2, 9, 1 y 5."
+      },
+      {
+       "id": "b",
+       "texto": "6 cifras",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "7 cifras",
+       "correcta": false,
+       "porQue": "Hay seis cifras, no siete."
+      }
+     ],
+     "retroalimentacion": "Tiene seis cifras: 4, 8, 2, 9, 1 y 5.",
+     "errorComun": "Contar el punto como si fuera una cifra."
+    },
+    {
+     "id": "q2",
+     "dba": "Valor posicional",
+     "nivel": "comprender",
+     "enunciado": "¿Cuál es el valor del 7 en 270.419?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "7.000",
+       "correcta": false,
+       "porQue": "El 7 no está en las unidades de mil."
+      },
+      {
+       "id": "b",
+       "texto": "70.000",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "700.000",
+       "correcta": false,
+       "porQue": "Eso sería si el 7 estuviera en las centenas de mil."
+      }
+     ],
+     "retroalimentacion": "En 270.419 el 7 está en las decenas de mil: vale 70.000.",
+     "errorComun": "Confundir la posición con el valor."
+    },
+    {
+     "id": "q3",
+     "dba": "Lectura de números",
+     "nivel": "aplicar",
+     "enunciado": "¿Qué número se lee «ciento veinte mil trescientos cuarenta»?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "12.340",
+       "correcta": false,
+       "porQue": "Falta la centena de mil: ciento veinte mil es 120.000."
+      },
+      {
+       "id": "b",
+       "texto": "120.304",
+       "correcta": false,
+       "porQue": "Eso se lee «…trescientos cuatro»."
+      },
+      {
+       "id": "c",
+       "texto": "120.340",
+       "correcta": true
+      }
+     ],
+     "retroalimentacion": "120.000 + 340 = 120.340.",
+     "errorComun": "Poner mal los ceros al escribir."
+    }
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "info",
+   "titulo": "Misión 2 · Leer y escribir números",
+   "texto": "Se lee primero la parte de los miles y después lo que sigue; los lugares vacíos se escriben con 0.",
+   "ejemplo": "345.678 se lee «trescientos cuarenta y cinco mil seiscientos setenta y ocho». «Cien mil cinco» se escribe 100.005.",
+   "previa": {
+    "q": "¿Cómo se lee 30.500?",
+    "ops": [
+     "Tres mil quinientos",
+     "Treinta mil quinientos",
+     "Trescientos mil cinco"
+    ],
+    "ok": 1,
+    "porQue": "30.500 son 30 miles y 500: «treinta mil quinientos»."
+   },
+   "pasos": [
+    {
+     "t": "Lee primero los miles",
+     "d": "Mira lo que hay antes del punto y léelo como un número normal, seguido de «mil».",
+     "ej": "345 → «trescientos cuarenta y cinco mil»"
+    },
+    {
+     "t": "Luego lee lo que sigue",
+     "d": "Después del punto lees las centenas, decenas y unidades.",
+     "ej": "678 → «seiscientos setenta y ocho»"
+    },
+    {
+     "t": "Si falta un lugar, escribe 0",
+     "d": "Para escribir «cien mil cinco» pon un 0 en cada posición vacía.",
+     "ej": "100.005"
+    },
+    {
+     "t": "Comprueba en voz alta",
+     "d": "Léelo otra vez y revisa que cada cifra esté en su lugar."
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "El cero, guardián del lugar",
+   "texto": "El cero no suma nada, pero mantiene cada cifra en su lugar.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "305.020 tiene un 0 en las decenas de mil, otro en las centenas y otro en las unidades.",
+   "imagen": "../../recursos/imagenes/mat4-p1/mat4p1_descomposicion.svg",
+   "alt": "Descomposición de 503.040 mostrando los ceros que guardan el lugar",
+   "previa": {
+    "q": "Si quitas los ceros de 305.020 queda 352. ¿Es el mismo número?",
+    "ops": [
+     "Sí, los ceros no valen nada",
+     "No, los ceros mantienen las cifras en su lugar",
+     "Sí, solo cambia la forma de escribirlo"
+    ],
+    "ok": 1,
+    "porQue": "Sin los ceros, el 3 pasaría de valer 300.000 a valer solo 300."
+   },
+   "pasos": [
+    {
+     "t": "Cero = lugar vacío",
+     "d": "Cuando una posición no tiene cantidad, escribimos 0.",
+     "ej": "305.020: no hay decenas de mil, ni centenas, ni unidades"
+    },
+    {
+     "t": "Nunca lo quites",
+     "d": "Si lo quitas, las demás cifras se corren y el número cambia por completo.",
+     "ej": "305.020 ≠ 352"
+    },
+    {
+     "t": "Al leer no se nombra",
+     "d": "Los ceros no se dicen en voz alta.",
+     "ej": "305.020 → «trescientos cinco mil veinte»"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "fill",
+   "titulo": "Lo hacemos juntos: lee y escribe",
+   "items": [
+    {
+     "antes": "El número 450.000 se lee cuatrocientos cincuenta",
+     "ans": [
+      "mil"
+     ],
+     "despues": ".",
+     "porQue": "Los tres ceros finales indican que son 450 miles."
+    },
+    {
+     "antes": "«Doscientos mil trescientos» se escribe",
+     "ans": [
+      "200.300",
+      "200300"
+     ],
+     "despues": ".",
+     "porQue": "200.000 + 300 = 200.300."
+    },
+    {
+     "antes": "En 305.020 hay un 0 en las decenas de",
+     "ans": [
+      "mil"
+     ],
+     "despues": ".",
+     "porQue": "Las cifras son 3, 0, 5, 0, 2, 0: la segunda es decenas de mil."
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "ordenar",
+   "titulo": "Ahora tú: ordena de menor a mayor",
+   "instruccion": "Ordena estos números de menor a mayor.",
+   "items": [
+    "8.450",
+    "45.800",
+    "108.000",
+    "450.000",
+    "804.500",
+    "999.999"
+   ],
+   "porQue": "Cuantas más cifras tiene, mayor es; si tienen las mismas, se comparan de izquierda a derecha."
+  },
+  {
+   "id": "t13",
+   "type": "info",
+   "titulo": "Misión 3 · Descomponer números",
+   "texto": "Descomponer es separar un número según el valor de cada cifra y escribirlo como una suma.",
+   "ejemplo": "345.678 = 300.000 + 40.000 + 5.000 + 600 + 70 + 8. Y 502.040 = 500.000 + 2.000 + 40.",
+   "imagen": "../../recursos/imagenes/mat4-p1/mat4p1_descomposicion.svg",
+   "alt": "Ejemplo de descomposición de un número de seis cifras",
+   "previa": {
+    "q": "¿Cuánto es 300.000 + 40.000 + 5.000?",
+    "ops": [
+     "345.000",
+     "3.450",
+     "300.450"
+    ],
+    "ok": 0,
+    "porQue": "Al sumar cada cifra con su valor armas el número: 345.000."
+   },
+   "pasos": [
+    {
+     "t": "Mira cada cifra",
+     "d": "Identifica en qué posición está cada cifra."
+    },
+    {
+     "t": "Escribe su valor",
+     "d": "Cada cifra vale su número por su posición.",
+     "ej": "3 → 300.000 · 4 → 40.000 · 5 → 5.000"
+    },
+    {
+     "t": "Júntalas con +",
+     "d": "Une todos los valores con signos de suma.",
+     "ej": "300.000 + 40.000 + 5.000 + 600 + 70 + 8"
+    },
+    {
+     "t": "Salta los ceros",
+     "d": "Las posiciones con 0 no se escriben, porque no suman nada.",
+     "ej": "502.040 = 500.000 + 2.000 + 40"
+    }
+   ]
+  },
+  {
+   "id": "t14",
+   "type": "enlazar",
+   "titulo": "Ahora tú: une cada número con su descomposición",
+   "intro": "Cada número se puede escribir como una suma.",
+   "ejemplo": "253.400 se une con 200.000 + 50.000 + 3.000 + 400.",
+   "pares": [
+    {
+     "izq": "253.400",
+     "der": "200.000 + 50.000 + 3.000 + 400",
+     "porQue": "Una suma por cada cifra distinta de cero."
+    },
+    {
+     "izq": "420.050",
+     "der": "400.000 + 20.000 + 50",
+     "porQue": "Hay un 0 en unidades de mil y otro en centenas."
+    },
+    {
+     "izq": "305.200",
+     "der": "300.000 + 5.000 + 200",
+     "porQue": "El 0 de las decenas de mil no se escribe."
+    },
+    {
+     "izq": "62.008",
+     "der": "60.000 + 2.000 + 8",
+     "porQue": "Es un número de cinco cifras."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Relámpago: ¿unidades o decenas de mil?",
+   "intro": "Decide rápido dónde está el 6 en cada número.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Unidades de mil",
+    "Decenas de mil"
+   ],
+   "items": [
+    {
+     "texto": "46.210",
+     "correcta": 0,
+     "porQue": "Cifras: 4, 6, 2, 1, 0 → el 6 está en las unidades de mil."
+    },
+    {
+     "texto": "62.410",
+     "correcta": 1,
+     "porQue": "El 6 es la primera cifra de cinco: decenas de mil."
+    },
+    {
+     "texto": "16.000",
+     "correcta": 0,
+     "porQue": "El 6 está después del 1: unidades de mil."
+    },
+    {
+     "texto": "60.200",
+     "correcta": 1,
+     "porQue": "El 6 es la primera cifra: decenas de mil."
+    },
+    {
+     "texto": "361.000",
+     "correcta": 1,
+     "porQue": "Cifras: 3, 6, 1 → el 6 está en las decenas de mil."
+    },
+    {
+     "texto": "236.000",
+     "correcta": 0,
+     "porQue": "El 6 está en la tercera posición: unidades de mil."
+    },
+    {
+     "texto": "560.100",
+     "correcta": 1,
+     "porQue": "Cifras: 5, 6, 0 → decenas de mil."
+    },
+    {
+     "texto": "106.000",
+     "correcta": 0,
+     "porQue": "Cifras: 1, 0, 6 → unidades de mil."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Comprueba: ¿verdadero o falso?",
+   "etapa": "comprueba",
+   "items": [
+    {
+     "t": "450.000 son 4 centenas de mil y 5 decenas de mil.",
+     "v": true,
+     "porQue": "4 × 100.000 + 5 × 10.000 = 450.000."
+    },
+    {
+     "t": "El 0 de 305.020 se puede quitar sin que cambie el número.",
+     "v": false,
+     "porQue": "Si lo quitas, las cifras cambian de posición y el número es otro."
+    },
+    {
+     "t": "21.300 = 20.000 + 1.000 + 300.",
+     "v": true,
+     "porQue": "Suma cada cifra con su valor y obtienes 21.300."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2: leer y descomponer",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Descomposición",
+     "nivel": "recordar",
+     "enunciado": "¿Cómo se descompone 640.200?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "600.000 + 40.000 + 200",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "600.000 + 4.000 + 200",
+       "correcta": false,
+       "porQue": "El 4 está en las decenas de mil: vale 40.000."
+      },
+      {
+       "id": "c",
+       "texto": "60.000 + 40.000 + 200",
+       "correcta": false,
+       "porQue": "El 6 está en las centenas de mil: vale 600.000."
+      }
+     ],
+     "retroalimentacion": "6 centenas de mil + 4 decenas de mil + 2 centenas.",
+     "errorComun": "Cambiar el valor de una posición."
+    },
+    {
+     "id": "q2",
+     "dba": "Valor posicional",
+     "nivel": "comprender",
+     "enunciado": "¿Cuál de estos números tiene 7 decenas de mil?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "7.500",
+       "correcta": false,
+       "porQue": "Ahí el 7 está en las unidades de mil."
+      },
+      {
+       "id": "b",
+       "texto": "705.000",
+       "correcta": false,
+       "porQue": "Ahí el 7 está en las centenas de mil."
+      },
+      {
+       "id": "c",
+       "texto": "70.500",
+       "correcta": true
+      }
+     ],
+     "retroalimentacion": "En 70.500 el 7 vale 70.000: son 7 decenas de mil.",
+     "errorComun": "Confundir decenas de mil con centenas de mil."
+    },
+    {
+     "id": "q3",
+     "dba": "Lectura de números",
+     "nivel": "aplicar",
+     "enunciado": "¿Qué número tiene 4 centenas de mil, 2 unidades de mil y 8 decenas?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "402.080",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "420.080",
+       "correcta": false,
+       "porQue": "Ahí el 2 estaría en las decenas de mil."
+      },
+      {
+       "id": "c",
+       "texto": "402.800",
+       "correcta": false,
+       "porQue": "Ahí el 8 estaría en las centenas."
+      }
+     ],
+     "retroalimentacion": "400.000 + 2.000 + 80 = 402.080.",
+     "errorComun": "Poner mal los ceros."
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 4 · Comparar números",
+   "texto": "Comparar es decidir cuál número es mayor, menor o si son iguales, mirando sus cifras en orden.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "345.678 y 345.687: las cifras son iguales hasta las centenas; en las decenas 7 es menor que 8, entonces 345.678 < 345.687.",
+   "imagen": "../../recursos/imagenes/mat4-p1/mat4p1_comparar.svg",
+   "alt": "Comparación de dos números de seis cifras cifra por cifra",
+   "previa": {
+    "q": "¿Cuál es mayor: 99.999 o 100.000?",
+    "ops": [
+     "99.999, porque tiene más nueves",
+     "100.000, porque tiene más cifras",
+     "Son iguales"
+    ],
+    "ok": 1,
+    "porQue": "100.000 tiene seis cifras y 99.999 solo cinco: el que tiene más cifras es mayor."
+   },
+   "pasos": [
+    {
+     "t": "Cuenta las cifras",
+     "d": "El número con más cifras es el mayor.",
+     "ej": "100.000 > 99.999"
+    },
+    {
+     "t": "Si empatan, compara de izquierda a derecha",
+     "d": "Empieza por la posición más grande y avanza hacia la derecha."
+    },
+    {
+     "t": "Para en la primera cifra distinta",
+     "d": "La primera diferencia decide cuál es mayor.",
+     "ej": "345.678 y 345.687 → en las decenas: 7 < 8"
+    },
+    {
+     "t": "Escribe el signo",
+     "d": "< menor que · > mayor que · = igual a",
+     "ej": "345.678 < 345.687"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "fill",
+   "titulo": "Lo hacemos juntos: mayor, menor o igual",
+   "items": [
+    {
+     "antes": "98.765 es",
+     "ans": [
+      "menor"
+     ],
+     "despues": "que 100.000.",
+     "porQue": "98.765 tiene cinco cifras y 100.000 tiene seis."
+    },
+    {
+     "antes": "250.300 es",
+     "ans": [
+      "mayor"
+     ],
+     "despues": "que 250.030.",
+     "porQue": "Las primeras cifras coinciden; en las centenas 3 es mayor que 0."
+    },
+    {
+     "antes": "400.000 es",
+     "ans": [
+      "igual"
+     ],
+     "despues": "a 4 centenas de mil.",
+     "porQue": "4 centenas de mil son 400.000."
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "drag",
+   "titulo": "Ahora tú: ¿mayor o menor que 500.000?",
+   "zonas": [
+    {
+     "id": "M",
+     "nombre": "Mayor que 500.000"
+    },
+    {
+     "id": "m",
+     "nombre": "Menor que 500.000"
+    }
+   ],
+   "chips": [
+    {
+     "t": "499.999",
+     "z": "m",
+     "porQue": "Le falta 1 para llegar a 500.000."
+    },
+    {
+     "t": "500.001",
+     "z": "M",
+     "porQue": "Pasa de 500.000 por 1."
+    },
+    {
+     "t": "89.000",
+     "z": "m",
+     "porQue": "Solo tiene cinco cifras."
+    },
+    {
+     "t": "650.200",
+     "z": "M",
+     "porQue": "Empieza por 6 centenas de mil."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "sopa",
+   "titulo": "Sopa de letras de los números",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 10,
+   "palabras": [
+    {
+     "palabra": "CIFRA",
+     "pista": "Cada símbolo con que se escribe un número"
+    },
+    {
+     "palabra": "UNIDAD",
+     "pista": "Primera posición de la derecha"
+    },
+    {
+     "palabra": "DECENA",
+     "pista": "Grupo de 10 unidades"
+    },
+    {
+     "palabra": "CENTENA",
+     "pista": "Grupo de 100 unidades"
+    },
+    {
+     "palabra": "MILLAR",
+     "pista": "Otro nombre para 1.000"
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "info",
+   "titulo": "Misión 5 · Ordenar números",
+   "texto": "Ordenar es poner varios números en fila, del menor al mayor o del mayor al menor.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "120.500 < 125.000 < 210.000: de menor a mayor.",
+   "previa": {
+    "q": "Para ordenar 450.000, 45.000 y 405.000, ¿qué haces primero?",
+    "ops": [
+     "Los comparo de dos en dos",
+     "Los sumo",
+     "Los leo al revés"
+    ],
+    "ok": 0,
+    "porQue": "Comparando de dos en dos, con lo que ya sabes, encuentras el menor y el mayor."
+   },
+   "pasos": [
+    {
+     "t": "Busca el menor",
+     "d": "Compara de dos en dos hasta encontrar el más pequeño.",
+     "ej": "45.000"
+    },
+    {
+     "t": "Busca el que sigue",
+     "d": "Repite con los números que quedan.",
+     "ej": "405.000"
+    },
+    {
+     "t": "Revisa con los signos",
+     "d": "Comprueba la fila completa.",
+     "ej": "45.000 < 405.000 < 450.000"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Ahora tú: une cada signo con su significado",
+   "intro": "Los signos comparan dos números.",
+   "ejemplo": "El signo < se une con «es menor que».",
+   "pares": [
+    {
+     "izq": "<",
+     "der": "es menor que",
+     "porQue": "La punta señala el número más pequeño."
+    },
+    {
+     "izq": ">",
+     "der": "es mayor que",
+     "porQue": "La boca se abre hacia el número más grande."
+    },
+    {
+     "izq": "=",
+     "der": "es igual a",
+     "porQue": "Los dos números valen lo mismo."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Carrera de números",
+   "rondas": [
+    {
+     "q": "¿Cuál número es mayor?",
+     "ops": [
+      "89.999",
+      "98.999",
+      "98.099"
+     ],
+     "ok": 1,
+     "porQue": "98.999 gana: en las centenas tiene 9 y 98.099 tiene 0; y 89.999 empieza por 8."
+    },
+    {
+     "q": "¿Qué número sigue a 199.999?",
+     "ops": [
+      "200.000",
+      "199.000",
+      "210.000"
+     ],
+     "ok": 0,
+     "porQue": "199.999 + 1 = 200.000."
+    },
+    {
+     "q": "¿Cuál tiene un 3 en las unidades de mil?",
+     "ops": [
+      "30.500",
+      "403.200",
+      "300.400"
+     ],
+     "ok": 1,
+     "porQue": "En 403.200 las cifras son 4, 0, 3: el 3 está en las unidades de mil."
+    },
+    {
+     "q": "¿Cuál número es menor?",
+     "ops": [
+      "510.000",
+      "501.000",
+      "150.000"
+     ],
+     "ok": 2,
+     "porQue": "150.000 empieza por 1 centena de mil."
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "quiz",
+   "titulo": "Quiz 3: comparar y ordenar",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Comparar números",
+     "nivel": "recordar",
+     "enunciado": "¿Qué signo va entre 345.678 y 345.687?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": ">",
+       "correcta": false,
+       "porQue": "En las decenas 7 es menor que 8."
+      },
+      {
+       "id": "b",
+       "texto": "<",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "=",
+       "correcta": false,
+       "porQue": "Los números no son iguales."
+      }
+     ],
+     "retroalimentacion": "345.678 < 345.687 porque 7 < 8 en las decenas.",
+     "errorComun": "Comparar de derecha a izquierda."
+    },
+    {
+     "id": "q2",
+     "dba": "Ordenar números",
+     "nivel": "comprender",
+     "enunciado": "¿Qué lista está ordenada de MAYOR a MENOR?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "8.000, 80.000, 800.000",
+       "correcta": false,
+       "porQue": "Esa va de menor a mayor."
+      },
+      {
+       "id": "b",
+       "texto": "80.000, 800.000, 8.000",
+       "correcta": false,
+       "porQue": "Está desordenada."
+      },
+      {
+       "id": "c",
+       "texto": "800.000, 80.000, 8.000",
+       "correcta": true
+      }
+     ],
+     "retroalimentacion": "800.000 > 80.000 > 8.000.",
+     "errorComun": "Confundir el orden de menor a mayor."
+    },
+    {
+     "id": "q3",
+     "dba": "Comparar números",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál número es mayor que 600.000 y menor que 700.000?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "560.000",
+       "correcta": false,
+       "porQue": "Es menor que 600.000."
+      },
+      {
+       "id": "b",
+       "texto": "705.000",
+       "correcta": false,
+       "porQue": "Es mayor que 700.000."
+      },
+      {
+       "id": "c",
+       "texto": "650.500",
+       "correcta": true
+      }
+     ],
+     "retroalimentacion": "650.500 está entre 600.000 y 700.000.",
+     "errorComun": "No revisar las dos condiciones."
+    },
+    {
+     "id": "q4",
+     "dba": "Valor posicional",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál es el valor del 4 en 724.589?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "400",
+       "correcta": false,
+       "porQue": "El 4 no está en las centenas."
+      },
+      {
+       "id": "b",
+       "texto": "40.000",
+       "correcta": false,
+       "porQue": "El 4 no está en las decenas de mil."
+      },
+      {
+       "id": "c",
+       "texto": "4.000",
+       "correcta": true
+      }
+     ],
+     "retroalimentacion": "Las cifras son 7, 2, 4: el 4 está en las unidades de mil.",
+     "errorComun": "Contar mal las posiciones."
+    }
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "abierta",
+   "titulo": "Explica con tus palabras",
+   "intro": "Tu docente leerá tu respuesta.",
+   "minPalabras": 6,
+   "ejemplo": "«Miro cuántas cifras tienen; si son iguales, comparo de izquierda a derecha hasta la primera cifra distinta».",
+   "prompts": [
+    "¿Cómo sabes cuál de dos números de seis cifras es el mayor? Cuéntalo con tus palabras."
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "etapa": "repaso",
+   "items": [
+    {
+     "antes": "En 703.256, el 7 vale",
+     "ans": [
+      "700.000",
+      "700000"
+     ],
+     "despues": ".",
+     "porQue": "Está en las centenas de mil."
+    },
+    {
+     "antes": "99.999 + 1 =",
+     "ans": [
+      "100.000",
+      "100000"
+     ],
+     "despues": ".",
+     "porQue": "Es el primer número de seis cifras."
+    },
+    {
+     "antes": "En 703.256 el 5 está en las",
+     "ans": [
+      "decenas"
+     ],
+     "despues": ".",
+     "porQue": "Las cifras son 7, 0, 3, 2, 5, 6: el 5 está en las decenas."
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "evalFinal",
+   "titulo": "Reto final",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Valor posicional",
+     "nivel": "recordar",
+     "enunciado": "¿Cuántas cifras tiene el número 100.000?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "5 cifras",
+       "correcta": false,
+       "porQue": "Cuenta: 1 y cinco ceros."
+      },
+      {
+       "id": "b",
+       "texto": "6 cifras",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "4 cifras",
+       "correcta": false,
+       "porQue": "Tiene más de cuatro."
+      }
+     ],
+     "retroalimentacion": "100.000 tiene seis cifras.",
+     "errorComun": "Ignorar los ceros al contar."
+    },
+    {
+     "id": "e2",
+     "dba": "Valor posicional",
+     "nivel": "comprender",
+     "enunciado": "En 536.204, ¿cuánto vale el 3?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "300",
+       "correcta": false,
+       "porQue": "El 3 no está en las centenas."
+      },
+      {
+       "id": "b",
+       "texto": "3.000",
+       "correcta": false,
+       "porQue": "El 3 no está en las unidades de mil."
+      },
+      {
+       "id": "c",
+       "texto": "30.000",
+       "correcta": true
+      }
+     ],
+     "retroalimentacion": "El 3 está en las decenas de mil: vale 30.000.",
+     "errorComun": "Confundir posición con valor."
+    },
+    {
+     "id": "e3",
+     "dba": "Descomposición",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál es la descomposición de 805.060?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "800.000 + 5.000 + 60",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "800.000 + 500 + 60",
+       "correcta": false,
+       "porQue": "El 5 está en las unidades de mil: 5.000."
+      },
+      {
+       "id": "c",
+       "texto": "80.000 + 5.000 + 60",
+       "correcta": false,
+       "porQue": "El 8 está en las centenas de mil."
+      }
+     ],
+     "retroalimentacion": "8 centenas de mil + 5 unidades de mil + 6 decenas.",
+     "errorComun": "Perder un cero."
+    },
+    {
+     "id": "e4",
+     "dba": "Comparar números",
+     "nivel": "analizar",
+     "enunciado": "Ana dice que 99.999 es mayor que 100.000 porque tiene más nueves. ¿Tiene razón?",
+     "calc": null,
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Sí, porque los nueves valen más.",
+       "correcta": false,
+       "porQue": "El valor depende de las posiciones, no de cuántos nueves hay."
+      },
+      {
+       "id": "b",
+       "texto": "No, porque 100.000 tiene 6 cifras y 99.999 solo 5.",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Sí, porque 9 es mayor que 1.",
+       "correcta": false,
+       "porQue": "Hay que comparar los números completos, no una cifra suelta."
+      }
+     ],
+     "retroalimentacion": "El que tiene más cifras es mayor: 100.000 > 99.999.",
+     "errorComun": "Comparar solo una cifra."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "candado",
+   "titulo": "El candado secreto",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Eres experto en los números de seis cifras! Ganaste un tesoro de XP.",
+   "acertijos": [
+    {
+     "q": "¿Cuál es el mayor número de cinco cifras?",
+     "ops": [
+      "99.999",
+      "100.000",
+      "90.000"
+     ],
+     "ok": 0,
+     "digito": 7,
+     "porQue": "99.999 es el último antes de 100.000."
+    },
+    {
+     "q": "¿Cuánto vale el 4 en 540.000?",
+     "ops": [
+      "4.000",
+      "40.000",
+      "400.000"
+     ],
+     "ok": 1,
+     "digito": 2,
+     "porQue": "Está en las decenas de mil."
+    },
+    {
+     "q": "¿Cómo se compara 250.300 con 250.030?",
+     "ops": [
+      "Es menor",
+      "Es mayor",
+      "Es igual"
+     ],
+     "ok": 1,
+     "digito": 9,
+     "porQue": "En las centenas 3 es mayor que 0."
+    }
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Tu docente leerá tu respuesta.",
+   "minPalabras": 4,
+   "ejemplo": "«Hoy aprendí que cada cifra vale según su posición».",
+   "prompts": [
+    "Hoy aprendí que las cifras de un número valen",
+    "Todavía no entiendo bien cómo"
+   ]
+  },
+  {
+   "id": "t31",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Reconoces el valor de cada cifra en números de hasta seis cifras.",
+    "Lees, escribes y descompones números con ceros en medio.",
+    "Comparas y ordenas números con los signos <, > e =."
+   ],
+   "siguiente": "Seguiremos trabajando con números grandes."
+  }
+ ]
+}

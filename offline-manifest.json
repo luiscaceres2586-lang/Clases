@@ -2,11 +2,15 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 101557
+"s": 102249
 },
 {
 "u": "listas/lista.js",
 "s": 192
+},
+{
+"u": "recursos/css/aula-juego-v38.css",
+"s": 10735
 },
 {
 "u": "recursos/css/fuentes.css",
@@ -279,6 +283,46 @@
 {
 "u": "recursos/imagenes/iconos/iconos_trofeo-dorado.png",
 "s": 144332
+},
+{
+"u": "recursos/imagenes/juego-v38/bandera-control.webp",
+"s": 3458
+},
+{
+"u": "recursos/imagenes/juego-v38/bandera-meta.webp",
+"s": 3522
+},
+{
+"u": "recursos/imagenes/juego-v38/cristal-azul.webp",
+"s": 23260
+},
+{
+"u": "recursos/imagenes/juego-v38/cristal-morado-a.webp",
+"s": 17180
+},
+{
+"u": "recursos/imagenes/juego-v38/cristal-morado-b.webp",
+"s": 17344
+},
+{
+"u": "recursos/imagenes/juego-v38/fondo-hielo.webp",
+"s": 53476
+},
+{
+"u": "recursos/imagenes/juego-v38/fondo-noche.webp",
+"s": 50444
+},
+{
+"u": "recursos/imagenes/juego-v38/insignia.webp",
+"s": 5014
+},
+{
+"u": "recursos/imagenes/juego-v38/medallon.webp",
+"s": 9848
+},
+{
+"u": "recursos/imagenes/juego-v38/moneda.webp",
+"s": 2250
 },
 {
 "u": "recursos/imagenes/legado/ch_azul.webp",
@@ -617,7 +661,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 208996
+"s": 221154
 },
 {
 "u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",

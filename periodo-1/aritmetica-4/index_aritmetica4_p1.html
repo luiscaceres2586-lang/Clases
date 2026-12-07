@@ -61,7 +61,7 @@ body{margin:0;min-height:100vh;font-family:"Nunito","Trebuchet MS",system-ui,san
 <script>
 /* ===== CONFIGURACIÓN DEL CURSO (la rellena herramientas/crear_indice.py) ===== */
 var CURSO={area:'mat',grado:'4',periodo:1,nombreLargo:'Aritmética 4°',grupos:["401", "402", "403"]};
-var SEMANAS=[{"n": 1, "archivo": "semana1_mat4_p1.html", "titulo": "Los números de seis cifras", "sub": "", "listo": true}, {"n": 2, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 3, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 4, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 5, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 6, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 7, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 8, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 9, "archivo": "", "titulo": "", "sub": "", "listo": false}];   /* {n, archivo, titulo, sub, listo} */
+var SEMANAS=[{"n": 1, "archivo": "semana1_mat4_p1.html", "titulo": "Los números de seis cifras", "sub": "", "listo": true}, {"n": 2, "archivo": "semana2_mat4_p1.html", "titulo": "Los millones", "sub": "", "listo": true}, {"n": 3, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 4, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 5, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 6, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 7, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 8, "archivo": "", "titulo": "", "sub": "", "listo": false}, {"n": 9, "archivo": "", "titulo": "", "sub": "", "listo": false}];   /* {n, archivo, titulo, sub, listo} */
 var AVATARES=['nina-trenzas','nino-gafas','nina-coletas','nino-audifonos','nina-diadema','nino-gorra','nina-afro','nino-pecas','nina-rizos','nino-astronauta'];
 var R='../../recursos/imagenes/';
 function $(i){return document.getElementById(i)}
@@ -125,7 +125,7 @@ function progreso(n){
   var g=$('grid');
   var hechas=0,sumaNota=0,conNota=0;
   SEMANAS.forEach(function(s){
-    var pr=s.listo?progreso(s.n):null;if(pr&&pr.ok)hechas++;if(pr&&pr.pct>0){sumaNota+=pr.nota;conNota++}
+    var pr=s.listo?progreso(s.n):null;if(pr&&pr.ok)hechas++;if(pr&&pr.nota>0){sumaNota+=pr.nota;conNota++}
     var c=el('div','tarj'+(s.listo?'':' pronto')+(pr&&pr.ok?' hecha':''));
     c.appendChild(el('div','n',pr&&pr.ok?'✓':s.n));c.appendChild(el('small','','SEMANA '+s.n));
     c.appendChild(el('h3','',s.listo?s.titulo:'Próximamente'));c.appendChild(el('p','',s.listo?(s.sub||''):'Esta semana aún se está preparando'));

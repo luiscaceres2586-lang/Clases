@@ -137,3 +137,59 @@ body.v38 .hud-nota-valor{font-size:1.5rem}
 }
 body.v38 #v37-ajustes{top:10px!important;right:14px!important;z-index:3}
 body.v38 #stage>h1,body.v38 #stage>h2{padding-right:96px}
+
+/* ===== v38.1 · modo compacto: más espacio para la clase ===== */
+@media (min-width:1101px){
+  body.v38 #app{grid-template-columns:clamp(128px,9.5vw,158px) minmax(0,1fr) clamp(118px,8.5vw,142px);
+    gap:4px 8px;padding:4px 6px 4px;grid-template-rows:auto auto auto minmax(0,1fr) auto}
+  /* HUD superior: una sola franja delgada */
+  body.v38 #barra{padding:2px 10px;gap:10px;border-width:2px;border-radius:12px;box-shadow:0 2px 0 #0a0630;min-height:0}
+  body.v38 #barra *{line-height:1.1}
+  body.v38 .hud-nota-valor{font-size:1.15rem}
+  body.v38 #barra [class*="cofre"],body.v38 #barra .cofres-fila{transform:scale(.7);transform-origin:center}
+  body.v38 #progreso{height:7px;border-width:2px;margin:0 2px}
+  /* escenario */
+  body.v38 #stage{border-width:3px;border-radius:16px;padding:10px 16px;box-shadow:0 4px 0 #7a5a00,0 0 0 2px #1b1448}
+  body.v38 #stage h2{margin:2px 0 6px;font-size:clamp(1.3rem,2vw,1.8rem)}
+  body.v38 #stage>h2{padding-right:100px}
+  /* paneles laterales delgados */
+  .v38-panel{border-width:2px;border-radius:14px;padding:6px}
+  .v38-panel h3{font-size:.8rem;margin:0 0 4px;gap:4px}.v38-panel h3 img{width:18px;height:18px}
+  #mapa-v38 button{font-size:.72rem;padding:4px 5px;gap:5px;line-height:1.15;border-radius:9px}
+  #mapa-v38 button .ic{width:22px;height:22px;font-size:.7rem;border-width:1px}
+  #aria-v38{gap:6px}
+  #aria-v38 .aria-img{width:min(100%,92px)}
+  #aria-v38 .burbuja{font-size:.76rem;padding:6px 8px;border-width:2px;border-radius:12px;line-height:1.25}
+  #aria-v38 .burbuja::before{display:none}
+  #aria-v38 .meta{font-size:.72rem;padding:5px 6px;border-radius:10px}
+  #aria-v38 .fila{gap:4px}#aria-v38 .chip-v38{font-size:.7rem;padding:2px 6px;gap:3px}#aria-v38 .chip-v38 img{width:14px;height:14px}
+  /* pie: botones bajos en una sola fila con el aviso */
+  body.v38 #pie{padding:0}
+  body.v38 #pie .nav{gap:8px}
+  body.v38 #pie .nav .btn{min-width:130px;padding:6px 14px;font-size:1rem;min-height:0;border-width:2px;box-shadow:0 3px 0 #0a0630}
+  body.v38 #razon-bloqueo{font-size:.78rem;margin:0}
+  body.v38 #v37-ajustes{top:6px!important;right:10px!important;transform:scale(.85);transform-origin:top right}
+}
+@media (min-width:1101px){
+  body.v38 #v29-ruta{display:none}                       /* el mapa de la izquierda ya muestra el recorrido */
+  body.v38 #v35-cofre{order:2;flex:1;min-width:0;padding:0}
+  body.v38 #v35-cofre .top{font-size:.72rem;height:14px;line-height:14px}
+  body.v38 #v35-cofre .barra{height:9px;margin-top:2px}
+  body.v38 #v35-cofre .barra .c{width:18px!important;height:18px!important;font-size:.7rem!important;top:-5px}
+  body.v38 #hud-nota{order:1;display:flex;align-items:baseline;gap:5px}
+  body.v38 #hud-nota .hud-nota-label,body.v38 #hud-nota .hud-nota-max,body.v38 #hud-nota .hud-nota-aciertos{font-size:.65rem}
+  body.v38 #vidas-hud{order:3}body.v38 #vidas-hud img{width:18px;height:18px}
+  body.v38 #barra{padding:3px 10px}
+}
+
+/* ===== barra de contexto del Aula (aula-contexto.js) compacta: más alto para la clase ===== */
+body.v38 #aula-ctx{border-bottom-width:2px;box-shadow:0 2px 10px #0006}
+body.v38 #aula-ctx .fila{padding:2px 8px;gap:3px 6px}
+body.v38 #aula-ctx .p{font-size:.82rem!important;padding:1px 10px;border-radius:9px;line-height:1.2;box-shadow:none}
+body.v38 #aula-ctx .sem{border-width:2px}
+body.v38 #aula-ctx a,body.v38 #aula-ctx button{font-size:.72rem!important;padding:1px 9px;border-width:1.5px}
+body.v38 #aula-ctx .alerta{font-size:.74rem!important;padding:1px 8px;animation:none;background:#be123c}
+@media (min-width:1101px){
+  body.v38 #v35-cofre .barra{margin-top:11px!important}
+  body.v38 #v35-cofre .top{position:relative;z-index:1}
+}

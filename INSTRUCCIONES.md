@@ -1,3 +1,5 @@
+> **Reglas de diseño de las clases nuevas** (nota gigante al terminar, reintento solo por lo que cuenta, autoguardado, menú del estudiante, panel docente): ver `docs/REGLAS_DE_CLASE.md`.
+
 > **Nota:** el servidor ahora está en `servidor/Code.gs`; `index.html` y las páginas de `aula-sync.js` usan `recursos/js/`. Las clases viven en `periodo-N/area-grado/`.
 
 # Aula Gamificada v2 — piloto (Aritmética 5° · semana 1)

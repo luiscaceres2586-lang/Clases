@@ -47,7 +47,7 @@ body.v38 #stage h1{font-size:clamp(1.7rem,3vw,2.6rem)}
 body.v38 #stage h2{font-size:clamp(1.4rem,2.2vw,2rem);margin-top:0}
 body.v38 #stage p,body.v38 #stage li{font-size:clamp(1.05rem,1.35vw,1.3rem)}
 body.v38 #stage .btn{font-size:clamp(1rem,1.2vw,1.2rem)}
-body.v38 #stage .opcion{font-size:clamp(1.05rem,1.3vw,1.25rem);padding:14px 18px}
+body.v38 #stage .opcion{font-size:clamp(1.05rem,1.3vw,1.25rem);padding:14px 18px 14px 62px}   /* 62px: espacio del círculo A/B/C */
 body.v38 #stage input[type=text]{font-size:clamp(1.1rem,1.4vw,1.3rem)}
 body.v38 .img-apoyo{max-height:clamp(220px,34vh,420px);width:100%}
 body.v38 #pie{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,#070b2eaa 40%);padding:10px 0 4px;z-index:5}

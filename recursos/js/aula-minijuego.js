@@ -340,6 +340,7 @@
     if (!s || !(s.qKey === 'quiz1' || (D.despues && s.id === D.despues))) return;
     try { if (typeof puedeAvanzar === 'function' && !puedeAvanzar(s)) return; } catch (x) {}
     if (yaJugado()) return;
+    if (document.body.classList.contains('v40-retry-on')) return;   // en «volver a hacerla» solo pasa por lo que cuenta para la nota
     e.stopImmediatePropagation(); e.preventDefault();
     abrir(function () { reabriendo = true; try { b.click(); } finally { reabriendo = false; } });
   }, true);

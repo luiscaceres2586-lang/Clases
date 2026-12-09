@@ -798,10 +798,10 @@ details p{font-size:.82rem;color:var(--text2);margin-top:7px;line-height:1.7;}
         </div>
       </div>
       <div class="score-hud" title="Nota actual"><span id="hud-nota">0.0</span><span class="nota-sf">/5.0</span></div>
-      <button class="topbtn-img nb1" onclick="abrirCuadernoFlotante(1)" title="Cuaderno 1 — Copiar Teoría">
+      <button class="topbtn-img nb1" onclick="abrirCuadernoFlotante(1)" title="Cuaderno de TEORÍA (copiar a mano)">
         <img src="../../recursos/imagenes/incrustadas/462ff38c77c594.webp" alt="Copiar Teoría"><span class="nb-badge" id="nb1-badge"></span>
       </button>
-      <button class="topbtn-img nb2" onclick="abrirCuadernoFlotante(2)" title="Taller en Clase — Nota 2">
+      <button class="topbtn-img nb2" onclick="abrirCuadernoFlotante(2)" title="Cuaderno de TALLER (copiar a mano)">
         <img src="../../recursos/imagenes/incrustadas/2a98b0d368955d.webp" alt="Taller en Clase"><span class="nb-badge" id="nb2-badge"></span>
       </button>
       <button class="topbtn-img" id="btn-inicio" onclick="volverAlIndex()" title="Guardar y volver al índice">
@@ -4534,8 +4534,8 @@ function pdTabStats(){
     <div class="pd-row"><span>% avance</span><strong>${pct}%</strong></div>
     <div class="pd-bar-wrap"><div class="pd-bar-fill" style="width:${pct}%;background:#3b82f6"></div></div>
     <div class="pd-row"><span>Slide actual</span><strong>${st.slide+1} — ${SL[st.slide]?.title||''}</strong></div>
-    <div class="pd-row"><span>Cuaderno 1</span><strong>${(st.acts['reflexion_r1']||'').trim()?'✅ Escrito':'⏳ Pendiente'}</strong></div>
-    <div class="pd-row"><span>Taller en Clase</span><strong>${st.acts['taller_visto']?'✅ Copiado':'⏳ Pendiente'} (Nota 2 manual)</strong></div>
+    <div class="pd-row"><span>Cuaderno 1</span><strong>${st.acts['cuaderno1_confirmado']?'✅ Copiado':'⏳ Pendiente'}</strong></div>
+    <div class="pd-row"><span>Taller en Clase</span><strong>${st.acts['taller_visto']?'✅ Copiado':'⏳ Pendiente'} (lo calificas en el cuaderno)</strong></div>
     <div class="pd-row"><span>Clave storage</span><strong style="font-size:.55rem;word-break:break-all">${skey()}</strong></div>
   </div>`;
 }
@@ -7137,5 +7137,7 @@ window.AULA_RESUMEN = function () {
 </script>
 <script src="../../recursos/js/aula-minijuego-datos.js?v=20261205a"></script>
 <script src="../../recursos/js/aula-minijuego.js?v=20261205a"></script>
+<script src="../../recursos/js/aula-cuadernos-datos.js?v=20261206a"></script>
+<script src="../../recursos/js/aula-cuadernos.js?v=20261206a"></script>
 </body>
 </html>

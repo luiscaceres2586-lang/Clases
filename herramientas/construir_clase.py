@@ -26,6 +26,12 @@ def construir(ruta_json):
     os.makedirs(os.path.dirname(salida), exist_ok=True)
     open(salida, 'w', encoding='utf-8').write(h)
     print('✔', c['ruta'], len(c['slides']), 'diapositivas')
+    # cada clase DEBE tener su contenido de cuadernos (teoría corta + taller de 5 ejercicios)
+    m = re.match(r'semana(\d+)_(mat|tec)(\d)_p(\d)', c['meta']['claseId'])
+    clave = m.group(2) + m.group(3) + '_p' + m.group(4) + '_s' + m.group(1)
+    datos_c = open(os.path.join(RAIZ, 'recursos/js/aula-cuadernos-datos.js'), encoding='utf-8').read()
+    if '"' + clave + '"' not in datos_c:
+        print('⚠️  FALTA el contenido de los cuadernos de', clave, 'en recursos/js/aula-cuadernos-datos.js (teoría corta + 5 ejercicios de taller)')
 
 if __name__ == '__main__':
     for p in sys.argv[1:] or []: construir(p)

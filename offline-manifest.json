@@ -9,6 +9,10 @@
 "s": 192
 },
 {
+"u": "recursos/css/aula-calma.css",
+"s": 2138
+},
+{
 "u": "recursos/css/aula-juego-v38.css",
 "s": 14447
 },
@@ -665,7 +669,7 @@
 "1-aritmetica-4": [
 {
 "u": "periodo-1/aritmetica-4/index_aritmetica4_p1.html",
-"s": 12147
+"s": 12174
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
@@ -673,7 +677,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 1462415
+"s": 1478572
 },
 {
 "u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",

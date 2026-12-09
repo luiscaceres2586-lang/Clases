@@ -1,0 +1,32 @@
+/* ===========================================================================
+   AULA CALMA v1 · menos saturación visual para las clases del motor v43
+   Solo cambia el aspecto (colores, espacios, tamaños). No toca la lógica,
+   la nota, las monedas ni los cofres. Se activa con una línea en el <head>:
+   <link rel="stylesheet" href="../../recursos/css/aula-calma.css">
+   =========================================================================== */
+body{background:radial-gradient(ellipse at 50% 0,#2f2c7a 0,#14114a 75%) fixed}
+body::before{opacity:.22}
+#v29-ruta{display:none!important}                 /* se quita la franja de iconos: queda la barra de avance */
+#app{padding-top:6px}
+#barra{padding:6px 10px;gap:6px 10px;border-width:2px;border-radius:16px;background:#ffffff12;box-shadow:none}
+#progreso{height:12px;margin:8px 4px;border-width:2px}
+#progreso i{background:linear-gradient(90deg,#7dd3fc,#a78bfa 60%,#fcd34d)}
+#stage{padding:20px 18px;border-width:3px;border-radius:22px;box-shadow:0 6px 0 #1d1450;margin:8px 0}
+#stage h1,#stage h2{font-size:1.45rem;line-height:1.2;margin:.35em 0 .6em}
+#stage p,#stage li{font-size:1.08rem;line-height:1.6}
+#stage ul{padding-left:1.2em}#stage li{margin:.3em 0}
+.v36-etapa{margin-bottom:8px}
+/* caja de la misión: más suave y más baja */
+.tarjeta-reto{background:#f7f5ff;border:2px solid #ddd7fb;border-radius:14px;padding:6px 12px;margin:10px 0}
+.tarjeta-reto summary{font-size:.98rem}
+.tarjeta-reto p{font-size:.9rem;opacity:.9;margin:.2em 0}
+.tarjeta-reto p:nth-of-type(2){display:none}      /* «Para seguir»: el pie ya lo dice */
+.tarjeta-reto .tr-ver{font-size:.78rem;opacity:.7}
+/* ejemplo resuelto y retroalimentación: colores más tranquilos */
+.v27-ex{background:#eef6ff;border:2px solid #cfe3fb;border-radius:14px;padding:10px 14px;margin:10px 0}
+.fb-act{border-radius:14px}
+.opcion{border-width:3px;border-radius:14px;box-shadow:0 3px 0 #cfc7f7;margin:10px 0}
+.btn{border-width:3px;border-radius:14px}
+#pie{padding:6px 0 2px}
+.razon-bloqueo{font-size:.8rem;opacity:.85}
+@media (max-width:480px){#stage{padding:16px 14px}#stage h1,#stage h2{font-size:1.32rem}}

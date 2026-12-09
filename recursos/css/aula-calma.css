@@ -30,3 +30,8 @@ body::before{opacity:.22}
 #pie{padding:6px 0 2px}
 .razon-bloqueo{font-size:.8rem;opacity:.85}
 @media (max-width:480px){#stage{padding:16px 14px}#stage h1,#stage h2{font-size:1.32rem}}
+
+/* LECTURA GRANDE: el texto que explica el tema y su imagen ocupan más pantalla */
+#stage h2+p{font-size:clamp(1.22rem,3.8vw,1.5rem);line-height:1.65;color:#1e1b4b}
+#stage .img-apoyo{max-height:none!important;width:min(100%,560px);height:auto;margin:14px auto;background:#f4f1ff;border:3px solid #e1d9ff;border-radius:18px;box-shadow:0 4px 0 #d9d0ff}
+.v27-ex{font-size:1.1rem;line-height:1.55}

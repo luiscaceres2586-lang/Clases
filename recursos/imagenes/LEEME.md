@@ -12,6 +12,7 @@ Todas las imágenes reutilizables van aquí, ordenadas por tema. Se usan desde c
 - `fondos/` fondos suaves y patrones
 - `iconos/` botones e íconos pequeños
 - `gif/` animaciones cortas (ideal menos de 1 MB cada una)
+- `juego-ninja/` 1.893 imágenes del juego Ninja Multiplicación (personajes, niveles, entorno, interfaz, efectos), todas en WebP, con nombre y descripción en `juego-ninja/INDICE.md` y `juego-ninja/catalogo.json`. NO se incluyen en la descarga «Usar sin internet» (pesan ~96 MB): una clase que use alguna debe tener su copia o enlazarla en línea.
 
 ## Cómo nombrar (todo en minúscula, sin tildes ni espacios)
 `carpeta_descripcion_numero.formato`, por ejemplo `portada_ninos-robot_01.webp`, `areas-tecnologia_circuito_03.png`, `gif_confeti-estrellas_01.gif`.

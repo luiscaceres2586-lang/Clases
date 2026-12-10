@@ -9,7 +9,7 @@ def item(p): return {'u': rel(p), 's': os.path.getsize(p)}
 nucleo = [os.path.join(RAIZ, 'index.html'), os.path.join(RAIZ, 'listas', 'lista.js')]
 for dp, dn, fn in os.walk(os.path.join(RAIZ, 'recursos')):
     r = rel(dp)
-    if any(x in r for x in ('imagenes/referencias', 'imagenes/marcos', 'recursos/plantillas', 'imagenes/legado/ch_', 'imagenes/incrustadas')): continue
+    if any(x in r for x in ('imagenes/referencias', 'imagenes/marcos', 'recursos/plantillas', 'imagenes/legado/ch_', 'imagenes/incrustadas', 'imagenes/juego-ninja')): continue
     nucleo += [os.path.join(dp, f) for f in fn if not f.endswith(('.md', '.py', '.gitkeep'))]
 # Imágenes que las clases usan (recursos/imagenes/incrustadas/): cada curso guarda solo las suyas
 RX_INC = re.compile(r'recursos/imagenes/incrustadas/([0-9a-f]{14}\.\w+)')

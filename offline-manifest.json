@@ -289,6 +289,42 @@
 "s": 144332
 },
 {
+"u": "recursos/imagenes/jefe/kage_atk.webp",
+"s": 91148
+},
+{
+"u": "recursos/imagenes/jefe/kage_hurt.webp",
+"s": 71380
+},
+{
+"u": "recursos/imagenes/jefe/kage_idle.webp",
+"s": 87350
+},
+{
+"u": "recursos/imagenes/jefe/ret_kage_agotado.webp",
+"s": 5612
+},
+{
+"u": "recursos/imagenes/jefe/ret_kage_herido.webp",
+"s": 5284
+},
+{
+"u": "recursos/imagenes/jefe/ret_kage_normal.webp",
+"s": 5366
+},
+{
+"u": "recursos/imagenes/jefe/ret_kage_radiante.webp",
+"s": 6120
+},
+{
+"u": "recursos/imagenes/jefe/ret_villano.webp",
+"s": 6406
+},
+{
+"u": "recursos/imagenes/jefe/villano.webp",
+"s": 143490
+},
+{
 "u": "recursos/imagenes/juego-v38/bandera-control.webp",
 "s": 3458
 },
@@ -641,6 +677,10 @@
 "s": 20069
 },
 {
+"u": "recursos/js/aula-jefe.js",
+"s": 24938
+},
+{
 "u": "recursos/js/aula-lista.js",
 "s": 5162
 },
@@ -681,11 +721,11 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 1393459
+"s": 1393526
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 1595054
+"s": 1595121
 },
 {
 "u": "recursos/imagenes/incrustadas/06aebc56809c17.webp",
@@ -803,7 +843,7 @@
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
-"s": 210317
+"s": 210384
 },
 {
 "u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",
@@ -949,27 +989,27 @@
 },
 {
 "u": "periodo-4/aritmetica-4/semana1_mat4_p4.html",
-"s": 390655
+"s": 390722
 },
 {
 "u": "periodo-4/aritmetica-4/semana2_mat4_p4.html",
-"s": 396230
+"s": 396297
 },
 {
 "u": "periodo-4/aritmetica-4/semana3_mat4_p4.html",
-"s": 381387
+"s": 381454
 },
 {
 "u": "periodo-4/aritmetica-4/semana4_mat4_p4.html",
-"s": 433255
+"s": 433322
 },
 {
 "u": "periodo-4/aritmetica-4/semana5_mat4_p4.html",
-"s": 442045
+"s": 442112
 },
 {
 "u": "periodo-4/aritmetica-4/semana6_mat4_p4.html",
-"s": 435413
+"s": 435480
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",
@@ -1655,31 +1695,31 @@
 },
 {
 "u": "periodo-4/aritmetica-5/semana1_mat5_p4.html",
-"s": 389098
+"s": 389165
 },
 {
 "u": "periodo-4/aritmetica-5/semana2_mat5_p4.html",
-"s": 388689
+"s": 388756
 },
 {
 "u": "periodo-4/aritmetica-5/semana3_mat5_p4.html",
-"s": 388864
+"s": 388931
 },
 {
 "u": "periodo-4/aritmetica-5/semana4_mat5_p4.html",
-"s": 443872
+"s": 443939
 },
 {
 "u": "periodo-4/aritmetica-5/semana5_mat5_p4.html",
-"s": 412022
+"s": 412089
 },
 {
 "u": "periodo-4/aritmetica-5/semana6_mat5_p4.html",
-"s": 415098
+"s": 415165
 },
 {
 "u": "periodo-4/aritmetica-5/semana7_mat5_p4.html",
-"s": 424655
+"s": 424722
 },
 {
 "u": "recursos/imagenes/incrustadas/00e400f17bd15e.webp",
@@ -2521,31 +2561,31 @@
 },
 {
 "u": "periodo-4/tecnologia-4/semana1_tec4_p4.html",
-"s": 382325
+"s": 382392
 },
 {
 "u": "periodo-4/tecnologia-4/semana2_tec4_p4.html",
-"s": 388221
+"s": 388288
 },
 {
 "u": "periodo-4/tecnologia-4/semana3_tec4_p4.html",
-"s": 387341
+"s": 387408
 },
 {
 "u": "periodo-4/tecnologia-4/semana4_tec4_p4.html",
-"s": 434366
+"s": 434433
 },
 {
 "u": "periodo-4/tecnologia-4/semana5_tec4_p4.html",
-"s": 438437
+"s": 438504
 },
 {
 "u": "periodo-4/tecnologia-4/semana6_tec4_p4.html",
-"s": 421316
+"s": 421383
 },
 {
 "u": "periodo-4/tecnologia-4/semana7_tec4_p4.html",
-"s": 427749
+"s": 427816
 },
 {
 "u": "recursos/imagenes/incrustadas/001cf7caac649e.webp",
@@ -3235,23 +3275,23 @@
 },
 {
 "u": "periodo-4/tecnologia-5/semana1_tec5_p4.html",
-"s": 385129
+"s": 385196
 },
 {
 "u": "periodo-4/tecnologia-5/semana2_tec5_p4.html",
-"s": 394010
+"s": 394077
 },
 {
 "u": "periodo-4/tecnologia-5/semana3_tec5_p4.html",
-"s": 414959
+"s": 415026
 },
 {
 "u": "periodo-4/tecnologia-5/semana4_tec5_p4.html",
-"s": 461589
+"s": 461656
 },
 {
 "u": "periodo-4/tecnologia-5/semana5_tec5_p4.html",
-"s": 472115
+"s": 472182
 },
 {
 "u": "recursos/imagenes/incrustadas/00079957204209.webp",

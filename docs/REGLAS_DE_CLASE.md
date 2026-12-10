@@ -62,3 +62,14 @@ Reglas del Profe. Valen para **todas** las clases (ya hechas y nuevas):
 > Ambos se copian a mano en el cuaderno físico: **nunca** pedir que escriban nada en el computador. La nota final sale solo de los quizzes.
 > Además: nota gigante apenas termina el reto final y botón «Volver a hacerla» que solo pasa por los quizzes (ver §1 y §2),
 > autoguardado + menú del estudiante + panel docente (§3), y diseño a pantalla completa (§4).
+
+## 8. Quiz como BATALLA DE JEFE (aula-jefe.js)
+Regla del Profe: **todo quiz y el reto final son una batalla**. Es solo presentación: **la nota, los aciertos y las vidas los calcula la clase igual que siempre**.
+- **Jefe**: aparece con una escena cinemática (saltable) al empezar cada quiz: 1.º SOMBRA DE LA DUDA · 2.º GUARDIÁN DEL ERROR · 3.º SEÑOR DEL CAOS · reto final REY DEL CAOS.
+- **Franja de batalla** siempre arriba del quiz: retrato del estudiante (radiante / normal / herido / agotado según sus errores), barra de vida de cada uno, racha 🔥.
+- **Cada respuesta es un combate** (≈1,2 s) antes de ver la retroalimentación: acierto = Kage golpea al jefe (con **CRÍTICO** si lleva racha ×3); fallo = el jefe golpea y se pierde un corazón.
+- **Final**: si acierta al menos el 60 % → «🏆 ¡JEFE DERROTADO!»; si no → «el jefe escapa herido… repasa y vuelve». No es la nota: la nota gigante se muestra aparte (§1).
+- Estado derivado de las respuestas reales del quiz (no se guarda nada aparte): se reinicia solo en «Volver a hacerla».
+- Funciona en cualquier clase sin tocar su código: toda página de clase carga `recursos/js/aula-jefe.js` al final de `<body>` (el constructor ya lo incluye).
+- Arte del juego de Luis en `recursos/imagenes/jefe/` (≈0,4 MB compartido). Respeta «reducir movimiento» (sin animaciones).
+- Texto para el prompt: «Cargar `aula-jefe.js`: cada quiz es una batalla de jefe (solo visual; no modifica la nota, los aciertos ni las vidas).»

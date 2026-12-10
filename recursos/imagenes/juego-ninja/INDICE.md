@@ -2,7 +2,7 @@
 
 Ruta desde una clase: `../../recursos/imagenes/juego-ninja/<archivo>`. Desde `index.html`: `recursos/imagenes/juego-ninja/<archivo>`.
 Todo en `.webp` (o `.gif`/`.svg` animados o vectoriales), fondo transparente en la mayoría. Detalle por imagen (tamaño, etiquetas) en `catalogo.json`.
-Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpeta): conviene revisarlas.
+Todas las descripciones fueron escritas mirando cada imagen. En los fotogramas de animación (secuencias numeradas) la pose de cada cuadro es aproximada.
 
 **Total: 1893 imágenes.**
 
@@ -108,39 +108,39 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `platform_grass_e01.webp` | Plataforma de pasto con cerezo | Plataforma delgada de pasto con un cerezo pequeño. |
-| `platform_grass_e02.webp` | Platform grass e02 | Platform grass e02 (entorno › platforms › grass). ✎ |
-| `platform_grass_e03.webp` | Platform grass e03 | Platform grass e03 (entorno › platforms › grass). ✎ |
-| `platform_grass_e04.webp` | Platform grass e04 | Platform grass e04 (entorno › platforms › grass). ✎ |
-| `platform_grass_e05.webp` | Platform grass e05 | Platform grass e05 (entorno › platforms › grass). ✎ |
+| `platform_grass_e02.webp` | Plataforma de pasto E02 | Plataforma flotante larga y delgada de pasto sobre roca, con una linterna de piedra y pequeñas plantas encima. |
+| `platform_grass_e03.webp` | Plataforma de pasto E03 | Plataforma flotante baja de pasto con piedras sueltas en la superficie y base rocosa. |
+| `platform_grass_e04.webp` | Plataforma de pasto E04 | Plataforma flotante delgada de pasto con rocas y raíces colgando por debajo. |
+| `platform_grass_e05.webp` | Plataforma de pasto E05 | Plataforma flotante ancha y plana de pasto con una roca y un arbusto en un extremo. |
 | `platform_grass_f01.webp` | Plataforma de pasto | Isla de tierra con pasto verde y helechos. |
-| `platform_grass_f02.webp` | Platform grass f02 | Platform grass f02 (entorno › platforms › grass). ✎ |
-| `platform_grass_f03.webp` | Platform grass f03 | Platform grass f03 (entorno › platforms › grass). ✎ |
+| `platform_grass_f02.webp` | Plataforma de pasto F02 | Isla flotante grande en forma de V con helechos arriba y enredaderas colgando de las rocas. |
+| `platform_grass_f03.webp` | Plataforma de pasto F03 | Isla flotante con helechos y dos cascadas de agua azul brillante que caen por las rocas. |
 | `platform_grass_g01.webp` | Plataforma de pasto larga | Plataforma larga de tierra con pasto. |
-| `platform_grass_g02.webp` | Platform grass g02 | Platform grass g02 (entorno › platforms › grass). ✎ |
-| `platform_grass_g03.webp` | Platform grass g03 | Platform grass g03 (entorno › platforms › grass). ✎ |
-| `platform_grass_g04.webp` | Platform grass g04 | Platform grass g04 (entorno › platforms › grass). ✎ |
-| `platform_grass_g05.webp` | Platform grass g05 | Platform grass g05 (entorno › platforms › grass). ✎ |
-| `platform_grass_g06.webp` | Platform grass g06 | Platform grass g06 (entorno › platforms › grass). ✎ |
-| `platform_grass_g07.webp` | Platform grass g07 | Platform grass g07 (entorno › platforms › grass). ✎ |
-| `platform_grass_g08.webp` | Platform grass g08 | Platform grass g08 (entorno › platforms › grass). ✎ |
-| `platform_grass_g09.webp` | Platform grass g09 | Platform grass g09 (entorno › platforms › grass). ✎ |
-| `platform_grass_g10.webp` | Platform grass g10 | Platform grass g10 (entorno › platforms › grass). ✎ |
-| `platform_grass_g11.webp` | Platform grass g11 | Platform grass g11 (entorno › platforms › grass). ✎ |
-| `platform_grass_g12.webp` | Platform grass g12 | Platform grass g12 (entorno › platforms › grass). ✎ |
-| `platform_grass_g13.webp` | Platform grass g13 | Platform grass g13 (entorno › platforms › grass). ✎ |
+| `platform_grass_g02.webp` | Plataforma de pasto G02 | Plataforma flotante de pasto con helecho, musgo y rocas con cristales azules. |
+| `platform_grass_g03.webp` | Plataforma de pasto G03 | Plataforma flotante larga y baja de pasto con musgo y enredaderas colgando. |
+| `platform_grass_g04.webp` | Plataforma de pasto G04 | Plataforma flotante gruesa de pasto con un helecho grande y piedras redondeadas. |
+| `platform_grass_g05.webp` | Plataforma de pasto G05 | Plataforma flotante estrecha de pasto, con musgo y enredaderas en el borde. |
+| `platform_grass_g06.webp` | Plataforma de pasto G06 | Plataforma flotante de pasto con dos helechos y enredaderas verdes colgantes. |
+| `platform_grass_g07.webp` | Plataforma de pasto G07 | Plataforma flotante de pasto con marcas talladas en la piedra y enredaderas largas. |
+| `platform_grass_g08.webp` | Plataforma de pasto G08 | Plataforma flotante ancha de pasto con piedras grandes y un helecho central. |
+| `platform_grass_g09.webp` | Plataforma de pasto G09 | Plataforma flotante de pasto sobre roca puntiaguda, con un helecho en el centro. |
+| `platform_grass_g10.webp` | Plataforma de pasto G10 | Isla flotante con una cascada azul brillante que baja por el costado y termina en punta de cristal. |
+| `platform_grass_g11.webp` | Plataforma de pasto G11 | Isla flotante con un cerezo de flores rosadas y una cascada azul sobre las rocas. |
+| `platform_grass_g12.webp` | Plataforma de pasto G12 | Plataforma flotante pequeña y compacta de pasto y musgo. |
+| `platform_grass_g13.webp` | Plataforma de pasto G13 | Plataforma flotante de pasto con hongos rojos grandes y helechos. |
 
 ## entorno/platforms/ice/ (8)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `platform_ice_e01.webp` | Plataforma de hielo delgada | Plataforma de hielo azul. |
-| `platform_ice_e02.webp` | Platform ice e02 | Platform ice e02 (entorno › platforms › ice). ✎ |
-| `platform_ice_e03.webp` | Platform ice e03 | Platform ice e03 (entorno › platforms › ice). ✎ |
+| `platform_ice_e02.webp` | Plataforma de hielo E02 | Plataforma flotante de hielo azul con nieve encima y carámbanos debajo. |
+| `platform_ice_e03.webp` | Plataforma de hielo E03 | Plataforma flotante larga y delgada de hielo azul con nieve y carámbanos. |
 | `platform_ice_f01.webp` | Plataforma nevada | Isla de hielo cubierta de nieve con carámbanos. |
 | `platform_ice_f02.webp` | Plataforma nevada con pinos | Isla de roca nevada con pinos y cascada helada. |
 | `platform_ice_g01.webp` | Plataforma de hielo larga | Plataforma larga de hielo azul. |
-| `platform_ice_g02.webp` | Platform ice g02 | Platform ice g02 (entorno › platforms › ice). ✎ |
-| `platform_ice_g03.webp` | Platform ice g03 | Platform ice g03 (entorno › platforms › ice). ✎ |
+| `platform_ice_g02.webp` | Plataforma de hielo G02 | Plataforma flotante gruesa de hielo azul con nieve encima y carámbanos largos debajo. |
+| `platform_ice_g03.webp` | Plataforma de hielo G03 | Plataforma flotante de hielo azul con capa de nieve y carámbanos grandes. |
 
 ## entorno/platforms/islands/ (30)
 
@@ -192,15 +192,15 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `platform_stone_e01.webp` | Pilar de piedra con lápida | Roca flotante con un monolito tallado encima. |
-| `platform_stone_e02.webp` | Platform stone e02 | Platform stone e02 (entorno › platforms › stone). ✎ |
-| `platform_stone_e03.webp` | Platform stone e03 | Platform stone e03 (entorno › platforms › stone). ✎ |
+| `platform_stone_e02.webp` | Plataforma de piedra E02 | Estructura de piedra antigua en forma de mesa, con musgo, enredaderas y un poste de madera colgando. |
+| `platform_stone_e03.webp` | Plataforma de piedra E03 | Arco de piedra antigua con musgo y hierba, usado como plataforma. |
 | `platform_stone_f01.webp` | Plataforma de piedra con musgo | Isla de piedra con musgo y lianas. |
-| `platform_stone_f02.webp` | Platform stone f02 | Platform stone f02 (entorno › platforms › stone). ✎ |
-| `platform_stone_f03.webp` | Platform stone f03 | Platform stone f03 (entorno › platforms › stone). ✎ |
+| `platform_stone_f02.webp` | Plataforma de piedra F02 | Plataforma de piedra con adornos dorados, helechos y enredaderas verdes colgando. |
+| `platform_stone_f03.webp` | Plataforma de piedra F03 | Ruina de piedra con dos torres, enredaderas y un estandarte rojo con un shuriken. |
 | `platform_stone_g01.webp` | Plataforma de ruinas | Plataforma de bloques de piedra con musgo. |
-| `platform_stone_g02.webp` | Platform stone g02 | Platform stone g02 (entorno › platforms › stone). ✎ |
-| `platform_stone_g03.webp` | Platform stone g03 | Platform stone g03 (entorno › platforms › stone). ✎ |
-| `platform_stone_g04.webp` | Platform stone g04 | Platform stone g04 (entorno › platforms › stone). ✎ |
+| `platform_stone_g02.webp` | Plataforma de piedra G02 | Plataforma larga de ladrillos de piedra con helechos y enredaderas en los extremos. |
+| `platform_stone_g03.webp` | Plataforma de piedra G03 | Plataforma larga de piedra con espirales grabadas, tono morado y musgo. |
+| `platform_stone_g04.webp` | Plataforma de piedra G04 | Bloque alto de ladrillos de piedra cubierto de enredaderas, con troncos y rocas en la base. |
 
 ## entorno/platforms/wood/ (8)
 
@@ -210,10 +210,10 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | `platform_wood_f01.webp` | Plataforma de madera con musgo | Plataforma de tablas con musgo colgante. |
 | `platform_wood_f02.webp` | Plataforma de madera atada | Plataforma de tablones atados con cuerda. |
 | `platform_wood_g01.webp` | Plataforma de madera larga | Plataforma larga de tablas. |
-| `platform_wood_g02.webp` | Platform wood g02 | Platform wood g02 (entorno › platforms › wood). ✎ |
-| `platform_wood_g03.webp` | Platform wood g03 | Platform wood g03 (entorno › platforms › wood). ✎ |
-| `platform_wood_g04.webp` | Platform wood g04 | Platform wood g04 (entorno › platforms › wood). ✎ |
-| `platform_wood_g05.webp` | Platform wood g05 | Platform wood g05 (entorno › platforms › wood). ✎ |
+| `platform_wood_g02.webp` | Plataforma de madera G02 | Plataforma plana de tablas de madera con un pequeño estandarte rojo en un lado. |
+| `platform_wood_g03.webp` | Plataforma de madera G03 | Plataforma de madera con postes y cuerdas en las esquinas y soportes de madera abajo. |
+| `platform_wood_g04.webp` | Plataforma de madera G04 | Puente de madera con barandas de cuerda y base curvada. |
+| `platform_wood_g05.webp` | Plataforma de madera G05 | Plataforma de tablas de madera con postes en las esquinas y remaches de metal. |
 
 ## entorno/props/bridges/ (6)
 
@@ -344,35 +344,35 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 |---|---|---|
 | `cloud_c01.webp` | Nube blanca C | Nube blanca y esponjosa. |
 | `cloud_d01.webp` | Nube D | Nube con base azulada. |
-| `cloud_d02.webp` | Cloud d02 | Cloud d02 (entorno › sky › clouds). ✎ |
-| `cloud_d03.webp` | Cloud d03 | Cloud d03 (entorno › sky › clouds). ✎ |
+| `cloud_d02.webp` | Nube D02 | Nube blanca y azulada con una punta de cristal azul brillante debajo. |
+| `cloud_d03.webp` | Nube D03 | Nube pequeña blanca con punta de cristal azul brillante debajo. |
 | `cloud_group_h01.webp` | Grupo de nubes azules | Varias nubes azul oscuro. |
 | `cloud_h02.webp` | Nube larga | Nube blanca alargada. |
-| `cloud_h03.webp` | Cloud h03 | Cloud h03 (entorno › sky › clouds). ✎ |
-| `cloud_h04.webp` | Cloud h04 | Cloud h04 (entorno › sky › clouds). ✎ |
-| `cloud_h05.webp` | Cloud h05 | Cloud h05 (entorno › sky › clouds). ✎ |
-| `cloud_h06.webp` | Cloud h06 | Cloud h06 (entorno › sky › clouds). ✎ |
-| `cloud_h07.webp` | Cloud h07 | Cloud h07 (entorno › sky › clouds). ✎ |
-| `cloud_h08.webp` | Cloud h08 | Cloud h08 (entorno › sky › clouds). ✎ |
-| `cloud_h09.webp` | Cloud h09 | Cloud h09 (entorno › sky › clouds). ✎ |
-| `cloud_h10.webp` | Cloud h10 | Cloud h10 (entorno › sky › clouds). ✎ |
-| `cloud_h11.webp` | Cloud h11 | Cloud h11 (entorno › sky › clouds). ✎ |
-| `cloud_h12.webp` | Cloud h12 | Cloud h12 (entorno › sky › clouds). ✎ |
+| `cloud_h03.webp` | Nube H03 | Nube grande blanca y azul, de aspecto esponjoso. |
+| `cloud_h04.webp` | Nube H04 | Nube larga y delgada azul con estelas finas a los lados. |
+| `cloud_h05.webp` | Nube H05 | Nube azul y blanca con remolinos y colas de viento. |
+| `cloud_h06.webp` | Nube H06 | Nube azul con picos y bordes alargados hacia los lados. |
+| `cloud_h07.webp` | Nube H07 | Nube grande, blanca y azul, redondeada y ancha. |
+| `cloud_h08.webp` | Nube H08 | Nube blanca y azul, ancha y baja, con bordes alargados hacia los lados. |
+| `cloud_h09.webp` | Nube H09 | Nube azul de varios montículos, ancha y con bordes finos. |
+| `cloud_h10.webp` | Nube H10 | Nube grande y esponjosa en tonos azul y lila, con volumen marcado. |
+| `cloud_h11.webp` | Nube H11 | Nube azul oscura de tormenta con pequeñas piedras flotando al lado. |
+| `cloud_h12.webp` | Nube H12 | Nube de tormenta azul oscura con un remolino de viento en el extremo derecho. |
 | `cloud_i01.webp` | Nube I | Nube blanca mediana. |
-| `cloud_i02.webp` | Cloud i02 | Cloud i02 (entorno › sky › clouds). ✎ |
-| `cloud_i03.webp` | Cloud i03 | Cloud i03 (entorno › sky › clouds). ✎ |
-| `cloud_i04.webp` | Cloud i04 | Cloud i04 (entorno › sky › clouds). ✎ |
-| `cloud_i05.webp` | Cloud i05 | Cloud i05 (entorno › sky › clouds). ✎ |
-| `cloud_i06.webp` | Cloud i06 | Cloud i06 (entorno › sky › clouds). ✎ |
-| `cloud_i07.webp` | Cloud i07 | Cloud i07 (entorno › sky › clouds). ✎ |
+| `cloud_i02.webp` | Nube I02 | Capas de nubes azules y blancas, largas y delgadas, con estelas hacia los lados. |
+| `cloud_i03.webp` | Nube I03 | Nube azul y blanca con varios montículos y bordes finos. |
+| `cloud_i04.webp` | Nube I04 | Nube blanca esponjosa y redondeada con sombras azules. |
+| `cloud_i05.webp` | Nube I05 | Nubes blancas muy alargadas y finas, en capas horizontales. |
+| `cloud_i06.webp` | Nube I06 | Nube blanca con luz azul eléctrica brillante en la parte baja. |
+| `cloud_i07.webp` | Nube I07 | Dos capas de nubes blancas y azules, una sobre otra. |
 
 ## entorno/sky/clouds_warm/ (3)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `cloud_warm_i01.webp` | Nube cálida | Nube rosada y naranja del atardecer. |
-| `cloud_warm_i02.webp` | Cloud warm i02 | Cloud warm i02 (entorno › sky › clouds_warm). ✎ |
-| `cloud_warm_i03.webp` | Cloud warm i03 | Cloud warm i03 (entorno › sky › clouds_warm). ✎ |
+| `cloud_warm_i02.webp` | Nube cálida I02 | Nube esponjosa de atardecer en tonos rosa, lila y naranja. |
+| `cloud_warm_i03.webp` | Nube cálida I03 | Nube de atardecer en tonos crema y naranja, con bordes alargados. |
 
 ## entorno/sky/fx/ (8)
 
@@ -382,22 +382,22 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | `fx_h07.webp` | Haz de luz azul | Rayo de luz azul vertical. |
 | `lightning_h01.webp` | Rayos | Relámpagos azules ramificados. |
 | `streak_h03.webp` | Estela azul | Estela de viento o velocidad azul. |
-| `streak_h04.webp` | Streak h04 | Streak h04 (entorno › sky › fx). ✎ |
-| `streak_h05.webp` | Streak h05 | Streak h05 (entorno › sky › fx). ✎ |
-| `streak_h06.webp` | Streak h06 | Streak h06 (entorno › sky › fx). ✎ |
-| `streak_h08.webp` | Streak h08 | Streak h08 (entorno › sky › fx). ✎ |
+| `streak_h04.webp` | Estela H04 | Estela de energía morada brillante, como un cometa que avanza en diagonal. |
+| `streak_h05.webp` | Estela H05 | Estela de viento azul claro en forma de remolino delgado. |
+| `streak_h06.webp` | Estela H06 | Estela de viento azul en curva, con una piedra pequeña a la izquierda. |
+| `streak_h08.webp` | Estela H08 | Conjunto de efectos pequeños: piedra oscura, rayos de luz azul y morada, y una estela de viento. |
 
 ## entorno/sky/storm/ (7)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `storm_h01.webp` | Nube de tormenta | Nubes oscuras con rayo morado. |
-| `storm_h02.webp` | Storm h02 | Storm h02 (entorno › sky › storm). ✎ |
-| `storm_h03.webp` | Storm h03 | Storm h03 (entorno › sky › storm). ✎ |
-| `storm_h04.webp` | Storm h04 | Storm h04 (entorno › sky › storm). ✎ |
+| `storm_h02.webp` | Tormenta H02 | Nube de tormenta azul oscura, ancha y plana, con pequeñas rocas debajo. |
+| `storm_h03.webp` | Tormenta H03 | Nube de tormenta azul oscura y gruesa, sin rayos. |
+| `storm_h04.webp` | Tormenta H04 | Nube de tormenta oscura con varios rayos azules que caen hacia abajo. |
 | `storm_i01.webp` | Nube de tormenta morada | Nube oscura con rayos morados. |
-| `storm_i02.webp` | Storm i02 | Storm i02 (entorno › sky › storm). ✎ |
-| `storm_i03.webp` | Storm i03 | Storm i03 (entorno › sky › storm). ✎ |
+| `storm_i02.webp` | Tormenta I02 | Nube de tormenta morada oscura con destellos eléctricos violetas. |
+| `storm_i03.webp` | Tormenta I03 | Nube de tormenta gris azulada, gruesa y sin rayos. |
 
 ## entorno/sky/sun_moon/ (3)
 
@@ -420,9 +420,9 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `wind_i01.webp` | Ráfaga de viento | Remolino de viento azul. |
-| `wind_i02.webp` | Wind i02 | Wind i02 (entorno › sky › wind). ✎ |
-| `wind_i03.webp` | Wind i03 | Wind i03 (entorno › sky › wind). ✎ |
-| `wind_i04.webp` | Wind i04 | Wind i04 (entorno › sky › wind). ✎ |
+| `wind_i02.webp` | Viento I02 | Nube de viento azul con espirales de estilo oriental, ondulada y brillante. |
+| `wind_i03.webp` | Viento I03 | Remolino de viento azul y blanco visto desde arriba, en forma de espiral. |
+| `wind_i04.webp` | Viento I04 | Nube de viento azul con curvas y volutas, de estilo oriental. |
 
 ## iconos-app/ (2)
 
@@ -600,13 +600,13 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `antarez_1.webp` | Selección: Antarez | Antarez con katana de fuego, pose para la pantalla de selección. |
-| `antarez_2.webp` | Antarez 2 | Antarez 2 (interfaz › select). ✎ |
-| `antarez_3.webp` | Antarez 3 | Antarez 3 (interfaz › select). ✎ |
+| `antarez_2.webp` | Antarez pose 2 | Antarez, ninja chibi de pelo plateado y bufanda roja, atacando con una katana envuelta en llamas. |
+| `antarez_3.webp` | Antarez pose 3 | Antarez, ninja chibi de pelo plateado y bufanda roja, en posición de combate con las manos listas. |
 | `kage_1.webp` | Selección: Kage | Kage con bufanda roja en pose de combate. |
-| `kage_2.webp` | Kage 2 | Kage 2 (interfaz › select). ✎ |
-| `kage_3.webp` | Kage 3 | Kage 3 (interfaz › select). ✎ |
+| `kage_2.webp` | Kage pose 2 | Kage, ninja de armadura negra con bufanda roja, agachado con un brazo extendido hacia adelante. |
+| `kage_3.webp` | Kage pose 3 | Kage, ninja de armadura negra con bufanda roja, en pose de ataque con el brazo extendido. |
 | `sakura_1.webp` | Selección: Sakura | Sakura de pelo negro con energía morada, pose de selección. |
-| `sakura_2.webp` | Sakura 2 | Sakura 2 (interfaz › select). ✎ |
+| `sakura_2.webp` | Sakura pose 2 | Sakura, ninja de cabello largo morado con una flor rosa, agachada con energía rosada y morada. |
 | `sakura_3.webp` | Ilustración de selección (3 opciones por héroe) | Ilustración de cuerpo completo en pose de combate: select/sakura_1-3.png y select/kage_1-3.png. |
 
 ## intro-premium/ (4)
@@ -772,71 +772,71 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `antorcha_llama_10.webp` | Antorcha llama 10 | Antorcha llama 10 (niveles › nivel1 › animados). ✎ |
+| `antorcha_llama_10.webp` | Antorcha: llama en 10 cuadros | Tira de animación con 10 cuadros de una antorcha encendida cuya llama cambia de tamaño. |
 | `kunai_sakura_fx.webp` | Kunai de Sakura (efecto) | Kunai violetas con estela, varios cuadros. |
-| `shuriken_espiritual_8.webp` | Shuriken espiritual 8 | Shuriken espiritual 8 (niveles › nivel1 › animados). ✎ |
+| `shuriken_espiritual_8.webp` | Shuriken espiritual en 8 cuadros | Tira de animación con 8 cuadros de un shuriken dorado que brilla y gira. |
 
 ## niveles/nivel1/cueva/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `antorcha_mano.webp` | Antorcha mano | Antorcha mano (niveles › nivel1 › cueva). ✎ |
-| `antorcha_pared_apagada.webp` | Antorcha pared apagada | Antorcha pared apagada (niveles › nivel1 › cueva). ✎ |
-| `antorcha_pared_encendida.webp` | Antorcha pared encendida | Antorcha pared encendida (niveles › nivel1 › cueva). ✎ |
-| `boca_cueva.webp` | Boca cueva | Boca cueva (niveles › nivel1 › cueva). ✎ |
-| `cristales_azules.webp` | Cristales azules | Cristales azules (niveles › nivel1 › cueva). ✎ |
-| `estalactita_grande.webp` | Estalactita grande | Estalactita grande (niveles › nivel1 › cueva). ✎ |
-| `farol_papel_apagado.webp` | Farol papel apagado | Farol papel apagado (niveles › nivel1 › cueva). ✎ |
-| `farol_papel_encendido.webp` | Farol papel encendido | Farol papel encendido (niveles › nivel1 › cueva). ✎ |
-| `hongos_luminosos.webp` | Hongos luminosos | Hongos luminosos (niveles › nivel1 › cueva). ✎ |
-| `telarana.webp` | Telarana | Telarana (niveles › nivel1 › cueva). ✎ |
+| `antorcha_mano.webp` | Antorcha de mano | Antorcha de madera con tela roja enrollada y una llama grande encendida. |
+| `antorcha_pared_apagada.webp` | Antorcha de pared apagada | Antorcha apagada con la punta quemada, sujeta a un soporte de hierro de pared. |
+| `antorcha_pared_encendida.webp` | Antorcha de pared encendida | Antorcha encendida con llama naranja, sujeta a un soporte de hierro de pared. |
+| `boca_cueva.webp` | Boca de cueva | Entrada oscura de una cueva de roca con musgo, enredaderas y estalactitas en la parte de arriba. |
+| `cristales_azules.webp` | Cristales azules | Grupo de cristales azules brillantes sobre una base de rocas. |
+| `estalactita_grande.webp` | Estalactita grande | Conjunto de estalactitas de roca oscura con brillos azules que cuelgan del techo. |
+| `farol_papel_apagado.webp` | Farol de papel apagado | Farol de papel color crema colgado de una cuerda, apagado. |
+| `farol_papel_encendido.webp` | Farol de papel encendido | Farol de papel con luz amarilla encendida; a su derecha aparece una telaraña. |
+| `hongos_luminosos.webp` | Hongos luminosos | Grupo de hongos de color turquesa con puntos brillantes, sobre una roca con musgo y hierba. |
+| `telarana.webp` | Telaraña | Telaraña blanca en una esquina, con gotas de rocío colgando. |
 
 ## niveles/nivel1/cueva_extra/ (8)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `altar_vela.webp` | Altar vela | Altar vela (niveles › nivel1 › cueva_extra). ✎ |
-| `arco_ruinas.webp` | Arco ruinas | Arco ruinas (niveles › nivel1 › cueva_extra). ✎ |
-| `cristales_techo.webp` | Cristales techo | Cristales techo (niveles › nivel1 › cueva_extra). ✎ |
-| `estalagmita_columna.webp` | Estalagmita columna | Estalagmita columna (niveles › nivel1 › cueva_extra). ✎ |
-| `flores_luminosas.webp` | Flores luminosas | Flores luminosas (niveles › nivel1 › cueva_extra). ✎ |
-| `hongo_gigante.webp` | Hongo gigante | Hongo gigante (niveles › nivel1 › cueva_extra). ✎ |
-| `pared_mineral.webp` | Pared mineral | Pared mineral (niveles › nivel1 › cueva_extra). ✎ |
-| `raices_colgantes.webp` | Raices colgantes | Raices colgantes (niveles › nivel1 › cueva_extra). ✎ |
+| `altar_vela.webp` | Altar con vela | Altar de piedras con musgo que sostiene una vela encendida y un cuenco de frutas. |
+| `arco_ruinas.webp` | Arco en ruinas | Arco de piedra antiguo cubierto de musgo, plantas y enredaderas. |
+| `cristales_techo.webp` | Cristales de techo | Formación de roca que cuelga del techo con cristales azules y verdes brillantes. |
+| `estalagmita_columna.webp` | Columna de estalagmita | Columna de roca oscura con musgo y pequeños cristales azules en la base. |
+| `flores_luminosas.webp` | Flores luminosas | Flores azules con centro amarillo rodeadas de esferas de luz azul brillante. |
+| `hongo_gigante.webp` | Hongo gigante | Hongo grande de color turquesa con puntos amarillos, junto a dos hongos pequeños y rocas con musgo. |
+| `pared_mineral.webp` | Pared de mineral | Bloque de roca oscura con vetas de cristal azul y oro brillante. |
+| `raices_colgantes.webp` | Raíces colgantes | Raíces y enredaderas que cuelgan del techo con gotas de agua en las puntas. |
 
 ## niveles/nivel1/decorado/ (16)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `bambu_primer_plano.webp` | Bambu primer plano | Bambu primer plano (niveles › nivel1 › decorado). ✎ |
-| `bambu_roca.webp` | Bambu roca | Bambu roca (niveles › nivel1 › decorado). ✎ |
-| `carreta_madera.webp` | Carreta madera | Carreta madera (niveles › nivel1 › decorado). ✎ |
-| `estandarte_colgante.webp` | Estandarte colgante | Estandarte colgante (niveles › nivel1 › decorado). ✎ |
-| `estandarte_emblema.webp` | Estandarte emblema | Estandarte emblema (niveles › nivel1 › decorado). ✎ |
-| `estatua_kitsune.webp` | Estatua kitsune | Estatua kitsune (niveles › nivel1 › decorado). ✎ |
-| `farol_templo.webp` | Farol templo | Farol templo (niveles › nivel1 › decorado). ✎ |
-| `pilar_rojo.webp` | Pilar rojo | Pilar rojo (niveles › nivel1 › decorado). ✎ |
-| `portal_azul.webp` | Portal azul | Portal azul (niveles › nivel1 › decorado). ✎ |
-| `puerta_santuario_abierta.webp` | Puerta santuario abierta | Puerta santuario abierta (niveles › nivel1 › decorado). ✎ |
-| `puerta_santuario_cerrada.webp` | Puerta santuario cerrada | Puerta santuario cerrada (niveles › nivel1 › decorado). ✎ |
-| `santuario_jizo.webp` | Santuario jizo | Santuario jizo (niveles › nivel1 › decorado). ✎ |
-| `shoji.webp` | Shoji | Shoji (niveles › nivel1 › decorado). ✎ |
-| `torii_activo.webp` | Torii activo | Torii activo (niveles › nivel1 › decorado). ✎ |
-| `torii_inactivo.webp` | Torii inactivo | Torii inactivo (niveles › nivel1 › decorado). ✎ |
-| `toro_piedra.webp` | Toro piedra | Toro piedra (niveles › nivel1 › decorado). ✎ |
+| `bambu_primer_plano.webp` | Bambú de primer plano | Matas de bambú verde brillante con hojas, para el frente del escenario. |
+| `bambu_roca.webp` | Bambú con roca | Bambú alto de tallos verdes con hojas, sobre piedras con musgo. |
+| `carreta_madera.webp` | Carreta de madera | Carreta de madera con techo, sacos, barril y un farol colgado. |
+| `estandarte_colgante.webp` | Estandarte colgante | Estandarte rojo largo con emblema de remolino dorado y borlas, colgado de una vara. |
+| `estandarte_emblema.webp` | Estandarte con emblema | Estandarte rojo con bordes rasgados, emblema dorado de remolino y borlas colgando de una barra. |
+| `estatua_kitsune.webp` | Estatua de kitsune | Estatua de piedra de un zorro sentado con un pañuelo rojo, cubierta de musgo. |
+| `farol_templo.webp` | Farol de templo | Farol de templo de techo oscuro con luz cálida encendida, sobre una base de piedra. |
+| `pilar_rojo.webp` | Pilar rojo | Pilar rojo con detalles dorados y un nudo de cuerda en el centro. |
+| `portal_azul.webp` | Portal azul | Portal de piedra con runas azules y un remolino de energía azul en el centro. |
+| `puerta_santuario_abierta.webp` | Puerta del santuario abierta | Puerta de piedra con musgo y doble hoja de madera abierta, con luz dorada y escaleras adentro. |
+| `puerta_santuario_cerrada.webp` | Puerta del santuario cerrada | Puerta de piedra con musgo y doble hoja de madera cerrada con cadenas y un sello rojo en el centro. |
+| `santuario_jizo.webp` | Santuario de Jizo | Estatua de piedra de un monje en oración sobre gradas, con dos faroles de piedra encendidos a los lados. |
+| `shoji.webp` | Shoji | Puerta corrediza japonesa de papel con marco de madera y luz cálida detrás. |
+| `torii_activo.webp` | Torii activo | Portal torii rojo con dos faroles amarillos encendidos y destellos dorados, sobre base de piedra. |
+| `torii_inactivo.webp` | Torii inactivo | Portal torii rojo con dos faroles de papel apagados, sobre base de piedra. |
+| `toro_piedra.webp` | Farol de piedra (toro) | Farol japonés de piedra con musgo y luz cálida encendida en el interior. |
 
 ## niveles/nivel1/decorado_extra/ (8)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `cartel_flecha.webp` | Cartel flecha | Cartel flecha (niveles › nivel1 › decorado_extra). ✎ |
-| `cerezo_sakura.webp` | Cerezo sakura | Cerezo sakura (niveles › nivel1 › decorado_extra). ✎ |
-| `farolitos_cuerda.webp` | Farolitos cuerda | Farolitos cuerda (niveles › nivel1 › decorado_extra). ✎ |
-| `fuente_bambu.webp` | Fuente bambu | Fuente bambu (niveles › nivel1 › decorado_extra). ✎ |
-| `helechos_luciernagas.webp` | Helechos luciernagas | Helechos luciernagas (niveles › nivel1 › decorado_extra). ✎ |
-| `pino_bonsai.webp` | Pino bonsai | Pino bonsai (niveles › nivel1 › decorado_extra). ✎ |
-| `rocas_musgo.webp` | Rocas musgo | Rocas musgo (niveles › nivel1 › decorado_extra). ✎ |
-| `valla_madera.webp` | Valla madera | Valla madera (niveles › nivel1 › decorado_extra). ✎ |
+| `cartel_flecha.webp` | Cartel de flecha | Poste de madera con una flecha que señala a la derecha, con enredaderas verdes. |
+| `cerezo_sakura.webp` | Cerezo sakura | Cerezo de flores rosadas con pétalos cayendo al pie del tronco. |
+| `farolitos_cuerda.webp` | Faroles en cuerda | Tres faroles de papel (rojo, crema y rojo) colgados de una cuerda. |
+| `fuente_bambu.webp` | Fuente de bambú | Fuente de bambú que vierte agua en una pila de piedra, rodeada de plantas. |
+| `helechos_luciernagas.webp` | Helechos con luciérnagas | Helechos verdes con florecitas azules y luciérnagas luminosas. |
+| `pino_bonsai.webp` | Pino bonsái | Pino de estilo bonsái con tronco curvo, sobre piedras. |
+| `rocas_musgo.webp` | Rocas con musgo | Rocas cubiertas de musgo y flores blancas y amarillas. |
+| `valla_madera.webp` | Valla de madera | Valla de troncos de madera amarrados con cuerdas en forma de equis, con pasto abajo. |
 
 ## niveles/nivel1/diorama/ (5)
 
@@ -852,58 +852,58 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `arana_colgante.webp` | Arana colgante | Arana colgante (niveles › nivel1 › enemigos). ✎ |
-| `espiritu_fuego_fatuo.webp` | Espiritu fuego fatuo | Espiritu fuego fatuo (niveles › nivel1 › enemigos). ✎ |
-| `guardia_piedra.webp` | Guardia piedra | Guardia piedra (niveles › nivel1 › enemigos). ✎ |
-| `murcielago.webp` | Murcielago | Murcielago (niveles › nivel1 › enemigos). ✎ |
-| `ninja_sombra.webp` | Ninja sombra | Ninja sombra (niveles › nivel1 › enemigos). ✎ |
-| `ninja_sombra_ataque.webp` | Ninja sombra ataque | Ninja sombra ataque (niveles › nivel1 › enemigos). ✎ |
-| `oni_rojo_minijefe.webp` | Oni rojo minijefe | Oni rojo minijefe (niveles › nivel1 › enemigos). ✎ |
-| `roca_gigante.webp` | Roca gigante | Roca gigante (niveles › nivel1 › enemigos). ✎ |
-| `sombra_perseguidora.webp` | Sombra perseguidora | Sombra perseguidora (niveles › nivel1 › enemigos). ✎ |
-| `tengu_cuervo.webp` | Tengu cuervo | Tengu cuervo (niveles › nivel1 › enemigos). ✎ |
+| `arana_colgante.webp` | Araña colgante | Araña oscura de ojos rojos que cuelga de un hilo. |
+| `espiritu_fuego_fatuo.webp` | Espíritu de fuego fatuo | Espíritu fantasma de llama turquesa con cara sonriente y ojos brillantes. |
+| `guardia_piedra.webp` | Guardia de piedra | Guerrero de piedra con casco de cuernos, escudo redondo y musgo en la armadura. |
+| `murcielago.webp` | Murciélago | Murciélago de alas moradas abiertas y ojos amarillos. |
+| `ninja_sombra.webp` | Ninja de sombra | Ninja enemigo de capucha negra, ojos rojos y faja roja, con una espada lista. |
+| `ninja_sombra_ataque.webp` | Ninja de sombra atacando | Ninja de capucha negra y faja roja en pleno ataque con la espada. |
+| `oni_rojo_minijefe.webp` | Oni rojo (minijefe) | Demonio oni de piel roja y cuernos que sostiene un garrote con pinchos, con falda de cuerda. |
+| `roca_gigante.webp` | Roca gigante | Roca redonda enorme atada con cadenas oxidadas y cubierta de musgo, con piedritas en el suelo. |
+| `sombra_perseguidora.webp` | Sombra perseguidora | Criatura de humo oscuro morado con ojos rojos brillantes y garras. |
+| `tengu_cuervo.webp` | Tengu cuervo | Ave oscura con cara roja y pico largo, con las alas abiertas y garras. |
 
 ## niveles/nivel1/enemigos_anim/ (8)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `arana_ataque_8.webp` | Arana ataque 8 | Arana ataque 8 (niveles › nivel1 › enemigos_anim). ✎ |
-| `arana_reposo_8.webp` | Arana reposo 8 | Arana reposo 8 (niveles › nivel1 › enemigos_anim). ✎ |
-| `fuego_alerta_8.webp` | Fuego alerta 8 | Fuego alerta 8 (niveles › nivel1 › enemigos_anim). ✎ |
-| `fuego_flotar_8.webp` | Fuego flotar 8 | Fuego flotar 8 (niveles › nivel1 › enemigos_anim). ✎ |
-| `guardia_caminar_8.webp` | Guardia caminar 8 | Guardia caminar 8 (niveles › nivel1 › enemigos_anim). ✎ |
-| `ninja_ataque_8.webp` | Ninja ataque 8 | Ninja ataque 8 (niveles › nivel1 › enemigos_anim). ✎ |
-| `ninja_caminar_8.webp` | Ninja caminar 8 | Ninja caminar 8 (niveles › nivel1 › enemigos_anim). ✎ |
-| `ninja_correr_8.webp` | Ninja correr 8 | Ninja correr 8 (niveles › nivel1 › enemigos_anim). ✎ |
+| `arana_ataque_8.webp` | Araña atacando (8 cuadros) | Tira de animación con 8 cuadros de una araña oscura atacando. |
+| `arana_reposo_8.webp` | Araña en reposo (8 cuadros) | Tira de animación con 8 cuadros de una araña oscura en reposo. |
+| `fuego_alerta_8.webp` | Fuego fatuo en alerta (8 cuadros) | Tira de animación con 8 cuadros de un espíritu de fuego turquesa en alerta. |
+| `fuego_flotar_8.webp` | Fuego fatuo flotando (8 cuadros) | Tira de animación con 8 cuadros de un espíritu de fuego turquesa flotando. |
+| `guardia_caminar_8.webp` | Guardia caminando (8 cuadros) | Tira de animación con 8 cuadros de un guardia de piedra caminando. |
+| `ninja_ataque_8.webp` | Ninja atacando (8 cuadros) | Tira de animación con 8 cuadros de un ninja enemigo que ataca con la espada. |
+| `ninja_caminar_8.webp` | Ninja caminando (8 cuadros) | Tira de animación con 8 cuadros de un ninja enemigo caminando. |
+| `ninja_correr_8.webp` | Ninja corriendo (8 cuadros) | Tira de animación con 8 cuadros de un ninja enemigo corriendo. |
 
 ## niveles/nivel1/enemigos_extra/ (8)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `escarabajo_cristal.webp` | Escarabajo cristal | Escarabajo cristal (niveles › nivel1 › enemigos_extra). ✎ |
-| `kappa.webp` | Kappa | Kappa (niveles › nivel1 › enemigos_extra). ✎ |
-| `ninja_arquero.webp` | Ninja arquero | Ninja arquero (niveles › nivel1 › enemigos_extra). ✎ |
-| `ninja_lancero.webp` | Ninja lancero | Ninja lancero (niveles › nivel1 › enemigos_extra). ✎ |
-| `rana_gigante.webp` | Rana gigante | Rana gigante (niveles › nivel1 › enemigos_extra). ✎ |
-| `samurai_fantasma.webp` | Samurai fantasma | Samurai fantasma (niveles › nivel1 › enemigos_extra). ✎ |
-| `serpiente_cueva.webp` | Serpiente cueva | Serpiente cueva (niveles › nivel1 › enemigos_extra). ✎ |
-| `zorro_fuego.webp` | Zorro fuego | Zorro fuego (niveles › nivel1 › enemigos_extra). ✎ |
+| `escarabajo_cristal.webp` | Escarabajo de cristal | Escarabajo grande con caparazón de cristal azul brillante y patas oscuras. |
+| `kappa.webp` | Kappa | Criatura kappa verde con caparazón de tortuga, pico de pato y un plato de agua sobre la cabeza. |
+| `ninja_arquero.webp` | Ninja arquero | Ninja de capucha oscura y faja roja que apunta con un arco y flecha. |
+| `ninja_lancero.webp` | Ninja lancero | Ninja con capucha verde oscura y bufanda roja que sostiene una lanza. |
+| `rana_gigante.webp` | Rana gigante | Rana verde grande con manchas, ojos amarillos y la boca abierta. |
+| `samurai_fantasma.webp` | Samurái fantasma | Samurái de armadura con casco de cuernos, envuelto en llamas azules, con una katana azul. |
+| `serpiente_cueva.webp` | Serpiente de cueva | Serpiente turquesa con vientre crema, enrollada y con la boca abierta mostrando colmillos. |
+| `zorro_fuego.webp` | Zorro de fuego | Zorro de nueve colas hecho de llamas naranja y azules, corriendo con un collar de cuentas. |
 
 ## niveles/nivel1/heroe_armadura/ (11)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `armadura_caida.webp` | Armadura caida | Armadura caida (niveles › nivel1 › heroe_armadura). ✎ |
-| `armadura_casco_icono.webp` | Armadura casco icono | Armadura casco icono (niveles › nivel1 › heroe_armadura). ✎ |
-| `armadura_embestida.webp` | Armadura embestida | Armadura embestida (niveles › nivel1 › heroe_armadura). ✎ |
-| `armadura_golpe.webp` | Armadura golpe | Armadura golpe (niveles › nivel1 › heroe_armadura). ✎ |
-| `armadura_idle.webp` | Armadura idle | Armadura idle (niveles › nivel1 › heroe_armadura). ✎ |
+| `armadura_caida.webp` | Héroe con armadura: caída | Héroe ninja con armadura negra y dorada y casco de cuernos, cayendo con los brazos abiertos. |
+| `armadura_casco_icono.webp` | Héroe con armadura: icono del casco | Primer plano del casco dorado y negro del héroe con ojos azules brillantes, usado como icono. |
+| `armadura_embestida.webp` | Héroe con armadura: embestida | Héroe con armadura negra y dorada lanzándose hacia adelante con el puño y destellos rojos de velocidad. |
+| `armadura_golpe.webp` | Héroe con armadura: golpe | Héroe con armadura dorada y negra recibiendo un golpe, con una chispa de impacto a su lado. |
+| `armadura_idle.webp` | Héroe con armadura: reposo | Héroe con armadura negra y dorada de pie, con la katana a la espalda. |
 | `armadura_poses_6.webp` | Héroe con armadura: 6 poses | Tira con 6 poses pequeñas del héroe con armadura. |
-| `armadura_run_1.webp` | Armadura run 1 | Armadura run 1 (niveles › nivel1 › heroe_armadura). ✎ |
-| `armadura_run_2.webp` | Armadura run 2 | Armadura run 2 (niveles › nivel1 › heroe_armadura). ✎ |
-| `armadura_run_3.webp` | Armadura run 3 | Armadura run 3 (niveles › nivel1 › heroe_armadura). ✎ |
-| `armadura_run_4.webp` | Armadura run 4 | Armadura run 4 (niveles › nivel1 › heroe_armadura). ✎ |
-| `armadura_salto.webp` | Armadura salto | Armadura salto (niveles › nivel1 › heroe_armadura). ✎ |
+| `armadura_run_1.webp` | Héroe con armadura: correr 1 | Primer cuadro de la carrera del héroe con armadura, inclinado hacia adelante con bufanda roja al viento. |
+| `armadura_run_2.webp` | Héroe con armadura: correr 2 | Segundo cuadro de la carrera del héroe con armadura, con las piernas separadas en el aire. |
+| `armadura_run_3.webp` | Héroe con armadura: correr 3 | Tercer cuadro de la carrera del héroe con armadura, con el cuerpo agachado hacia adelante. |
+| `armadura_run_4.webp` | Héroe con armadura: correr 4 | Cuarto cuadro de la carrera del héroe con armadura, con un paso largo y la bufanda hacia atrás. |
+| `armadura_salto.webp` | Héroe con armadura: salto | Héroe con armadura dorada y negra saltando con un puño hacia arriba. |
 
 ## niveles/nivel1/heroes_extra/ (1)
 
@@ -915,23 +915,23 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `cofre_abierto.webp` | Cofre abierto | Cofre abierto (niveles › nivel1 › items_jefe). ✎ |
-| `cofre_cerrado.webp` | Cofre cerrado | Cofre cerrado (niveles › nivel1 › items_jefe). ✎ |
-| `dragon_papel.webp` | Dragon papel | Dragon papel (niveles › nivel1 › items_jefe). ✎ |
-| `oni_guardian_ataque.webp` | Oni guardian ataque | Oni guardian ataque (niveles › nivel1 › items_jefe). ✎ |
-| `oni_guardian_reposo.webp` | Oni guardian reposo | Oni guardian reposo (niveles › nivel1 › items_jefe). ✎ |
-| `onigiri_curacion.webp` | Onigiri curacion | Onigiri curacion (niveles › nivel1 › items_jefe). ✎ |
-| `orbe_energia.webp` | Orbe energia | Orbe energia (niveles › nivel1 › items_jefe). ✎ |
-| `pergamino.webp` | Pergamino | Pergamino (niveles › nivel1 › items_jefe). ✎ |
-| `sello_piedra.webp` | Sello piedra | Sello piedra (niveles › nivel1 › items_jefe). ✎ |
-| `tambor_taiko.webp` | Tambor taiko | Tambor taiko (niveles › nivel1 › items_jefe). ✎ |
+| `cofre_abierto.webp` | Cofre abierto | Cofre de madera negra y roja con adornos dorados, abierto y con luz dorada saliendo de adentro. |
+| `cofre_cerrado.webp` | Cofre cerrado | Cofre de madera negra y roja con bordes y cerradura dorados, cerrado. |
+| `dragon_papel.webp` | Dragón de papel | Dragón rojo y dorado hecho con pliegues de papel, tipo origami. |
+| `oni_guardian_ataque.webp` | Oni guardián atacando | Oni azul con casco de cuernos dorados y armadura, golpeando el suelo con un garrote de pinchos. |
+| `oni_guardian_reposo.webp` | Oni guardián en reposo | Oni azul con casco de cuernos dorados y armadura, de pie con el garrote al lado. |
+| `onigiri_curacion.webp` | Onigiri de curación | Bolita de arroz triangular con alga nori y hojas verdes, objeto que cura. |
+| `orbe_energia.webp` | Orbe de energía | Esfera de fuego y energía naranja brillante con chispas alrededor. |
+| `pergamino.webp` | Pergamino | Pergamino enrollado con tapas doradas, lazo rojo y borlas. |
+| `sello_piedra.webp` | Sello de piedra | Bloque de piedra con musgo, cadenas y una espiral roja brillante en el centro. |
+| `tambor_taiko.webp` | Tambor taiko | Tambor taiko de madera con remaches y cuerda roja, sobre un soporte de madera. |
 
 ## niveles/nivel1/jefe/ (2)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `oni_ataque_6.webp` | Oni ataque 6 | Oni ataque 6 (niveles › nivel1 › jefe). ✎ |
-| `oni_caminar_8.webp` | Oni caminar 8 | Oni caminar 8 (niveles › nivel1 › jefe). ✎ |
+| `oni_ataque_6.webp` | Oni atacando (6 cuadros) | Tira de animación con 6 cuadros de un oni pequeño que ataca. |
+| `oni_caminar_8.webp` | Oni caminando (8 cuadros) | Tira de animación con 8 cuadros de un oni pequeño caminando. |
 
 ## niveles/nivel1/mecanismos/ (18)
 
@@ -968,14 +968,14 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `campana_templo.webp` | Campana templo | Campana templo (niveles › nivel1 › objetos_extra). ✎ |
-| `corazon_jade.webp` | Corazon jade | Corazon jade (niveles › nivel1 › objetos_extra). ✎ |
-| `frasco_luz.webp` | Frasco luz | Frasco luz (niveles › nivel1 › objetos_extra). ✎ |
-| `llave_dorada.webp` | Llave dorada | Llave dorada (niveles › nivel1 › objetos_extra). ✎ |
-| `maestro_sensei.webp` | Maestro sensei | Maestro sensei (niveles › nivel1 › objetos_extra). ✎ |
-| `mercader_tanuki.webp` | Mercader tanuki | Mercader tanuki (niveles › nivel1 › objetos_extra). ✎ |
-| `palanca_apagada.webp` | Palanca apagada | Palanca apagada (niveles › nivel1 › objetos_extra). ✎ |
-| `palanca_encendida.webp` | Palanca encendida | Palanca encendida (niveles › nivel1 › objetos_extra). ✎ |
+| `campana_templo.webp` | Campana de templo | Campana de bronce con grabados, colgada de un marco de madera, con un mazo de madera al lado y base de piedra con musgo. |
+| `corazon_jade.webp` | Corazón de jade | Corazón de jade verde brillante con marco dorado, usado como vida o recompensa. |
+| `frasco_luz.webp` | Frasco de luz | Frasco de vidrio redondo con líquido amarillo brillante, tapón de corcho y cordón rojo. |
+| `llave_dorada.webp` | Llave dorada | Llave dorada con cabeza en forma de flor y una borla roja colgando. |
+| `maestro_sensei.webp` | Maestro sensei | Maestro anciano de barba y pelo blancos, con túnica azul y bastón de madera. |
+| `mercader_tanuki.webp` | Mercader tanuki | Mapache tanuki sonriente con sombrero de paja, bufanda roja y una mochila con calabaza, que saluda con la mano. |
+| `palanca_apagada.webp` | Palanca apagada | Palanca de metal con bola roja sobre base de piedra con musgo, en posición inclinada hacia la izquierda (apagada). |
+| `palanca_encendida.webp` | Palanca encendida | Palanca de metal con bola verde sobre base de piedra con musgo, en posición inclinada hacia la derecha (activada). |
 
 ## niveles/nivel1/puzzles/ (41)
 
@@ -1055,9 +1055,9 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | `losa.webp` | Losa de piedra | Baldosa de piedra gris con musgo. |
 | `loto.webp` | Flor de loto | Flor de loto rosada sobre hoja verde. |
 | `pesa_1.webp` | Pesa con número 1 | Pesa metálica roja con el número 1. |
-| `pesa_10.webp` | Pesa 10 | Pesa 10 (niveles › nivel1 › retos). ✎ |
-| `pesa_2.webp` | Pesa 2 | Pesa 2 (niveles › nivel1 › retos). ✎ |
-| `pesa_5.webp` | Pesa 5 | Pesa 5 (niveles › nivel1 › retos). ✎ |
+| `pesa_10.webp` | Pesa 10 | Pesa de metal gris con borde dorado y el número 10 grande en el frente. |
+| `pesa_2.webp` | Pesa 2 | Pesa de metal gris con borde rojo y el número 2 grande en el frente. |
+| `pesa_5.webp` | Pesa 5 | Pesa de metal gris con borde rojo y el número 5 grande en el frente. |
 | `pilar_bloq.webp` | Pilar bloqueador | Pilar de piedra con espiral tallada. |
 | `pilar_runas.webp` | Pilar con runas | Pilar de piedra con espiral sobre rocas. |
 | `poste.webp` | Poste con argolla | Poste de madera con argolla de metal. |
@@ -1072,29 +1072,29 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `alero_tejas.webp` | Alero tejas | Alero tejas (niveles › nivel1 › terreno). ✎ |
-| `kunai_trampa.webp` | Kunai trampa | Kunai trampa (niveles › nivel1 › terreno). ✎ |
-| `plataforma_bambu.webp` | Plataforma bambu | Plataforma bambu (niveles › nivel1 › terreno). ✎ |
-| `plataforma_piedra_toro.webp` | Plataforma piedra toro | Plataforma piedra toro (niveles › nivel1 › terreno). ✎ |
-| `puente_cuerda.webp` | Puente cuerda | Puente cuerda (niveles › nivel1 › terreno). ✎ |
-| `roca_cueva_flotante.webp` | Roca cueva flotante | Roca cueva flotante (niveles › nivel1 › terreno). ✎ |
-| `suelo_azotea.webp` | Suelo azotea | Suelo azotea (niveles › nivel1 › terreno). ✎ |
-| `suelo_bosque.webp` | Suelo bosque | Suelo bosque (niveles › nivel1 › terreno). ✎ |
-| `suelo_cueva.webp` | Suelo cueva | Suelo cueva (niveles › nivel1 › terreno). ✎ |
-| `viga_torre.webp` | Viga torre | Viga torre (niveles › nivel1 › terreno). ✎ |
+| `alero_tejas.webp` | Alero de tejas | Alero de techo con tejas azul oscuro, borde dorado y base de madera. |
+| `kunai_trampa.webp` | Trampa de kunais | Fila de kunais clavados en el suelo, entre hojas otoñales. |
+| `plataforma_bambu.webp` | Plataforma de bambú | Plataforma hecha con troncos de bambú verde amarrados con cuerda roja. |
+| `plataforma_piedra_toro.webp` | Plataforma de piedra con farol | Isla flotante de piedra con musgo, plantas y un farol de piedra encendido. |
+| `puente_cuerda.webp` | Puente de cuerda | Puente colgante de tablas y cuerdas, sujeto entre dos postes de bambú. |
+| `roca_cueva_flotante.webp` | Roca de cueva flotante | Isla de roca oscura flotante con cristales azules arriba y carámbanos de roca debajo. |
+| `suelo_azotea.webp` | Suelo de azotea | Techo de tejas azul oscuro con borde dorado, usado como suelo de azotea. |
+| `suelo_bosque.webp` | Suelo de bosque | Bloque de tierra con piedras y una capa de pasto con florecitas blancas y amarillas arriba. |
+| `suelo_cueva.webp` | Suelo de cueva | Bloque de roca oscura con musgo turquesa y pequeños cristales azules arriba. |
+| `viga_torre.webp` | Viga de torre | Viga de madera roja con bordes dorados, una soga gruesa y tiras de papel blanco colgando. |
 
 ## niveles/nivel1/terreno_extra/ (8)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `hoja_loto.webp` | Hoja loto | Hoja loto (niveles › nivel1 › terreno_extra). ✎ |
-| `hongo_plataforma.webp` | Hongo plataforma | Hongo plataforma (niveles › nivel1 › terreno_extra). ✎ |
-| `losa_runas.webp` | Losa runas | Losa runas (niveles › nivel1 › terreno_extra). ✎ |
-| `plataforma_cristal.webp` | Plataforma cristal | Plataforma cristal (niveles › nivel1 › terreno_extra). ✎ |
-| `plataforma_flores.webp` | Plataforma flores | Plataforma flores (niveles › nivel1 › terreno_extra). ✎ |
-| `suelo_bosque_lajas.webp` | Suelo bosque lajas | Suelo bosque lajas (niveles › nivel1 › terreno_extra). ✎ |
-| `suelo_otonal.webp` | Suelo otonal | Suelo otonal (niveles › nivel1 › terreno_extra). ✎ |
-| `tronco_caido.webp` | Tronco caido | Tronco caido (niveles › nivel1 › terreno_extra). ✎ |
+| `hoja_loto.webp` | Hoja de loto | Hoja de loto verde sobre agua con una flor rosada y una ranita sentada encima. |
+| `hongo_plataforma.webp` | Hongo plataforma | Hongo gigante de sombrero turquesa con puntos amarillos, usado como plataforma. |
+| `losa_runas.webp` | Losa de runas | Losa de piedra con símbolos grabados (espiral, triángulo) y musgo y raíces colgando. |
+| `plataforma_cristal.webp` | Plataforma de cristal | Plataforma de roca flotante con cristales azules brillantes arriba y abajo. |
+| `plataforma_flores.webp` | Plataforma de flores | Viga de madera amarrada con cuerdas rojas, con dos macetas de flores rosadas y enredaderas colgando. |
+| `suelo_bosque_lajas.webp` | Suelo de bosque con lajas | Bloque de tierra con lajas de piedra y pasto arriba. |
+| `suelo_otonal.webp` | Suelo otoñal | Bloque de tierra cubierto de hojas de arce rojas y naranjas. |
+| `tronco_caido.webp` | Tronco caído | Tronco de árbol caído cubierto de musgo, con hongos naranjas pequeños. |
 
 ## niveles/nivel2/ambientes/ (22)
 
@@ -1130,9 +1130,9 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | `zorro_alerta.webp` | Zorro fénec alerta | Erguido sobre las patas traseras con signo de exclamación dorado. |
 | `zorro_celebra.webp` | Zorro fénec celebrando | Salta con los brazos arriba y ojos cerrados de alegría. |
 | `zorro_idle.webp` | Zorro fénec (reposo) | Zorro fénec naranja de orejas enormes con pañuelo cian, sentado. |
-| `zorro_run_00.webp` | Zorro run 00 | Zorro run 00 (niveles › nivel2 › companero). ✎ |
-| `zorro_run_01.webp` | Zorro run 01 | Zorro run 01 (niveles › nivel2 › companero). ✎ |
-| `zorro_run_02.webp` | Zorro run 02 | Zorro run 02 (niveles › nivel2 › companero). ✎ |
+| `zorro_run_00.webp` | Zorro corriendo 00 | Primer cuadro de la carrera del zorro compañero: zorrito naranja de orejas grandes y pañuelo azul. |
+| `zorro_run_01.webp` | Zorro corriendo 01 | Segundo cuadro de la carrera del zorro compañero, con las patas recogidas. |
+| `zorro_run_02.webp` | Zorro corriendo 02 | Tercer cuadro de la carrera del zorro compañero, con las patas estiradas. |
 
 ## niveles/nivel2/compuertas/ (4)
 
@@ -1149,19 +1149,19 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 |---|---|---|
 | `buitre_huida.webp` | Buitre huyendo con la bolsa | Buitre con una bolsita dorada con gema azul entre las garras. |
 | `buitre_picada.webp` | Buitre en picada | Buitre con alas atrás y garras al frente, lanzándose hacia abajo. |
-| `buitre_vuelo_00.webp` | Buitre vuelo 00 | Buitre vuelo 00 (niveles › nivel2 › enemigos). ✎ |
-| `buitre_vuelo_01.webp` | Buitre vuelo 01 | Buitre vuelo 01 (niveles › nivel2 › enemigos). ✎ |
-| `buitre_vuelo_02.webp` | Buitre vuelo 02 | Buitre vuelo 02 (niveles › nivel2 › enemigos). ✎ |
+| `buitre_vuelo_00.webp` | Buitre volando 00 | Primer cuadro del vuelo del buitre: ave oscura de cabeza rosada y pico amarillo, con las alas arriba. |
+| `buitre_vuelo_01.webp` | Buitre volando 01 | Segundo cuadro del vuelo del buitre, con las alas abiertas hacia atrás. |
+| `buitre_vuelo_02.webp` | Buitre volando 02 | Tercer cuadro del vuelo del buitre, con las alas bajando. |
 | `escorpion_golpe.webp` | Escorpión golpeando | Pose de picadura con marca de impacto amarilla. |
-| `escorpion_walk_00.webp` | Escorpion walk 00 | Escorpion walk 00 (niveles › nivel2 › enemigos). ✎ |
-| `escorpion_walk_01.webp` | Escorpion walk 01 | Escorpion walk 01 (niveles › nivel2 › enemigos). ✎ |
-| `escorpion_walk_02.webp` | Escorpion walk 02 | Escorpion walk 02 (niveles › nivel2 › enemigos). ✎ |
-| `escorpion_walk_03.webp` | Escorpion walk 03 | Escorpion walk 03 (niveles › nivel2 › enemigos). ✎ |
+| `escorpion_walk_00.webp` | Escorpión caminando 00 | Primer cuadro del escorpión rojo con la cola curvada y pinzas abiertas. |
+| `escorpion_walk_01.webp` | Escorpión caminando 01 | Segundo cuadro del escorpión rojo caminando, con las patas en otra posición. |
+| `escorpion_walk_02.webp` | Escorpión caminando 02 | Tercer cuadro del escorpión rojo caminando, con la cola alzada. |
+| `escorpion_walk_03.webp` | Escorpión caminando 03 | Cuarto cuadro del escorpión rojo caminando, con las pinzas abiertas al frente. |
 | `serpiente_alerta.webp` | Serpiente enroscada | Serpiente en espiral con la cabeza erguida y lengua afuera. |
-| `serpiente_slither_00.webp` | Serpiente slither 00 | Serpiente slither 00 (niveles › nivel2 › enemigos). ✎ |
-| `serpiente_slither_01.webp` | Serpiente slither 01 | Serpiente slither 01 (niveles › nivel2 › enemigos). ✎ |
-| `serpiente_slither_02.webp` | Serpiente slither 02 | Serpiente slither 02 (niveles › nivel2 › enemigos). ✎ |
-| `serpiente_slither_03.webp` | Serpiente slither 03 | Serpiente slither 03 (niveles › nivel2 › enemigos). ✎ |
+| `serpiente_slither_00.webp` | Serpiente deslizándose 00 | Primer cuadro de la serpiente verde con rombos oscuros, ondulando con la lengua afuera. |
+| `serpiente_slither_01.webp` | Serpiente deslizándose 01 | Segundo cuadro de la serpiente verde ondulando, con el cuerpo en otra curva. |
+| `serpiente_slither_02.webp` | Serpiente deslizándose 02 | Tercer cuadro de la serpiente verde ondulando. |
+| `serpiente_slither_03.webp` | Serpiente deslizándose 03 | Cuarto cuadro de la serpiente verde ondulando. |
 
 ## niveles/nivel2/extras/ (30)
 
@@ -1202,26 +1202,26 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `jefe_escorpion_ataque.webp` | Jefe escorpion ataque | Jefe escorpion ataque (niveles › nivel2 › jefes). ✎ |
-| `jefe_escorpion_aviso.webp` | Jefe escorpion aviso | Jefe escorpion aviso (niveles › nivel2 › jefes). ✎ |
-| `jefe_escorpion_derrota.webp` | Jefe escorpion derrota | Jefe escorpion derrota (niveles › nivel2 › jefes). ✎ |
-| `jefe_escorpion_golpe.webp` | Jefe escorpion golpe | Jefe escorpion golpe (niveles › nivel2 › jefes). ✎ |
-| `jefe_escorpion_idle.webp` | Jefe escorpion idle | Jefe escorpion idle (niveles › nivel2 › jefes). ✎ |
-| `jefe_esfinge_ataque.webp` | Jefe esfinge ataque | Jefe esfinge ataque (niveles › nivel2 › jefes). ✎ |
-| `jefe_esfinge_aviso.webp` | Jefe esfinge aviso | Jefe esfinge aviso (niveles › nivel2 › jefes). ✎ |
-| `jefe_esfinge_derrota.webp` | Jefe esfinge derrota | Jefe esfinge derrota (niveles › nivel2 › jefes). ✎ |
-| `jefe_esfinge_golpe.webp` | Jefe esfinge golpe | Jefe esfinge golpe (niveles › nivel2 › jefes). ✎ |
-| `jefe_esfinge_idle.webp` | Jefe esfinge idle | Jefe esfinge idle (niveles › nivel2 › jefes). ✎ |
-| `jefe_faraon_ataque.webp` | Jefe faraon ataque | Jefe faraon ataque (niveles › nivel2 › jefes). ✎ |
-| `jefe_faraon_aviso.webp` | Jefe faraon aviso | Jefe faraon aviso (niveles › nivel2 › jefes). ✎ |
-| `jefe_faraon_derrota.webp` | Jefe faraon derrota | Jefe faraon derrota (niveles › nivel2 › jefes). ✎ |
-| `jefe_faraon_golpe.webp` | Jefe faraon golpe | Jefe faraon golpe (niveles › nivel2 › jefes). ✎ |
-| `jefe_faraon_idle.webp` | Jefe faraon idle | Jefe faraon idle (niveles › nivel2 › jefes). ✎ |
-| `jefe_gusano_ataque.webp` | Jefe gusano ataque | Jefe gusano ataque (niveles › nivel2 › jefes). ✎ |
-| `jefe_gusano_aviso.webp` | Jefe gusano aviso | Jefe gusano aviso (niveles › nivel2 › jefes). ✎ |
-| `jefe_gusano_derrota.webp` | Jefe gusano derrota | Jefe gusano derrota (niveles › nivel2 › jefes). ✎ |
-| `jefe_gusano_golpe.webp` | Jefe gusano golpe | Jefe gusano golpe (niveles › nivel2 › jefes). ✎ |
-| `jefe_gusano_idle.webp` | Jefe gusano idle | Jefe gusano idle (niveles › nivel2 › jefes). ✎ |
+| `jefe_escorpion_ataque.webp` | Jefe escorpión: ataque | Escorpión rojo gigante lanzándose hacia adelante levantando arena, con el aguijón dorado atrás. |
+| `jefe_escorpion_aviso.webp` | Jefe escorpión: aviso | Escorpión rojo gigante con aura roja y signos de alerta, con el aguijón dorado levantado antes de atacar. |
+| `jefe_escorpion_derrota.webp` | Jefe escorpión: derrota | Escorpión rojo boca arriba, derrotado, con una bandera blanca y estrellitas. |
+| `jefe_escorpion_golpe.webp` | Jefe escorpión: golpe | Escorpión rojo gigante recibiendo un golpe, con estrellas amarillas sobre la cabeza. |
+| `jefe_escorpion_idle.webp` | Jefe escorpión: reposo | Escorpión rojo gigante en guardia, de pie, con el aguijón dorado alzado. |
+| `jefe_esfinge_ataque.webp` | Jefe esfinge: ataque | Esfinge de arena con tocado de faraón disparando un rayo azul de energía por los ojos. |
+| `jefe_esfinge_aviso.webp` | Jefe esfinge: aviso | Esfinge de arena con ojos y rombos azules brillantes sobre la cabeza, cargando un ataque. |
+| `jefe_esfinge_derrota.webp` | Jefe esfinge: derrota | Esfinge derrumbada convertida en un montón de piedras, con estrellitas sobre la cabeza. |
+| `jefe_esfinge_golpe.webp` | Jefe esfinge: golpe | Esfinge con la boca abierta, agrietada y con piedras saltando por un golpe recibido. |
+| `jefe_esfinge_idle.webp` | Jefe esfinge: reposo | Esfinge de arena sentada con tocado de faraón dorado y azul, ojos azules y gema en el pecho. |
+| `jefe_faraon_ataque.webp` | Jefe faraón: ataque | Faraón momia envuelto en vendas, con bastón dorado, lanzándose hacia adelante. |
+| `jefe_faraon_aviso.webp` | Jefe faraón: aviso | Faraón momia con destellos azules y cetros dorados cruzados, preparando un ataque. |
+| `jefe_faraon_derrota.webp` | Jefe faraón: derrota | Faraón momia caído en un montón de vendas con el bastón, y estrellitas sobre la cabeza. |
+| `jefe_faraon_golpe.webp` | Jefe faraón: golpe | Faraón momia gritando con la boca abierta, recibiendo un golpe, con vendas al viento. |
+| `jefe_faraon_idle.webp` | Jefe faraón: reposo | Faraón momia flotando con vendas, sosteniendo un cetro y un ankh dorados. |
+| `jefe_gusano_ataque.webp` | Jefe gusano: ataque | Gusano gigante morado saliendo de la arena con la boca abierta llena de dientes, levantando polvo y piedras. |
+| `jefe_gusano_aviso.webp` | Jefe gusano: aviso | Gusano gigante morado asomando entre un montículo de arena y piedras, antes de atacar. |
+| `jefe_gusano_derrota.webp` | Jefe gusano: derrota | Gusano morado tendido en la arena, con ojo en espiral, lengua afuera y estrellitas sobre la cabeza. |
+| `jefe_gusano_golpe.webp` | Jefe gusano: golpe | Gusano gigante morado con la boca abierta y la lengua afuera, recibiendo un golpe, con marcas de impacto amarillas. |
+| `jefe_gusano_idle.webp` | Jefe gusano: reposo | Gusano gigante morado asomando de la arena con la boca abierta, en guardia. |
 
 ## niveles/nivel2/objetos/ (6)
 
@@ -1273,21 +1273,21 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | `alfombra_antarez_planeo_01.webp` | Antarez en alfombra (plano B) | Antarez sobre alfombra voladora. |
 | `alfombra_antarez_sube.webp` | Antarez en alfombra (subiendo) | Antarez sobre alfombra voladora inclinada hacia arriba. |
 | `alfombra_kage_baja.webp` | Kage en alfombra (bajando) | Alfombra azul inclinada hacia abajo. |
-| `alfombra_kage_planeo_00.webp` | Alfombra kage planeo 00 | Alfombra kage planeo 00 (niveles › nivel2 › vehiculos). ✎ |
-| `alfombra_kage_planeo_01.webp` | Alfombra kage planeo 01 | Alfombra kage planeo 01 (niveles › nivel2 › vehiculos). ✎ |
+| `alfombra_kage_planeo_00.webp` | Alfombra de Kage: planeo 00 | Primer cuadro de Kage (pelo negro, bufanda azul) planeando agachado sobre una alfombra voladora azul y dorada. |
+| `alfombra_kage_planeo_01.webp` | Alfombra de Kage: planeo 01 | Segundo cuadro de Kage planeando sobre la alfombra azul, con la bufanda moviéndose. |
 | `alfombra_kage_sube.webp` | Kage en alfombra (subiendo) | Alfombra azul inclinada hacia arriba. |
 | `alfombra_sakura_baja.webp` | Sakura en alfombra (bajando) | Alfombra inclinada hacia abajo. |
-| `alfombra_sakura_planeo_00.webp` | Alfombra sakura planeo 00 | Alfombra sakura planeo 00 (niveles › nivel2 › vehiculos). ✎ |
-| `alfombra_sakura_planeo_01.webp` | Alfombra sakura planeo 01 | Alfombra sakura planeo 01 (niveles › nivel2 › vehiculos). ✎ |
+| `alfombra_sakura_planeo_00.webp` | Alfombra de Sakura: planeo 00 | Primer cuadro de Sakura (pelo rosado, bufanda morada) planeando agachada sobre una alfombra voladora morada. |
+| `alfombra_sakura_planeo_01.webp` | Alfombra de Sakura: planeo 01 | Segundo cuadro de Sakura planeando sobre la alfombra morada, con el pelo al viento. |
 | `alfombra_sakura_sube.webp` | Sakura en alfombra (subiendo) | Alfombra inclinada hacia arriba. |
 | `vagoneta_antarez_rueda_00.webp` | Antarez en vagoneta (rueda A) | Antarez en vagoneta de mina con chispas en las ruedas. |
 | `vagoneta_antarez_rueda_01.webp` | Antarez en vagoneta (rueda B) | Antarez en vagoneta, segundo cuadro. |
 | `vagoneta_antarez_salto.webp` | Antarez en vagoneta (salto) | Antarez en vagoneta saltando. |
-| `vagoneta_kage_rueda_00.webp` | Vagoneta kage rueda 00 | Vagoneta kage rueda 00 (niveles › nivel2 › vehiculos). ✎ |
-| `vagoneta_kage_rueda_01.webp` | Vagoneta kage rueda 01 | Vagoneta kage rueda 01 (niveles › nivel2 › vehiculos). ✎ |
+| `vagoneta_kage_rueda_00.webp` | Vagoneta de Kage: rueda 00 | Primer cuadro de Kage de bufanda azul viajando en una vagoneta de madera con chispas atrás. |
+| `vagoneta_kage_rueda_01.webp` | Vagoneta de Kage: rueda 01 | Segundo cuadro de Kage en la vagoneta, con llamas saliendo de las ruedas. |
 | `vagoneta_kage_salto.webp` | Kage en vagoneta (salto) | Vagoneta en el aire con Kage. |
-| `vagoneta_sakura_rueda_00.webp` | Vagoneta sakura rueda 00 | Vagoneta sakura rueda 00 (niveles › nivel2 › vehiculos). ✎ |
-| `vagoneta_sakura_rueda_01.webp` | Vagoneta sakura rueda 01 | Vagoneta sakura rueda 01 (niveles › nivel2 › vehiculos). ✎ |
+| `vagoneta_sakura_rueda_00.webp` | Vagoneta de Sakura: rueda 00 | Primer cuadro de Sakura de pelo rosado viajando en una vagoneta de madera con chispas atrás. |
+| `vagoneta_sakura_rueda_01.webp` | Vagoneta de Sakura: rueda 01 | Segundo cuadro de Sakura en la vagoneta, con llamas saliendo de las ruedas. |
 | `vagoneta_sakura_salto.webp` | Sakura en vagoneta (salto) | Vagoneta en el aire con Sakura agarrada. |
 
 ## niveles/nivel3/arte/efectos/ (8)
@@ -1320,9 +1320,9 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 |---|---|---|
 | `bolsa.webp` | Bolsa de monedas | Bolsa morada con monedas de oro. |
 | `coin_1.webp` | Moneda de cerezo | Moneda dorada con flor de cerezo. |
-| `coin_2.webp` | Coin 2 | Coin 2 (niveles › nivel3 › arte › monedas). ✎ |
-| `coin_3.webp` | Coin 3 | Coin 3 (niveles › nivel3 › arte › monedas). ✎ |
-| `coin_4.webp` | Coin 4 | Coin 4 (niveles › nivel3 › arte › monedas). ✎ |
+| `coin_2.webp` | Moneda 2 | Moneda dorada grande con una flor de sakura grabada, vista de frente inclinada. |
+| `coin_3.webp` | Moneda 3 | Moneda dorada vista de canto, casi de lado, durante el giro. |
+| `coin_4.webp` | Moneda 4 | Moneda dorada con flor de sakura grabada, inclinada hacia el otro lado del giro. |
 | `coin_racha.webp` | Moneda de racha | Moneda rosada con flor de cerezo (racha). |
 | `gema.webp` | Gema morada | Gema facetada morada. |
 | `shuriken.webp` | Shuriken dorado | Shuriken de cuatro puntas dorado. |
@@ -1403,9 +1403,9 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | `celebra.webp` | Zorro: celebra | Zorrito naranja con bufanda roja sonriendo con los ojos cerrados. |
 | `espera.webp` | Zorro: espera | Zorrito de espaldas sentado. |
 | `run_1.webp` | Zorro: corre | Zorrito corriendo de espaldas. |
-| `run_2.webp` | Run 2 | Run 2 (niveles › nivel3 › arte › zorro). ✎ |
-| `run_3.webp` | Run 3 | Run 3 (niveles › nivel3 › arte › zorro). ✎ |
-| `run_4.webp` | Run 4 | Run 4 (niveles › nivel3 › arte › zorro). ✎ |
+| `run_2.webp` | Zorro corriendo de espaldas 2 | Zorro naranja con bufanda roja visto desde atrás, corriendo, con la cola blanca en la punta. |
+| `run_3.webp` | Zorro corriendo de espaldas 3 | Zorro naranja con bufanda roja visto desde atrás, con una pata levantada. |
+| `run_4.webp` | Zorro corriendo de espaldas 4 | Zorro naranja con bufanda roja visto desde atrás, con la cola hacia la izquierda. |
 | `salto.webp` | Zorro: salto | Zorrito saltando feliz. |
 | `senala.webp` | Zorro: señala | Zorrito señalando con la pata. |
 
@@ -1414,69 +1414,69 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `carril_01.webp` | Sakura de espaldas: cambiar carril | Animación de Sakura de pelo rosado vista de espaldas cambiando de carril. |
-| `carril_02.webp` | Carril 02 | Carril 02 (niveles › nivel3 › heroe › sakura). ✎ |
-| `carril_03.webp` | Carril 03 | Carril 03 (niveles › nivel3 › heroe › sakura). ✎ |
-| `carril_04.webp` | Carril 04 | Carril 04 (niveles › nivel3 › heroe › sakura). ✎ |
-| `carril_05.webp` | Carril 05 | Carril 05 (niveles › nivel3 › heroe › sakura). ✎ |
-| `carril_06.webp` | Carril 06 | Carril 06 (niveles › nivel3 › heroe › sakura). ✎ |
-| `carril_07.webp` | Carril 07 | Carril 07 (niveles › nivel3 › heroe › sakura). ✎ |
-| `carril_08.webp` | Carril 08 | Carril 08 (niveles › nivel3 › heroe › sakura). ✎ |
+| `carril_02.webp` | Sakura en carril 02 | Sakura de pelo rosado y morado, con katana a la espalda, saltando de lado en un carril. |
+| `carril_03.webp` | Sakura en carril 03 | Cuadro 3 de Sakura en carril: vista de espaldas, en pleno salto con un brazo extendido y la bufanda rosada al viento. |
+| `carril_04.webp` | Sakura en carril 04 | Cuadro 4 de Sakura en carril: vista de espaldas, con las piernas juntas y la bufanda hacia la izquierda. |
+| `carril_05.webp` | Sakura en carril 05 | Cuadro 5 de Sakura en carril: vista de espaldas, de pie con los brazos abiertos a los lados. |
+| `carril_06.webp` | Sakura en carril 06 | Cuadro 6 de Sakura en carril: vista de espaldas, con una pierna levantada. |
+| `carril_07.webp` | Sakura en carril 07 | Cuadro 7 de Sakura en carril: vista de espaldas, saltando con los brazos abiertos y la bufanda extendida. |
+| `carril_08.webp` | Sakura en carril 08 | Cuadro 8 de Sakura en carril: vista de espaldas, con los pies juntos y el cabello rosado al viento. |
 | `celebra_01.webp` | Sakura de espaldas: celebra | Animación de Sakura de espaldas celebrando. |
-| `celebra_02.webp` | Celebra 02 | Celebra 02 (niveles › nivel3 › heroe › sakura). ✎ |
-| `celebra_03.webp` | Celebra 03 | Celebra 03 (niveles › nivel3 › heroe › sakura). ✎ |
-| `celebra_04.webp` | Celebra 04 | Celebra 04 (niveles › nivel3 › heroe › sakura). ✎ |
-| `celebra_05.webp` | Celebra 05 | Celebra 05 (niveles › nivel3 › heroe › sakura). ✎ |
-| `celebra_06.webp` | Celebra 06 | Celebra 06 (niveles › nivel3 › heroe › sakura). ✎ |
-| `celebra_07.webp` | Celebra 07 | Celebra 07 (niveles › nivel3 › heroe › sakura). ✎ |
-| `celebra_08.webp` | Celebra 08 | Celebra 08 (niveles › nivel3 › heroe › sakura). ✎ |
+| `celebra_02.webp` | Sakura celebrando 02 | Cuadro 2 de la celebración de Sakura: vista de espaldas con un puño levantado. |
+| `celebra_03.webp` | Sakura celebrando 03 | Cuadro 3 de la celebración de Sakura: de perfil, mirando al frente con la bufanda rosada al viento. |
+| `celebra_04.webp` | Sakura celebrando 04 | Cuadro 4 de la celebración de Sakura: vista de espaldas con la katana cruzada y un brazo extendido. |
+| `celebra_05.webp` | Sakura celebrando 05 | Cuadro 5 de la celebración de Sakura: de frente, guiñando un ojo y haciendo la señal de paz. |
+| `celebra_06.webp` | Sakura celebrando 06 | Cuadro 6 de la celebración de Sakura: de frente, guiñando un ojo con las manos en la cintura. |
+| `celebra_07.webp` | Sakura celebrando 07 | Cuadro 7 de la celebración de Sakura: vista de espaldas, girando con un pie levantado. |
+| `celebra_08.webp` | Sakura celebrando 08 | Cuadro 8 de la celebración de Sakura: vista de espaldas con los brazos abiertos en cruz. |
 | `hurt_01.webp` | Sakura de espaldas: herida | Animación de Sakura de espaldas recibiendo daño. |
-| `hurt_02.webp` | Hurt 02 | Hurt 02 (niveles › nivel3 › heroe › sakura). ✎ |
-| `hurt_03.webp` | Hurt 03 | Hurt 03 (niveles › nivel3 › heroe › sakura). ✎ |
-| `hurt_04.webp` | Hurt 04 | Hurt 04 (niveles › nivel3 › heroe › sakura). ✎ |
-| `hurt_05.webp` | Hurt 05 | Hurt 05 (niveles › nivel3 › heroe › sakura). ✎ |
-| `hurt_06.webp` | Hurt 06 | Hurt 06 (niveles › nivel3 › heroe › sakura). ✎ |
-| `hurt_07.webp` | Hurt 07 | Hurt 07 (niveles › nivel3 › heroe › sakura). ✎ |
-| `hurt_08.webp` | Hurt 08 | Hurt 08 (niveles › nivel3 › heroe › sakura). ✎ |
+| `hurt_02.webp` | Sakura herida 02 | Cuadro 2 de Sakura herida: vista de espaldas, inclinándose hacia adelante por un golpe. |
+| `hurt_03.webp` | Sakura herida 03 | Cuadro 3 de Sakura herida: vista de espaldas, cayendo hacia adelante con el cabello y la bufanda hacia atrás. |
+| `hurt_04.webp` | Sakura herida 04 | Cuadro 4 de Sakura herida: Sakura caída y hecha un ovillo en el suelo. |
+| `hurt_05.webp` | Sakura herida 05 | Cuadro 5 de Sakura herida: Sakura sentada en el suelo, aturdida, de espaldas. |
+| `hurt_06.webp` | Sakura herida 06 | Cuadro 6 de Sakura herida: Sakura levantándose, con una rodilla flexionada. |
+| `hurt_07.webp` | Sakura herida 07 | Cuadro 7 de Sakura herida: Sakura de pie, recuperándose, vista de espaldas. |
+| `hurt_08.webp` | Sakura herida 08 | Cuadro 8 de Sakura herida: Sakura casi recuperada, de pie y de espaldas. |
 | `jump_01.webp` | Sakura de espaldas: salto | Animación de Sakura de espaldas saltando. |
-| `jump_02.webp` | Jump 02 | Jump 02 (niveles › nivel3 › heroe › sakura). ✎ |
-| `jump_03.webp` | Jump 03 | Jump 03 (niveles › nivel3 › heroe › sakura). ✎ |
-| `jump_04.webp` | Jump 04 | Jump 04 (niveles › nivel3 › heroe › sakura). ✎ |
-| `jump_05.webp` | Jump 05 | Jump 05 (niveles › nivel3 › heroe › sakura). ✎ |
-| `jump_06.webp` | Jump 06 | Jump 06 (niveles › nivel3 › heroe › sakura). ✎ |
-| `jump_07.webp` | Jump 07 | Jump 07 (niveles › nivel3 › heroe › sakura). ✎ |
-| `jump_08.webp` | Jump 08 | Jump 08 (niveles › nivel3 › heroe › sakura). ✎ |
+| `jump_02.webp` | Sakura saltando 02 | Cuadro 2 del salto de Sakura en vista trasera: impulso con una pierna estirada y la bufanda rosada hacia la izquierda. |
+| `jump_03.webp` | Sakura saltando 03 | Cuadro 3 del salto de Sakura en vista trasera: subiendo con las piernas dobladas y un brazo atrás. |
+| `jump_04.webp` | Sakura saltando 04 | Cuadro 4 del salto de Sakura en vista trasera: en el aire con los brazos abiertos hacia arriba. |
+| `jump_05.webp` | Sakura saltando 05 | Cuadro 5 del salto de Sakura en vista trasera: arriba del salto con un brazo levantado. |
+| `jump_06.webp` | Sakura saltando 06 | Cuadro 6 del salto de Sakura en vista trasera: comenzando a bajar con una pierna recogida. |
+| `jump_07.webp` | Sakura saltando 07 | Cuadro 7 del salto de Sakura en vista trasera: descendiendo con las piernas separadas. |
+| `jump_08.webp` | Sakura saltando 08 | Cuadro 8 del salto de Sakura en vista trasera: a punto de aterrizar con las piernas extendidas. |
 | `roll_01.webp` | Sakura de espaldas: rodar | Animación de Sakura de espaldas rodando. |
-| `roll_02.webp` | Roll 02 | Roll 02 (niveles › nivel3 › heroe › sakura). ✎ |
-| `roll_03.webp` | Roll 03 | Roll 03 (niveles › nivel3 › heroe › sakura). ✎ |
-| `roll_04.webp` | Roll 04 | Roll 04 (niveles › nivel3 › heroe › sakura). ✎ |
-| `roll_05.webp` | Roll 05 | Roll 05 (niveles › nivel3 › heroe › sakura). ✎ |
-| `roll_06.webp` | Roll 06 | Roll 06 (niveles › nivel3 › heroe › sakura). ✎ |
-| `roll_07.webp` | Roll 07 | Roll 07 (niveles › nivel3 › heroe › sakura). ✎ |
-| `roll_08.webp` | Roll 08 | Roll 08 (niveles › nivel3 › heroe › sakura). ✎ |
+| `roll_02.webp` | Sakura rodando 02 | Cuadro 2 de la voltereta de Sakura en vista trasera: se agacha para empezar a rodar. |
+| `roll_03.webp` | Sakura rodando 03 | Cuadro 3 de la voltereta de Sakura en vista trasera: cuerpo inclinado hacia adelante, con la espalda arriba. |
+| `roll_04.webp` | Sakura rodando 04 | Cuadro 4 de la voltereta de Sakura: hecha una bola, con las suelas de los pies a la vista. |
+| `roll_05.webp` | Sakura rodando 05 | Cuadro 5 de la voltereta de Sakura: saliendo de la bola con las piernas estirándose. |
+| `roll_06.webp` | Sakura rodando 06 | Cuadro 6 de la voltereta de Sakura: terminando la vuelta, con un pie en el suelo. |
+| `roll_07.webp` | Sakura rodando 07 | Cuadro 7 de la voltereta de Sakura: casi de pie, con los brazos abiertos. |
+| `roll_08.webp` | Sakura rodando 08 | Cuadro 8 de la voltereta de Sakura: de pie otra vez, lista para correr. |
 | `run_01.webp` | Sakura de espaldas: correr | Animación de Sakura de espaldas corriendo. |
-| `run_02.webp` | Run 02 | Run 02 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_03.webp` | Run 03 | Run 03 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_04.webp` | Run 04 | Run 04 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_05.webp` | Run 05 | Run 05 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_06.webp` | Run 06 | Run 06 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_07.webp` | Run 07 | Run 07 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_08.webp` | Run 08 | Run 08 (niveles › nivel3 › heroe › sakura). ✎ |
+| `run_02.webp` | Sakura corriendo 02 | Cuadro 2 de la carrera de Sakura en vista trasera: paso largo hacia adelante. |
+| `run_03.webp` | Sakura corriendo 03 | Cuadro 3 de la carrera de Sakura en vista trasera: una pierna levantada atrás. |
+| `run_04.webp` | Sakura corriendo 04 | Cuadro 4 de la carrera de Sakura en vista trasera: pierna derecha adelante con la bufanda hacia atrás. |
+| `run_05.webp` | Sakura corriendo 05 | Cuadro 5 de la carrera de Sakura en vista trasera: apoyo en el suelo, con los brazos pegados al cuerpo. |
+| `run_06.webp` | Sakura corriendo 06 | Cuadro 6 de la carrera de Sakura en vista trasera: con las piernas cruzadas en el paso. |
+| `run_07.webp` | Sakura corriendo 07 | Cuadro 7 de la carrera de Sakura en vista trasera: pie levantado, cerca de completar el ciclo. |
+| `run_08.webp` | Sakura corriendo 08 | Cuadro 8 de la carrera de Sakura en vista trasera: pie apoyado y bufanda rosada hacia la izquierda. |
 | `run_b_01.webp` | Sakura de espaldas: correr B | Segunda animación de carrera de espaldas. |
-| `run_b_02.webp` | Run b 02 | Run b 02 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_b_03.webp` | Run b 03 | Run b 03 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_b_04.webp` | Run b 04 | Run b 04 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_b_05.webp` | Run b 05 | Run b 05 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_b_06.webp` | Run b 06 | Run b 06 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_b_07.webp` | Run b 07 | Run b 07 (niveles › nivel3 › heroe › sakura). ✎ |
-| `run_b_08.webp` | Run b 08 | Run b 08 (niveles › nivel3 › heroe › sakura). ✎ |
+| `run_b_02.webp` | Sakura corriendo (variante B) 02 | Cuadro 2 de la carrera alternativa de Sakura en vista trasera: paso con la pierna derecha adelante. |
+| `run_b_03.webp` | Sakura corriendo (variante B) 03 | Cuadro 3 de la carrera alternativa de Sakura en vista trasera: una pierna recogida hacia atrás. |
+| `run_b_04.webp` | Sakura corriendo (variante B) 04 | Cuadro 4 de la carrera alternativa de Sakura en vista trasera: en el aire, con las piernas separadas. |
+| `run_b_05.webp` | Sakura corriendo (variante B) 05 | Cuadro 5 de la carrera alternativa de Sakura en vista trasera: rodilla izquierda levantada. |
+| `run_b_06.webp` | Sakura corriendo (variante B) 06 | Cuadro 6 de la carrera alternativa de Sakura en vista trasera: pasos cortos con los brazos hacia atrás. |
+| `run_b_07.webp` | Sakura corriendo (variante B) 07 | Cuadro 7 de la carrera alternativa de Sakura en vista trasera: impulso con ambas piernas flexionadas. |
+| `run_b_08.webp` | Sakura corriendo (variante B) 08 | Cuadro 8 de la carrera alternativa de Sakura en vista trasera: pierna levantada antes de repetir el ciclo. |
 | `skate_01.webp` | Sakura de espaldas: patineta | Animación de Sakura de espaldas en patineta. |
-| `skate_02.webp` | Skate 02 | Skate 02 (niveles › nivel3 › heroe › sakura). ✎ |
-| `skate_03.webp` | Skate 03 | Skate 03 (niveles › nivel3 › heroe › sakura). ✎ |
-| `skate_04.webp` | Skate 04 | Skate 04 (niveles › nivel3 › heroe › sakura). ✎ |
-| `skate_05.webp` | Skate 05 | Skate 05 (niveles › nivel3 › heroe › sakura). ✎ |
-| `skate_06.webp` | Skate 06 | Skate 06 (niveles › nivel3 › heroe › sakura). ✎ |
-| `skate_07.webp` | Skate 07 | Skate 07 (niveles › nivel3 › heroe › sakura). ✎ |
-| `skate_08.webp` | Skate 08 | Skate 08 (niveles › nivel3 › heroe › sakura). ✎ |
+| `skate_02.webp` | Sakura en patineta 02 | Cuadro 2 de Sakura sobre una patineta de ruedas rosadas, impulsándose con un pie. |
+| `skate_03.webp` | Sakura en patineta 03 | Cuadro 3 de Sakura sobre la patineta, agachada con los brazos abiertos. |
+| `skate_04.webp` | Sakura en patineta 04 | Cuadro 4 de Sakura sobre la patineta, saltando con los brazos abiertos en cruz. |
+| `skate_05.webp` | Sakura en patineta 05 | Cuadro 5 de Sakura sobre la patineta, inclinada hacia un lado con un brazo extendido. |
+| `skate_06.webp` | Sakura en patineta 06 | Cuadro 6 de Sakura sobre la patineta, agachada con las rodillas flexionadas. |
+| `skate_07.webp` | Sakura en patineta 07 | Cuadro 7 de Sakura sobre la patineta, de pie y balanceándose. |
+| `skate_08.webp` | Sakura en patineta 08 | Cuadro 8 de Sakura sobre la patineta, de pie y recta, cerrando el ciclo. |
 
 ## niveles/nivel4/bloques/ (8)
 
@@ -1574,45 +1574,45 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `bambu_1.webp` | Isla de bambú | Isla flotante con casita y bambú. |
-| `bambu_2.webp` | Bambu 2 | Bambu 2 (niveles › nivel6 › islas). ✎ |
-| `bambu_3.webp` | Bambu 3 | Bambu 3 (niveles › nivel6 › islas). ✎ |
-| `bambu_4.webp` | Bambu 4 | Bambu 4 (niveles › nivel6 › islas). ✎ |
-| `bambu_5.webp` | Bambu 5 | Bambu 5 (niveles › nivel6 › islas). ✎ |
-| `bambu_6.webp` | Bambu 6 | Bambu 6 (niveles › nivel6 › islas). ✎ |
-| `bambu_7.webp` | Bambu 7 | Bambu 7 (niveles › nivel6 › islas). ✎ |
-| `bambu_8.webp` | Bambu 8 | Bambu 8 (niveles › nivel6 › islas). ✎ |
+| `bambu_2.webp` | Isla de bambú 2 | Isla flotante con un torii rojo, puente rojo, estanque, cerezos y bambú, con una cascada que cae por debajo. |
+| `bambu_3.webp` | Isla de bambú 3 | Isla flotante con una pagoda de varios pisos, puente rojo, estanque y bambú, con cascada. |
+| `bambu_4.webp` | Isla de bambú 4 | Isla flotante con una casita de techo azul, cerezo en flor, puente rojo y cascada. |
+| `bambu_5.webp` | Isla de bambú 5 | Isla flotante con un portal de piedra azul brillante en la parte de atrás, bambú y cascada. |
+| `bambu_6.webp` | Isla de bambú 6 | Isla flotante con una casita de madera con luz cálida, cerezo en flor, puente rojo y cascada. |
+| `bambu_7.webp` | Isla de bambú 7 | Isla flotante con una casita de techo oscuro, rueda de agua, cerezo en flor, bambú y cascada. |
+| `bambu_8.webp` | Isla de bambú 8 | Isla flotante con una estatua de Buda sentada, escalera de piedra, puente rojo, estanque y cascada. |
 | `cerezo_1.webp` | Isla del cerezo | Isla flotante con cerezo rosado. |
-| `cerezo_2.webp` | Cerezo 2 | Cerezo 2 (niveles › nivel6 › islas). ✎ |
-| `cerezo_3.webp` | Cerezo 3 | Cerezo 3 (niveles › nivel6 › islas). ✎ |
-| `cerezo_4.webp` | Cerezo 4 | Cerezo 4 (niveles › nivel6 › islas). ✎ |
-| `cerezo_5.webp` | Cerezo 5 | Cerezo 5 (niveles › nivel6 › islas). ✎ |
-| `cerezo_6.webp` | Cerezo 6 | Cerezo 6 (niveles › nivel6 › islas). ✎ |
-| `cerezo_7.webp` | Cerezo 7 | Cerezo 7 (niveles › nivel6 › islas). ✎ |
-| `cerezo_8.webp` | Cerezo 8 | Cerezo 8 (niveles › nivel6 › islas). ✎ |
+| `cerezo_2.webp` | Isla de cerezo 2 | Isla flotante alargada de pasto con un camino de tierra, cerezo en flor y cristales morados colgando abajo. |
+| `cerezo_3.webp` | Isla de cerezo 3 | Isla flotante de pasto con un farol de piedra, flores rosadas, losas en el suelo y cristales morados. |
+| `cerezo_4.webp` | Isla de cerezo 4 | Isla flotante de pasto con un cerezo grande en flor, una cerca de madera y cristales morados abajo. |
+| `cerezo_5.webp` | Isla de cerezo 5 | Isla flotante ancha y baja de pasto con un cerezo pequeño, flores rosadas y cristales morados. |
+| `cerezo_6.webp` | Isla de cerezo 6 | Isla flotante de pasto con un tronco caído, hongo rojo, cerezo en flor y cristales morados. |
+| `cerezo_7.webp` | Isla de cerezo 7 | Isla flotante de pasto con un cerezo grande en flor, caminito de losas y cristales morados. |
+| `cerezo_8.webp` | Isla de cerezo 8 | Isla flotante de pasto con un cerezo en flor, un estanque pequeño de agua y cristales morados grandes. |
 | `hielo_1.webp` | Isla de hielo | Isla flotante helada con pinos nevados. |
-| `hielo_2.webp` | Hielo 2 | Hielo 2 (niveles › nivel6 › islas). ✎ |
-| `hielo_3.webp` | Hielo 3 | Hielo 3 (niveles › nivel6 › islas). ✎ |
-| `hielo_4.webp` | Hielo 4 | Hielo 4 (niveles › nivel6 › islas). ✎ |
-| `hielo_5.webp` | Hielo 5 | Hielo 5 (niveles › nivel6 › islas). ✎ |
-| `hielo_6.webp` | Hielo 6 | Hielo 6 (niveles › nivel6 › islas). ✎ |
-| `hielo_7.webp` | Hielo 7 | Hielo 7 (niveles › nivel6 › islas). ✎ |
-| `hielo_8.webp` | Hielo 8 | Hielo 8 (niveles › nivel6 › islas). ✎ |
+| `hielo_2.webp` | Isla de hielo 2 | Isla flotante helada con un torii rojo, escalera de piedra, árbol nevado y cristales azules. |
+| `hielo_3.webp` | Isla de hielo 3 | Isla flotante helada con una pagoda de varios pisos, pinos nevados, puente rojo y cristales azules. |
+| `hielo_4.webp` | Isla de hielo 4 | Isla flotante helada con un arco de hielo con portal azul, farolitos y cristales azules. |
+| `hielo_5.webp` | Isla de hielo 5 | Isla flotante helada con pinos nevados, rocas y una cascada de hielo. |
+| `hielo_6.webp` | Isla de hielo 6 | Isla flotante helada con un círculo de energía azul en el centro, pilares de hielo y pinos nevados. |
+| `hielo_7.webp` | Isla de hielo 7 | Isla flotante helada con una cabaña de madera con luz cálida, rueda de agua, pinos nevados y cristales azules. |
+| `hielo_8.webp` | Isla de hielo 8 | Isla flotante helada con un portal azul brillante, escalera de piedra, cristales de hielo y pinos nevados. |
 | `lava_1.webp` | Isla de lava | Isla flotante con lava y cristales morados. |
-| `lava_2.webp` | Lava 2 | Lava 2 (niveles › nivel6 › islas). ✎ |
-| `lava_3.webp` | Lava 3 | Lava 3 (niveles › nivel6 › islas). ✎ |
-| `lava_4.webp` | Lava 4 | Lava 4 (niveles › nivel6 › islas). ✎ |
-| `lava_5.webp` | Lava 5 | Lava 5 (niveles › nivel6 › islas). ✎ |
-| `lava_6.webp` | Lava 6 | Lava 6 (niveles › nivel6 › islas). ✎ |
-| `lava_7.webp` | Lava 7 | Lava 7 (niveles › nivel6 › islas). ✎ |
-| `lava_8.webp` | Lava 8 | Lava 8 (niveles › nivel6 › islas). ✎ |
+| `lava_2.webp` | Isla de lava 2 | Isla flotante volcánica con un volcán humeante, ríos de lava naranja y cristales morados. |
+| `lava_3.webp` | Isla de lava 3 | Isla flotante volcánica con un portal de piedra en ruinas con luz naranja, escalera, lava y cristales morados. |
+| `lava_4.webp` | Isla de lava 4 | Isla flotante volcánica con un cráneo de dragón con cuernos, huesos, lava y árboles naranjas. |
+| `lava_5.webp` | Isla de lava 5 | Isla flotante volcánica con rocas negras, árboles naranjas y una cascada de lava. |
+| `lava_6.webp` | Isla de lava 6 | Isla flotante volcánica con un círculo de runas naranjas en el suelo, pilares de roca y árboles naranjas. |
+| `lava_7.webp` | Isla de lava 7 | Dos islotes volcánicos unidos por un puente de cuerda, con grietas de lava, cristales morados y árboles naranjas. |
+| `lava_8.webp` | Isla de lava 8 | Isla flotante volcánica con una cueva de luz morada, cristales morados grandes, grietas de lava y árboles naranjas. |
 | `santuario_1.webp` | Isla del santuario | Isla con santuario japonés y cerezos. |
-| `santuario_2.webp` | Santuario 2 | Santuario 2 (niveles › nivel6 › islas). ✎ |
-| `santuario_3.webp` | Santuario 3 | Santuario 3 (niveles › nivel6 › islas). ✎ |
-| `santuario_4.webp` | Santuario 4 | Santuario 4 (niveles › nivel6 › islas). ✎ |
-| `santuario_5.webp` | Santuario 5 | Santuario 5 (niveles › nivel6 › islas). ✎ |
-| `santuario_6.webp` | Santuario 6 | Santuario 6 (niveles › nivel6 › islas). ✎ |
-| `santuario_7.webp` | Santuario 7 | Santuario 7 (niveles › nivel6 › islas). ✎ |
-| `santuario_8.webp` | Santuario 8 | Santuario 8 (niveles › nivel6 › islas). ✎ |
+| `santuario_2.webp` | Isla santuario 2 | Isla flotante de pasto con un torii rojo, escalera de piedra, faroles y cristales azules debajo. |
+| `santuario_3.webp` | Isla santuario 3 | Isla flotante de pasto con un jardín de piedras, cerezo en flor y una pagoda de piedra. |
+| `santuario_4.webp` | Isla santuario 4 | Isla flotante con una casita de techo oscuro, cerezo en flor, puente rojo y una cascada. |
+| `santuario_5.webp` | Isla santuario 5 | Isla flotante con un portal de piedra de luz azul, cerezo en flor, faroles y cristales azules. |
+| `santuario_6.webp` | Isla santuario 6 | Isla flotante con un torii rojo, escalera de piedra, puente rojo, cerezo en flor y faroles. |
+| `santuario_7.webp` | Isla santuario 7 | Isla flotante con una casita de techo oscuro, cerezo en flor, estanque y cristales azules. |
+| `santuario_8.webp` | Isla santuario 8 | Isla flotante con una estatua de Buda sentada, cerezo en flor, estanque y puente rojo. |
 
 ## niveles/nivel7/camino/ (8)
 
@@ -2056,531 +2056,531 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `hono_01.webp` | Antarez: katana de fuego (Honō) | Animación de Antarez, ninja chibi de pelo plateado-azul, bufanda roja y armadura, atacando con katana de fuego. |
-| `hono_02.webp` | Hono 02 | Hono 02 (personajes › antarez). ✎ |
-| `hono_03.webp` | Hono 03 | Hono 03 (personajes › antarez). ✎ |
-| `hono_04.webp` | Hono 04 | Hono 04 (personajes › antarez). ✎ |
-| `hono_05.webp` | Hono 05 | Hono 05 (personajes › antarez). ✎ |
-| `hono_06.webp` | Hono 06 | Hono 06 (personajes › antarez). ✎ |
-| `hono_07.webp` | Hono 07 | Hono 07 (personajes › antarez). ✎ |
-| `hono_08.webp` | Hono 08 | Hono 08 (personajes › antarez). ✎ |
+| `hono_02.webp` | Antarez con llama (hono) 02 | Cuadro 2 del ataque de fuego de Antarez: pelo plateado, bufanda roja, katana con llama baja en la mano derecha. |
+| `hono_03.webp` | Antarez con llama (hono) 03 | Cuadro 3 del ataque de fuego de Antarez: levanta la katana por encima de la cabeza, con una llama que sale del filo. |
+| `hono_04.webp` | Antarez con llama (hono) 04 | Cuadro 4 del ataque de fuego de Antarez: corte en arco hacia adelante con una media luna de fuego. |
+| `hono_05.webp` | Antarez con llama (hono) 05 | Cuadro 5 del ataque de fuego de Antarez: salta con la katana en alto y una estela de fuego curva. |
+| `hono_06.webp` | Antarez con llama (hono) 06 | Cuadro 6 del ataque de fuego de Antarez: gira con la katana en alto y un gran arco de fuego a su alrededor. |
+| `hono_07.webp` | Antarez con llama (hono) 07 | Cuadro 7 del ataque de fuego de Antarez: agachado en el centro de un círculo de llamas giratorio con la katana al frente. |
+| `hono_08.webp` | Antarez con llama (hono) 08 | Cuadro 8 del ataque de fuego de Antarez: corta hacia adelante dejando una estela de fuego naranja. |
 | `jump_01.webp` | Antarez: salto | Animación de Antarez saltando con la bufanda roja al viento. |
-| `jump_02.webp` | Jump 02 | Jump 02 (personajes › antarez). ✎ |
-| `jump_03.webp` | Jump 03 | Jump 03 (personajes › antarez). ✎ |
-| `jump_04.webp` | Jump 04 | Jump 04 (personajes › antarez). ✎ |
-| `jump_05.webp` | Jump 05 | Jump 05 (personajes › antarez). ✎ |
-| `jump_06.webp` | Jump 06 | Jump 06 (personajes › antarez). ✎ |
-| `jump_07.webp` | Jump 07 | Jump 07 (personajes › antarez). ✎ |
-| `jump_08.webp` | Jump 08 | Jump 08 (personajes › antarez). ✎ |
-| `jump_09.webp` | Jump 09 | Jump 09 (personajes › antarez). ✎ |
-| `jump_10.webp` | Jump 10 | Jump 10 (personajes › antarez). ✎ |
-| `jump_11.webp` | Jump 11 | Jump 11 (personajes › antarez). ✎ |
-| `jump_12.webp` | Jump 12 | Jump 12 (personajes › antarez). ✎ |
-| `jump_13.webp` | Jump 13 | Jump 13 (personajes › antarez). ✎ |
-| `jump_14.webp` | Jump 14 | Jump 14 (personajes › antarez). ✎ |
-| `jump_15.webp` | Jump 15 | Jump 15 (personajes › antarez). ✎ |
-| `jump_16.webp` | Jump 16 | Jump 16 (personajes › antarez). ✎ |
-| `jump_17.webp` | Jump 17 | Jump 17 (personajes › antarez). ✎ |
-| `jump_18.webp` | Jump 18 | Jump 18 (personajes › antarez). ✎ |
-| `jump_19.webp` | Jump 19 | Jump 19 (personajes › antarez). ✎ |
-| `jump_20.webp` | Jump 20 | Jump 20 (personajes › antarez). ✎ |
-| `jump_21.webp` | Jump 21 | Jump 21 (personajes › antarez). ✎ |
-| `jump_22.webp` | Jump 22 | Jump 22 (personajes › antarez). ✎ |
-| `jump_23.webp` | Jump 23 | Jump 23 (personajes › antarez). ✎ |
-| `jump_24.webp` | Jump 24 | Jump 24 (personajes › antarez). ✎ |
+| `jump_02.webp` | Antarez saltando 02 | Cuadro 2 del salto de Antarez: armadura azul oscura y bufanda roja, volando en diagonal hacia arriba con las piernas dobladas. |
+| `jump_03.webp` | Antarez saltando 03 | Cuadro 3 del salto de Antarez: en el aire con las rodillas recogidas y la bufanda roja al viento. |
+| `jump_04.webp` | Antarez saltando 04 | Cuadro 4 del salto de Antarez: en el aire con las piernas más estiradas y la bufanda hacia atrás. |
+| `jump_05.webp` | Antarez saltando 05 | Cuadro 5 del salto de Antarez: en el aire con una pierna estirada hacia abajo y un brazo adelante. |
+| `jump_06.webp` | Antarez saltando 06 | Cuadro 6 del salto de Antarez: con la boca abierta, piernas recogidas y bufanda roja al viento. |
+| `jump_07.webp` | Antarez saltando 07 | Cuadro 7 del salto de Antarez: en el aire con las piernas separadas y los brazos a los lados. |
+| `jump_08.webp` | Antarez saltando 08 | Cuadro 8 del salto de Antarez: pateando con una pierna levantada hacia atrás. |
+| `jump_09.webp` | Antarez saltando 09 | Cuadro 9 del salto de Antarez: cayendo de frente con una rodilla adelante. |
+| `jump_10.webp` | Antarez saltando 10 | Cuadro 10 del salto de Antarez: en el aire con las piernas dobladas y los brazos hacia abajo. |
+| `jump_11.webp` | Antarez saltando 11 | Cuadro 11 del salto de Antarez: cuerpo encogido en el aire, con los puños al frente. |
+| `jump_12.webp` | Antarez saltando 12 | Cuadro 12 del salto de Antarez: patada lateral con una pierna estirada hacia la derecha. |
+| `jump_13.webp` | Antarez saltando 13 | Cuadro 13 del salto de Antarez: bajando con las rodillas dobladas y la bufanda al viento. |
+| `jump_14.webp` | Antarez saltando 14 | Cuadro 14 del salto de Antarez: descendiendo con un pie extendido hacia abajo. |
+| `jump_15.webp` | Antarez saltando 15 | Cuadro 15 del salto de Antarez: cayendo con las piernas juntas y estiradas. |
+| `jump_16.webp` | Antarez saltando 16 | Cuadro 16 del salto de Antarez: bajando con las piernas estiradas hacia abajo y la bufanda hacia la izquierda. |
+| `jump_17.webp` | Antarez saltando 17 | Cuadro 17 del salto de Antarez: acercándose al suelo con las rodillas flexionadas. |
+| `jump_18.webp` | Antarez saltando 18 | Cuadro 18 del salto de Antarez: agachándose para amortiguar la caída, con una mano al frente. |
+| `jump_19.webp` | Antarez saltando 19 | Cuadro 19 del salto de Antarez: aterriza agachado con una mano apoyada en el suelo. |
+| `jump_20.webp` | Antarez saltando 20 | Cuadro 20 del salto de Antarez: en cuclillas tras aterrizar, con las manos al suelo. |
+| `jump_21.webp` | Antarez saltando 21 | Cuadro 21 del salto de Antarez: en cuclillas, con la cabeza baja, listo para levantarse. |
+| `jump_22.webp` | Antarez saltando 22 | Cuadro 22 del salto de Antarez: empezando a incorporarse desde la posición agachada. |
+| `jump_23.webp` | Antarez saltando 23 | Cuadro 23 del salto de Antarez: levantándose con una rodilla flexionada. |
+| `jump_24.webp` | Antarez saltando 24 | Cuadro 24 del salto de Antarez: casi de pie, con una pierna adelante, terminando el salto. |
 | `kazea_01.webp` | Antarez: katana de viento A (Kaze) | Animación de Antarez con katana de viento, variante A. |
-| `kazea_02.webp` | Kazea 02 | Kazea 02 (personajes › antarez). ✎ |
-| `kazea_03.webp` | Kazea 03 | Kazea 03 (personajes › antarez). ✎ |
-| `kazea_04.webp` | Kazea 04 | Kazea 04 (personajes › antarez). ✎ |
-| `kazea_05.webp` | Kazea 05 | Kazea 05 (personajes › antarez). ✎ |
-| `kazea_06.webp` | Kazea 06 | Kazea 06 (personajes › antarez). ✎ |
-| `kazea_07.webp` | Kazea 07 | Kazea 07 (personajes › antarez). ✎ |
-| `kazea_08.webp` | Kazea 08 | Kazea 08 (personajes › antarez). ✎ |
+| `kazea_02.webp` | Antarez viento A 02 | Cuadro 2 del ataque de viento (variante A) de Antarez: katana verde brillante baja al frente, en posición de corte. |
+| `kazea_03.webp` | Antarez viento A 03 | Cuadro 3 del ataque de viento (variante A): levanta la katana por encima de la cabeza con una estela verde curva. |
+| `kazea_04.webp` | Antarez viento A 04 | Cuadro 4 del ataque de viento (variante A): corte hacia adelante con una media luna verde. |
+| `kazea_05.webp` | Antarez viento A 05 | Cuadro 5 del ataque de viento (variante A): gira dentro de un remolino de anillos verdes. |
+| `kazea_06.webp` | Antarez viento A 06 | Cuadro 6 del ataque de viento (variante A): salta con la katana abajo y un gran arco verde detrás. |
+| `kazea_07.webp` | Antarez viento A 07 | Cuadro 7 del ataque de viento (variante A): cae hacia abajo con la katana vertical, rodeado de hojas y destellos verdes. |
+| `kazea_08.webp` | Antarez viento A 08 | Cuadro 8 del ataque de viento (variante A): gran arco verde que rodea a Antarez al terminar el corte. |
 | `kazeb_01.webp` | Antarez: katana de viento B (Kaze) | Animación de Antarez con katana de hoja verde (viento), variante B. |
-| `kazeb_02.webp` | Kazeb 02 | Kazeb 02 (personajes › antarez). ✎ |
-| `kazeb_03.webp` | Kazeb 03 | Kazeb 03 (personajes › antarez). ✎ |
-| `kazeb_04.webp` | Kazeb 04 | Kazeb 04 (personajes › antarez). ✎ |
-| `kazeb_05.webp` | Kazeb 05 | Kazeb 05 (personajes › antarez). ✎ |
-| `kazeb_06.webp` | Kazeb 06 | Kazeb 06 (personajes › antarez). ✎ |
-| `kazeb_07.webp` | Kazeb 07 | Kazeb 07 (personajes › antarez). ✎ |
-| `kazeb_08.webp` | Kazeb 08 | Kazeb 08 (personajes › antarez). ✎ |
+| `kazeb_02.webp` | Antarez viento B 02 | Cuadro 2 del ataque de viento (variante B): katana verde baja, Antarez en guardia con bufanda roja. |
+| `kazeb_03.webp` | Antarez viento B 03 | Cuadro 3 del ataque de viento (variante B): estira la katana hacia adelante con una estela verde. |
+| `kazeb_04.webp` | Antarez viento B 04 | Cuadro 4 del ataque de viento (variante B): arco verde grande sobre su cabeza mientras corta hacia abajo. |
+| `kazeb_05.webp` | Antarez viento B 05 | Cuadro 5 del ataque de viento (variante B): rodeado por un remolino de espirales verdes. |
+| `kazeb_06.webp` | Antarez viento B 06 | Cuadro 6 del ataque de viento (variante B): salto con hojas y destellos verdes a su alrededor. |
+| `kazeb_07.webp` | Antarez viento B 07 | Cuadro 7 del ataque de viento (variante B): agachado dentro de un anillo giratorio de viento verde. |
+| `kazeb_08.webp` | Antarez viento B 08 | Cuadro 8 del ataque de viento (variante B): cierra el ataque con un arco verde enorme hacia la derecha. |
 | `kunai_01.webp` | Antarez: lanzar kunai | Animación de Antarez lanzando kunai y shuriken. |
-| `kunai_02.webp` | Kunai 02 | Kunai 02 (personajes › antarez). ✎ |
-| `kunai_03.webp` | Kunai 03 | Kunai 03 (personajes › antarez). ✎ |
-| `kunai_04.webp` | Kunai 04 | Kunai 04 (personajes › antarez). ✎ |
-| `kunai_05.webp` | Kunai 05 | Kunai 05 (personajes › antarez). ✎ |
-| `kunai_06.webp` | Kunai 06 | Kunai 06 (personajes › antarez). ✎ |
-| `kunai_07.webp` | Kunai 07 | Kunai 07 (personajes › antarez). ✎ |
-| `kunai_08.webp` | Kunai 08 | Kunai 08 (personajes › antarez). ✎ |
-| `kunai_09.webp` | Kunai 09 | Kunai 09 (personajes › antarez). ✎ |
-| `kunai_10.webp` | Kunai 10 | Kunai 10 (personajes › antarez). ✎ |
-| `kunai_11.webp` | Kunai 11 | Kunai 11 (personajes › antarez). ✎ |
-| `kunai_12.webp` | Kunai 12 | Kunai 12 (personajes › antarez). ✎ |
-| `kunai_13.webp` | Kunai 13 | Kunai 13 (personajes › antarez). ✎ |
-| `kunai_14.webp` | Kunai 14 | Kunai 14 (personajes › antarez). ✎ |
-| `kunai_15.webp` | Kunai 15 | Kunai 15 (personajes › antarez). ✎ |
-| `kunai_16.webp` | Kunai 16 | Kunai 16 (personajes › antarez). ✎ |
-| `kunai_17.webp` | Kunai 17 | Kunai 17 (personajes › antarez). ✎ |
-| `kunai_18.webp` | Kunai 18 | Kunai 18 (personajes › antarez). ✎ |
-| `kunai_19.webp` | Kunai 19 | Kunai 19 (personajes › antarez). ✎ |
-| `kunai_20.webp` | Kunai 20 | Kunai 20 (personajes › antarez). ✎ |
+| `kunai_02.webp` | Antarez lanzando kunai 02 | Cuadro 2 del lanzamiento de kunai: Antarez agachado, de armadura azul oscura, mirando al frente. |
+| `kunai_03.webp` | Antarez lanzando kunai 03 | Cuadro 3 del lanzamiento de kunai: toma impulso con el brazo hacia atrás sosteniendo un kunai. |
+| `kunai_04.webp` | Antarez lanzando kunai 04 | Cuadro 4 del lanzamiento de kunai: brazo atrás con el kunai, a punto de lanzarlo. |
+| `kunai_05.webp` | Antarez lanzando kunai 05 | Cuadro 5 del lanzamiento de kunai: gira el torso y lleva el brazo hacia adelante. |
+| `kunai_06.webp` | Antarez lanzando kunai 06 | Cuadro 6 del lanzamiento de kunai: extiende el brazo al lanzar. |
+| `kunai_07.webp` | Antarez lanzando kunai 07 | Cuadro 7 del lanzamiento de kunai: termina el movimiento con el puño al frente. |
+| `kunai_08.webp` | Antarez lanzando kunai 08 | Cuadro 8 del lanzamiento de kunai: Antarez corre hacia adelante con un brazo extendido y la bufanda roja atrás. |
+| `kunai_09.webp` | Antarez lanzando kunai 09 | Cuadro 9 del lanzamiento de kunai: Antarez más pequeño y de lado, con una estela azul clara saliendo de su mano. |
+| `kunai_10.webp` | Kunai volando 10 | Solo el kunai: arma oscura de punta de diamante con una estela de viento azul clara detrás. |
+| `kunai_11.webp` | Antarez lanzando kunai 11 | Cuadro 11 del lanzamiento de kunai: Antarez inclinado hacia adelante, con un destello azul claro junto a su mano. |
+| `kunai_12.webp` | Antarez lanzando kunai 12 | Cuadro 12 del lanzamiento de kunai: Antarez en el aire con estelas azules curvas alrededor de su cuerpo. |
+| `kunai_13.webp` | Antarez lanzando kunai 13 | Cuadro 13 del lanzamiento de kunai: Antarez estirado en el aire con destellos azules finos detrás. |
+| `kunai_14.webp` | Antarez lanzando kunai 14 | Cuadro 14 del lanzamiento de kunai: Antarez de lado con estelas azules a ambos lados de las manos. |
+| `kunai_15.webp` | Kunai volando 15 | Solo el kunai: arma oscura lanzada hacia la derecha con una gran estela de energía azul blanca detrás. |
+| `kunai_16.webp` | Antarez lanzando kunai 16 | Cuadro 16 del lanzamiento de kunai: Antarez recuperando la postura tras lanzar, con una rodilla adelante. |
+| `kunai_17.webp` | Antarez lanzando kunai 17 | Cuadro 17 del lanzamiento de kunai: Antarez de pie sobre una pierna, con los puños al frente. |
+| `kunai_18.webp` | Antarez lanzando kunai 18 | Cuadro 18 del lanzamiento de kunai: Antarez con los brazos al frente, volviendo a la guardia. |
+| `kunai_19.webp` | Antarez lanzando kunai 19 | Cuadro 19 del lanzamiento de kunai: Antarez en guardia, con la bufanda roja grande al viento. |
+| `kunai_20.webp` | Antarez lanzando kunai 20 | Cuadro 20 del lanzamiento de kunai: Antarez en guardia, último cuadro de la animación. |
 | `mov2_01.webp` | Antarez: movimientos B | Animación de Antarez: poses de movimiento (agacharse, girar). |
-| `mov2_02.webp` | Mov2 02 | Mov2 02 (personajes › antarez). ✎ |
-| `mov2_03.webp` | Mov2 03 | Mov2 03 (personajes › antarez). ✎ |
-| `mov2_04.webp` | Mov2 04 | Mov2 04 (personajes › antarez). ✎ |
-| `mov2_05.webp` | Mov2 05 | Mov2 05 (personajes › antarez). ✎ |
-| `mov2_06.webp` | Mov2 06 | Mov2 06 (personajes › antarez). ✎ |
-| `mov2_07.webp` | Mov2 07 | Mov2 07 (personajes › antarez). ✎ |
-| `mov2_08.webp` | Mov2 08 | Mov2 08 (personajes › antarez). ✎ |
+| `mov2_02.webp` | Antarez movimiento 2: cuadro 02 | Cuadro 2 del movimiento especial de Antarez (versión de pelo plateado liso): agachado con las rodillas contra el pecho, saltando. |
+| `mov2_03.webp` | Antarez movimiento 2: cuadro 03 | Cuadro 3 del movimiento especial de Antarez: en el aire con los brazos abiertos y una katana roja en la cintura. |
+| `mov2_04.webp` | Antarez movimiento 2: cuadro 04 | Cuadro 4 del movimiento especial de Antarez: agachado en posición baja, con una mano en el suelo. |
+| `mov2_05.webp` | Antarez movimiento 2: cuadro 05 | Cuadro 5 del movimiento especial de Antarez: lanzándose casi horizontal hacia adelante con un brazo extendido. |
+| `mov2_06.webp` | Antarez movimiento 2: cuadro 06 | Cuadro 6 del movimiento especial de Antarez: patada hacia arriba con el cuerpo inclinado. |
+| `mov2_07.webp` | Antarez movimiento 2: cuadro 07 | Cuadro 7 del movimiento especial de Antarez: dando una vuelta al revés, con el pelo y la bufanda girando. |
+| `mov2_08.webp` | Antarez movimiento 2: cuadro 08 | Cuadro 8 del movimiento especial de Antarez: aterrizando con los brazos abiertos y expresión de sorpresa. |
 | `mov_01.webp` | Antarez: movimientos A | Animación de Antarez: reposo y caminar. |
-| `mov_02.webp` | Mov 02 | Mov 02 (personajes › antarez). ✎ |
-| `mov_03.webp` | Mov 03 | Mov 03 (personajes › antarez). ✎ |
-| `mov_04.webp` | Mov 04 | Mov 04 (personajes › antarez). ✎ |
-| `mov_05.webp` | Mov 05 | Mov 05 (personajes › antarez). ✎ |
-| `mov_06.webp` | Mov 06 | Mov 06 (personajes › antarez). ✎ |
-| `mov_07.webp` | Mov 07 | Mov 07 (personajes › antarez). ✎ |
-| `mov_08.webp` | Mov 08 | Mov 08 (personajes › antarez). ✎ |
+| `mov_02.webp` | Antarez caminando 02 | Cuadro 2 de la caminata de Antarez (pelo plateado liso, bufanda roja): de pie, con las piernas juntas. |
+| `mov_03.webp` | Antarez caminando 03 | Cuadro 3 de la caminata de Antarez: da un paso con la pierna derecha adelante. |
+| `mov_04.webp` | Antarez caminando 04 | Cuadro 4 de la caminata de Antarez: pasos con el cuerpo ligeramente inclinado. |
+| `mov_05.webp` | Antarez caminando 05 | Cuadro 5 de la caminata de Antarez: paso largo con la rodilla levantada y los puños cerrados. |
+| `mov_06.webp` | Antarez caminando 06 | Cuadro 6 de la caminata de Antarez: avanza con las piernas separadas y los brazos flexionados. |
+| `mov_07.webp` | Antarez caminando 07 | Cuadro 7 de la caminata de Antarez: con una pierna atrás y el cuerpo inclinado. |
+| `mov_08.webp` | Antarez caminando 08 | Cuadro 8 de la caminata de Antarez: último paso del ciclo, con una pierna extendida hacia adelante. |
 | `raiden_01.webp` | Antarez: katana de rayo (Raiden) | Animación de Antarez con katana eléctrica azul. |
-| `raiden_02.webp` | Raiden 02 | Raiden 02 (personajes › antarez). ✎ |
-| `raiden_03.webp` | Raiden 03 | Raiden 03 (personajes › antarez). ✎ |
-| `raiden_04.webp` | Raiden 04 | Raiden 04 (personajes › antarez). ✎ |
-| `raiden_05.webp` | Raiden 05 | Raiden 05 (personajes › antarez). ✎ |
-| `raiden_06.webp` | Raiden 06 | Raiden 06 (personajes › antarez). ✎ |
-| `raiden_07.webp` | Raiden 07 | Raiden 07 (personajes › antarez). ✎ |
-| `raiden_08.webp` | Raiden 08 | Raiden 08 (personajes › antarez). ✎ |
+| `raiden_02.webp` | Antarez rayo (raiden) 02 | Cuadro 2 del ataque de rayo de Antarez: katana azul con chispas amarillas, baja al frente. |
+| `raiden_03.webp` | Antarez rayo (raiden) 03 | Cuadro 3 del ataque de rayo de Antarez: estira la katana de rayo hacia adelante. |
+| `raiden_04.webp` | Antarez rayo (raiden) 04 | Cuadro 4 del ataque de rayo de Antarez: corte con un arco de energía azul y amarilla. |
+| `raiden_05.webp` | Antarez rayo (raiden) 05 | Cuadro 5 del ataque de rayo de Antarez: salta con la katana en alto y un arco eléctrico grande. |
+| `raiden_06.webp` | Antarez rayo (raiden) 06 | Cuadro 6 del ataque de rayo de Antarez: la katana apunta hacia abajo con una descarga azul y amarilla. |
+| `raiden_07.webp` | Antarez rayo (raiden) 07 | Cuadro 7 del ataque de rayo de Antarez: agachado, rodeado de rayos azules en el suelo. |
+| `raiden_08.webp` | Antarez rayo (raiden) 08 | Cuadro 8 del ataque de rayo de Antarez: se lanza horizontal con la katana de rayo y chispas a su alrededor. |
 | `run_01.webp` | Antarez: correr | Animación de carrera de Antarez. |
-| `run_02.webp` | Run 02 | Run 02 (personajes › antarez). ✎ |
-| `run_03.webp` | Run 03 | Run 03 (personajes › antarez). ✎ |
-| `run_04.webp` | Run 04 | Run 04 (personajes › antarez). ✎ |
-| `run_05.webp` | Run 05 | Run 05 (personajes › antarez). ✎ |
-| `run_06.webp` | Run 06 | Run 06 (personajes › antarez). ✎ |
-| `run_07.webp` | Run 07 | Run 07 (personajes › antarez). ✎ |
-| `run_08.webp` | Run 08 | Run 08 (personajes › antarez). ✎ |
-| `run_09.webp` | Run 09 | Run 09 (personajes › antarez). ✎ |
-| `run_10.webp` | Run 10 | Run 10 (personajes › antarez). ✎ |
-| `run_11.webp` | Run 11 | Run 11 (personajes › antarez). ✎ |
-| `run_12.webp` | Run 12 | Run 12 (personajes › antarez). ✎ |
-| `run_13.webp` | Run 13 | Run 13 (personajes › antarez). ✎ |
-| `run_14.webp` | Run 14 | Run 14 (personajes › antarez). ✎ |
-| `run_15.webp` | Run 15 | Run 15 (personajes › antarez). ✎ |
-| `run_16.webp` | Run 16 | Run 16 (personajes › antarez). ✎ |
-| `run_17.webp` | Run 17 | Run 17 (personajes › antarez). ✎ |
-| `run_18.webp` | Run 18 | Run 18 (personajes › antarez). ✎ |
-| `run_19.webp` | Run 19 | Run 19 (personajes › antarez). ✎ |
-| `run_20.webp` | Run 20 | Run 20 (personajes › antarez). ✎ |
-| `run_21.webp` | Run 21 | Run 21 (personajes › antarez). ✎ |
-| `run_22.webp` | Run 22 | Run 22 (personajes › antarez). ✎ |
-| `run_23.webp` | Run 23 | Run 23 (personajes › antarez). ✎ |
-| `run_24.webp` | Run 24 | Run 24 (personajes › antarez). ✎ |
+| `run_02.webp` | Antarez corriendo 02 | Cuadro 2 de la carrera de Antarez (armadura azul y plateada, bufanda roja): inclinado hacia adelante. |
+| `run_03.webp` | Antarez corriendo 03 | Cuadro 3 de la carrera de Antarez: apoyando el pie con las rodillas flexionadas. |
+| `run_04.webp` | Antarez corriendo 04 | Cuadro 4 de la carrera de Antarez: con un pie en el suelo y la bufanda roja atrás. |
+| `run_05.webp` | Antarez corriendo 05 | Cuadro 5 de la carrera de Antarez: con las piernas separadas en un paso largo. |
+| `run_06.webp` | Antarez corriendo 06 | Cuadro 6 de la carrera de Antarez: pierna derecha recogida hacia adelante. |
+| `run_07.webp` | Antarez corriendo 07 | Cuadro 7 de la carrera de Antarez: en el aire, con una pierna estirada atrás. |
+| `run_08.webp` | Antarez corriendo 08 | Cuadro 8 de la carrera de Antarez (armadura azul y plateada, bufanda roja): pierna delantera estirada y la otra recogida atrás. |
+| `run_09.webp` | Antarez corriendo 09 | Cuadro 9 de la carrera de Antarez (armadura azul y plateada, bufanda roja): los dos pies casi juntos, apoyando el talón. |
+| `run_10.webp` | Antarez corriendo 10 | Cuadro 10 de la carrera de Antarez (armadura azul y plateada, bufanda roja): la rodilla derecha levantada hacia adelante. |
+| `run_11.webp` | Antarez corriendo 11 | Cuadro 11 de la carrera de Antarez (armadura azul y plateada, bufanda roja): la pierna izquierda atrás, bien estirada. |
+| `run_12.webp` | Antarez corriendo 12 | Cuadro 12 de la carrera de Antarez (armadura azul y plateada, bufanda roja): el pie izquierdo adelante y el cuerpo agachado. |
+| `run_13.webp` | Antarez corriendo 13 | Cuadro 13 de la carrera de Antarez (armadura azul y plateada, bufanda roja): un paso largo con la pierna atrás extendida. |
+| `run_14.webp` | Antarez corriendo 14 | Cuadro 14 de la carrera de Antarez (armadura azul y plateada, bufanda roja): apoyo del pie derecho y brazo izquierdo atrás. |
+| `run_15.webp` | Antarez corriendo 15 | Cuadro 15 de la carrera de Antarez (armadura azul y plateada, bufanda roja): impulso con ambas rodillas flexionadas. |
+| `run_16.webp` | Antarez corriendo 16 | Cuadro 16 de la carrera de Antarez (armadura azul y plateada, bufanda roja): una pierna adelante con la bufanda hacia atrás. |
+| `run_17.webp` | Antarez corriendo 17 | Cuadro 17 de la carrera de Antarez (armadura azul y plateada, bufanda roja): el pie izquierdo levantado atrás. |
+| `run_18.webp` | Antarez corriendo 18 | Cuadro 18 de la carrera de Antarez (armadura azul y plateada, bufanda roja): el pie derecho apoyado y los puños cerrados. |
+| `run_19.webp` | Antarez corriendo 19 | Cuadro 19 de la carrera de Antarez (armadura azul y plateada, bufanda roja): la pierna derecha recogida y la izquierda extendida. |
+| `run_20.webp` | Antarez corriendo 20 | Cuadro 20 de la carrera de Antarez (armadura azul y plateada, bufanda roja): paso corto con el cuerpo inclinado. |
+| `run_21.webp` | Antarez corriendo 21 | Cuadro 21 de la carrera de Antarez (armadura azul y plateada, bufanda roja): impulso de la pierna izquierda atrás. |
+| `run_22.webp` | Antarez corriendo 22 | Cuadro 22 de la carrera de Antarez (armadura azul y plateada, bufanda roja): pie derecho adelante con el cuerpo erguido. |
+| `run_23.webp` | Antarez corriendo 23 | Cuadro 23 de la carrera de Antarez (armadura azul y plateada, bufanda roja): pierna estirada atrás y bufanda larga al viento. |
+| `run_24.webp` | Antarez corriendo 24 | Cuadro 24 de la carrera de Antarez (armadura azul y plateada, bufanda roja): pierna delantera flexionada, cerrando el ciclo de carrera. |
 
 ## personajes/kage/ (39)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `atk_00.webp` | Kage: ataque | Animación de Kage, ninja de pelo negro en punta, bufanda roja y armadura oscura, atacando. |
-| `atk_01.webp` | Atk 01 | Atk 01 (personajes › kage). ✎ |
-| `atk_02.webp` | Atk 02 | Atk 02 (personajes › kage). ✎ |
-| `atk_03.webp` | Atk 03 | Atk 03 (personajes › kage). ✎ |
-| `atk_04.webp` | Atk 04 | Atk 04 (personajes › kage). ✎ |
-| `atk_05.webp` | Atk 05 | Atk 05 (personajes › kage). ✎ |
+| `atk_01.webp` | Kage ataque 01 | Cuadro 1 del ataque de Kage (pelo oscuro, armadura roja y negra): corte bajo con una media luna de energía roja a su alrededor. |
+| `atk_02.webp` | Kage ataque 02 | Cuadro 2 del ataque de Kage: gira con dos arcos de energía roja brillante, uno arriba y otro abajo. |
+| `atk_03.webp` | Kage ataque 03 | Cuadro 3 del ataque de Kage: lanza un tajo horizontal con una estela roja brillante hacia la derecha. |
+| `atk_04.webp` | Kage ataque 04 | Cuadro 4 del ataque de Kage: salta con una gran media luna de energía roja blanca debajo de él. |
+| `atk_05.webp` | Kage ataque 05 | Cuadro 5 del ataque de Kage: aterriza inclinado hacia adelante con la bufanda roja larga al viento. |
 | `death_00.webp` | Kage: derrota | Animación de Kage cayendo derrotado. |
-| `death_01.webp` | Death 01 | Death 01 (personajes › kage). ✎ |
-| `death_02.webp` | Death 02 | Death 02 (personajes › kage). ✎ |
-| `death_03.webp` | Death 03 | Death 03 (personajes › kage). ✎ |
-| `death_04.webp` | Death 04 | Death 04 (personajes › kage). ✎ |
-| `death_05.webp` | Death 05 | Death 05 (personajes › kage). ✎ |
+| `death_01.webp` | Kage derrotado 01 | Cuadro 1 de la derrota de Kage: se arrodilla agachado con los puños en el suelo. |
+| `death_02.webp` | Kage derrotado 02 | Cuadro 2 de la derrota de Kage: cae de rodillas con la cabeza baja. |
+| `death_03.webp` | Kage derrotado 03 | Cuadro 3 de la derrota de Kage: se desploma hacia adelante, casi tendido en el suelo. |
+| `death_04.webp` | Kage derrotado 04 | Cuadro 4 de la derrota de Kage: tendido boca abajo con la bufanda extendida. |
+| `death_05.webp` | Kage derrotado 05 | Cuadro 5 de la derrota de Kage: tendido en el suelo, inmóvil, último cuadro de la animación. |
 | `hurt_00.webp` | Kage: herido | Animación de Kage recibiendo daño. |
-| `hurt_01.webp` | Hurt 01 | Hurt 01 (personajes › kage). ✎ |
-| `hurt_02.webp` | Hurt 02 | Hurt 02 (personajes › kage). ✎ |
-| `hurt_03.webp` | Hurt 03 | Hurt 03 (personajes › kage). ✎ |
-| `hurt_04.webp` | Hurt 04 | Hurt 04 (personajes › kage). ✎ |
-| `hurt_05.webp` | Hurt 05 | Hurt 05 (personajes › kage). ✎ |
+| `hurt_01.webp` | Kage herido 01 | Cuadro 1 de Kage herido: con los ojos cerrados de dolor, echado hacia atrás con un brazo extendido. |
+| `hurt_02.webp` | Kage herido 02 | Cuadro 2 de Kage herido: se inclina hacia atrás con los ojos cerrados. |
+| `hurt_03.webp` | Kage herido 03 | Cuadro 3 de Kage herido: cae de espaldas con la bufanda hacia abajo. |
+| `hurt_04.webp` | Kage herido 04 | Cuadro 4 de Kage herido: casi tendido en el aire con los ojos cerrados. |
+| `hurt_05.webp` | Kage herido 05 | Cuadro 5 de Kage herido: en el suelo, apoyado en el pecho. |
 | `idle_00.webp` | Kage: reposo | Animación de Kage de pie respirando. |
-| `idle_01.webp` | Idle 01 | Idle 01 (personajes › kage). ✎ |
-| `idle_02.webp` | Idle 02 | Idle 02 (personajes › kage). ✎ |
-| `idle_03.webp` | Idle 03 | Idle 03 (personajes › kage). ✎ |
-| `idle_04.webp` | Idle 04 | Idle 04 (personajes › kage). ✎ |
-| `idle_05.webp` | Idle 05 | Idle 05 (personajes › kage). ✎ |
+| `idle_01.webp` | Kage en reposo 01 | Cuadro 1 del reposo de Kage: de pie y en guardia, con los puños cerrados y mirada fija. |
+| `idle_02.webp` | Kage en reposo 02 | Cuadro 2 del reposo de Kage: respira con el cuerpo un poco más alto, bufanda roja al viento. |
+| `idle_03.webp` | Kage en reposo 03 | Cuadro 3 del reposo de Kage: se inclina ligeramente hacia adelante en guardia. |
+| `idle_04.webp` | Kage en reposo 04 | Cuadro 4 del reposo de Kage: en guardia con una rodilla un poco flexionada. |
+| `idle_05.webp` | Kage en reposo 05 | Cuadro 5 del reposo de Kage: vuelve a la posición inicial de guardia. |
 | `run_00.webp` | Kage: correr | Animación de carrera de Kage. |
-| `run_01.webp` | Run 01 | Run 01 (personajes › kage). ✎ |
-| `run_02.webp` | Run 02 | Run 02 (personajes › kage). ✎ |
-| `run_03.webp` | Run 03 | Run 03 (personajes › kage). ✎ |
-| `run_04.webp` | Run 04 | Run 04 (personajes › kage). ✎ |
-| `run_05.webp` | Run 05 | Run 05 (personajes › kage). ✎ |
-| `run_06.webp` | Run 06 | Run 06 (personajes › kage). ✎ |
-| `run_07.webp` | Run 07 | Run 07 (personajes › kage). ✎ |
-| `run_08.webp` | Run 08 | Run 08 (personajes › kage). ✎ |
-| `run_09.webp` | Run 09 | Run 09 (personajes › kage). ✎ |
-| `run_10.webp` | Run 10 | Run 10 (personajes › kage). ✎ |
-| `run_11.webp` | Run 11 | Run 11 (personajes › kage). ✎ |
-| `run_12.webp` | Run 12 | Run 12 (personajes › kage). ✎ |
-| `run_13.webp` | Run 13 | Run 13 (personajes › kage). ✎ |
-| `run_14.webp` | Run 14 | Run 14 (personajes › kage). ✎ |
+| `run_01.webp` | Kage corriendo 01 | Cuadro 1 de la carrera de Kage: inclinado hacia adelante con la bufanda roja atrás. |
+| `run_02.webp` | Kage corriendo 02 | Cuadro 2 de la carrera de Kage: zancada larga con una pierna atrás. |
+| `run_03.webp` | Kage corriendo 03 | Cuadro 3 de la carrera de Kage: en el aire con las piernas recogidas. |
+| `run_04.webp` | Kage corriendo 04 | Cuadro 4 de la carrera de Kage (armadura roja y negra, bufanda roja): rodillas flexionadas y puño derecho al frente. |
+| `run_05.webp` | Kage corriendo 05 | Cuadro 5 de la carrera de Kage (armadura roja y negra, bufanda roja): zancada larga con el cuerpo inclinado hacia adelante. |
+| `run_06.webp` | Kage corriendo 06 | Cuadro 6 de la carrera de Kage (armadura roja y negra, bufanda roja): pierna derecha atrás y puños cerrados. |
+| `run_07.webp` | Kage corriendo 07 | Cuadro 7 de la carrera de Kage (armadura roja y negra, bufanda roja): en el aire con las dos piernas estiradas. |
+| `run_08.webp` | Kage corriendo 08 | Cuadro 8 de la carrera de Kage (armadura roja y negra, bufanda roja): impulso con la rodilla izquierda levantada. |
+| `run_09.webp` | Kage corriendo 09 | Cuadro 9 de la carrera de Kage (armadura roja y negra, bufanda roja): bufanda roja grande al viento y pierna adelante. |
+| `run_10.webp` | Kage corriendo 10 | Cuadro 10 de la carrera de Kage (armadura roja y negra, bufanda roja): paso largo con el torso inclinado. |
+| `run_11.webp` | Kage corriendo 11 | Cuadro 11 de la carrera de Kage (armadura roja y negra, bufanda roja): apoyo del pie derecho con el cuerpo bajo. |
+| `run_12.webp` | Kage corriendo 12 | Cuadro 12 de la carrera de Kage (armadura roja y negra, bufanda roja): en el aire con una pierna recogida. |
+| `run_13.webp` | Kage corriendo 13 | Cuadro 13 de la carrera de Kage (armadura roja y negra, bufanda roja): impulso con las piernas flexionadas. |
+| `run_14.webp` | Kage corriendo 14 | Cuadro 14 de la carrera de Kage (armadura roja y negra, bufanda roja): último cuadro del ciclo, listo para repetir la carrera. |
 
 ## personajes/sakura/ (61)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `atk_00.webp` | Sakura: ataque | Animación de Sakura, ninja de pelo negro largo con flor rosada y máscara, atacando con energía rosada. |
-| `atk_01.webp` | Atk 01 | Atk 01 (personajes › sakura). ✎ |
-| `atk_02.webp` | Atk 02 | Atk 02 (personajes › sakura). ✎ |
-| `atk_03.webp` | Atk 03 | Atk 03 (personajes › sakura). ✎ |
-| `atk_04.webp` | Atk 04 | Atk 04 (personajes › sakura). ✎ |
-| `atk_05.webp` | Atk 05 | Atk 05 (personajes › sakura). ✎ |
-| `atk_06.webp` | Atk 06 | Atk 06 (personajes › sakura). ✎ |
+| `atk_01.webp` | Sakura ninja ataque 01 | Cuadro 1 del ataque de Sakura (pelo negro con flor rosada, energía rosada): agachada con una estela rosada de katana a un lado. |
+| `atk_02.webp` | Sakura ninja ataque 02 | Cuadro 2 del ataque de Sakura: avanza con la katana y una estela de energía rosada brillante al frente. |
+| `atk_03.webp` | Sakura ninja ataque 03 | Cuadro 3 del ataque de Sakura: lanza un shuriken rosado hacia la derecha mientras corta con la katana. |
+| `atk_04.webp` | Sakura ninja ataque 04 | Cuadro 4 del ataque de Sakura: de perfil con un shuriken rosado flotando adelante. |
+| `atk_05.webp` | Sakura ninja ataque 05 | Cuadro 5 del ataque de Sakura: lanza el shuriken rosado con el brazo extendido. |
+| `atk_06.webp` | Sakura ninja ataque 06 | Cuadro 6 del ataque de Sakura: tajo en arco con una media luna rosada grande a su alrededor. |
 | `crouch_00.webp` | Sakura: agachada | Animación de Sakura agachada. |
 | `death_00.webp` | Sakura: derrota | Animación de Sakura cayendo derrotada. |
-| `death_01.webp` | Death 01 | Death 01 (personajes › sakura). ✎ |
-| `death_02.webp` | Death 02 | Death 02 (personajes › sakura). ✎ |
-| `death_03.webp` | Death 03 | Death 03 (personajes › sakura). ✎ |
-| `death_04.webp` | Death 04 | Death 04 (personajes › sakura). ✎ |
-| `death_05.webp` | Death 05 | Death 05 (personajes › sakura). ✎ |
+| `death_01.webp` | Sakura ninja derrotada 01 | Cuadro 1 de la derrota de Sakura: cae de rodillas con la cabeza baja y los ojos cerrados. |
+| `death_02.webp` | Sakura ninja derrotada 02 | Cuadro 2 de la derrota de Sakura: tendida casi de lado con el pelo rosado extendido. |
+| `death_03.webp` | Sakura ninja derrotada 03 | Cuadro 3 de la derrota de Sakura: tendida en el suelo, inmóvil, último cuadro de la animación. |
+| `death_04.webp` | Sakura ninja derrotada 04 | Cuadro 4 de la derrota de Sakura (pelo negro con mechas rosadas): tendida boca abajo, casi aplastada contra el suelo. |
+| `death_05.webp` | Sakura ninja derrotada 05 | Cuadro 5 de la derrota de Sakura: completamente tendida en el suelo, con el pelo extendido; último cuadro. |
 | `extra_00.webp` | Sakura: pose extra | Animación extra de Sakura (pose especial). |
-| `extra_01.webp` | Extra 01 | Extra 01 (personajes › sakura). ✎ |
-| `extra_02.webp` | Extra 02 | Extra 02 (personajes › sakura). ✎ |
-| `extra_03.webp` | Extra 03 | Extra 03 (personajes › sakura). ✎ |
-| `extra_04.webp` | Extra 04 | Extra 04 (personajes › sakura). ✎ |
+| `extra_01.webp` | Sakura ninja extra 01 | Cuadro 1 de la animación extra de Sakura: corre inclinada hacia adelante con la flor rosada en el pelo y el pelo al viento. |
+| `extra_02.webp` | Sakura ninja extra 02 | Cuadro 2 de la animación extra de Sakura: zancada larga con un brazo adelante. |
+| `extra_03.webp` | Sakura ninja extra 03 | Cuadro 3 de la animación extra de Sakura: en el aire con las piernas separadas. |
+| `extra_04.webp` | Sakura ninja extra 04 | Cuadro 4 de la animación extra de Sakura: salta con las rodillas recogidas y el cuerpo más erguido. |
 | `hurt_00.webp` | Sakura: herida | Animación de Sakura recibiendo daño. |
-| `hurt_01.webp` | Hurt 01 | Hurt 01 (personajes › sakura). ✎ |
-| `hurt_02.webp` | Hurt 02 | Hurt 02 (personajes › sakura). ✎ |
-| `hurt_03.webp` | Hurt 03 | Hurt 03 (personajes › sakura). ✎ |
-| `hurt_04.webp` | Hurt 04 | Hurt 04 (personajes › sakura). ✎ |
+| `hurt_01.webp` | Sakura ninja herida 01 | Cuadro 1 de Sakura herida: recibe un golpe en la cara con una marca roja de impacto a la derecha. |
+| `hurt_02.webp` | Sakura ninja herida 02 | Cuadro 2 de Sakura herida: ojos cerrados, brazo extendido y dos signos de exclamación rojos. |
+| `hurt_03.webp` | Sakura ninja herida 03 | Cuadro 3 de Sakura herida: cae hacia atrás con los ojos cerrados y un brazo levantado. |
+| `hurt_04.webp` | Sakura ninja herida 04 | Cuadro 4 de Sakura herida: casi en el suelo, con los ojos cerrados y otra marca roja de impacto. |
 | `idle_00.webp` | Sakura: reposo | Animación de Sakura de pie. |
-| `idle_01.webp` | Idle 01 | Idle 01 (personajes › sakura). ✎ |
-| `idle_02.webp` | Idle 02 | Idle 02 (personajes › sakura). ✎ |
-| `idle_03.webp` | Idle 03 | Idle 03 (personajes › sakura). ✎ |
-| `idle_04.webp` | Idle 04 | Idle 04 (personajes › sakura). ✎ |
-| `idle_05.webp` | Idle 05 | Idle 05 (personajes › sakura). ✎ |
+| `idle_01.webp` | Sakura ninja en reposo 01 | Cuadro 1 del reposo de Sakura: de pie, con mascarilla negra y flor rosada, pañuelo rosado al viento. |
+| `idle_02.webp` | Sakura ninja en reposo 02 | Cuadro 2 del reposo de Sakura: mismo gesto, con un leve movimiento de respiración. |
+| `idle_03.webp` | Sakura ninja en reposo 03 | Cuadro 3 del reposo de Sakura: el cuerpo sube un poco, el pañuelo ondea. |
+| `idle_04.webp` | Sakura ninja en reposo 04 | Cuadro 4 del reposo de Sakura: el cuerpo baja ligeramente. |
+| `idle_05.webp` | Sakura ninja en reposo 05 | Cuadro 5 del reposo de Sakura: vuelve a la posición inicial, listo para repetirse. |
 | `jump_00.webp` | Sakura: salto | Animación de salto de Sakura. |
-| `jump_01.webp` | Jump 01 | Jump 01 (personajes › sakura). ✎ |
-| `jump_02.webp` | Jump 02 | Jump 02 (personajes › sakura). ✎ |
-| `jump_03.webp` | Jump 03 | Jump 03 (personajes › sakura). ✎ |
+| `jump_01.webp` | Sakura ninja saltando 01 | Cuadro 1 del salto de Sakura: se agacha y prepara el impulso con el pelo hacia atrás. |
+| `jump_02.webp` | Sakura ninja saltando 02 | Cuadro 2 del salto de Sakura: en el aire con las piernas dobladas y el pelo hacia arriba. |
+| `jump_03.webp` | Sakura ninja saltando 03 | Cuadro 3 del salto de Sakura: en lo alto con las rodillas recogidas. |
 | `run2_00.webp` | Sakura: carrera 2 | Segunda animación de carrera de Sakura. |
-| `run2_01.webp` | Run2 01 | Run2 01 (personajes › sakura). ✎ |
-| `run2_02.webp` | Run2 02 | Run2 02 (personajes › sakura). ✎ |
-| `run2_03.webp` | Run2 03 | Run2 03 (personajes › sakura). ✎ |
-| `run2_04.webp` | Run2 04 | Run2 04 (personajes › sakura). ✎ |
-| `run2_05.webp` | Run2 05 | Run2 05 (personajes › sakura). ✎ |
-| `run2_06.webp` | Run2 06 | Run2 06 (personajes › sakura). ✎ |
-| `run2_07.webp` | Run2 07 | Run2 07 (personajes › sakura). ✎ |
+| `run2_01.webp` | Sakura ninja corriendo (B) 01 | Cuadro 1 de la carrera alternativa de Sakura: inclinada hacia adelante con un puño al frente. |
+| `run2_02.webp` | Sakura ninja corriendo (B) 02 | Cuadro 2 de la carrera alternativa de Sakura: zancada con una pierna recogida. |
+| `run2_03.webp` | Sakura ninja corriendo (B) 03 | Cuadro 3 de la carrera alternativa de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): zancada con el cuerpo inclinado hacia adelante, de perfil mirando a la derecha. |
+| `run2_04.webp` | Sakura ninja corriendo (B) 04 | Cuadro 4 de la carrera alternativa de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): zancada con el cuerpo inclinado hacia adelante, de perfil mirando a la derecha. |
+| `run2_05.webp` | Sakura ninja corriendo (B) 05 | Cuadro 5 de la carrera alternativa de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): zancada con el cuerpo inclinado hacia adelante, de perfil mirando a la derecha. |
+| `run2_06.webp` | Sakura ninja corriendo (B) 06 | Cuadro 6 de la carrera alternativa de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): zancada con el cuerpo inclinado hacia adelante, de perfil mirando a la derecha. |
+| `run2_07.webp` | Sakura ninja corriendo (B) 07 | Cuadro 7 de la carrera alternativa de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): zancada con el cuerpo inclinado hacia adelante, de perfil mirando a la derecha. |
 | `run_00.webp` | Sakura: correr | Animación de carrera de Sakura. |
-| `run_01.webp` | Run 01 | Run 01 (personajes › sakura). ✎ |
-| `run_02.webp` | Run 02 | Run 02 (personajes › sakura). ✎ |
-| `run_03.webp` | Run 03 | Run 03 (personajes › sakura). ✎ |
-| `run_04.webp` | Run 04 | Run 04 (personajes › sakura). ✎ |
-| `run_05.webp` | Run 05 | Run 05 (personajes › sakura). ✎ |
-| `run_06.webp` | Run 06 | Run 06 (personajes › sakura). ✎ |
-| `run_07.webp` | Run 07 | Run 07 (personajes › sakura). ✎ |
-| `run_08.webp` | Run 08 | Run 08 (personajes › sakura). ✎ |
-| `run_09.webp` | Run 09 | Run 09 (personajes › sakura). ✎ |
-| `run_10.webp` | Run 10 | Run 10 (personajes › sakura). ✎ |
-| `run_11.webp` | Run 11 | Run 11 (personajes › sakura). ✎ |
-| `run_12.webp` | Run 12 | Run 12 (personajes › sakura). ✎ |
-| `run_13.webp` | Run 13 | Run 13 (personajes › sakura). ✎ |
+| `run_01.webp` | Sakura ninja corriendo 01 | Cuadro 1 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): paso inicial con una pierna adelante. |
+| `run_02.webp` | Sakura ninja corriendo 02 | Cuadro 2 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): pierna trasera estirándose. |
+| `run_03.webp` | Sakura ninja corriendo 03 | Cuadro 3 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): rodilla delantera levantada. |
+| `run_04.webp` | Sakura ninja corriendo 04 | Cuadro 4 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): en el aire con las piernas separadas. |
+| `run_05.webp` | Sakura ninja corriendo 05 | Cuadro 5 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): aterrizando sobre el pie delantero. |
+| `run_06.webp` | Sakura ninja corriendo 06 | Cuadro 6 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): impulso con la pierna de atrás. |
+| `run_07.webp` | Sakura ninja corriendo 07 | Cuadro 7 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): paso largo con el pañuelo al viento. |
+| `run_08.webp` | Sakura ninja corriendo 08 | Cuadro 8 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): pie trasero levantándose. |
+| `run_09.webp` | Sakura ninja corriendo 09 | Cuadro 9 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): rodilla recogida hacia el pecho. |
+| `run_10.webp` | Sakura ninja corriendo 10 | Cuadro 10 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): zancada con los puños cerrados. |
+| `run_11.webp` | Sakura ninja corriendo 11 | Cuadro 11 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): pierna delantera extendida. |
+| `run_12.webp` | Sakura ninja corriendo 12 | Cuadro 12 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): apoyo del pie con el torso inclinado. |
+| `run_13.webp` | Sakura ninja corriendo 13 | Cuadro 13 de la carrera de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): último cuadro del ciclo, a punto de repetirse. |
 | `sprint_00.webp` | Sakura: sprint | Animación de carrera rápida de Sakura. |
-| `sprint_01.webp` | Sprint 01 | Sprint 01 (personajes › sakura). ✎ |
-| `sprint_02.webp` | Sprint 02 | Sprint 02 (personajes › sakura). ✎ |
-| `sprint_03.webp` | Sprint 03 | Sprint 03 (personajes › sakura). ✎ |
-| `sprint_04.webp` | Sprint 04 | Sprint 04 (personajes › sakura). ✎ |
+| `sprint_01.webp` | Sakura ninja sprint 01 | Cuadro 1 del sprint de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): carrera muy inclinada, con estelas rosadas largas de pelo y pañuelo hacia atrás. |
+| `sprint_02.webp` | Sakura ninja sprint 02 | Cuadro 2 del sprint de Sakura ninja (pelo negro con mechas rosadas, flor rosada, mascarilla negra y pañuelo rosado): carrera muy inclinada, con estelas rosadas largas de pelo y pañuelo hacia atrás. |
+| `sprint_03.webp` | Sakura ninja sprint 03 | Cuadro 3 del sprint de Sakura ninja (pelo negro con mechas rosadas y flor rosada): carrera muy inclinada con estelas rosadas largas hacia atrás. |
+| `sprint_04.webp` | Sakura ninja sprint 04 | Cuadro 4 del sprint de Sakura ninja: último cuadro del sprint, con el pelo y el pañuelo rosados extendidos hacia atrás. |
 
 ## personajes/sakura_assets/sakura/frames/crouch_slide_dash/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_crouch_slide_dash_01.webp` | Sakura pelirrosa: agacharse, deslizar, embestir | Cuadros de la versión de Sakura de pelo rosado: agachada, deslizándose y embistiendo. |
-| `sakura_crouch_slide_dash_02.webp` | Sakura crouch slide dash 02 | Sakura crouch slide dash 02 (personajes › sakura_assets › sakura › frames › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_03.webp` | Sakura crouch slide dash 03 | Sakura crouch slide dash 03 (personajes › sakura_assets › sakura › frames › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_04.webp` | Sakura crouch slide dash 04 | Sakura crouch slide dash 04 (personajes › sakura_assets › sakura › frames › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_05.webp` | Sakura crouch slide dash 05 | Sakura crouch slide dash 05 (personajes › sakura_assets › sakura › frames › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_06.webp` | Sakura crouch slide dash 06 | Sakura crouch slide dash 06 (personajes › sakura_assets › sakura › frames › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_07.webp` | Sakura crouch slide dash 07 | Sakura crouch slide dash 07 (personajes › sakura_assets › sakura › frames › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_08.webp` | Sakura crouch slide dash 08 | Sakura crouch slide dash 08 (personajes › sakura_assets › sakura › frames › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_09.webp` | Sakura crouch slide dash 09 | Sakura crouch slide dash 09 (personajes › sakura_assets › sakura › frames › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_10.webp` | Sakura crouch slide dash 10 | Sakura crouch slide dash 10 (personajes › sakura_assets › sakura › frames › crouch_slide_dash). ✎ |
+| `sakura_crouch_slide_dash_02.webp` | Sakura: agacharse/deslizar/dash 02 | Cuadro 2 de la secuencia de agacharse, deslizarse y dash de Sakura (pelo rosado con degradado morado, banda en la frente): en cuclillas con las manos hacia adelante. |
+| `sakura_crouch_slide_dash_03.webp` | Sakura: agacharse/deslizar/dash 03 | Cuadro 3 de la secuencia: Sakura en cuclillas, con la katana a la espalda y una mano apoyada. |
+| `sakura_crouch_slide_dash_04.webp` | Sakura: agacharse/deslizar/dash 04 | Cuadro 4 de la secuencia: Sakura agachada y encogida, con las rodillas hacia el pecho. |
+| `sakura_crouch_slide_dash_05.webp` | Sakura: agacharse/deslizar/dash 05 | Cuadro 5 de la secuencia: Sakura se inclina hacia adelante, casi a gatas. |
+| `sakura_crouch_slide_dash_06.webp` | Sakura: agacharse/deslizar/dash 06 | Cuadro 6 de la secuencia: Sakura baja el torso con el pañuelo morado atrás, lista para deslizarse. |
+| `sakura_crouch_slide_dash_07.webp` | Sakura: agacharse/deslizar/dash 07 | Cuadro 7 de la secuencia: Sakura se desliza por el suelo, levantando una nube de polvo. |
+| `sakura_crouch_slide_dash_08.webp` | Sakura: agacharse/deslizar/dash 08 | Cuadro 8 de la secuencia: Sakura sigue el deslizamiento, casi tendida y con más polvo atrás. |
+| `sakura_crouch_slide_dash_09.webp` | Sakura: agacharse/deslizar/dash 09 | Cuadro 9 de la secuencia: Sakura termina el deslizamiento y queda en cuclillas. |
+| `sakura_crouch_slide_dash_10.webp` | Sakura: agacharse/deslizar/dash 10 | Cuadro 10 de la secuencia: Sakura lanza un dash hacia adelante con líneas de velocidad moradas detrás. |
 
 ## personajes/sakura_assets/sakura/frames/glide_fall/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_glide_fall_01.webp` | Sakura pelirrosa: planear y caer | Cuadros de Sakura de pelo rosado planeando y cayendo. |
-| `sakura_glide_fall_02.webp` | Sakura glide fall 02 | Sakura glide fall 02 (personajes › sakura_assets › sakura › frames › glide_fall). ✎ |
-| `sakura_glide_fall_03.webp` | Sakura glide fall 03 | Sakura glide fall 03 (personajes › sakura_assets › sakura › frames › glide_fall). ✎ |
-| `sakura_glide_fall_04.webp` | Sakura glide fall 04 | Sakura glide fall 04 (personajes › sakura_assets › sakura › frames › glide_fall). ✎ |
-| `sakura_glide_fall_05.webp` | Sakura glide fall 05 | Sakura glide fall 05 (personajes › sakura_assets › sakura › frames › glide_fall). ✎ |
-| `sakura_glide_fall_06.webp` | Sakura glide fall 06 | Sakura glide fall 06 (personajes › sakura_assets › sakura › frames › glide_fall). ✎ |
-| `sakura_glide_fall_07.webp` | Sakura glide fall 07 | Sakura glide fall 07 (personajes › sakura_assets › sakura › frames › glide_fall). ✎ |
-| `sakura_glide_fall_08.webp` | Sakura glide fall 08 | Sakura glide fall 08 (personajes › sakura_assets › sakura › frames › glide_fall). ✎ |
-| `sakura_glide_fall_09.webp` | Sakura glide fall 09 | Sakura glide fall 09 (personajes › sakura_assets › sakura › frames › glide_fall). ✎ |
-| `sakura_glide_fall_10.webp` | Sakura glide fall 10 | Sakura glide fall 10 (personajes › sakura_assets › sakura › frames › glide_fall). ✎ |
+| `sakura_glide_fall_02.webp` | Sakura planeando/cayendo 02 | Cuadro 2 de la secuencia de planeo y caída de Sakura: salta con los brazos hacia atrás y la capa morada pegada al cuerpo. |
+| `sakura_glide_fall_03.webp` | Sakura planeando/cayendo 03 | Cuadro 3 de la secuencia: Sakura abre una capa morada tipo ala de murciélago para planear. |
+| `sakura_glide_fall_04.webp` | Sakura planeando/cayendo 04 | Cuadro 4 de la secuencia: Sakura planea con la capa abierta y las rodillas dobladas. |
+| `sakura_glide_fall_05.webp` | Sakura planeando/cayendo 05 | Cuadro 5 de la secuencia: Sakura planea con la capa extendida a ambos lados. |
+| `sakura_glide_fall_06.webp` | Sakura planeando/cayendo 06 | Cuadro 6 de la secuencia: Sakura planea con las piernas hacia abajo y la capa abierta. |
+| `sakura_glide_fall_07.webp` | Sakura planeando/cayendo 07 | Cuadro 7 de la secuencia: Sakura planea con el cuerpo más inclinado y la capa tensa. |
+| `sakura_glide_fall_08.webp` | Sakura planeando/cayendo 08 | Cuadro 8 de la secuencia: Sakura baja planeando con las piernas recogidas. |
+| `sakura_glide_fall_09.webp` | Sakura planeando/cayendo 09 | Cuadro 9 de la secuencia: Sakura cierra la capa y comienza a caer con un puño levantado. |
+| `sakura_glide_fall_10.webp` | Sakura planeando/cayendo 10 | Cuadro 10 de la secuencia: Sakura cae con los brazos arriba y la capa plegada. |
 
 ## personajes/sakura_assets/sakura/frames/hurt_death_win/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_hurt_death_win_01.webp` | Sakura pelirrosa: herida, derrota y victoria | Cuadros de Sakura de pelo rosado herida, derrotada y celebrando. |
-| `sakura_hurt_death_win_02.webp` | Sakura hurt death win 02 | Sakura hurt death win 02 (personajes › sakura_assets › sakura › frames › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_03.webp` | Sakura hurt death win 03 | Sakura hurt death win 03 (personajes › sakura_assets › sakura › frames › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_04.webp` | Sakura hurt death win 04 | Sakura hurt death win 04 (personajes › sakura_assets › sakura › frames › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_05.webp` | Sakura hurt death win 05 | Sakura hurt death win 05 (personajes › sakura_assets › sakura › frames › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_06.webp` | Sakura hurt death win 06 | Sakura hurt death win 06 (personajes › sakura_assets › sakura › frames › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_07.webp` | Sakura hurt death win 07 | Sakura hurt death win 07 (personajes › sakura_assets › sakura › frames › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_08.webp` | Sakura hurt death win 08 | Sakura hurt death win 08 (personajes › sakura_assets › sakura › frames › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_09.webp` | Sakura hurt death win 09 | Sakura hurt death win 09 (personajes › sakura_assets › sakura › frames › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_10.webp` | Sakura hurt death win 10 | Sakura hurt death win 10 (personajes › sakura_assets › sakura › frames › hurt_death_win). ✎ |
+| `sakura_hurt_death_win_02.webp` | Sakura herida/derrota/victoria 02 | Cuadro 2 de la secuencia de herida, derrota y victoria de Sakura (pelo rosado, banda en la frente): sale despedida hacia atrás con los ojos cerrados. |
+| `sakura_hurt_death_win_03.webp` | Sakura herida/derrota/victoria 03 | Cuadro 3 de la secuencia: Sakura aterriza agachada de lado, con una nube de polvo detrás. |
+| `sakura_hurt_death_win_04.webp` | Sakura herida/derrota/victoria 04 | Cuadro 4 de la secuencia: Sakura en cuclillas, apoyada en una mano y mirando de frente. |
+| `sakura_hurt_death_win_05.webp` | Sakura herida/derrota/victoria 05 | Cuadro 5 de la secuencia: Sakura agachada con los ojos cerrados, aturdida. |
+| `sakura_hurt_death_win_06.webp` | Sakura herida/derrota/victoria 06 | Cuadro 6 de la secuencia: Sakura se tambalea con los ojos cerrados y el cuerpo ladeado. |
+| `sakura_hurt_death_win_07.webp` | Sakura herida/derrota/victoria 07 | Cuadro 7 de la secuencia: Sakura cae de lado con los ojos cerrados. |
+| `sakura_hurt_death_win_08.webp` | Sakura herida/derrota/victoria 08 | Cuadro 8 de la secuencia: Sakura tendida en el suelo, derrotada. |
+| `sakura_hurt_death_win_09.webp` | Sakura herida/derrota/victoria 09 | Cuadro 9 de la secuencia: Sakura celebra con un puño arriba, rodeada de pétalos y destellos rosados. |
+| `sakura_hurt_death_win_10.webp` | Sakura herida/derrota/victoria 10 | Cuadro 10 de la secuencia: pose de victoria con la katana en alto y pétalos de sakura brillando alrededor. |
 
 ## personajes/sakura_assets/sakura/frames/idle/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_idle_01.webp` | Sakura pelirrosa: reposo | Cuadros de Sakura de pelo rosado en reposo. |
-| `sakura_idle_02.webp` | Sakura idle 02 | Sakura idle 02 (personajes › sakura_assets › sakura › frames › idle). ✎ |
-| `sakura_idle_03.webp` | Sakura idle 03 | Sakura idle 03 (personajes › sakura_assets › sakura › frames › idle). ✎ |
-| `sakura_idle_04.webp` | Sakura idle 04 | Sakura idle 04 (personajes › sakura_assets › sakura › frames › idle). ✎ |
-| `sakura_idle_05.webp` | Sakura idle 05 | Sakura idle 05 (personajes › sakura_assets › sakura › frames › idle). ✎ |
-| `sakura_idle_06.webp` | Sakura idle 06 | Sakura idle 06 (personajes › sakura_assets › sakura › frames › idle). ✎ |
-| `sakura_idle_07.webp` | Sakura idle 07 | Sakura idle 07 (personajes › sakura_assets › sakura › frames › idle). ✎ |
-| `sakura_idle_08.webp` | Sakura idle 08 | Sakura idle 08 (personajes › sakura_assets › sakura › frames › idle). ✎ |
-| `sakura_idle_09.webp` | Sakura idle 09 | Sakura idle 09 (personajes › sakura_assets › sakura › frames › idle). ✎ |
-| `sakura_idle_10.webp` | Sakura idle 10 | Sakura idle 10 (personajes › sakura_assets › sakura › frames › idle). ✎ |
+| `sakura_idle_02.webp` | Sakura en reposo 02 | Cuadro 2 del reposo de Sakura: de pie con coleta rosada, bufanda morada, falda rosa y venda en las piernas, mirando al frente. |
+| `sakura_idle_03.webp` | Sakura en reposo 03 | Cuadro 3 del reposo de Sakura: de pie con un leve movimiento de respiración. |
+| `sakura_idle_04.webp` | Sakura en reposo 04 | Cuadro 4 del reposo de Sakura: de pie, ligeramente más alta que en el cuadro anterior. |
+| `sakura_idle_05.webp` | Sakura en reposo 05 | Cuadro 5 del reposo de Sakura: de pie con la mirada al frente. |
+| `sakura_idle_06.webp` | Sakura en reposo 06 | Cuadro 6 del reposo de Sakura: parpadea con los ojos cerrados. |
+| `sakura_idle_07.webp` | Sakura en reposo 07 | Cuadro 7 del reposo de Sakura: parpadeo, con los ojos cerrados. |
+| `sakura_idle_08.webp` | Sakura en reposo 08 | Cuadro 8 del reposo de Sakura: vuelve a abrir los ojos. |
+| `sakura_idle_09.webp` | Sakura en reposo 09 | Cuadro 9 del reposo de Sakura: de pie con la bufanda ondeando. |
+| `sakura_idle_10.webp` | Sakura en reposo 10 | Cuadro 10 del reposo de Sakura: último cuadro del reposo, listo para repetirse. |
 
 ## personajes/sakura_assets/sakura/frames/jump/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_jump_01.webp` | Sakura pelirrosa: salto | Cuadros de salto de Sakura de pelo rosado. |
-| `sakura_jump_02.webp` | Sakura jump 02 | Sakura jump 02 (personajes › sakura_assets › sakura › frames › jump). ✎ |
-| `sakura_jump_03.webp` | Sakura jump 03 | Sakura jump 03 (personajes › sakura_assets › sakura › frames › jump). ✎ |
-| `sakura_jump_04.webp` | Sakura jump 04 | Sakura jump 04 (personajes › sakura_assets › sakura › frames › jump). ✎ |
-| `sakura_jump_05.webp` | Sakura jump 05 | Sakura jump 05 (personajes › sakura_assets › sakura › frames › jump). ✎ |
-| `sakura_jump_06.webp` | Sakura jump 06 | Sakura jump 06 (personajes › sakura_assets › sakura › frames › jump). ✎ |
-| `sakura_jump_07.webp` | Sakura jump 07 | Sakura jump 07 (personajes › sakura_assets › sakura › frames › jump). ✎ |
-| `sakura_jump_08.webp` | Sakura jump 08 | Sakura jump 08 (personajes › sakura_assets › sakura › frames › jump). ✎ |
-| `sakura_jump_09.webp` | Sakura jump 09 | Sakura jump 09 (personajes › sakura_assets › sakura › frames › jump). ✎ |
-| `sakura_jump_10.webp` | Sakura jump 10 | Sakura jump 10 (personajes › sakura_assets › sakura › frames › jump). ✎ |
+| `sakura_jump_02.webp` | Sakura saltando 02 | Cuadro 2 del salto de Sakura (versión pelo rosado y banda): agachada en cuclillas tomando impulso. |
+| `sakura_jump_03.webp` | Sakura saltando 03 | Cuadro 3 del salto de Sakura: despega del suelo con el cuerpo inclinado y un brazo hacia atrás. |
+| `sakura_jump_04.webp` | Sakura saltando 04 | Cuadro 4 del salto de Sakura (pelo rosado, banda en la frente): sube con el cuerpo estirado y los puños recogidos. |
+| `sakura_jump_05.webp` | Sakura saltando 05 | Cuadro 5 del salto de Sakura: en el aire con los brazos levantados y las piernas estiradas hacia abajo. |
+| `sakura_jump_06.webp` | Sakura saltando 06 | Cuadro 6 del salto de Sakura: en lo más alto, con las rodillas recogidas contra el pecho. |
+| `sakura_jump_07.webp` | Sakura saltando 07 | Cuadro 7 del salto de Sakura: empieza a bajar con un brazo hacia atrás y la bufanda al viento. |
+| `sakura_jump_08.webp` | Sakura saltando 08 | Cuadro 8 del salto de Sakura: cae con las piernas estiradas y los puños cerrados. |
+| `sakura_jump_09.webp` | Sakura saltando 09 | Cuadro 9 del salto de Sakura: se acerca al suelo con las rodillas flexionadas. |
+| `sakura_jump_10.webp` | Sakura saltando 10 | Cuadro 10 del salto de Sakura: aterriza en cuclillas con una mano apoyada en el suelo. |
 
 ## personajes/sakura_assets/sakura/frames/melee/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_melee_01.webp` | Sakura pelirrosa: golpe cuerpo a cuerpo | Cuadros de Sakura de pelo rosado atacando de cerca. |
-| `sakura_melee_02.webp` | Sakura melee 02 | Sakura melee 02 (personajes › sakura_assets › sakura › frames › melee). ✎ |
-| `sakura_melee_03.webp` | Sakura melee 03 | Sakura melee 03 (personajes › sakura_assets › sakura › frames › melee). ✎ |
-| `sakura_melee_04.webp` | Sakura melee 04 | Sakura melee 04 (personajes › sakura_assets › sakura › frames › melee). ✎ |
-| `sakura_melee_05.webp` | Sakura melee 05 | Sakura melee 05 (personajes › sakura_assets › sakura › frames › melee). ✎ |
-| `sakura_melee_06.webp` | Sakura melee 06 | Sakura melee 06 (personajes › sakura_assets › sakura › frames › melee). ✎ |
-| `sakura_melee_07.webp` | Sakura melee 07 | Sakura melee 07 (personajes › sakura_assets › sakura › frames › melee). ✎ |
-| `sakura_melee_08.webp` | Sakura melee 08 | Sakura melee 08 (personajes › sakura_assets › sakura › frames › melee). ✎ |
-| `sakura_melee_09.webp` | Sakura melee 09 | Sakura melee 09 (personajes › sakura_assets › sakura › frames › melee). ✎ |
-| `sakura_melee_10.webp` | Sakura melee 10 | Sakura melee 10 (personajes › sakura_assets › sakura › frames › melee). ✎ |
+| `sakura_melee_02.webp` | Sakura cuerpo a cuerpo 02 | Cuadro 2 del ataque con katana de Sakura: levanta el arma hacia atrás sobre el hombro, lista para golpear. |
+| `sakura_melee_03.webp` | Sakura cuerpo a cuerpo 03 | Cuadro 3 del ataque con katana: corta de un lado con un arco de luz blanca y morada. |
+| `sakura_melee_04.webp` | Sakura cuerpo a cuerpo 04 | Cuadro 4 del ataque con katana: estocada hacia adelante con la katana horizontal. |
+| `sakura_melee_05.webp` | Sakura cuerpo a cuerpo 05 | Cuadro 5 del ataque con katana: recoge el arma y se agacha para el siguiente golpe. |
+| `sakura_melee_06.webp` | Sakura cuerpo a cuerpo 06 | Cuadro 6 del ataque con katana: levanta la katana en arco, con una gran estela blanca y morada arriba. |
+| `sakura_melee_07.webp` | Sakura cuerpo a cuerpo 07 | Cuadro 7 del ataque con katana: sostiene la katana por encima de la cabeza con las dos manos. |
+| `sakura_melee_08.webp` | Sakura cuerpo a cuerpo 08 | Cuadro 8 del ataque con katana: salta y corta hacia abajo con un arco vertical brillante. |
+| `sakura_melee_09.webp` | Sakura cuerpo a cuerpo 09 | Cuadro 9 del ataque con katana: clava la katana al suelo con chispas moradas de impacto. |
+| `sakura_melee_10.webp` | Sakura cuerpo a cuerpo 10 | Cuadro 10 del ataque con katana: se incorpora y baja la katana, terminando el ataque. |
 
 ## personajes/sakura_assets/sakura/frames/run/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_run_01.webp` | Sakura pelirrosa: correr | Cuadros de carrera de Sakura de pelo rosado. |
-| `sakura_run_02.webp` | Sakura run 02 | Sakura run 02 (personajes › sakura_assets › sakura › frames › run). ✎ |
-| `sakura_run_03.webp` | Sakura run 03 | Sakura run 03 (personajes › sakura_assets › sakura › frames › run). ✎ |
-| `sakura_run_04.webp` | Sakura run 04 | Sakura run 04 (personajes › sakura_assets › sakura › frames › run). ✎ |
-| `sakura_run_05.webp` | Sakura run 05 | Sakura run 05 (personajes › sakura_assets › sakura › frames › run). ✎ |
-| `sakura_run_06.webp` | Sakura run 06 | Sakura run 06 (personajes › sakura_assets › sakura › frames › run). ✎ |
-| `sakura_run_07.webp` | Sakura run 07 | Sakura run 07 (personajes › sakura_assets › sakura › frames › run). ✎ |
-| `sakura_run_08.webp` | Sakura run 08 | Sakura run 08 (personajes › sakura_assets › sakura › frames › run). ✎ |
-| `sakura_run_09.webp` | Sakura run 09 | Sakura run 09 (personajes › sakura_assets › sakura › frames › run). ✎ |
-| `sakura_run_10.webp` | Sakura run 10 | Sakura run 10 (personajes › sakura_assets › sakura › frames › run). ✎ |
+| `sakura_run_02.webp` | Sakura corriendo 02 | Cuadro 2 de la carrera de Sakura (pelo rosado, banda en la frente, bufanda morada): zancada hacia adelante. |
+| `sakura_run_03.webp` | Sakura corriendo 03 | Cuadro 3 de la carrera de Sakura: en el aire con las piernas separadas. |
+| `sakura_run_04.webp` | Sakura corriendo 04 | Cuadro 4 de la carrera de Sakura: aterriza sobre un pie con el cuerpo erguido. |
+| `sakura_run_05.webp` | Sakura corriendo 05 | Cuadro 5 de la carrera de Sakura: pierna trasera levantada y bufanda al viento. |
+| `sakura_run_06.webp` | Sakura corriendo 06 | Cuadro 6 de la carrera de Sakura (pelo rosado, banda, bufanda morada): paso largo con la pierna delantera adelante. |
+| `sakura_run_07.webp` | Sakura corriendo 07 | Cuadro 7 de la carrera de Sakura: pierna trasera estirada y brazos flexionados. |
+| `sakura_run_08.webp` | Sakura corriendo 08 | Cuadro 8 de la carrera de Sakura: pasos cortos con el cuerpo erguido. |
+| `sakura_run_09.webp` | Sakura corriendo 09 | Cuadro 9 de la carrera de Sakura: rodilla levantada hacia adelante. |
+| `sakura_run_10.webp` | Sakura corriendo 10 | Cuadro 10 de la carrera de Sakura: último cuadro del ciclo, listo para repetirse. |
 
 ## personajes/sakura_assets/sakura/frames/special/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_special_01.webp` | Sakura pelirrosa: especial | Cuadros del ataque especial de Sakura de pelo rosado. |
-| `sakura_special_02.webp` | Sakura special 02 | Sakura special 02 (personajes › sakura_assets › sakura › frames › special). ✎ |
-| `sakura_special_03.webp` | Sakura special 03 | Sakura special 03 (personajes › sakura_assets › sakura › frames › special). ✎ |
-| `sakura_special_04.webp` | Sakura special 04 | Sakura special 04 (personajes › sakura_assets › sakura › frames › special). ✎ |
-| `sakura_special_05.webp` | Sakura special 05 | Sakura special 05 (personajes › sakura_assets › sakura › frames › special). ✎ |
-| `sakura_special_06.webp` | Sakura special 06 | Sakura special 06 (personajes › sakura_assets › sakura › frames › special). ✎ |
-| `sakura_special_07.webp` | Sakura special 07 | Sakura special 07 (personajes › sakura_assets › sakura › frames › special). ✎ |
-| `sakura_special_08.webp` | Sakura special 08 | Sakura special 08 (personajes › sakura_assets › sakura › frames › special). ✎ |
-| `sakura_special_09.webp` | Sakura special 09 | Sakura special 09 (personajes › sakura_assets › sakura › frames › special). ✎ |
-| `sakura_special_10.webp` | Sakura special 10 | Sakura special 10 (personajes › sakura_assets › sakura › frames › special). ✎ |
+| `sakura_special_02.webp` | Sakura ataque especial 02 | Cuadro 2 del ataque especial de Sakura: lanza un kunai oscuro con una estela rosada hacia la derecha. |
+| `sakura_special_03.webp` | Sakura ataque especial 03 | Cuadro 3 del ataque especial de Sakura: lanza dos kunais con estelas rosadas. |
+| `sakura_special_04.webp` | Sakura ataque especial 04 | Cuadro 4 del ataque especial de Sakura: agachada, con las manos juntas, concentrando energía. |
+| `sakura_special_05.webp` | Sakura ataque especial 05 | Cuadro 5 del ataque especial de Sakura: concentra energía con pétalos rosados empezando a aparecer. |
+| `sakura_special_06.webp` | Sakura ataque especial 06 | Cuadro 6 del ataque especial de Sakura: rodeada de un anillo giratorio de energía y pétalos morados, con ojos brillantes. |
+| `sakura_special_07.webp` | Sakura ataque especial 07 | Cuadro 7 del ataque especial de Sakura: lanza con una mano una espiral grande de pétalos rosados. |
+| `sakura_special_08.webp` | Sakura ataque especial 08 | Cuadro 8 del ataque especial de Sakura: explosión de pétalos y destellos rosados frente a ella. |
+| `sakura_special_09.webp` | Sakura ataque especial 09 | Cuadro 9 del ataque especial de Sakura: pétalos rosados cayendo mientras baja los brazos. |
+| `sakura_special_10.webp` | Sakura ataque especial 10 | Cuadro 10 del ataque especial de Sakura: de pie, recuperando la postura tras el ataque. |
 
 ## personajes/sakura_assets/sakura/frames/walk/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_walk_01.webp` | Sakura pelirrosa: caminar | Cuadros de Sakura de pelo rosado caminando. |
-| `sakura_walk_02.webp` | Sakura walk 02 | Sakura walk 02 (personajes › sakura_assets › sakura › frames › walk). ✎ |
-| `sakura_walk_03.webp` | Sakura walk 03 | Sakura walk 03 (personajes › sakura_assets › sakura › frames › walk). ✎ |
-| `sakura_walk_04.webp` | Sakura walk 04 | Sakura walk 04 (personajes › sakura_assets › sakura › frames › walk). ✎ |
-| `sakura_walk_05.webp` | Sakura walk 05 | Sakura walk 05 (personajes › sakura_assets › sakura › frames › walk). ✎ |
-| `sakura_walk_06.webp` | Sakura walk 06 | Sakura walk 06 (personajes › sakura_assets › sakura › frames › walk). ✎ |
-| `sakura_walk_07.webp` | Sakura walk 07 | Sakura walk 07 (personajes › sakura_assets › sakura › frames › walk). ✎ |
-| `sakura_walk_08.webp` | Sakura walk 08 | Sakura walk 08 (personajes › sakura_assets › sakura › frames › walk). ✎ |
-| `sakura_walk_09.webp` | Sakura walk 09 | Sakura walk 09 (personajes › sakura_assets › sakura › frames › walk). ✎ |
-| `sakura_walk_10.webp` | Sakura walk 10 | Sakura walk 10 (personajes › sakura_assets › sakura › frames › walk). ✎ |
+| `sakura_walk_02.webp` | Sakura caminando 02 | Cuadro 2 de la caminata de Sakura: da un paso con el cuerpo erguido y los puños cerrados. |
+| `sakura_walk_03.webp` | Sakura caminando 03 | Cuadro 3 de la caminata de Sakura: apoya el pie y balancea el brazo. |
+| `sakura_walk_04.webp` | Sakura caminando 04 | Cuadro 4 de la caminata de Sakura: pierna trasera estirada con la bufanda ondeando. |
+| `sakura_walk_05.webp` | Sakura caminando 05 | Cuadro 5 de la caminata de Sakura: pasa una pierna por delante de la otra. |
+| `sakura_walk_06.webp` | Sakura caminando 06 | Cuadro 6 de la caminata de Sakura: rodilla levantada y brazo adelante. |
+| `sakura_walk_07.webp` | Sakura caminando 07 | Cuadro 7 de la caminata de Sakura: paso largo con el pie apoyando el talón. |
+| `sakura_walk_08.webp` | Sakura caminando 08 | Cuadro 8 de la caminata de Sakura (pelo rosado, banda, bufanda morada): paso con la pierna delantera estirada. |
+| `sakura_walk_09.webp` | Sakura caminando 09 | Cuadro 9 de la caminata de Sakura: cuerpo erguido con un brazo adelante y otro atrás. |
+| `sakura_walk_10.webp` | Sakura caminando 10 | Cuadro 10 de la caminata de Sakura: último cuadro del ciclo, listo para repetirse. |
 
 ## personajes/sakura_assets/sakura/frames/wall/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
 | `sakura_wall_01.webp` | Sakura pelirrosa: pared | Cuadros de Sakura de pelo rosado aferrada y saltando en la pared. |
-| `sakura_wall_02.webp` | Sakura wall 02 | Sakura wall 02 (personajes › sakura_assets › sakura › frames › wall). ✎ |
-| `sakura_wall_03.webp` | Sakura wall 03 | Sakura wall 03 (personajes › sakura_assets › sakura › frames › wall). ✎ |
-| `sakura_wall_04.webp` | Sakura wall 04 | Sakura wall 04 (personajes › sakura_assets › sakura › frames › wall). ✎ |
-| `sakura_wall_05.webp` | Sakura wall 05 | Sakura wall 05 (personajes › sakura_assets › sakura › frames › wall). ✎ |
-| `sakura_wall_06.webp` | Sakura wall 06 | Sakura wall 06 (personajes › sakura_assets › sakura › frames › wall). ✎ |
-| `sakura_wall_07.webp` | Sakura wall 07 | Sakura wall 07 (personajes › sakura_assets › sakura › frames › wall). ✎ |
-| `sakura_wall_08.webp` | Sakura wall 08 | Sakura wall 08 (personajes › sakura_assets › sakura › frames › wall). ✎ |
-| `sakura_wall_09.webp` | Sakura wall 09 | Sakura wall 09 (personajes › sakura_assets › sakura › frames › wall). ✎ |
-| `sakura_wall_10.webp` | Sakura wall 10 | Sakura wall 10 (personajes › sakura_assets › sakura › frames › wall). ✎ |
+| `sakura_wall_02.webp` | Sakura en pared 02 | Cuadro 2 de Sakura en la pared: con las rodillas flexionadas y un puño levantado, de lado. |
+| `sakura_wall_03.webp` | Sakura en pared 03 | Cuadro 3 de Sakura en la pared: con una pierna estirada hacia abajo y el brazo levantado. |
+| `sakura_wall_04.webp` | Sakura en pared 04 | Cuadro 4 de Sakura en la pared: se impulsa con las rodillas recogidas. |
+| `sakura_wall_05.webp` | Sakura en pared 05 | Cuadro 5 de Sakura en la pared: encogida, con las piernas dobladas contra el cuerpo. |
+| `sakura_wall_06.webp` | Sakura en pared 06 | Cuadro 6 de Sakura en la pared: estira el cuerpo hacia arriba con la rodilla levantada. |
+| `sakura_wall_07.webp` | Sakura en pared 07 | Cuadro 7 de Sakura en la pared: sube con el brazo en alto y la bufanda hacia abajo. |
+| `sakura_wall_08.webp` | Sakura en pared 08 | Cuadro 8 de Sakura en la pared: otra vez recoge las piernas para el siguiente impulso. |
+| `sakura_wall_09.webp` | Sakura en pared 09 | Cuadro 9 de Sakura en la pared: salto diagonal con las piernas dobladas. |
+| `sakura_wall_10.webp` | Sakura en pared 10 | Cuadro 10 de Sakura en la pared: salta hacia afuera de la pared con el brazo estirado. |
 
 ## personajes/sakura_assets/sakura/frames_juego/crouch_slide_dash/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_crouch_slide_dash_01.webp` | Sakura crouch slide dash 01 | Sakura crouch slide dash 01 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_02.webp` | Sakura crouch slide dash 02 | Sakura crouch slide dash 02 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_03.webp` | Sakura crouch slide dash 03 | Sakura crouch slide dash 03 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_04.webp` | Sakura crouch slide dash 04 | Sakura crouch slide dash 04 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_05.webp` | Sakura crouch slide dash 05 | Sakura crouch slide dash 05 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_06.webp` | Sakura crouch slide dash 06 | Sakura crouch slide dash 06 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_07.webp` | Sakura crouch slide dash 07 | Sakura crouch slide dash 07 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_08.webp` | Sakura crouch slide dash 08 | Sakura crouch slide dash 08 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_09.webp` | Sakura crouch slide dash 09 | Sakura crouch slide dash 09 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
-| `sakura_crouch_slide_dash_10.webp` | Sakura crouch slide dash 10 | Sakura crouch slide dash 10 (personajes › sakura_assets › sakura › frames_juego › crouch_slide_dash). ✎ |
+| `sakura_crouch_slide_dash_01.webp` | Sakura: agacharse/deslizar/dash 01 (versión juego) | Cuadro 1 de la secuencia de agacharse, deslizarse y dash de Sakura, versión a escala del juego: se inclina con una rodilla adelante, lista para agacharse. |
+| `sakura_crouch_slide_dash_02.webp` | Sakura: agacharse/deslizar/dash 02 (versión juego) | Cuadro 2 de la secuencia, versión del juego: Sakura se agacha con las manos al frente. |
+| `sakura_crouch_slide_dash_03.webp` | Sakura: agacharse/deslizar/dash 03 (versión juego) | Cuadro 3 de la secuencia, versión del juego: Sakura en cuclillas con los brazos recogidos. |
+| `sakura_crouch_slide_dash_04.webp` | Sakura: agacharse/deslizar/dash 04 (versión juego) | Cuadro 4 de la secuencia, versión del juego: Sakura encogida y compacta en cuclillas. |
+| `sakura_crouch_slide_dash_05.webp` | Sakura: agacharse/deslizar/dash 05 (versión juego) | Cuadro 5 de la secuencia, versión del juego: Sakura baja el torso hacia el suelo. |
+| `sakura_crouch_slide_dash_06.webp` | Sakura: agacharse/deslizar/dash 06 (versión juego) | Cuadro 6 de la secuencia, versión del juego: Sakura casi a gatas, lista para deslizarse. |
+| `sakura_crouch_slide_dash_07.webp` | Sakura: agacharse/deslizar/dash 07 (versión juego) | Cuadro 7 de la secuencia, versión del juego: Sakura se desliza por el suelo levantando polvo. |
+| `sakura_crouch_slide_dash_08.webp` | Sakura: agacharse/deslizar/dash 08 (versión juego) | Cuadro 8 de la secuencia, versión del juego: Sakura sigue deslizándose, casi tendida y con polvo atrás. |
+| `sakura_crouch_slide_dash_09.webp` | Sakura: agacharse/deslizar/dash 09 (versión juego) | Cuadro 9 de la secuencia, versión del juego: Sakura termina el deslizamiento y queda en cuclillas. |
+| `sakura_crouch_slide_dash_10.webp` | Sakura: agacharse/deslizar/dash 10 (versión juego) | Cuadro 10 de la secuencia, versión del juego: dash hacia adelante con líneas de velocidad moradas detrás. |
 
 ## personajes/sakura_assets/sakura/frames_juego/glide_fall/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_glide_fall_01.webp` | Sakura glide fall 01 | Sakura glide fall 01 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
-| `sakura_glide_fall_02.webp` | Sakura glide fall 02 | Sakura glide fall 02 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
-| `sakura_glide_fall_03.webp` | Sakura glide fall 03 | Sakura glide fall 03 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
-| `sakura_glide_fall_04.webp` | Sakura glide fall 04 | Sakura glide fall 04 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
-| `sakura_glide_fall_05.webp` | Sakura glide fall 05 | Sakura glide fall 05 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
-| `sakura_glide_fall_06.webp` | Sakura glide fall 06 | Sakura glide fall 06 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
-| `sakura_glide_fall_07.webp` | Sakura glide fall 07 | Sakura glide fall 07 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
-| `sakura_glide_fall_08.webp` | Sakura glide fall 08 | Sakura glide fall 08 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
-| `sakura_glide_fall_09.webp` | Sakura glide fall 09 | Sakura glide fall 09 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
-| `sakura_glide_fall_10.webp` | Sakura glide fall 10 | Sakura glide fall 10 (personajes › sakura_assets › sakura › frames_juego › glide_fall). ✎ |
+| `sakura_glide_fall_01.webp` | Sakura planeando/cayendo 01 (versión juego) | Cuadro 1 de la secuencia de planeo y caída, versión del juego: Sakura salta con un brazo arriba y las piernas dobladas. |
+| `sakura_glide_fall_02.webp` | Sakura planeando/cayendo 02 (versión juego) | Cuadro 2 de la secuencia, versión del juego: Sakura empieza a desplegar una capa morada tipo ala. |
+| `sakura_glide_fall_03.webp` | Sakura planeando/cayendo 03 (versión juego) | Cuadro 3 de la secuencia, versión del juego: capa morada abierta a ambos lados, brazos extendidos. |
+| `sakura_glide_fall_04.webp` | Sakura planeando/cayendo 04 (versión juego) | Cuadro 4 de la secuencia, versión del juego: planea con la capa abierta y las piernas dobladas. |
+| `sakura_glide_fall_05.webp` | Sakura planeando/cayendo 05 (versión juego) | Cuadro 5 de la secuencia, versión del juego: planea con la capa muy abierta y las piernas hacia abajo. |
+| `sakura_glide_fall_06.webp` | Sakura planeando/cayendo 06 (versión juego) | Cuadro 6 de la secuencia, versión del juego: planeo con el cuerpo inclinado y la capa pegada atrás. |
+| `sakura_glide_fall_07.webp` | Sakura planeando/cayendo 07 (versión juego) | Cuadro 7 de la secuencia, versión del juego: planeo con un brazo hacia adelante y la capa abierta. |
+| `sakura_glide_fall_08.webp` | Sakura planeando/cayendo 08 (versión juego) | Cuadro 8 de la secuencia, versión del juego: la capa se pliega y Sakura baja con las piernas recogidas. |
+| `sakura_glide_fall_09.webp` | Sakura planeando/cayendo 09 (versión juego) | Cuadro 9 de la secuencia, versión del juego: cae con los puños arriba y la capa casi cerrada. |
+| `sakura_glide_fall_10.webp` | Sakura planeando/cayendo 10 (versión juego) | Cuadro 10 de la secuencia, versión del juego: cae con los brazos y el pelo hacia arriba. |
 
 ## personajes/sakura_assets/sakura/frames_juego/hurt_death_win/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_hurt_death_win_01.webp` | Sakura hurt death win 01 | Sakura hurt death win 01 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_02.webp` | Sakura hurt death win 02 | Sakura hurt death win 02 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_03.webp` | Sakura hurt death win 03 | Sakura hurt death win 03 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_04.webp` | Sakura hurt death win 04 | Sakura hurt death win 04 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_05.webp` | Sakura hurt death win 05 | Sakura hurt death win 05 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_06.webp` | Sakura hurt death win 06 | Sakura hurt death win 06 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_07.webp` | Sakura hurt death win 07 | Sakura hurt death win 07 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_08.webp` | Sakura hurt death win 08 | Sakura hurt death win 08 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_09.webp` | Sakura hurt death win 09 | Sakura hurt death win 09 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
-| `sakura_hurt_death_win_10.webp` | Sakura hurt death win 10 | Sakura hurt death win 10 (personajes › sakura_assets › sakura › frames_juego › hurt_death_win). ✎ |
+| `sakura_hurt_death_win_01.webp` | Sakura herida/derrota/victoria 01 (versión juego) | Cuadro 1 de la secuencia, versión del juego: Sakura recibe un golpe con una chispa amarilla sobre la cabeza y los ojos cerrados. |
+| `sakura_hurt_death_win_02.webp` | Sakura herida/derrota/victoria 02 (versión juego) | Cuadro 2 de la secuencia, versión del juego: sale despedida hacia atrás con los ojos cerrados. |
+| `sakura_hurt_death_win_03.webp` | Sakura herida/derrota/victoria 03 (versión juego) | Cuadro 3 de la secuencia, versión del juego: aterriza agachada de lado con una nube de polvo. |
+| `sakura_hurt_death_win_04.webp` | Sakura herida/derrota/victoria 04 (versión juego) | Cuadro 4 de la secuencia, versión del juego: en cuclillas, apoyada en una mano y mirando de frente. |
+| `sakura_hurt_death_win_05.webp` | Sakura herida/derrota/victoria 05 (versión juego) | Cuadro 5 de la secuencia, versión del juego: agachada con los ojos cerrados, aturdida. |
+| `sakura_hurt_death_win_06.webp` | Sakura herida/derrota/victoria 06 (versión juego) | Cuadro 6 de la secuencia, versión del juego: se tambalea con los ojos cerrados. |
+| `sakura_hurt_death_win_07.webp` | Sakura herida/derrota/victoria 07 (versión juego) | Cuadro 7 de la secuencia, versión del juego: cae de lado con los ojos cerrados. |
+| `sakura_hurt_death_win_08.webp` | Sakura herida/derrota/victoria 08 (versión juego) | Cuadro 8 de la secuencia, versión del juego: tendida en el suelo, derrotada. |
+| `sakura_hurt_death_win_09.webp` | Sakura herida/derrota/victoria 09 (versión juego) | Cuadro 9 de la secuencia, versión del juego: Sakura celebra con un puño arriba, rodeada de pétalos y destellos rosados. |
+| `sakura_hurt_death_win_10.webp` | Sakura herida/derrota/victoria 10 (versión juego) | Cuadro 10 de la secuencia, versión del juego: pose de victoria con la katana en alto y pétalos rosados alrededor. |
 
 ## personajes/sakura_assets/sakura/frames_juego/idle/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_idle_01.webp` | Sakura idle 01 | Sakura idle 01 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
-| `sakura_idle_02.webp` | Sakura idle 02 | Sakura idle 02 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
-| `sakura_idle_03.webp` | Sakura idle 03 | Sakura idle 03 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
-| `sakura_idle_04.webp` | Sakura idle 04 | Sakura idle 04 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
-| `sakura_idle_05.webp` | Sakura idle 05 | Sakura idle 05 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
-| `sakura_idle_06.webp` | Sakura idle 06 | Sakura idle 06 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
-| `sakura_idle_07.webp` | Sakura idle 07 | Sakura idle 07 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
-| `sakura_idle_08.webp` | Sakura idle 08 | Sakura idle 08 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
-| `sakura_idle_09.webp` | Sakura idle 09 | Sakura idle 09 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
-| `sakura_idle_10.webp` | Sakura idle 10 | Sakura idle 10 (personajes › sakura_assets › sakura › frames_juego › idle). ✎ |
+| `sakura_idle_01.webp` | Sakura en reposo 01 (versión juego) | Cuadro 1 del reposo de Sakura, versión del juego: de pie con coleta rosada, bufanda morada y falda rosa, mirando al frente. |
+| `sakura_idle_02.webp` | Sakura en reposo 02 (versión juego) | Cuadro 2 del reposo de Sakura, versión del juego: de pie con un leve movimiento de respiración. |
+| `sakura_idle_03.webp` | Sakura en reposo 03 (versión juego) | Cuadro 3 del reposo de Sakura, versión del juego: de pie, un poco más alta que en el cuadro anterior. |
+| `sakura_idle_04.webp` | Sakura en reposo 04 (versión juego) | Cuadro 4 del reposo de Sakura, versión del juego: de pie con la mirada al frente. |
+| `sakura_idle_05.webp` | Sakura en reposo 05 (versión juego) | Cuadro 5 del reposo de Sakura, versión del juego: empieza a parpadear con los ojos casi cerrados. |
+| `sakura_idle_06.webp` | Sakura en reposo 06 (versión juego) | Cuadro 6 del reposo de Sakura, versión del juego: parpadeo, con los ojos cerrados. |
+| `sakura_idle_07.webp` | Sakura en reposo 07 (versión juego) | Cuadro 7 del reposo de Sakura, versión del juego: sigue con los ojos cerrados. |
+| `sakura_idle_08.webp` | Sakura en reposo 08 (versión juego) | Cuadro 8 del reposo de Sakura, versión del juego: vuelve a abrir los ojos. |
+| `sakura_idle_09.webp` | Sakura en reposo 09 (versión juego) | Cuadro 9 del reposo de Sakura, versión del juego: de pie con la bufanda ondeando. |
+| `sakura_idle_10.webp` | Sakura en reposo 10 (versión juego) | Cuadro 10 del reposo de Sakura, versión del juego: último cuadro del reposo, listo para repetirse. |
 
 ## personajes/sakura_assets/sakura/frames_juego/jump/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_jump_01.webp` | Sakura jump 01 | Sakura jump 01 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
-| `sakura_jump_02.webp` | Sakura jump 02 | Sakura jump 02 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
-| `sakura_jump_03.webp` | Sakura jump 03 | Sakura jump 03 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
-| `sakura_jump_04.webp` | Sakura jump 04 | Sakura jump 04 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
-| `sakura_jump_05.webp` | Sakura jump 05 | Sakura jump 05 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
-| `sakura_jump_06.webp` | Sakura jump 06 | Sakura jump 06 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
-| `sakura_jump_07.webp` | Sakura jump 07 | Sakura jump 07 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
-| `sakura_jump_08.webp` | Sakura jump 08 | Sakura jump 08 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
-| `sakura_jump_09.webp` | Sakura jump 09 | Sakura jump 09 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
-| `sakura_jump_10.webp` | Sakura jump 10 | Sakura jump 10 (personajes › sakura_assets › sakura › frames_juego › jump). ✎ |
+| `sakura_jump_01.webp` | Sakura saltando 01 (versión juego) | Cuadro 1 del salto de Sakura, versión del juego: se agacha en cuclillas para tomar impulso. |
+| `sakura_jump_02.webp` | Sakura saltando 02 (versión juego) | Cuadro 2 del salto de Sakura, versión del juego: encogida, comprimiendo el cuerpo antes de despegar. |
+| `sakura_jump_03.webp` | Sakura saltando 03 (versión juego) | Cuadro 3 del salto de Sakura, versión del juego: despega del suelo con un brazo hacia atrás. |
+| `sakura_jump_04.webp` | Sakura saltando 04 (versión juego) | Cuadro 4 del salto de Sakura, versión del juego: sube con el cuerpo estirado y los puños recogidos. |
+| `sakura_jump_05.webp` | Sakura saltando 05 (versión juego) | Cuadro 5 del salto de Sakura, versión del juego: en el aire con un brazo levantado y las piernas estiradas. |
+| `sakura_jump_06.webp` | Sakura saltando 06 (versión juego) | Cuadro 6 del salto de Sakura, versión del juego: en lo más alto, con las rodillas contra el pecho. |
+| `sakura_jump_07.webp` | Sakura saltando 07 (versión juego) | Cuadro 7 del salto de Sakura, versión del juego: empieza a bajar con un brazo hacia atrás. |
+| `sakura_jump_08.webp` | Sakura saltando 08 (versión juego) | Cuadro 8 del salto de Sakura, versión del juego: cae con las piernas estiradas y los puños cerrados. |
+| `sakura_jump_09.webp` | Sakura saltando 09 (versión juego) | Cuadro 9 del salto de Sakura, versión del juego: se acerca al suelo con las rodillas flexionadas. |
+| `sakura_jump_10.webp` | Sakura saltando 10 (versión juego) | Cuadro 10 del salto de Sakura, versión del juego: aterriza en cuclillas con una mano apoyada. |
 
 ## personajes/sakura_assets/sakura/frames_juego/melee/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_melee_01.webp` | Sakura melee 01 | Sakura melee 01 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
-| `sakura_melee_02.webp` | Sakura melee 02 | Sakura melee 02 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
-| `sakura_melee_03.webp` | Sakura melee 03 | Sakura melee 03 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
-| `sakura_melee_04.webp` | Sakura melee 04 | Sakura melee 04 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
-| `sakura_melee_05.webp` | Sakura melee 05 | Sakura melee 05 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
-| `sakura_melee_06.webp` | Sakura melee 06 | Sakura melee 06 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
-| `sakura_melee_07.webp` | Sakura melee 07 | Sakura melee 07 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
-| `sakura_melee_08.webp` | Sakura melee 08 | Sakura melee 08 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
-| `sakura_melee_09.webp` | Sakura melee 09 | Sakura melee 09 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
-| `sakura_melee_10.webp` | Sakura melee 10 | Sakura melee 10 (personajes › sakura_assets › sakura › frames_juego › melee). ✎ |
+| `sakura_melee_01.webp` | Sakura cuerpo a cuerpo 01 (versión juego) | Cuadro 1 del ataque con katana, versión del juego: Sakura en guardia, de perfil, con una pierna adelante. |
+| `sakura_melee_02.webp` | Sakura cuerpo a cuerpo 02 (versión juego) | Cuadro 2 del ataque con katana, versión del juego: lleva la katana hacia atrás sobre el hombro. |
+| `sakura_melee_03.webp` | Sakura cuerpo a cuerpo 03 (versión juego) | Cuadro 3 del ataque con katana, versión del juego: corta de lado con un arco de luz blanca y morada. |
+| `sakura_melee_04.webp` | Sakura cuerpo a cuerpo 04 (versión juego) | Cuadro 4 del ataque con katana, versión del juego: estocada con la katana horizontal al frente. |
+| `sakura_melee_05.webp` | Sakura cuerpo a cuerpo 05 (versión juego) | Cuadro 5 del ataque con katana, versión del juego: recoge el arma y se agacha un poco. |
+| `sakura_melee_06.webp` | Sakura cuerpo a cuerpo 06 (versión juego) | Cuadro 6 del ataque con katana, versión del juego: levanta la katana con una estela blanca y morada arriba. |
+| `sakura_melee_07.webp` | Sakura cuerpo a cuerpo 07 (versión juego) | Cuadro 7 del ataque con katana, versión del juego: sostiene la katana sobre la cabeza con las dos manos. |
+| `sakura_melee_08.webp` | Sakura cuerpo a cuerpo 08 (versión juego) | Cuadro 8 del ataque con katana, versión del juego: salta y corta hacia abajo con un gran arco vertical brillante. |
+| `sakura_melee_09.webp` | Sakura cuerpo a cuerpo 09 (versión juego) | Cuadro 9 del ataque con katana, versión del juego: clava la katana al suelo con destellos morados. |
+| `sakura_melee_10.webp` | Sakura cuerpo a cuerpo 10 (versión juego) | Cuadro 10 del ataque con katana, versión del juego: se incorpora y baja la katana, terminando el golpe. |
 
 ## personajes/sakura_assets/sakura/frames_juego/run/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_run_01.webp` | Sakura run 01 | Sakura run 01 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
-| `sakura_run_02.webp` | Sakura run 02 | Sakura run 02 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
-| `sakura_run_03.webp` | Sakura run 03 | Sakura run 03 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
-| `sakura_run_04.webp` | Sakura run 04 | Sakura run 04 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
-| `sakura_run_05.webp` | Sakura run 05 | Sakura run 05 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
-| `sakura_run_06.webp` | Sakura run 06 | Sakura run 06 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
-| `sakura_run_07.webp` | Sakura run 07 | Sakura run 07 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
-| `sakura_run_08.webp` | Sakura run 08 | Sakura run 08 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
-| `sakura_run_09.webp` | Sakura run 09 | Sakura run 09 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
-| `sakura_run_10.webp` | Sakura run 10 | Sakura run 10 (personajes › sakura_assets › sakura › frames_juego › run). ✎ |
+| `sakura_run_01.webp` | Sakura corriendo 01 (versión juego) | Cuadro 1 de la carrera de Sakura, versión del juego: inicio del paso con la pierna trasera estirada. |
+| `sakura_run_02.webp` | Sakura corriendo 02 (versión juego) | Cuadro 2 de la carrera de Sakura, versión del juego: zancada hacia adelante con los puños cerrados. |
+| `sakura_run_03.webp` | Sakura corriendo 03 (versión juego) | Cuadro 3 de la carrera de Sakura, versión del juego: en el aire con las piernas separadas. |
+| `sakura_run_04.webp` | Sakura corriendo 04 (versión juego) | Cuadro 4 de la carrera de Sakura, versión del juego: aterriza sobre un pie con el cuerpo erguido. |
+| `sakura_run_05.webp` | Sakura corriendo 05 (versión juego) | Cuadro 5 de la carrera de Sakura, versión del juego: pierna trasera levantada y bufanda al viento. |
+| `sakura_run_06.webp` | Sakura corriendo 06 (versión juego) | Cuadro 6 de la carrera de Sakura, versión del juego: paso largo con la pierna delantera adelante. |
+| `sakura_run_07.webp` | Sakura corriendo 07 (versión juego) | Cuadro 7 de la carrera de Sakura, versión del juego: pierna trasera estirada y brazos flexionados. |
+| `sakura_run_08.webp` | Sakura corriendo 08 (versión juego) | Cuadro 8 de la carrera de Sakura, versión del juego: pasos cortos con el cuerpo erguido. |
+| `sakura_run_09.webp` | Sakura corriendo 09 (versión juego) | Cuadro 9 de la carrera de Sakura, versión del juego: rodilla levantada hacia adelante. |
+| `sakura_run_10.webp` | Sakura corriendo 10 (versión juego) | Cuadro 10 de la carrera de Sakura, versión del juego: último cuadro del ciclo, listo para repetirse. |
 
 ## personajes/sakura_assets/sakura/frames_juego/special/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_special_01.webp` | Sakura special 01 | Sakura special 01 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
-| `sakura_special_02.webp` | Sakura special 02 | Sakura special 02 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
-| `sakura_special_03.webp` | Sakura special 03 | Sakura special 03 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
-| `sakura_special_04.webp` | Sakura special 04 | Sakura special 04 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
-| `sakura_special_05.webp` | Sakura special 05 | Sakura special 05 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
-| `sakura_special_06.webp` | Sakura special 06 | Sakura special 06 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
-| `sakura_special_07.webp` | Sakura special 07 | Sakura special 07 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
-| `sakura_special_08.webp` | Sakura special 08 | Sakura special 08 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
-| `sakura_special_09.webp` | Sakura special 09 | Sakura special 09 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
-| `sakura_special_10.webp` | Sakura special 10 | Sakura special 10 (personajes › sakura_assets › sakura › frames_juego › special). ✎ |
+| `sakura_special_01.webp` | Sakura ataque especial 01 (versión juego) | Cuadro 1 del ataque especial de Sakura, versión del juego: toma impulso con un kunai en la mano, de perfil. |
+| `sakura_special_02.webp` | Sakura ataque especial 02 (versión juego) | Cuadro 2 del ataque especial, versión del juego: lanza un kunai oscuro con una estela rosada. |
+| `sakura_special_03.webp` | Sakura ataque especial 03 (versión juego) | Cuadro 3 del ataque especial, versión del juego: lanza dos kunais con estelas rosadas. |
+| `sakura_special_04.webp` | Sakura ataque especial 04 (versión juego) | Cuadro 4 del ataque especial, versión del juego: agachada con las manos juntas, concentrando energía. |
+| `sakura_special_05.webp` | Sakura ataque especial 05 (versión juego) | Cuadro 5 del ataque especial, versión del juego: concentra energía con pétalos rosados apareciendo alrededor. |
+| `sakura_special_06.webp` | Sakura ataque especial 06 (versión juego) | Cuadro 6 del ataque especial, versión del juego: rodeada de un anillo giratorio de energía y pétalos morados. |
+| `sakura_special_07.webp` | Sakura ataque especial 07 (versión juego) | Cuadro 7 del ataque especial, versión del juego: lanza una espiral grande de pétalos rosados con una mano. |
+| `sakura_special_08.webp` | Sakura ataque especial 08 (versión juego) | Cuadro 8 del ataque especial, versión del juego: explosión de pétalos y destellos rosados frente a ella. |
+| `sakura_special_09.webp` | Sakura ataque especial 09 (versión juego) | Cuadro 9 del ataque especial, versión del juego: pétalos rosados cayendo mientras baja los brazos. |
+| `sakura_special_10.webp` | Sakura ataque especial 10 (versión juego) | Cuadro 10 del ataque especial, versión del juego: de pie, recuperando la postura tras el ataque. |
 
 ## personajes/sakura_assets/sakura/frames_juego/walk/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_walk_01.webp` | Sakura walk 01 | Sakura walk 01 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
-| `sakura_walk_02.webp` | Sakura walk 02 | Sakura walk 02 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
-| `sakura_walk_03.webp` | Sakura walk 03 | Sakura walk 03 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
-| `sakura_walk_04.webp` | Sakura walk 04 | Sakura walk 04 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
-| `sakura_walk_05.webp` | Sakura walk 05 | Sakura walk 05 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
-| `sakura_walk_06.webp` | Sakura walk 06 | Sakura walk 06 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
-| `sakura_walk_07.webp` | Sakura walk 07 | Sakura walk 07 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
-| `sakura_walk_08.webp` | Sakura walk 08 | Sakura walk 08 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
-| `sakura_walk_09.webp` | Sakura walk 09 | Sakura walk 09 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
-| `sakura_walk_10.webp` | Sakura walk 10 | Sakura walk 10 (personajes › sakura_assets › sakura › frames_juego › walk). ✎ |
+| `sakura_walk_01.webp` | Sakura caminando 01 (versión juego) | Cuadro 1 de la caminata de Sakura, versión del juego: da un paso con el cuerpo erguido. |
+| `sakura_walk_02.webp` | Sakura caminando 02 (versión juego) | Cuadro 2 de la caminata de Sakura, versión del juego: apoya el pie y balancea el brazo. |
+| `sakura_walk_03.webp` | Sakura caminando 03 (versión juego) | Cuadro 3 de la caminata de Sakura, versión del juego: pierna trasera estirada y bufanda ondeando. |
+| `sakura_walk_04.webp` | Sakura caminando 04 (versión juego) | Cuadro 4 de la caminata de Sakura, versión del juego: pasa una pierna por delante de la otra. |
+| `sakura_walk_05.webp` | Sakura caminando 05 (versión juego) | Cuadro 5 de la caminata de Sakura, versión del juego: rodilla levantada y brazo adelante. |
+| `sakura_walk_06.webp` | Sakura caminando 06 (versión juego) | Cuadro 6 de la caminata de Sakura, versión del juego: paso largo apoyando el talón. |
+| `sakura_walk_07.webp` | Sakura caminando 07 (versión juego) | Cuadro 7 de la caminata de Sakura, versión del juego: pierna trasera recogida mientras avanza. |
+| `sakura_walk_08.webp` | Sakura caminando 08 (versión juego) | Cuadro 8 de la caminata de Sakura, versión del juego: continúa el paso con el cuerpo erguido. |
+| `sakura_walk_09.webp` | Sakura caminando 09 (versión juego) | Cuadro 9 de la caminata de Sakura, versión del juego: cuerpo erguido con un brazo adelante y otro atrás. |
+| `sakura_walk_10.webp` | Sakura caminando 10 (versión juego) | Cuadro 10 de la caminata de Sakura, versión del juego: último cuadro del ciclo, listo para repetirse. |
 
 ## personajes/sakura_assets/sakura/frames_juego/wall/ (10)
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `sakura_wall_01.webp` | Sakura wall 01 | Sakura wall 01 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
-| `sakura_wall_02.webp` | Sakura wall 02 | Sakura wall 02 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
-| `sakura_wall_03.webp` | Sakura wall 03 | Sakura wall 03 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
-| `sakura_wall_04.webp` | Sakura wall 04 | Sakura wall 04 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
-| `sakura_wall_05.webp` | Sakura wall 05 | Sakura wall 05 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
-| `sakura_wall_06.webp` | Sakura wall 06 | Sakura wall 06 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
-| `sakura_wall_07.webp` | Sakura wall 07 | Sakura wall 07 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
-| `sakura_wall_08.webp` | Sakura wall 08 | Sakura wall 08 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
-| `sakura_wall_09.webp` | Sakura wall 09 | Sakura wall 09 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
-| `sakura_wall_10.webp` | Sakura wall 10 | Sakura wall 10 (personajes › sakura_assets › sakura › frames_juego › wall). ✎ |
+| `sakura_wall_01.webp` | Sakura en pared 01 (versión juego) | Cuadro 1 de Sakura en la pared, versión del juego: de lado con la rodilla flexionada y un puño levantado. |
+| `sakura_wall_02.webp` | Sakura en pared 02 (versión juego) | Cuadro 2 de Sakura en la pared, versión del juego: con una pierna estirada hacia abajo y el brazo arriba. |
+| `sakura_wall_03.webp` | Sakura en pared 03 (versión juego) | Cuadro 3 de Sakura en la pared, versión del juego: se impulsa con la rodilla recogida. |
+| `sakura_wall_04.webp` | Sakura en pared 04 (versión juego) | Cuadro 4 de Sakura en la pared, versión del juego: encogida con las piernas dobladas. |
+| `sakura_wall_05.webp` | Sakura en pared 05 (versión juego) | Cuadro 5 de Sakura en la pared, versión del juego: sigue encogida, con las rodillas contra el pecho. |
+| `sakura_wall_06.webp` | Sakura en pared 06 (versión juego) | Cuadro 6 de Sakura en la pared, versión del juego: estira el cuerpo hacia arriba. |
+| `sakura_wall_07.webp` | Sakura en pared 07 (versión juego) | Cuadro 7 de Sakura en la pared, versión del juego: sube con el brazo en alto y la bufanda hacia abajo. |
+| `sakura_wall_08.webp` | Sakura en pared 08 (versión juego) | Cuadro 8 de Sakura en la pared, versión del juego: recoge las piernas para el siguiente impulso. |
+| `sakura_wall_09.webp` | Sakura en pared 09 (versión juego) | Cuadro 9 de Sakura en la pared, versión del juego: salto diagonal con las piernas dobladas. |
+| `sakura_wall_10.webp` | Sakura en pared 10 (versión juego) | Cuadro 10 de Sakura en la pared, versión del juego: salta hacia afuera con el brazo estirado. |
 
 ## personajes/sakura_assets/sakura/spritesheets/ (10)
 
@@ -2601,95 +2601,95 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 
 | Archivo | Nombre | Descripción |
 |---|---|---|
-| `accion_agachar.webp` | Accion agachar | Accion agachar (personajes › sakura_persp). ✎ |
-| `accion_caida.webp` | Accion caida | Accion caida (personajes › sakura_persp). ✎ |
-| `accion_deslizar.webp` | Accion deslizar | Accion deslizar (personajes › sakura_persp). ✎ |
-| `accion_doble_salto.webp` | Accion doble salto | Accion doble salto (personajes › sakura_persp). ✎ |
-| `accion_golpe.webp` | Accion golpe | Accion golpe (personajes › sakura_persp). ✎ |
-| `accion_idle.webp` | Accion idle | Accion idle (personajes › sakura_persp). ✎ |
-| `accion_victoria.webp` | Accion victoria | Accion victoria (personajes › sakura_persp). ✎ |
-| `accion_victoria_frente.webp` | Accion victoria frente | Accion victoria frente (personajes › sakura_persp). ✎ |
-| `espalda_correr_a.webp` | Espalda correr a | Espalda correr a (personajes › sakura_persp). ✎ |
-| `espalda_correr_b.webp` | Espalda correr b | Espalda correr b (personajes › sakura_persp). ✎ |
-| `espalda_deslizar.webp` | Espalda deslizar | Espalda deslizar (personajes › sakura_persp). ✎ |
-| `espalda_inclina_a.webp` | Espalda inclina a | Espalda inclina a (personajes › sakura_persp). ✎ |
-| `espalda_inclina_b.webp` | Espalda inclina b | Espalda inclina b (personajes › sakura_persp). ✎ |
-| `espalda_salto.webp` | Espalda salto | Espalda salto (personajes › sakura_persp). ✎ |
-| `frente_correr_a.webp` | Frente correr a | Frente correr a (personajes › sakura_persp). ✎ |
-| `frente_correr_b.webp` | Frente correr b | Frente correr b (personajes › sakura_persp). ✎ |
+| `accion_agachar.webp` | Sakura acción: agacharse | Sakura (pelo rosado con degradado morado, banda en la frente) agachada con una rodilla en el suelo y los brazos abiertos. |
+| `accion_caida.webp` | Sakura acción: caída | Sakura cayendo hacia atrás con los ojos cerrados y los brazos y piernas en el aire. |
+| `accion_deslizar.webp` | Sakura acción: deslizarse | Sakura deslizándose por el suelo con una pierna estirada hacia un lado y los brazos abiertos. |
+| `accion_doble_salto.webp` | Sakura acción: doble salto | Sakura en el aire con un anillo tenue de energía alrededor, mientras gira en el segundo salto. |
+| `accion_golpe.webp` | Sakura acción: golpe | Sakura recibiendo un golpe con los ojos cerrados y la boca abierta, con los brazos y piernas hacia atrás. |
+| `accion_idle.webp` | Sakura acción: reposo | Sakura de pie en reposo, con coleta rosada, ropa negra y falda con detalles morados, mirando al frente. |
+| `accion_victoria.webp` | Sakura acción: victoria | Sakura celebrando con un puño levantado y la boca abierta de alegría. |
+| `accion_victoria_frente.webp` | Sakura acción: victoria de frente | Sakura de frente celebrando con un puño en alto y una sonrisa. |
+| `espalda_correr_a.webp` | Sakura de espaldas: correr A | Sakura (pelo rosado con degradado morado, bufanda rosada, falda con flores) vista de espaldas corriendo, con una pierna levantada. |
+| `espalda_correr_b.webp` | Sakura de espaldas: correr B | Sakura vista de espaldas corriendo, con la otra pierna levantada y el cuerpo ligeramente de lado. |
+| `espalda_deslizar.webp` | Sakura de espaldas: deslizarse | Sakura vista de espaldas deslizándose por el suelo, con una pierna estirada y una mano apoyada. |
+| `espalda_inclina_a.webp` | Sakura de espaldas: inclinada A | Sakura vista de espaldas inclinada hacia un lado mientras corre. |
+| `espalda_inclina_b.webp` | Sakura de espaldas: inclinada B | Sakura vista de espaldas inclinada hacia el lado contrario mientras corre. |
+| `espalda_salto.webp` | Sakura de espaldas: salto | Sakura vista de espaldas saltando, con las suelas de los pies a la vista. |
+| `frente_correr_a.webp` | Sakura de frente: correr A | Sakura corriendo hacia la cámara, con una rodilla levantada y una mano al costado. |
+| `frente_correr_b.webp` | Sakura de frente: correr B | Sakura corriendo hacia la cámara, con la otra rodilla levantada y mirada seria. |
 | `hoja_contacto.webp` | Hoja de contacto de Sakura en perspectivas | Vista general de todos los sprites de Sakura en distintas perspectivas (frente, espalda, diagonales). |
-| `kunai_01_guardia.webp` | Kunai 01 guardia | Kunai 01 guardia (personajes › sakura_persp). ✎ |
-| `kunai_02_carga.webp` | Kunai 02 carga | Kunai 02 carga (personajes › sakura_persp). ✎ |
-| `kunai_03_lanza_der.webp` | Kunai 03 lanza der | Kunai 03 lanza der (personajes › sakura_persp). ✎ |
-| `kunai_04_lanza_izq.webp` | Kunai 04 lanza izq | Kunai 04 lanza izq (personajes › sakura_persp). ✎ |
-| `kunai_05_lanza_doble.webp` | Kunai 05 lanza doble | Kunai 05 lanza doble (personajes › sakura_persp). ✎ |
-| `kunai_06_lanza_corriendo.webp` | Kunai 06 lanza corriendo | Kunai 06 lanza corriendo (personajes › sakura_persp). ✎ |
-| `kunai_07_lanza_aire.webp` | Kunai 07 lanza aire | Kunai 07 lanza aire (personajes › sakura_persp). ✎ |
-| `kunai_08_recupera.webp` | Kunai 08 recupera | Kunai 08 recupera (personajes › sakura_persp). ✎ |
-| `run_diag_espalda_der_01.webp` | Run diag espalda der 01 | Run diag espalda der 01 (personajes › sakura_persp). ✎ |
-| `run_diag_espalda_der_02.webp` | Run diag espalda der 02 | Run diag espalda der 02 (personajes › sakura_persp). ✎ |
-| `run_diag_espalda_der_03.webp` | Run diag espalda der 03 | Run diag espalda der 03 (personajes › sakura_persp). ✎ |
-| `run_diag_espalda_der_04.webp` | Run diag espalda der 04 | Run diag espalda der 04 (personajes › sakura_persp). ✎ |
-| `run_diag_espalda_der_05.webp` | Run diag espalda der 05 | Run diag espalda der 05 (personajes › sakura_persp). ✎ |
-| `run_diag_espalda_der_06.webp` | Run diag espalda der 06 | Run diag espalda der 06 (personajes › sakura_persp). ✎ |
-| `run_diag_espalda_der_07.webp` | Run diag espalda der 07 | Run diag espalda der 07 (personajes › sakura_persp). ✎ |
-| `run_diag_espalda_der_08.webp` | Run diag espalda der 08 | Run diag espalda der 08 (personajes › sakura_persp). ✎ |
-| `run_diag_frente_der_01.webp` | Run diag frente der 01 | Run diag frente der 01 (personajes › sakura_persp). ✎ |
-| `run_diag_frente_der_02.webp` | Run diag frente der 02 | Run diag frente der 02 (personajes › sakura_persp). ✎ |
-| `run_diag_frente_der_03.webp` | Run diag frente der 03 | Run diag frente der 03 (personajes › sakura_persp). ✎ |
-| `run_diag_frente_der_04.webp` | Run diag frente der 04 | Run diag frente der 04 (personajes › sakura_persp). ✎ |
-| `run_diag_frente_der_05.webp` | Run diag frente der 05 | Run diag frente der 05 (personajes › sakura_persp). ✎ |
-| `run_diag_frente_der_06.webp` | Run diag frente der 06 | Run diag frente der 06 (personajes › sakura_persp). ✎ |
-| `run_diag_frente_der_07.webp` | Run diag frente der 07 | Run diag frente der 07 (personajes › sakura_persp). ✎ |
-| `run_diag_frente_der_08.webp` | Run diag frente der 08 | Run diag frente der 08 (personajes › sakura_persp). ✎ |
-| `run_espalda_01.webp` | Run espalda 01 | Run espalda 01 (personajes › sakura_persp). ✎ |
-| `run_espalda_02.webp` | Run espalda 02 | Run espalda 02 (personajes › sakura_persp). ✎ |
-| `run_espalda_03.webp` | Run espalda 03 | Run espalda 03 (personajes › sakura_persp). ✎ |
-| `run_espalda_04.webp` | Run espalda 04 | Run espalda 04 (personajes › sakura_persp). ✎ |
-| `run_espalda_05.webp` | Run espalda 05 | Run espalda 05 (personajes › sakura_persp). ✎ |
-| `run_espalda_06.webp` | Run espalda 06 | Run espalda 06 (personajes › sakura_persp). ✎ |
-| `run_espalda_07.webp` | Run espalda 07 | Run espalda 07 (personajes › sakura_persp). ✎ |
-| `run_espalda_08.webp` | Run espalda 08 | Run espalda 08 (personajes › sakura_persp). ✎ |
-| `run_frente_01.webp` | Run frente 01 | Run frente 01 (personajes › sakura_persp). ✎ |
-| `run_frente_02.webp` | Run frente 02 | Run frente 02 (personajes › sakura_persp). ✎ |
-| `run_frente_03.webp` | Run frente 03 | Run frente 03 (personajes › sakura_persp). ✎ |
-| `run_frente_04.webp` | Run frente 04 | Run frente 04 (personajes › sakura_persp). ✎ |
-| `run_frente_05.webp` | Run frente 05 | Run frente 05 (personajes › sakura_persp). ✎ |
-| `run_frente_06.webp` | Run frente 06 | Run frente 06 (personajes › sakura_persp). ✎ |
-| `run_frente_07.webp` | Run frente 07 | Run frente 07 (personajes › sakura_persp). ✎ |
-| `run_frente_08.webp` | Run frente 08 | Run frente 08 (personajes › sakura_persp). ✎ |
-| `run_lado_01.webp` | Run lado 01 | Run lado 01 (personajes › sakura_persp). ✎ |
-| `run_lado_02.webp` | Run lado 02 | Run lado 02 (personajes › sakura_persp). ✎ |
-| `run_lado_03.webp` | Run lado 03 | Run lado 03 (personajes › sakura_persp). ✎ |
-| `run_lado_04.webp` | Run lado 04 | Run lado 04 (personajes › sakura_persp). ✎ |
-| `run_lado_05.webp` | Run lado 05 | Run lado 05 (personajes › sakura_persp). ✎ |
-| `run_lado_06.webp` | Run lado 06 | Run lado 06 (personajes › sakura_persp). ✎ |
-| `run_lado_07.webp` | Run lado 07 | Run lado 07 (personajes › sakura_persp). ✎ |
-| `run_lado_08.webp` | Run lado 08 | Run lado 08 (personajes › sakura_persp). ✎ |
-| `salto_01_agacha.webp` | Salto 01 agacha | Salto 01 agacha (personajes › sakura_persp). ✎ |
-| `salto_02_despegue.webp` | Salto 02 despegue | Salto 02 despegue (personajes › sakura_persp). ✎ |
-| `salto_03_subida.webp` | Salto 03 subida | Salto 03 subida (personajes › sakura_persp). ✎ |
-| `salto_04_recogida.webp` | Salto 04 recogida | Salto 04 recogida (personajes › sakura_persp). ✎ |
-| `salto_05_cima.webp` | Salto 05 cima | Salto 05 cima (personajes › sakura_persp). ✎ |
-| `salto_06_inicio_caida.webp` | Salto 06 inicio caida | Salto 06 inicio caida (personajes › sakura_persp). ✎ |
-| `salto_07_caida.webp` | Salto 07 caida | Salto 07 caida (personajes › sakura_persp). ✎ |
-| `salto_08_aterriza.webp` | Salto 08 aterriza | Salto 08 aterriza (personajes › sakura_persp). ✎ |
-| `salto_frente_01.webp` | Salto frente 01 | Salto frente 01 (personajes › sakura_persp). ✎ |
-| `salto_frente_02.webp` | Salto frente 02 | Salto frente 02 (personajes › sakura_persp). ✎ |
-| `salto_frente_03.webp` | Salto frente 03 | Salto frente 03 (personajes › sakura_persp). ✎ |
-| `salto_frente_04.webp` | Salto frente 04 | Salto frente 04 (personajes › sakura_persp). ✎ |
-| `salto_frente_05.webp` | Salto frente 05 | Salto frente 05 (personajes › sakura_persp). ✎ |
-| `salto_frente_06.webp` | Salto frente 06 | Salto frente 06 (personajes › sakura_persp). ✎ |
-| `salto_frente_07.webp` | Salto frente 07 | Salto frente 07 (personajes › sakura_persp). ✎ |
-| `salto_frente_08.webp` | Salto frente 08 | Salto frente 08 (personajes › sakura_persp). ✎ |
-| `vista_espalda.webp` | Vista espalda | Vista espalda (personajes › sakura_persp). ✎ |
-| `vista_frente.webp` | Vista frente | Vista frente (personajes › sakura_persp). ✎ |
-| `vista_lado_der.webp` | Vista lado der | Vista lado der (personajes › sakura_persp). ✎ |
-| `vista_lado_izq.webp` | Vista lado izq | Vista lado izq (personajes › sakura_persp). ✎ |
-| `vista_tres_cuartos_der_espalda.webp` | Vista tres cuartos der espalda | Vista tres cuartos der espalda (personajes › sakura_persp). ✎ |
-| `vista_tres_cuartos_der_frente.webp` | Vista tres cuartos der frente | Vista tres cuartos der frente (personajes › sakura_persp). ✎ |
-| `vista_tres_cuartos_izq_espalda.webp` | Vista tres cuartos izq espalda | Vista tres cuartos izq espalda (personajes › sakura_persp). ✎ |
-| `vista_tres_cuartos_izq_frente.webp` | Vista tres cuartos izq frente | Vista tres cuartos izq frente (personajes › sakura_persp). ✎ |
+| `kunai_01_guardia.webp` | Sakura con kunais 01: guardia | Sakura en posición de guardia agachada, con un kunai en cada mano. |
+| `kunai_02_carga.webp` | Sakura con kunais 02: carga | Sakura echa un brazo hacia atrás con un kunai, preparando el lanzamiento. |
+| `kunai_03_lanza_der.webp` | Sakura con kunais 03: lanza a la derecha | Sakura lanza un kunai con el brazo derecho estirado hacia la derecha. |
+| `kunai_04_lanza_izq.webp` | Sakura con kunais 04: lanza a la izquierda | Sakura lanza un kunai con el brazo estirado hacia la izquierda. |
+| `kunai_05_lanza_doble.webp` | Sakura con kunais 05: lanza doble | Sakura lanza dos kunais a la vez, uno con cada mano. |
+| `kunai_06_lanza_corriendo.webp` | Sakura con kunais 06: lanza corriendo | Sakura lanza un kunai mientras corre, con el cuerpo inclinado hacia adelante. |
+| `kunai_07_lanza_aire.webp` | Sakura con kunais 07: lanza en el aire | Sakura lanza un kunai en pleno salto, con la rodilla recogida. |
+| `kunai_08_recupera.webp` | Sakura con kunais 08: se recupera | Sakura agachada recuperando la guardia tras lanzar, con un kunai en cada mano. |
+| `run_diag_espalda_der_01.webp` | Sakura corriendo en diagonal de espaldas (der.) 01 | Cuadro 1 de la carrera en diagonal de Sakura, vista de espaldas hacia la derecha: pelo rosado grande y falda con flores. |
+| `run_diag_espalda_der_02.webp` | Sakura corriendo en diagonal de espaldas (der.) 02 | Cuadro 2 de la carrera en diagonal de Sakura: zancada con un pie levantado. |
+| `run_diag_espalda_der_03.webp` | Sakura corriendo en diagonal de espaldas (der.) 03 | Cuadro 3 de la carrera en diagonal de Sakura: apoyo con la otra pierna atrás. |
+| `run_diag_espalda_der_04.webp` | Sakura corriendo en diagonal de espaldas (der.) 04 | Cuadro 4 de la carrera en diagonal de Sakura: pie trasero levantado y bufanda rosada al viento. |
+| `run_diag_espalda_der_05.webp` | Sakura corriendo en diagonal de espaldas (der.) 05 | Cuadro 5 de la carrera en diagonal de Sakura vista de espaldas hacia la derecha: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_diag_espalda_der_06.webp` | Sakura corriendo en diagonal de espaldas (der.) 06 | Cuadro 6 de la carrera en diagonal de Sakura vista de espaldas hacia la derecha: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_diag_espalda_der_07.webp` | Sakura corriendo en diagonal de espaldas (der.) 07 | Cuadro 7 de la carrera en diagonal de Sakura vista de espaldas hacia la derecha: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_diag_espalda_der_08.webp` | Sakura corriendo en diagonal de espaldas (der.) 08 | Cuadro 8 de la carrera en diagonal de Sakura vista de espaldas hacia la derecha: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_diag_frente_der_01.webp` | Sakura corriendo en diagonal de frente (der.) 01 | Cuadro 1 de la carrera en diagonal de Sakura vista de frente hacia la derecha: banda plateada en la frente, bufanda rosada y paso alterno de piernas. |
+| `run_diag_frente_der_02.webp` | Sakura corriendo en diagonal de frente (der.) 02 | Cuadro 2 de la carrera en diagonal de Sakura vista de frente hacia la derecha: banda plateada en la frente, bufanda rosada y paso alterno de piernas. |
+| `run_diag_frente_der_03.webp` | Sakura corriendo en diagonal de frente (der.) 03 | Cuadro 3 de la carrera en diagonal de Sakura vista de frente hacia la derecha: banda plateada en la frente, bufanda rosada y paso alterno de piernas. |
+| `run_diag_frente_der_04.webp` | Sakura corriendo en diagonal de frente (der.) 04 | Cuadro 4 de la carrera en diagonal de Sakura vista de frente hacia la derecha: banda plateada en la frente, bufanda rosada y paso alterno de piernas. |
+| `run_diag_frente_der_05.webp` | Sakura corriendo en diagonal de frente (der.) 05 | Cuadro 5 de la carrera en diagonal de Sakura vista de frente hacia la derecha: banda plateada en la frente, bufanda rosada y paso alterno de piernas. |
+| `run_diag_frente_der_06.webp` | Sakura corriendo en diagonal de frente (der.) 06 | Cuadro 6 de la carrera en diagonal de Sakura vista de frente hacia la derecha: banda plateada en la frente, bufanda rosada y paso alterno de piernas. |
+| `run_diag_frente_der_07.webp` | Sakura corriendo en diagonal de frente (der.) 07 | Cuadro 7 de la carrera en diagonal de Sakura vista de frente hacia la derecha: banda plateada en la frente, bufanda rosada y paso alterno de piernas. |
+| `run_diag_frente_der_08.webp` | Sakura corriendo en diagonal de frente (der.) 08 | Cuadro 8 de la carrera en diagonal de Sakura vista de frente hacia la derecha: banda plateada en la frente, bufanda rosada y paso alterno de piernas. |
+| `run_espalda_01.webp` | Sakura corriendo de espaldas 01 | Cuadro 1 de la carrera de Sakura vista directamente de espaldas: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_espalda_02.webp` | Sakura corriendo de espaldas 02 | Cuadro 2 de la carrera de Sakura vista directamente de espaldas: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_espalda_03.webp` | Sakura corriendo de espaldas 03 | Cuadro 3 de la carrera de Sakura vista directamente de espaldas: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_espalda_04.webp` | Sakura corriendo de espaldas 04 | Cuadro 4 de la carrera de Sakura vista directamente de espaldas: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_espalda_05.webp` | Sakura corriendo de espaldas 05 | Cuadro 5 de la carrera de Sakura vista directamente de espaldas: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_espalda_06.webp` | Sakura corriendo de espaldas 06 | Cuadro 6 de la carrera de Sakura vista directamente de espaldas: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_espalda_07.webp` | Sakura corriendo de espaldas 07 | Cuadro 7 de la carrera de Sakura vista directamente de espaldas: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_espalda_08.webp` | Sakura corriendo de espaldas 08 | Cuadro 8 de la carrera de Sakura vista directamente de espaldas: pelo rosado con degradado morado, bufanda rosada al viento y falda con flores. |
+| `run_frente_01.webp` | Sakura corriendo de frente 01 | Cuadro 1 de la carrera de Sakura vista de frente: banda plateada con emblema, bufanda rosada, ropa negra y paso alterno de piernas. |
+| `run_frente_02.webp` | Sakura corriendo de frente 02 | Cuadro 2 de la carrera de Sakura vista de frente: banda plateada con emblema, bufanda rosada, ropa negra y paso alterno de piernas. |
+| `run_frente_03.webp` | Sakura corriendo de frente 03 | Cuadro 3 de la carrera de Sakura vista de frente: banda plateada con emblema, bufanda rosada, ropa negra y paso alterno de piernas. |
+| `run_frente_04.webp` | Sakura corriendo de frente 04 | Cuadro 4 de la carrera de Sakura vista de frente: banda plateada con emblema, bufanda rosada, ropa negra y paso alterno de piernas. |
+| `run_frente_05.webp` | Sakura corriendo de frente 05 | Cuadro 5 de la carrera de Sakura vista de frente: banda plateada con emblema, bufanda rosada, ropa negra y paso alterno de piernas. |
+| `run_frente_06.webp` | Sakura corriendo de frente 06 | Cuadro 6 de la carrera de Sakura vista de frente: banda plateada con emblema, bufanda rosada, ropa negra y paso alterno de piernas. |
+| `run_frente_07.webp` | Sakura corriendo de frente 07 | Cuadro 7 de la carrera de Sakura vista de frente: banda plateada con emblema, bufanda rosada, ropa negra y paso alterno de piernas. |
+| `run_frente_08.webp` | Sakura corriendo de frente 08 | Cuadro 8 de la carrera de Sakura vista de frente: banda plateada con emblema, bufanda rosada, ropa negra y paso alterno de piernas. |
+| `run_lado_01.webp` | Sakura corriendo de lado 01 | Cuadro 1 de la carrera de Sakura de perfil hacia la derecha: pelo rosado y azul violáceo al viento, bufanda rosada y puños cerrados. |
+| `run_lado_02.webp` | Sakura corriendo de lado 02 | Cuadro 2 de la carrera de Sakura de perfil hacia la derecha: pelo rosado y azul violáceo al viento, bufanda rosada y puños cerrados. |
+| `run_lado_03.webp` | Sakura corriendo de lado 03 | Cuadro 3 de la carrera de Sakura de perfil hacia la derecha: pelo rosado y azul violáceo al viento, bufanda rosada y puños cerrados. |
+| `run_lado_04.webp` | Sakura corriendo de lado 04 | Cuadro 4 de la carrera de Sakura de perfil hacia la derecha: pelo rosado y azul violáceo al viento, bufanda rosada y puños cerrados. |
+| `run_lado_05.webp` | Sakura corriendo de lado 05 | Cuadro 5 de la carrera de Sakura de perfil hacia la derecha: pelo rosado y azul violáceo al viento, bufanda rosada y puños cerrados. |
+| `run_lado_06.webp` | Sakura corriendo de lado 06 | Cuadro 6 de la carrera de Sakura de perfil hacia la derecha: pelo rosado y azul violáceo al viento, bufanda rosada y puños cerrados. |
+| `run_lado_07.webp` | Sakura corriendo de lado 07 | Cuadro 7 de la carrera de Sakura de perfil hacia la derecha: pelo rosado y azul violáceo al viento, bufanda rosada y puños cerrados. |
+| `run_lado_08.webp` | Sakura corriendo de lado 08 | Cuadro 8 de la carrera de Sakura de perfil hacia la derecha: pelo rosado y azul violáceo al viento, bufanda rosada y puños cerrados. |
+| `salto_01_agacha.webp` | Sakura salto 01: agacharse | Sakura de perfil agachándose para tomar impulso, con los brazos hacia atrás y la bufanda rosada al viento. |
+| `salto_02_despegue.webp` | Sakura salto 02: despegue | Sakura despegando del suelo, con el cuerpo estirado hacia adelante y arriba. |
+| `salto_03_subida.webp` | Sakura salto 03: subida | Sakura subiendo en el aire con las rodillas flexionadas y los puños cerrados. |
+| `salto_04_recogida.webp` | Sakura salto 04: recogida | Sakura en lo alto del salto con las piernas recogidas y un puño en alto. |
+| `salto_05_cima.webp` | Sakura salto 05: cima | Sakura de perfil en lo más alto del salto, con los brazos abiertos y las piernas dobladas. |
+| `salto_06_inicio_caida.webp` | Sakura salto 06: inicio de caída | Sakura empezando a caer, con los brazos abiertos hacia los lados y las piernas estiradas. |
+| `salto_07_caida.webp` | Sakura salto 07: caída | Sakura cayendo con los pies hacia abajo y los brazos extendidos para equilibrarse. |
+| `salto_08_aterriza.webp` | Sakura salto 08: aterriza | Sakura aterrizando con las rodillas flexionadas y los brazos hacia atrás. |
+| `salto_frente_01.webp` | Sakura salto de frente 01 | Cuadro 1 del salto de Sakura vista de frente: banda plateada con emblema, pelo rosado con degradado morado y bufanda rosada. |
+| `salto_frente_02.webp` | Sakura salto de frente 02 | Cuadro 2 del salto de Sakura vista de frente: banda plateada con emblema, pelo rosado con degradado morado y bufanda rosada. |
+| `salto_frente_03.webp` | Sakura salto de frente 03 | Cuadro 3 del salto de Sakura vista de frente: banda plateada con emblema, pelo rosado con degradado morado y bufanda rosada. |
+| `salto_frente_04.webp` | Sakura salto de frente 04 | Cuadro 4 del salto de Sakura vista de frente: banda plateada con emblema, pelo rosado con degradado morado y bufanda rosada. |
+| `salto_frente_05.webp` | Sakura salto de frente 05 | Cuadro 5 del salto de Sakura vista de frente: banda plateada con emblema, pelo rosado con degradado morado y bufanda rosada. |
+| `salto_frente_06.webp` | Sakura salto de frente 06 | Cuadro 6 del salto de Sakura vista de frente: banda plateada con emblema, pelo rosado con degradado morado y bufanda rosada. |
+| `salto_frente_07.webp` | Sakura salto de frente 07 | Cuadro 7 del salto de Sakura vista de frente: banda plateada con emblema, pelo rosado con degradado morado y bufanda rosada. |
+| `salto_frente_08.webp` | Sakura salto de frente 08 | Cuadro 8 del salto de Sakura vista de frente: banda plateada con emblema, pelo rosado con degradado morado y bufanda rosada. |
+| `vista_espalda.webp` | Sakura vista de espaldas | Hoja de modelo de Sakura vista de espaldas, de pie, con coleta rosada, bufanda y botas moradas. |
+| `vista_frente.webp` | Sakura vista de frente | Hoja de modelo de Sakura vista de frente, de pie, con banda plateada, coleta rosada, bufanda y botas moradas. |
+| `vista_lado_der.webp` | Sakura vista lateral derecha | Hoja de modelo de Sakura de perfil mirando a la derecha, de pie. |
+| `vista_lado_izq.webp` | Sakura vista lateral izquierda | Hoja de modelo de Sakura de perfil mirando a la izquierda, de pie. |
+| `vista_tres_cuartos_der_espalda.webp` | Sakura vista tres cuartos derecha de espaldas | Hoja de modelo de Sakura en tres cuartos hacia la derecha, mostrando más la espalda. |
+| `vista_tres_cuartos_der_frente.webp` | Sakura vista tres cuartos derecha de frente | Hoja de modelo de Sakura en tres cuartos hacia la derecha, mostrando más el frente. |
+| `vista_tres_cuartos_izq_espalda.webp` | Sakura vista tres cuartos izquierda de espaldas | Hoja de modelo de Sakura en tres cuartos hacia la izquierda, mostrando más la espalda. |
+| `vista_tres_cuartos_izq_frente.webp` | Sakura vista tres cuartos izquierda de frente | Hoja de modelo de Sakura en tres cuartos hacia la izquierda, mostrando más el frente. |
 
 ## personajes/villain/ (26)
 
@@ -2697,27 +2697,27 @@ Las descripciones marcadas con ✎ son automáticas (desde el nombre y la carpet
 |---|---|---|
 | `portrait.webp` | Retrato del Mago del Caos | Ilustración grande del villano: mago encapuchado con armadura morada y dorada y aura violeta. |
 | `walk_00.webp` | Mago del Caos: caminar | Animación del villano encapuchado con capa morada caminando. |
-| `walk_01.webp` | Walk 01 | Walk 01 (personajes › villain). ✎ |
-| `walk_02.webp` | Walk 02 | Walk 02 (personajes › villain). ✎ |
-| `walk_03.webp` | Walk 03 | Walk 03 (personajes › villain). ✎ |
-| `walk_04.webp` | Walk 04 | Walk 04 (personajes › villain). ✎ |
-| `walk_05.webp` | Walk 05 | Walk 05 (personajes › villain). ✎ |
-| `walk_06.webp` | Walk 06 | Walk 06 (personajes › villain). ✎ |
-| `walk_07.webp` | Walk 07 | Walk 07 (personajes › villain). ✎ |
-| `walk_08.webp` | Walk 08 | Walk 08 (personajes › villain). ✎ |
-| `walk_09.webp` | Walk 09 | Walk 09 (personajes › villain). ✎ |
-| `walk_10.webp` | Walk 10 | Walk 10 (personajes › villain). ✎ |
-| `walk_11.webp` | Walk 11 | Walk 11 (personajes › villain). ✎ |
-| `walk_12.webp` | Walk 12 | Walk 12 (personajes › villain). ✎ |
-| `walk_13.webp` | Walk 13 | Walk 13 (personajes › villain). ✎ |
-| `walk_14.webp` | Walk 14 | Walk 14 (personajes › villain). ✎ |
-| `walk_15.webp` | Walk 15 | Walk 15 (personajes › villain). ✎ |
-| `walk_16.webp` | Walk 16 | Walk 16 (personajes › villain). ✎ |
-| `walk_17.webp` | Walk 17 | Walk 17 (personajes › villain). ✎ |
-| `walk_18.webp` | Walk 18 | Walk 18 (personajes › villain). ✎ |
-| `walk_19.webp` | Walk 19 | Walk 19 (personajes › villain). ✎ |
-| `walk_20.webp` | Walk 20 | Walk 20 (personajes › villain). ✎ |
-| `walk_21.webp` | Walk 21 | Walk 21 (personajes › villain). ✎ |
-| `walk_22.webp` | Walk 22 | Walk 22 (personajes › villain). ✎ |
-| `walk_23.webp` | Walk 23 | Walk 23 (personajes › villain). ✎ |
-| `walk_24.webp` | Walk 24 | Walk 24 (personajes › villain). ✎ |
+| `walk_01.webp` | Villano caminando 01 | Cuadro 1 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_02.webp` | Villano caminando 02 | Cuadro 2 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_03.webp` | Villano caminando 03 | Cuadro 3 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_04.webp` | Villano caminando 04 | Cuadro 4 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_05.webp` | Villano caminando 05 | Cuadro 5 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_06.webp` | Villano caminando 06 | Cuadro 6 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_07.webp` | Villano caminando 07 | Cuadro 7 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_08.webp` | Villano caminando 08 | Cuadro 8 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_09.webp` | Villano caminando 09 | Cuadro 9 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_10.webp` | Villano caminando 10 | Cuadro 10 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_11.webp` | Villano caminando 11 | Cuadro 11 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_12.webp` | Villano caminando 12 | Cuadro 12 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_13.webp` | Villano caminando 13 | Cuadro 13 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_14.webp` | Villano caminando 14 | Cuadro 14 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_15.webp` | Villano caminando 15 | Cuadro 15 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_16.webp` | Villano caminando 16 | Cuadro 16 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_17.webp` | Villano caminando 17 | Cuadro 17 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_18.webp` | Villano caminando 18 | Cuadro 18 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_19.webp` | Villano caminando 19 | Cuadro 19 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_20.webp` | Villano caminando 20 | Cuadro 20 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada ondeante, de perfil hacia la derecha. |
+| `walk_21.webp` | Villano caminando 21 | Cuadro 21 de 24 de la caminata del villano: figura encapuchada con armadura negra de bordes dorados, ojos rojos brillantes y capa morada, de perfil hacia la derecha. |
+| `walk_22.webp` | Villano caminando 22 | Cuadro 22 de 24 de la caminata del villano: paso con el cuerpo más erguido y la capa morada hacia atrás. |
+| `walk_23.webp` | Villano caminando 23 | Cuadro 23 de 24 de la caminata del villano: casi de frente, con la capa morada abierta atrás. |
+| `walk_24.webp` | Villano caminando 24 | Cuadro 24 de 24 de la caminata del villano: último cuadro del ciclo, listo para repetirse. |

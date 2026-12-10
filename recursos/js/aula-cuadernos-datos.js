@@ -517,6 +517,26 @@ window.AULA_CUADERNOS = {
    "Explica con tus palabras por qué los ceros se vuelven 9 al restar 1.000.000 − 5."
   ]
  },
+ "mat4_p1_s4": {
+  "tema": "Propiedades de la multiplicación (1)",
+  "teoria": [
+   "**Conmutativa:** cambiar el orden de los factores no cambia el producto (a × b = b × a).",
+   "**Asociativa:** cambiar la agrupación no cambia el producto ((a × b) × c = a × (b × c)).",
+   "**Parejas mágicas:** 2 × 5 = 10, 4 × 25 = 100, 8 × 125 = 1.000.",
+   "**La resta no es conmutativa:** 8 − 3 ≠ 3 − 8."
+  ],
+  "formulas": [
+   "a × b = b × a   ·   (a × b) × c = a × (b × c)"
+  ],
+  "ejemplo": "4 × 7 × 25 = (4 × 25) × 7 = 100 × 7 = 700.",
+  "taller": [
+   "Completa: a) 8 × 6 = 6 × ___   b) 25 × 4 = ___ × 25",
+   "Calcula agrupando: a) 2 × 9 × 5   b) 4 × 7 × 25   c) 5 × 8 × 20",
+   "Una caja trae 4 paquetes de 25 galletas. ¿Cuántas galletas hay en 7 cajas? Agrupa para calcular rápido.",
+   "Escribe una igualdad que muestre la propiedad asociativa.",
+   "Explica por qué 8 − 3 no es igual a 3 − 8."
+  ]
+ },
  "tec4_p1_s1": {
   "tema": "Partes del computador",
   "teoria": [

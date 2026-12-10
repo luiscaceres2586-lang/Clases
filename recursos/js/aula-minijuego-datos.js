@@ -33,6 +33,15 @@ window.AULA_MINIJUEGOS = {
       { q: '4.500.000 + 3.600.000 = ?', ops: ['8.100.000', '7.100.000', '8.000.000'], ok: 0 }
     ] },
 
+  'mat4_p1_s4': { juego: 'canon', titulo: 'Cañón de la fábrica',
+    instr: 'Dispara a la respuesta correcta: usa las propiedades para calcular rápido.',
+    rondas: [
+      { q: '2 × 9 × 5 = ?', ops: ['90', '19', '180'], ok: 0 },
+      { q: '4 × 7 × 25 = ?', ops: ['28', '700', '7.000'], ok: 1 },
+      { q: '8 × 6 = 6 × ?', ops: ['6', '48', '8'], ok: 2 },
+      { q: '25 × 4 × 3 = ?', ops: ['300', '100', '75'], ok: 0 }
+    ] },
+
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
   'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
     instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',

@@ -35,3 +35,5 @@ body::before{opacity:.22}
 #stage h2+p{font-size:clamp(1.22rem,3.8vw,1.5rem);line-height:1.65;color:#1e1b4b}
 #stage .img-apoyo{max-height:none!important;width:min(100%,560px);height:auto;margin:14px auto;background:#f4f1ff;border:3px solid #e1d9ff;border-radius:18px;box-shadow:0 4px 0 #d9d0ff}
 .v27-ex{font-size:1.1rem;line-height:1.55}
+/* contador de slides (lo pone aula-calma.js) */
+#cq-contador{font-weight:800;font-size:.95rem;color:#fff;background:#0006;border-radius:999px;padding:4px 12px;white-space:nowrap;align-self:center}

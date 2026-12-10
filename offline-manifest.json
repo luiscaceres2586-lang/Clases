@@ -10,7 +10,7 @@
 },
 {
 "u": "recursos/css/aula-calma.css",
-"s": 2534
+"s": 2732
 },
 {
 "u": "recursos/css/aula-juego-v38.css",
@@ -617,6 +617,10 @@
 "s": 4758
 },
 {
+"u": "recursos/js/aula-calma.js",
+"s": 1017
+},
+{
 "u": "recursos/js/aula-config.js",
 "s": 1049
 },
@@ -642,7 +646,7 @@
 },
 {
 "u": "recursos/js/aula-minijuego-datos.js",
-"s": 15512
+"s": 16265
 },
 {
 "u": "recursos/js/aula-minijuego.js",
@@ -673,23 +677,11 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 250975
+"s": 1376796
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 1564022
-},
-{
-"u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",
-"s": 10250
-},
-{
-"u": "recursos/imagenes/incrustadas/03cdaf9d7d3146.svg",
-"s": 425
-},
-{
-"u": "recursos/imagenes/incrustadas/04d971aaf399f8.webp",
-"s": 7512
+"s": 1594985
 },
 {
 "u": "recursos/imagenes/incrustadas/06aebc56809c17.webp",
@@ -698,10 +690,6 @@
 {
 "u": "recursos/imagenes/incrustadas/077d6ceb41c906.webp",
 "s": 5764
-},
-{
-"u": "recursos/imagenes/incrustadas/096833cb3b9530.svg",
-"s": 816
 },
 {
 "u": "recursos/imagenes/incrustadas/12781342c0500d.webp",
@@ -716,16 +704,8 @@
 "s": 6578
 },
 {
-"u": "recursos/imagenes/incrustadas/278aaf05cdc165.webp",
-"s": 5944
-},
-{
 "u": "recursos/imagenes/incrustadas/2d1c6794d19eac.webp",
 "s": 129602
-},
-{
-"u": "recursos/imagenes/incrustadas/2f65cb36285849.webp",
-"s": 6630
 },
 {
 "u": "recursos/imagenes/incrustadas/330c10d72d1364.webp",
@@ -736,36 +716,12 @@
 "s": 39116
 },
 {
-"u": "recursos/imagenes/incrustadas/3718678e90e21f.webp",
-"s": 5696
-},
-{
-"u": "recursos/imagenes/incrustadas/3a2c959dd32dfa.svg",
-"s": 677
-},
-{
 "u": "recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
 "s": 11898
 },
 {
 "u": "recursos/imagenes/incrustadas/40088a0f1d7bec.webp",
 "s": 104430
-},
-{
-"u": "recursos/imagenes/incrustadas/418ad9bc49f339.webp",
-"s": 10074
-},
-{
-"u": "recursos/imagenes/incrustadas/469bbbc388a8b1.svg",
-"s": 762
-},
-{
-"u": "recursos/imagenes/incrustadas/527c7ce97733e9.svg",
-"s": 1219
-},
-{
-"u": "recursos/imagenes/incrustadas/5b9cd5236c08c2.webp",
-"s": 5548
 },
 {
 "u": "recursos/imagenes/incrustadas/5dfc68df7920df.webp",
@@ -776,28 +732,8 @@
 "s": 34738
 },
 {
-"u": "recursos/imagenes/incrustadas/600c2b37eed69b.webp",
-"s": 39104
-},
-{
-"u": "recursos/imagenes/incrustadas/67cafd7d821687.webp",
-"s": 9788
-},
-{
 "u": "recursos/imagenes/incrustadas/685cc841708554.webp",
 "s": 6380
-},
-{
-"u": "recursos/imagenes/incrustadas/6a1fb9cb67e323.webp",
-"s": 10174
-},
-{
-"u": "recursos/imagenes/incrustadas/6c1faf7d278f40.svg",
-"s": 549
-},
-{
-"u": "recursos/imagenes/incrustadas/6d9debf8a3378f.webp",
-"s": 5488
 },
 {
 "u": "recursos/imagenes/incrustadas/6e7d20814f7393.webp",
@@ -820,10 +756,6 @@
 "s": 29862
 },
 {
-"u": "recursos/imagenes/incrustadas/90377608e86108.webp",
-"s": 39828
-},
-{
 "u": "recursos/imagenes/incrustadas/96477f9729153a.webp",
 "s": 52164
 },
@@ -832,24 +764,8 @@
 "s": 42492
 },
 {
-"u": "recursos/imagenes/incrustadas/99ea24e51fc26a.webp",
-"s": 47378
-},
-{
-"u": "recursos/imagenes/incrustadas/9d5455f60190de.webp",
-"s": 6214
-},
-{
 "u": "recursos/imagenes/incrustadas/af78441c4f526b.webp",
 "s": 41650
-},
-{
-"u": "recursos/imagenes/incrustadas/b885fc75625819.webp",
-"s": 5358
-},
-{
-"u": "recursos/imagenes/incrustadas/bb17461035cbfd.webp",
-"s": 6066
 },
 {
 "u": "recursos/imagenes/incrustadas/bc6604f495655f.webp",
@@ -866,26 +782,6 @@
 {
 "u": "recursos/imagenes/incrustadas/c51124f44830db.webp",
 "s": 5728
-},
-{
-"u": "recursos/imagenes/incrustadas/c9a70468251706.webp",
-"s": 14188
-},
-{
-"u": "recursos/imagenes/incrustadas/dccfc82e5043f2.webp",
-"s": 6560
-},
-{
-"u": "recursos/imagenes/incrustadas/e3c8169cd926fe.svg",
-"s": 1116
-},
-{
-"u": "recursos/imagenes/incrustadas/e5a1e009449c39.webp",
-"s": 12988
-},
-{
-"u": "recursos/imagenes/incrustadas/ea638b517658d4.svg",
-"s": 799
 },
 {
 "u": "recursos/imagenes/incrustadas/ee53ed212b8408.webp",

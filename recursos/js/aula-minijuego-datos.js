@@ -16,6 +16,14 @@ window.AULA_MINIJUEGOS = {
       { q: 'Atrapa los números de SEIS cifras', buenas: ['100.000', '345.678', '999.999', '204.050'], malas: ['99.999', '45.600', '8.450', '10.000'] }
     ] },
 
+  'mat4_p1_s2': { juego: 'atrapa', titulo: 'Atrapa el millón', despues: 's09',
+    instr: 'Caen números grandes. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!',
+    rondas: [
+      { q: 'Atrapa los que tienen un 5 en las CENTENAS DE MIL', buenas: ['1.520.000', '3.580.000', '7.540.000', '2.500.000'], malas: ['5.020.000', '4.050.000', '6.005.000', '8.250.000'] },
+      { q: 'Atrapa los números MAYORES que 5.000.000', buenas: ['5.000.001', '6.450.000', '9.999.999', '7.020.000'], malas: ['4.999.999', '1.250.000', '500.000', '4.500.000'] },
+      { q: 'Atrapa los números de SIETE cifras', buenas: ['1.000.000', '4.250.300', '9.999.999', '2.050.000'], malas: ['999.999', '45.600', '100.000', '850.000'] }
+    ] },
+
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
   'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
     instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',

@@ -9,7 +9,7 @@
   var KEY = m[2] + m[3] + '_p' + m[4] + '_s' + m[1];
   var CFG = {
     'mat4_p1_s1': { n: 6, mapa: { t03: 'cons', t09: 'cons', t10: 'cons', t13: 'cons', t18: 'comp', t22: 'comp' } },
-    'mat4_p1_s2': { n: 7, mapa: { s03: 'cons', s04: 'cons', s10: 'cons', s11: 'cons', s13: 'cons', s19: 'comp', s20: 'comp' } }
+    'mat4_p1_s2': { n: 7, mapa: { t03: 'cons', t04: 'cons', t10: 'cons', t11: 'cons', t13: 'cons', t19: 'comp', t20: 'comp' } }
   };
   var C = CFG[KEY]; if (!C) return;
 
@@ -130,10 +130,12 @@
   /* ---------- botón dentro de la lectura ---------- */
   function revisa() {
     var st = document.getElementById('stage'); if (!st || !st.dataset) return;
-    var tipo = C.mapa[st.dataset.slide]; if (!tipo || st.querySelector('.vz-btn')) return;
+    var tipo = C.mapa[st.dataset.slide], hay = st.querySelector('.vz-btn'), listo = st.querySelector('.v38-pasos, .v27-ex');
+    if (!tipo || !listo) { if (hay) hay.remove(); return; }   // solo se ofrece cuando ya se ve la explicación
+    if (hay) return;
     var btn = el('button', 'vz-btn', tipo === 'cons' ? '🧪 Pruébalo tú: arma números' : '🔍 Pruébalo tú: compara números');
     btn.onclick = function () { (tipo === 'cons' ? constructor : comparador)(C.n); };
-    var ref = st.querySelector('.v27-ex'); if (ref && ref.parentNode) ref.parentNode.insertBefore(btn, ref); else st.appendChild(btn);
+    var ref = st.querySelector('.v27-ex, .v38-pasos'); if (ref && ref.parentNode) ref.parentNode.insertBefore(btn, ref); else st.appendChild(btn);
   }
   function init() {
     revisa(); var st = document.getElementById('stage');

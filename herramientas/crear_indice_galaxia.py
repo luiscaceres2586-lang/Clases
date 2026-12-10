@@ -13,7 +13,8 @@ PLANTILLA = os.path.join(RAIZ, 'periodo-4', 'aritmetica-4', 'index_aritmetica4_p
 # ── Misiones por período (solo se listan las que ya tienen nombre; las demás salen como «próxima misión») ──
 SEMANAS = {
  1: {1: dict(tema="🔢 Números de seis cifras", sub="Lee, escribe y compara números hasta 999.999", universo="Centro de Cifras", color="#3ABEDB", icon="🔢"),
-     2: dict(tema="🏙️ Los millones de la feria", sub="Lee, escribe y compara números hasta los millones", universo="Feria de Cúcuta", color="#7C3AED", icon="🏙️")},
+     2: dict(tema="🏙️ Los millones de la feria", sub="Lee, escribe y compara números hasta los millones", universo="Feria de Cúcuta", color="#7C3AED", icon="🏙️"),
+     3: dict(tema="➕ Suma y resta de grandes números", sub="Suma y resta con números grandes", universo="Taller de Cálculo", color="#F59E0B", icon="➕")},
 }
 TEMA = {1: ('ARENA GAMER DE CIFRAS', 'NÚMEROS GRANDES')}
 PEND = dict(tema="🔒 Próxima misión", sub="Se activará muy pronto", universo="En construcción", color="#6B7280", icon="🔒")

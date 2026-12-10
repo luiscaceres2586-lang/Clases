@@ -16,7 +16,7 @@ window.AULA_MINIJUEGOS = {
       { q: 'Atrapa los números de SEIS cifras', buenas: ['100.000', '345.678', '999.999', '204.050'], malas: ['99.999', '45.600', '8.450', '10.000'] }
     ] },
 
-  'mat4_p1_s2': { juego: 'atrapa', titulo: 'Atrapa el millón', despues: 's09',
+  'mat4_p1_s2': { juego: 'atrapa', titulo: 'Atrapa el millón', despues: 't09',
     instr: 'Caen números grandes. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!',
     rondas: [
       { q: 'Atrapa los que tienen un 5 en las CENTENAS DE MIL', buenas: ['1.520.000', '3.580.000', '7.540.000', '2.500.000'], malas: ['5.020.000', '4.050.000', '6.005.000', '8.250.000'] },

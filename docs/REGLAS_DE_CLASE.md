@@ -73,3 +73,8 @@ Regla del Profe: **todo quiz y el reto final son una batalla**. Es solo presenta
 - Funciona en cualquier clase sin tocar su código: toda página de clase carga `recursos/js/aula-jefe.js` al final de `<body>` (el constructor ya lo incluye).
 - Arte del juego de Luis en `recursos/imagenes/jefe/` (≈0,4 MB compartido). Respeta «reducir movimiento» (sin animaciones).
 - Texto para el prompt: «Cargar `aula-jefe.js`: cada quiz es una batalla de jefe (solo visual; no modifica la nota, los aciertos ni las vidas).»
+
+## 9. «Pruébalo tú»: exploradores interactivos en las lecturas (aula-visual.js)
+- Botón morado dentro de las misiones (diapositivas «info»), **solo después de la pregunta de arranque**: abre un **constructor de números** (flechas ▲▼, lectura en letras, descomposición, valor de cada cifra) o un **comparador cifra por cifra**.
+- Es solo explicación: **no toca la nota, el avance ni las monedas**. Cada clase se activa agregando su entrada en `CFG` al inicio de `recursos/js/aula-visual.js` (clave `mat4_p1_s2`, número de cifras `n` y `mapa` de id de diapositiva → `cons` o `comp`). Sin entrada, no hace nada.
+- La plantilla `clase-motor.html` ya carga el módulo en toda clase nueva.

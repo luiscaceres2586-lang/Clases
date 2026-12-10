@@ -497,6 +497,26 @@ window.AULA_CUADERNOS = {
    "Ordena de menor a mayor: 3.200.000 – 2.300.000 – 3.020.000 – 2.030.000"
   ]
  },
+ "mat4_p1_s3": {
+  "tema": "Suma y resta de grandes números",
+  "teoria": [
+   "**Alinear a la derecha:** unidades con unidades, decenas con decenas.",
+   "**Sumar:** de derecha a izquierda; si una columna pasa de 9, escribo la unidad y **llevo 1**.",
+   "**Restar:** si la cifra de arriba es menor, **pido prestado**; con ceros en medio, los ceros se vuelven **9**.",
+   "**Prueba de la resta:** diferencia + sustraendo = minuendo."
+  ],
+  "formulas": [
+   "diferencia + sustraendo = minuendo"
+  ],
+  "ejemplo": "800.000.000 − 350.500.200 = 449.499.800. Prueba: 449.499.800 + 350.500.200 = 800.000.000.",
+  "taller": [
+   "Suma: a) 2.450.300 + 38.750   b) 4.586.300 + 2.739.800",
+   "Resta: a) 7.826.450 − 3.419.275   b) 1.000.000 − 5",
+   "Una obra cuesta $2.500.000 y otra $3.750.000. ¿Cuánto cuestan juntas?",
+   "La alcaldía tiene $600.000.000 y gasta $245.800.000. ¿Cuánto queda? Comprueba con una suma.",
+   "Explica con tus palabras por qué los ceros se vuelven 9 al restar 1.000.000 − 5."
+  ]
+ },
  "tec4_p1_s1": {
   "tema": "Partes del computador",
   "teoria": [

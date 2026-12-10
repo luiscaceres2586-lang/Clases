@@ -24,6 +24,15 @@ window.AULA_MINIJUEGOS = {
       { q: 'Atrapa los números de SIETE cifras', buenas: ['1.000.000', '4.250.300', '9.999.999', '2.050.000'], malas: ['999.999', '45.600', '100.000', '850.000'] }
     ] },
 
+  'mat4_p1_s3': { juego: 'canon', titulo: 'Cañón de la alcaldía',
+    instr: 'Dispara a la respuesta correcta: calcula cuánto cuestan las obras o cuánto queda del presupuesto.',
+    rondas: [
+      { q: '2.500.000 + 3.750.000 = ?', ops: ['6.250.000', '5.250.000', '6.150.000'], ok: 0 },
+      { q: 'Hay 900.000 y se gastan 250.000. ¿Cuánto queda?', ops: ['750.000', '650.000', '550.000'], ok: 1 },
+      { q: '1.000.000 − 5 = ?', ops: ['999.005', '995.000', '999.995'], ok: 2 },
+      { q: '4.500.000 + 3.600.000 = ?', ops: ['8.100.000', '7.100.000', '8.000.000'], ok: 0 }
+    ] },
+
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
   'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
     instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',

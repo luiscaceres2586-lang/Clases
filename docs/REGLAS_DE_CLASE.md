@@ -41,3 +41,40 @@ Estas reglas son del Profe. Se aplican **solas** a toda clase que se cree con `h
 2. `python3 herramientas/construir_clase.py contenido/<claseId>.json`
 3. Agrega su minijuego en `recursos/js/aula-minijuego-datos.js` (clave `mat4_p1_s2`, etc.; `despues` = id del primer quiz).
 4. Activa la semana en el índice del curso, regenera el manifiesto (`herramientas/crear_manifiesto.py`) y prueba en navegador.
+
+## 6. Los dos cuadernos: TEORÍA y TALLER EN CLASE (aula-cuadernos.js)
+Reglas del Profe. Valen para **todas** las clases (ya hechas y nuevas):
+- **Se copian a mano en el cuaderno físico. En el computador NO se escribe nada**: los cuadernos no tienen campos de texto.
+- **Nada de esto entra en la nota.** La nota final sale **solo de los quizzes** (para que el cálculo sea exacto). El docente califica el taller
+  en el cuaderno físico del estudiante.
+- **Cuaderno de TEORÍA** (corto, solo lo básico): título · 2–4 líneas de teoría · 0–2 fórmulas/reglas · 1 ejemplo. Sin cosas que confundan.
+  Cada línea va numerada y dice qué es (TÍTULO, TEORÍA, FÓRMULA, EJEMPLO) para que el estudiante sepa **exactamente qué copiar**.
+- **Cuaderno de TALLER EN CLASE**: el título + **exactamente 5 ejercicios** del tema, numerados.
+- **Siempre visibles**: dos botones grandes «📒 CUADERNO DE TEORÍA» y «📝 CUADERNO DE TALLER» (borde derecho en computador; barra inferior en celular).
+  En el Período 4 los botones del HUD abren este mismo cuaderno. «✅ Ya lo copié» pone una ✓ (solo es una marca, no es nota).
+- **Contenido** de cada clase: `herramientas/cuadernos_fuente.py` → `python3 herramientas/exportar_cuadernos.py` → `recursos/js/aula-cuadernos-datos.js`
+  (clave `mat4_p1_s2` = área+grado_período_semana). El constructor avisa si a una clase le falta su contenido.
+- Toda página de clase debe cargar, al final de `<body>`: `aula-cuadernos-datos.js` y `aula-cuadernos.js`.
+
+## 7. Texto para pegar en el «prompt de creación de clases»
+> Cada clase debe cargar `recursos/js/aula-cuadernos-datos.js` y `aula-cuadernos.js` y agregar su entrada en `herramientas/cuadernos_fuente.py`:
+> Cuaderno de TEORÍA corto (título, 2–4 líneas de teoría, fórmula si aplica, 1 ejemplo) y Cuaderno de TALLER EN CLASE con exactamente 5 ejercicios.
+> Ambos se copian a mano en el cuaderno físico: **nunca** pedir que escriban nada en el computador. La nota final sale solo de los quizzes.
+> Además: nota gigante apenas termina el reto final y botón «Volver a hacerla» que solo pasa por los quizzes (ver §1 y §2),
+> autoguardado + menú del estudiante + panel docente (§3), y diseño a pantalla completa (§4).
+
+## 8. Quiz como BATALLA DE JEFE (aula-jefe.js)
+Regla del Profe: **todo quiz y el reto final son una batalla**. Es solo presentación: **la nota, los aciertos y las vidas los calcula la clase igual que siempre**.
+- **Jefe**: aparece con una escena cinemática (saltable) al empezar cada quiz: 1.º SOMBRA DE LA DUDA · 2.º GUARDIÁN DEL ERROR · 3.º SEÑOR DEL CAOS · reto final REY DEL CAOS.
+- **Franja de batalla** siempre arriba del quiz: retrato del estudiante (radiante / normal / herido / agotado según sus errores), barra de vida de cada uno, racha 🔥.
+- **Cada respuesta es un combate** (≈1,2 s) antes de ver la retroalimentación: acierto = Kage golpea al jefe (con **CRÍTICO** si lleva racha ×3); fallo = el jefe golpea y se pierde un corazón.
+- **Final**: si acierta al menos el 60 % → «🏆 ¡JEFE DERROTADO!»; si no → «el jefe escapa herido… repasa y vuelve». No es la nota: la nota gigante se muestra aparte (§1).
+- Estado derivado de las respuestas reales del quiz (no se guarda nada aparte): se reinicia solo en «Volver a hacerla».
+- Funciona en cualquier clase sin tocar su código: toda página de clase carga `recursos/js/aula-jefe.js` al final de `<body>` (el constructor ya lo incluye).
+- Arte del juego de Luis en `recursos/imagenes/jefe/` (≈0,4 MB compartido). Respeta «reducir movimiento» (sin animaciones).
+- Texto para el prompt: «Cargar `aula-jefe.js`: cada quiz es una batalla de jefe (solo visual; no modifica la nota, los aciertos ni las vidas).»
+
+## 9. «Pruébalo tú»: exploradores interactivos en las lecturas (aula-visual.js)
+- Botón morado dentro de las misiones (diapositivas «info»), **solo después de la pregunta de arranque**: abre un **constructor de números** (flechas ▲▼, lectura en letras, descomposición, valor de cada cifra) o un **comparador cifra por cifra**.
+- Es solo explicación: **no toca la nota, el avance ni las monedas**. Cada clase se activa agregando su entrada en `CFG` al inicio de `recursos/js/aula-visual.js` (clave `mat4_p1_s2`, número de cifras `n` y `mapa` de id de diapositiva → `cons` o `comp`). Sin entrada, no hace nada.
+- La plantilla `clase-motor.html` ya carga el módulo en toda clase nueva.

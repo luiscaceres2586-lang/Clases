@@ -53,6 +53,10 @@ jobs:
           npm ci --prefix .creador
           pip install pillow
 
+      - name: Proteger las clases hechas con el constructor de este repo
+        # Esas clases (mapa de misión a la izquierda, previa y pasos, jefe, cuadernos) NO deben pasar al motor 43: ver herramientas/proteger_clases.py
+        run: python herramientas/proteger_clases.py --proteger
+
       - name: Actualizar clases
         id: act
         continue-on-error: true
@@ -62,6 +66,12 @@ jobs:
           if [ "${{ inputs.solo_revisar }}" = "true" ]; then OPC="$OPC --revisar"; fi
           python .creador/tools/actualizar_clases.py . $OPC --informe ESTADO_CLASES.md | tee actualizacion.log
           exit ${PIPESTATUS[0]}
+
+      - name: Quitar la protección y anotar el informe
+        if: always()
+        run: |
+          python herramientas/proteger_clases.py --restaurar
+          python herramientas/proteger_clases.py --anotar ESTADO_CLASES.md
 
       - name: Aligerar imágenes y actualizar la lista de «Sin internet»
         if: ${{ !inputs.solo_revisar }}

@@ -2,14 +2,9 @@
 <html lang="es">
 <head>
 <script src="../../recursos/js/aula-sync.js"></script>
-<link rel="stylesheet" href="../../recursos/css/aula-juego-v38.css">
-<script src="../../recursos/js/aula-config.js?v=20261110a"></script>
-<script src="../../recursos/js/aula-contexto.js?v=20261109a"></script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Semana 1 · Los números de seis cifras · Aritmética 4° · Período 1</title>
-<meta name="generator" content="Prompt Maestro de Clases 43.0">
 <style>
 :root{--mundo-primario:#4F46E5;--mundo-acento:#FFB800;--mundo-fondo:#0F0B3D;--ok:#22C55E;--casi:#F59E0B;--texto:#1b1448;--tarjeta:#fff;--contorno:#2B1B6B;--font-ui:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--font-ui);color:var(--texto)}
@@ -56,6 +51,9 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.delta-vis{opacity:1}}
 .img-apoyo{display:block;max-width:100%;max-height:230px;margin:10px auto;border-radius:12px;object-fit:contain}
 </style>
+<link rel="stylesheet" href="../../recursos/css/aula-juego-v38.css">
+<script src="../../recursos/js/aula-config.js?v=20261110a"></script>
+<script src="../../recursos/js/aula-contexto.js?v=20261109a"></script>
 </head>
 <body>
 <div id="fx-intro" role="dialog" aria-label="Inicio de la misión">
@@ -122,8 +120,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
     "nombre": "Número maestro"
    }
   ],
-  "tema": "espacio",
-  "promptVersion": "43.0"
+  "tema": "espacio"
  },
  "slides": [
   {
@@ -432,7 +429,9 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
      "t": "Comprueba en voz alta",
      "d": "Léelo otra vez y revisa que cada cifra esté en su lugar."
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-p1-lectura6.svg",
+   "alt": "El número 345.678 dividido en dos grupos: trescientos cuarenta y cinco mil y seiscientos setenta y ocho"
   },
   {
    "id": "t10",
@@ -926,7 +925,9 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
      "d": "Comprueba la fila completa.",
      "ej": "45.000 < 405.000 < 450.000"
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-p1-ordenar.svg",
+   "alt": "Tres números de seis cifras ordenados de menor a mayor: 120.500, 125.000 y 210.000"
   },
   {
    "id": "t23",
@@ -1356,7 +1357,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
 (function () {
 'use strict';
 /* ═══════ MOTOR DE REFERENCIA · v26 — NO se reescribe: cada clase nueva solo cambia #datos-clase, los assets y los colores ═══════ */
-const MOTOR_VERSION = '43.0';   // sube cuando cambie el motor; las clases guardan sus datos aparte y se reconstruyen con construir_clase.py --datos-de
+const MOTOR_VERSION = '37.0';   // sube cuando cambie el motor; las clases guardan sus datos aparte y se reconstruyen con construir_clase.py --datos-de
 const TEST = window.__TEST__ || null, FACTOR = (TEST && TEST.factor) || 1, ANTI_DOBLE = (TEST && TEST.antiDobleMs) || 350;   // ms mínimos entre dos respuestas de quiz (evita contestar dos por un doble toque)
 const DATOS = JSON.parse(document.getElementById('datos-clase').textContent);
 const CONFIG_CLASE = DATOS.meta, CLASE_ID = CONFIG_CLASE.claseId, SL = DATOS.slides, TOT = SL.length;
@@ -2690,10 +2691,7 @@ const V36_TEMAS = {
   bosque:   { fondo: '#08210f', luz: '#1f6b3b', primario: '#15803d', acento: '#fde047', contorno: '#14532d' },
   volcan:   { fondo: '#260707', luz: '#8a2a1a', primario: '#dc2626', acento: '#fbbf24', contorno: '#5b1111' },
   dulce:    { fondo: '#2f0a33', luz: '#86198f', primario: '#c026d3', acento: '#fde047', contorno: '#581c87' },
-  desierto: { fondo: '#281604', luz: '#92400e', primario: '#c2410c', acento: '#fde68a', contorno: '#78350f' },
-  hielo:    { fondo: '#06202e', luz: '#2b7a9b', primario: '#0891b2', acento: '#fbbf24', contorno: '#0e4560' },
-  tormenta: { fondo: '#1a1530', luz: '#4a3f7a', primario: '#6366f1', acento: '#facc15', contorno: '#2e2760' },
-  noche:    { fondo: '#0a0f24', luz: '#27407a', primario: '#2563eb', acento: '#fde047', contorno: '#1e3a8a' }
+  desierto: { fondo: '#281604', luz: '#92400e', primario: '#c2410c', acento: '#fde68a', contorno: '#78350f' }
 };
 let v36TemaListo = false;
 
@@ -2752,10 +2750,7 @@ const V37_CLIMA = {   // partícula por tema: color y forma (todo con CSS, sin i
   bosque:   { color: '#e9ff7a', forma: 'luz',      n: 14 },
   volcan:   { color: '#ff9a3c', forma: 'brasa',    n: 16 },
   dulce:    { color: '#ffd1f0', forma: 'confeti',  n: 14 },
-  desierto: { color: '#f5d9a0', forma: 'arena',    n: 16 },
-  hielo:    { color: '#eaf8ff', forma: 'copo',     n: 18 },
-  tormenta: { color: '#a9b8ff', forma: 'gota',     n: 18 },
-  noche:    { color: '#fff3a8', forma: 'luz',      n: 14 }
+  desierto: { color: '#f5d9a0', forma: 'arena',    n: 16 }
 };
 const V37_FONDO = '../../recursos/imagenes/incrustadas/99ea24e51fc26a.webp';   // construir_clase.py lo cambia por el fondo del tema de ESTA clase (o '' si no hay tema)
 const V37_AVATARES = [   // miniaturas del banco (personajes/avatares): el estudiante elige su compañero y lo lleva en la tarjeta
@@ -2813,7 +2808,6 @@ let v37Av = -1, v37AvImg = null, v37RachaMax = 0, v37Listo = false, v37Racha_n =
     '#v37-clima i.brasa{border-radius:50%;box-shadow:0 0 8px 2px var(--c);top:auto;bottom:-6vh;animation-name:v37sube}' +
     '#v37-clima i.confeti{border-radius:3px;animation-name:v37cae}' +
     '#v37-clima i.arena{border-radius:50%;animation-name:v37viento;top:var(--y)}' +
-    '#v37-clima i.copo{border-radius:50%;box-shadow:0 0 5px var(--c);animation-name:v37cae}#v37-clima i.gota{border-radius:50% 50% 50% 50%/65% 65% 35% 35%;opacity:.7;animation-name:v37cae}' +
     '@keyframes v37cae{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.8}90%{opacity:.6}100%{opacity:0;transform:translateY(108vh) rotate(300deg)}}' +
     '@keyframes v37sube{0%{opacity:0;transform:translateY(0) translateX(0)}15%{opacity:.7}100%{opacity:0;transform:translateY(-108vh) translateX(var(--w))}}' +
     '@keyframes v37titila{0%,100%{opacity:.1;top:var(--y)}50%{opacity:.9;top:var(--y)}}' +
@@ -2962,12 +2956,12 @@ function v37Logros() {
   const ef = SL.find(x => x.type === 'evalFinal'), buenas = ef ? (st.acts['quiz_resps_' + ef.id] || []).filter(r => r.correcta).length : 0;
   const cofres = v35Cofres(), todos = v35Monedas() >= cofres[4].umbral;
   const L = [
-    { id: 'sin-perder', img: '../../recursos/imagenes/incrustadas/cafba8a85fa4db.webp', nom: 'Sin perder vidas', pista: 'Termina sin gastar oportunidades', ok: st.vidasUsadas === 0 },
-    { id: 'racha', img: '../../recursos/imagenes/incrustadas/89a240d387cc95.webp', nom: 'Imparable', pista: '5 aciertos seguidos', ok: v37RachaMax >= 5 },
-    { id: 'juegos', img: '../../recursos/imagenes/incrustadas/f3ac27e32da307.webp', nom: 'Todos los juegos', pista: 'Completa todos los juegos', ok: juegos.length > 0 && hechos === juegos.length },
-    { id: 'cofres', img: '../../recursos/imagenes/incrustadas/5bfd9499623278.webp', nom: 'Coleccionista', pista: 'Abre los 5 cofres', ok: todos },
-    { id: 'jefe', img: '../../recursos/imagenes/incrustadas/7752a7d4275410.webp', nom: 'Rompe-jefes', pista: 'Derrota al jefe final', ok: !!ef && buenas === ef.preguntas.length },
-    { id: 'nota', img: '../../recursos/imagenes/incrustadas/3cab75033145cc.webp', nom: 'Nota de oro', pista: 'Llega a 4.5 o más', ok: notaOficial() >= 4.5 }
+    { id: 'sin-perder', img: '../../recursos/imagenes/incrustadas/3a2c959dd32dfa.svg', nom: 'Sin perder vidas', pista: 'Termina sin gastar oportunidades', ok: st.vidasUsadas === 0 },
+    { id: 'racha', img: '../../recursos/imagenes/incrustadas/ea638b517658d4.svg', nom: 'Imparable', pista: '5 aciertos seguidos', ok: v37RachaMax >= 5 },
+    { id: 'juegos', img: '../../recursos/imagenes/incrustadas/527c7ce97733e9.svg', nom: 'Todos los juegos', pista: 'Completa todos los juegos', ok: juegos.length > 0 && hechos === juegos.length },
+    { id: 'cofres', img: '../../recursos/imagenes/incrustadas/e3c8169cd926fe.svg', nom: 'Coleccionista', pista: 'Abre los 5 cofres', ok: todos },
+    { id: 'jefe', img: '../../recursos/imagenes/incrustadas/096833cb3b9530.svg', nom: 'Rompe-jefes', pista: 'Derrota al jefe final', ok: !!ef && buenas === ef.preguntas.length },
+    { id: 'nota', img: '../../recursos/imagenes/incrustadas/469bbbc388a8b1.svg', nom: 'Nota de oro', pista: 'Llega a 4.5 o más', ok: notaOficial() >= 4.5 }
   ], n = L.filter(x => x.ok).length;
   return '<div class="v37-logros" data-test="logros-v37"><h3>🏆 Tus logros: ' + n + ' de ' + L.length + '</h3><ul>' +
     L.map(x => '<li class="' + (x.ok ? 'ok' : 'no') + '" data-test="logro-v37" data-logro="' + x.id + '" data-ok="' + (x.ok ? 1 : 0) + '"><img src="' + x.img + '" alt=""><span>' + esc(x.nom) + '</span><small>' + (x.ok ? '¡Conseguido!' : esc(x.pista)) + '</small></li>').join('') + '</ul></div>';
@@ -3050,522 +3044,6 @@ function v37Escena(s, entrando) {
   v37UltSlide = st.slide;
 }
 
-// ═══ v38 · AVENTURA: historia, villano, jefe con cara y misión de repaso (tomado del juego «Ninja Multiplicación») ═══
-// Origen de cada pieza (repositorio del juego → clase):
-//   assets/characters/villain/portrait.png (Rey del Caos)  → v38Cine(): cinemática de misión de 3 paneles ANTES de empezar (una sola vez por estudiante)
-//   engine/combate/jefe-cinematica.js + villain-boss.js    → v38Jefe(): el jefe final tiene cara (el Rey del Caos), recibe «golpes» y cae al ser derrotado
-//   engine/educativo/repaso-errores.js                     → v38Repaso(): en la pantalla final, «Misión de repaso» con lo que costó trabajo y un botón para volver a verlo
-//   (nuevo) arreglos de diseño del celular: el texto de «por qué no puedo avanzar» ya no se pisa con el contenido, y el encabezado ocupa menos.
-// REGLAS (iguales a v36/v37): es SOLO presentación. No escribe en `st`, no cambia nota, avance ni XP. Todo va en try/catch.
-// La cinemática se recuerda con almacen() (clave propia, igual que el avatar): nunca toca las claves `aula:`.
-// Texto de la historia: opcional en datos.json → meta.historia = ['panel 1', 'panel 2', 'panel 3'] (máx. 3, 180 caracteres c/u). Sin eso, se arma con el título.
-// Para probar: ?cine=1 la muestra aunque ya se haya visto  ·  __TEST__.sinCine la apaga (las pruebas automáticas no la ven).
-
-const V38_VILLANO = '../../recursos/imagenes/incrustadas/c02296d1f6e965.webp', V38_BUSTO = '../../recursos/imagenes/incrustadas/2bfbd7b732b6d6.webp', V38_ARIA = '../../recursos/imagenes/incrustadas/cbe30f1d576576.webp', V38_ARIA2 = '../../recursos/imagenes/incrustadas/7d073567e7d641.webp';
-let v38Cine = null;
-const v38Jefe0 = {};   // aciertos del jefe en la última pantalla pintada (solo en memoria), para saber cuándo hubo un golpe nuevo
-
-(function () {
-  const c = document.createElement('style');
-  c.textContent =
-    /* — pie pegajoso: el aviso «por qué no puedo avanzar» se leía encima del contenido — */
-    '#pie{background:linear-gradient(to bottom,rgba(10,6,40,0),rgba(10,6,40,.95) 34%);margin:0 -6px;padding:12px 6px 6px}' +
-    '#pie .razon-bloqueo{margin:0 0 4px}' +
-    /* — celular: encabezado más bajo para que el juego quede a la vista — */
-    '@media (max-width:520px){#barra{padding:5px 10px;gap:4px}#progreso{margin:5px 4px}#stage{margin:6px 0;padding:12px}' +
-    '.hud-nota-valor{font-size:1.3rem}#vidas-hud img{width:19px;height:19px}' +
-    '#v35-cofre{display:flex;align-items:center;gap:10px;flex:1 1 100%}#v35-cofre .top{flex:0 0 auto;display:flex;gap:10px;margin:0}#v35-cofre .prox{display:none}#v35-cofre .barra{flex:1 1 auto;margin:0}}' +
-    /* — cinemática de misión — */
-    '#v38-cine{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;color:#fff;background:radial-gradient(ellipse at 50% 28%,#4a2190 0,#1a0b45 48%,#060318 100%);animation:fxIn .4s both}' +
-    '#v38-cine .v38-escena{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden;padding-top:44px}' +
-    '#v38-cine .v38-actor{max-height:100%;max-width:78vw;object-fit:contain;filter:drop-shadow(0 0 26px rgba(168,85,247,.75)) drop-shadow(0 10px 14px #000a);animation:v38Entra .6s cubic-bezier(.2,.9,.3,1.1) both}' +
-    '#v38-cine.villano .v38-actor{animation:v38Entra .6s cubic-bezier(.2,.9,.3,1.1) both,v38Flota 3.2s ease-in-out .6s infinite}' +
-    '#v38-cine .v38-saltar{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:2;background:#ffffff1f;color:#fff;border:2px solid #ffffff55;border-radius:99px;padding:8px 16px;font:800 .85rem var(--font-ui);cursor:pointer;min-height:40px}' +
-    '#v38-cine .v38-caja{margin:0 12px calc(14px + env(safe-area-inset-bottom));padding:14px 16px;border-radius:20px;background:#120a35ee;border:3px solid var(--mundo-acento);box-shadow:0 6px 0 #0006,0 0 22px #a855f755;min-height:150px}' +
-    '#v38-cine .v38-quien{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mundo-acento);margin-bottom:4px}' +
-    '#v38-cine.villano .v38-quien{color:#e879f9}' +
-    '#v38-cine .v38-texto{font-size:1.15rem;line-height:1.45;margin:0 0 10px;min-height:4.4em}' +
-    '#v38-cine .v38-pie{display:flex;align-items:center;justify-content:space-between;gap:10px}' +
-    '#v38-cine .v38-puntos{display:flex;gap:6px}#v38-cine .v38-puntos i{width:10px;height:10px;border-radius:50%;background:#ffffff44}#v38-cine .v38-puntos i.on{background:var(--mundo-acento);transform:scale(1.25)}' +
-    '@keyframes v38Entra{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}@keyframes v38Flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}' +
-    /* — jefe final con cara — */
-    '.v37-jefe.v38-con-cara{display:grid;grid-template-columns:64px 1fr;column-gap:10px;align-items:center}.v37-jefe.v38-con-cara>.v38-cara{grid-row:1/3;width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 0 10px #a855f7aa)}' +
-    '.v37-jefe.v38-con-cara.muerto>.v38-cara{filter:grayscale(1) brightness(.7);transform:rotate(-14deg) scale(.9);transition:all .5s}' +
-    '.v37-jefe.v38-golpe>.v38-cara{animation:v38Golpe .55s}.v38-dano{position:absolute;right:14px;top:-6px;font-weight:900;font-size:1.3rem;color:#ff4d6d;text-shadow:0 2px 0 #fff;animation:v38Sube 1s ease-out forwards;pointer-events:none}' +
-    '.v37-jefe{position:relative}@keyframes v38Golpe{0%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-6deg);filter:brightness(2.2)}45%{transform:translateX(8px) rotate(6deg)}100%{transform:none}}@keyframes v38Sube{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-30px)}}' +
-    /* — misión de repaso — */
-    '.v38-repaso{background:#f3f0ff;border:3px solid var(--mundo-primario);border-radius:16px;padding:10px 14px;margin:12px 0}.v38-repaso h3{margin:.1em 0 .3em}.v38-repaso ul{list-style:none;margin:0;padding:0}' +
-    '.v38-repaso li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px dashed #b9aef0}.v38-repaso li:first-child{border-top:0}.v38-repaso li span{flex:1 1 150px;font-weight:800}.v38-repaso li small{flex:1 1 100%;opacity:.8}' +
-    '.v38-repaso .btn{min-height:40px;padding:6px 14px;font-size:.9rem}.v38-repaso.limpio{background:#e8fff0;border-color:var(--ok);text-align:center;font-weight:800}' +
-    '@media (prefers-reduced-motion:reduce){#v38-cine,#v38-cine .v38-actor,.v37-jefe.v38-golpe>.v38-cara{animation:none!important}}';
-  document.head.appendChild(c);
-})();
-
-// ── 1) Cinemática de misión ──
-function v38CineClave() { return 'clase_cine_v1:' + CLASE_ID + ':' + GRUPO_NORM + ':' + NOMBRE_NORM; }
-function v38Historia() {
-  const h = Array.isArray(CONFIG_CLASE.historia) ? CONFIG_CLASE.historia.filter(x => typeof x === 'string' && x.trim()).slice(0, 3).map(x => x.trim().slice(0, 180)) : [];
-  const t = CONFIG_CLASE.titulo || 'esta misión';
-  return [
-    h[0] || '¡Alerta! Algo raro pasa en «' + t + '». ¡Necesito tu ayuda!',
-    h[1] || '¡Ja, ja, ja! Soy el Rey del Caos. Revolví todo y me llevé lo que necesitas saber. ¡Nunca lo recuperarás!',
-    h[2] || 'Resuelve los retos, junta monedas y derrótalo en el Reto final. ¿Aceptas la misión?'
-  ];
-}
-function v38CineAbrir() {
-  if (v38Cine || document.getElementById('v38-cine')) return;
-  const hist = v38Historia(), sin = v37SinMovimiento();
-  const P = [
-    { quien: '📡 ARIA', img: V38_ARIA, alt: 'ARIA, tu mascota, saluda', cls: '' },
-    { quien: '😈 El Rey del Caos', img: V38_VILLANO, alt: 'El Rey del Caos, un mago malvado con capa morada', cls: 'villano' },
-    { quien: '🎯 Tu misión', img: V38_ARIA2, alt: 'ARIA señala hacia adelante', cls: '' }
-  ];
-  const el = document.createElement('div'); el.id = 'v38-cine'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Historia de la misión'); el.setAttribute('data-test', 'cine');
-  el.innerHTML = '<button type="button" class="v38-saltar" data-accion="v38-saltar" data-test="cine-saltar">Saltar ›</button><div class="v38-escena"><img class="v38-actor" alt=""></div>' +
-    '<div class="v38-caja"><b class="v38-quien"></b><p class="v38-texto" aria-live="polite" data-test="cine-texto"></p><div class="v38-pie"><div class="v38-puntos" aria-hidden="true">' + P.map(() => '<i></i>').join('') + '</div>' +
-    '<button type="button" class="btn dorado" data-accion="v38-sig" data-test="cine-sig">Siguiente ▶</button></div></div>';
-  document.body.appendChild(el);
-  const estado = { i: 0, t: null, completo: false };
-  v38Cine = estado;
-  const txt = el.querySelector('.v38-texto'), sig = el.querySelector('[data-accion="v38-sig"]');
-  function cerrar() {
-    clearInterval(estado.t); el.remove(); v38Cine = null;
-    try { almacen().setItem(v38CineClave(), '1'); } catch (e) { /* sin almacenamiento: se verá otra vez, no pasa nada */ }
-    try { $('stage').focus({ preventScroll: true }); } catch (e) { /* idem */ }
-  }
-  function panel() {
-    const p = P[estado.i], txtFull = hist[estado.i];
-    el.className = p.cls; el.querySelector('.v38-actor').src = p.img; el.querySelector('.v38-actor').alt = p.alt;
-    el.querySelector('.v38-quien').textContent = p.quien;
-    el.querySelectorAll('.v38-puntos i').forEach((d, k) => d.classList.toggle('on', k === estado.i));
-    sig.textContent = estado.i === P.length - 1 ? '¡Acepto la misión! 🚀' : 'Siguiente ▶';
-    clearInterval(estado.t); estado.completo = false; txt.textContent = '';
-    if (sin) { txt.textContent = txtFull; estado.completo = true; return; }
-    let n = 0; estado.t = setInterval(() => { n += 2; txt.textContent = txtFull.slice(0, n); if (n >= txtFull.length) { clearInterval(estado.t); estado.completo = true; } }, 26);
-  }
-  el.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('[data-accion]'); if (!b) return;
-    if (b.dataset.accion === 'v38-saltar') return cerrar();
-    if (b.dataset.accion === 'v38-sig') {
-      if (!estado.completo) { clearInterval(estado.t); txt.textContent = hist[estado.i]; estado.completo = true; return; }   // primer toque: termina de escribir; segundo: avanza
-      if (estado.i >= P.length - 1) return cerrar();
-      estado.i++; panel();
-    }
-  });
-  el.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
-  panel(); try { sig.focus({ preventScroll: true }); } catch (e) { /* idem */ }
-}
-function v38CineQuiza() {
-  if (TEST && (TEST.sinCine || TEST.sinIntro)) return;
-  let visto = false; try { visto = almacen().getItem(v38CineClave()) === '1'; } catch (e) { /* idem */ }
-  if (visto && !/[?&]cine=1/.test(location.search)) return;
-  v38CineAbrir();
-}
-
-// ── 2) Jefe final con cara: recibe golpes y cae al ser derrotado ──
-function v38Jefe(s) {
-  if (s.type !== 'evalFinal') return;
-  const j = document.querySelector('#stage .v37-jefe'); if (!j || j.querySelector('.v38-cara')) return;
-  const total = (s.preguntas || []).length, buenas = (st.acts['quiz_resps_' + s.id] || []).filter(r => r.correcta).length, antes = v38Jefe0[s.id];
-  v38Jefe0[s.id] = buenas;
-  const img = document.createElement('img'); img.className = 'v38-cara'; img.src = V38_BUSTO; img.alt = total && buenas >= total ? 'El Rey del Caos, derrotado' : 'El Rey del Caos, el jefe final';
-  j.insertBefore(img, j.firstChild); j.classList.add('v38-con-cara');
-  if (antes !== undefined && buenas > antes && !v37SinMovimiento()) {
-    j.classList.add('v38-golpe'); const d = document.createElement('span'); d.className = 'v38-dano'; d.setAttribute('aria-hidden', 'true'); d.textContent = buenas >= total ? '💥 ¡K.O.!' : '-1 💥'; j.appendChild(d); setTimeout(() => d.remove(), 1100);
-  }
-}
-
-// ── 3) Misión de repaso (de repaso-errores.js): lo que costó trabajo, con botón para volver a verlo. Solo lee `st`; no escribe nada. ──
-function v38Pendientes() {
-  const L = [];
-  SL.forEach((x, i) => {
-    if (TIPOS_EVALUABLES.includes(x.type)) {
-      const r = st.acts['quiz_resps_' + x.id]; if (!r) return;
-      const n = r.filter(q => !q.correcta).length; if (n) L.push({ i, t: x.titulo || 'Quiz', det: n + (n === 1 ? ' pregunta por reforzar' : ' preguntas por reforzar') });
-    } else if (CLAVE_HECHO[x.type] && st.acts[CLAVE_HECHO[x.type] + x.id] && st.acts['ayuda_' + x.id]) L.push({ i, t: x.titulo || 'Actividad', det: 'La terminaste con ayuda' });
-  });
-  return L;
-}
-function v38RepasoHtml() {
-  const L = v38Pendientes();
-  if (!L.length) return '<div class="v38-repaso limpio" data-test="repaso" data-n="0">✨ ¡Sin pendientes! No quedó nada por reforzar.</div>';
-  return '<div class="v38-repaso" data-test="repaso" data-n="' + L.length + '"><h3>🔁 Misión de repaso</h3><p>Para dominar el tema, vuelve a mirar esto:</p><ul>' +
-    L.slice(0, 5).map(x => '<li data-test="repaso-item"><span>' + esc(x.t) + '</span><small>' + esc(x.det) + '</small><button type="button" class="btn" data-accion="v38-repasar" data-ir="' + x.i + '">Volver a verla</button></li>').join('') + '</ul></div>';
-}
-const v38Final0 = RENDER.final;
-RENDER.final = function (s) {
-  const base = v38Final0(s); let r = ''; try { r = v38RepasoHtml(); } catch (e) { /* el repaso nunca rompe el final */ }
-  if (!r) return base; const k = base.indexOf('<div class="v29-cert"'); return k < 0 ? base + r : base.slice(0, k) + r + base.slice(k);
-};
-$('stage').addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-accion="v38-repasar"]'); if (b) { const i = parseInt(b.getAttribute('data-ir'), 10); if (i >= 0 && i < SL.length) irA(i); } });
-
-// ── enganche único desde render() ──
-(function () {   // el botón «Presiona para empezar» ya existe cuando se carga el motor: la historia arranca justo antes de entrar a la clase
-  const ir = document.getElementById('btn-empezar');
-  if (ir) ir.addEventListener('click', () => { try { v38CineQuiza(); } catch (e) { /* sin historia la clase funciona igual */ } });
-})();
-function v38Escena(s) {
-  try { v38Jefe(s); } catch (e) { /* idem */ }
-}
-
-// ═══ v39 · PODERES Y EXPLOSIONES (arte del juego «Ninja Multiplicación» llevado a las clases) ═══
-// Origen de cada pieza (repositorio del juego → clase):
-//   assets/effects/explosion_magia_a.png  → v39Estallido(): destello mágico (hoja de 6 cuadros) en el punto exacto donde el estudiante acierta
-//   assets/effects/fx_brasas_magia.png    → banner «Nivel superado»: lluvia de chispas y cristales (hoja de 6 cuadros)
-//   assets/ui/poderes/*.png (insignias)   → logros de la pantalla final con aura (antes eran íconos genéricos del banco)
-//   (nuevo) banner «¡NIVEL SUPERADO!» al abrir la pantalla final, como la pantalla de victoria de cada mundo del juego
-// REGLAS (iguales a v36–v38): es SOLO presentación. No escribe en `st`, no cambia nota, avance ni XP. Todo va en try/catch.
-// Con «reducir movimiento» o modo ahorro (html.fx-low) no hay estallidos ni animaciones: el banner sale quieto y los logros sin aura.
-
-const V39_ESTALLIDO = '../../recursos/imagenes/incrustadas/ad9c7da168abe3.webp', V39_CHISPAS = '../../recursos/imagenes/incrustadas/c580bd679aec8b.webp', V39_CORONA = '../../recursos/imagenes/incrustadas/3cab75033145cc.webp';
-let v39X = -1, v39Y = -1, v39Ult = 0, v39FinalVisto = {};
-
-(function () {
-  const c = document.createElement('style');
-  c.textContent =
-    '.v39-fx{position:fixed;pointer-events:none;z-index:72;background-repeat:no-repeat}' +
-    '.v39-estallido{width:200px;height:171px;margin:-86px 0 0 -100px;background-size:600px 342px;animation:v39Hoja3 .66s steps(1) forwards}' +
-    '@keyframes v39Hoja3{0%{background-position:0 0}16.6%{background-position:-200px 0}33.3%{background-position:-400px 0}50%{background-position:0 -171px}66.6%{background-position:-200px -171px}83.3%{background-position:-400px -171px;opacity:.85}100%{background-position:-400px -171px;opacity:0}}' +
-    /* banner de nivel superado */
-    '.v39-nivel{position:relative;overflow:hidden;text-align:center;margin:0 0 12px;padding:16px 10px 12px;border-radius:18px;color:#fff;background:radial-gradient(ellipse at 50% 20%,#7c3aed 0,#3b1585 55%,#1a0b45 100%);border:3px solid #FFB800;box-shadow:0 0 22px #a855f799,inset 0 0 30px #0006}' +
-    '.v39-nivel h2{margin:.15em 0 .1em;font-size:1.55rem;letter-spacing:.04em;text-shadow:0 3px 0 #0008,0 0 14px #FFB800}.v39-nivel p{margin:0;font-weight:700;opacity:.92}' +
-    '.v39-nivel .v39-corona{width:84px;height:84px;display:block;margin:0 auto;filter:drop-shadow(0 0 14px #FFB800);animation:v39Late 1.6s ease-in-out infinite}' +
-    '.v39-nivel .v39-chispas{position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:var(--v39-chispas);background-repeat:no-repeat;background-size:450px 296px;background-position:0 0;animation:v39Chispas 1.8s steps(1) 2}' +
-    '@keyframes v39Chispas{0%{background-position:0 0}16.6%{background-position:-150px 0}33.3%{background-position:-300px 0}50%{background-position:0 -148px}66.6%{background-position:-150px -148px}83.3%{background-position:-300px -148px}100%{background-position:0 0;opacity:0}}' +
-    '.v39-nivel .v39-chispas.b{left:auto;right:0;width:50%;animation-delay:.3s}.v39-nivel .v39-chispas.a{width:50%}' +
-    '.v39-nivel.pendiente{background:linear-gradient(160deg,#2b1d63,#1a0b45);border-color:#b9aef0}.v39-nivel.pendiente .v39-corona{filter:grayscale(.6) opacity(.8);animation:none}' +
-    '@keyframes v39Late{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}' +
-    /* aura de los logros conseguidos (insignias de poderes) */
-    '.v37-logros li img{border-radius:50%}.v37-logros li.ok img{filter:drop-shadow(0 0 7px #FFB800);animation:v39Aura 2.2s ease-in-out infinite}' +
-    '@keyframes v39Aura{0%,100%{filter:drop-shadow(0 0 4px #FFB800)}50%{filter:drop-shadow(0 0 11px #ffe27a)}}' +
-    'html.fx-low .v39-nivel .v39-chispas,html.fx-low .v39-nivel .v39-corona,html.fx-low .v37-logros li.ok img{animation:none!important}' +
-    '@media (prefers-reduced-motion:reduce){.v39-nivel .v39-chispas,.v39-nivel .v39-corona,.v37-logros li.ok img{animation:none!important}}';
-  document.head.appendChild(c);
-  // se recuerda dónde tocó el estudiante, para que el estallido salga justo ahí (con teclado cae en el centro de la tarjeta)
-  document.addEventListener('pointerdown', e => { v39X = e.clientX; v39Y = e.clientY; }, true);
-  document.addEventListener('keydown', () => { v39X = -1; v39Y = -1; }, true);
-})();
-
-// ── 1) Estallido mágico donde se acierta (se engancha UNA vez al motor Juego, igual que la racha) ──
-function v39Estallido(x, y) {
-  if (v37SinMovimiento()) return;
-  const t = Date.now(); if (t - v39Ult < 350) return; v39Ult = t;   // nunca se apilan: un destello a la vez
-  document.querySelectorAll('.v39-estallido').forEach(n => n.remove());
-  const stage = document.getElementById('stage'), r = stage ? stage.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
-  const px = x >= 0 ? x : r.left + r.width / 2, py = y >= 0 ? y : r.top + Math.min(r.height, innerHeight) / 3;
-  const e = document.createElement('div'); e.className = 'v39-fx v39-estallido'; e.setAttribute('aria-hidden', 'true');
-  e.style.cssText = 'left:' + Math.round(px) + 'px;top:' + Math.round(py) + 'px;background-image:url(' + V39_ESTALLIDO + ')';
-  document.body.appendChild(e); setTimeout(() => e.remove(), 720);
-}
-(function () {
-  if (typeof Juego === 'undefined' || Juego._v39) return;
-  const original = Juego.evento; Juego._v39 = true;
-  Juego.evento = function (nombre, datos) { const r = original.call(Juego, nombre, datos); try { if (nombre === 'acierto') v39Estallido(v39X, v39Y); } catch (e) { /* el destello nunca rompe la clase */ } return r; };
-})();
-
-// ── 2) Banner «¡Nivel superado!» al inicio de la pantalla final ──
-function v39Banner() {
-  const nota = notaOficial(), logrado = nota >= 3, nombre = (typeof NOMBRE === 'string' && NOMBRE) ? NOMBRE : 'Explorador';
-  const titulo = logrado ? '¡NIVEL SUPERADO!' : '¡MISIÓN TERMINADA!';
-  const sub = logrado ? esc(nombre) + ', desbloqueaste la siguiente misión' : esc(nombre) + ', repasa y vuelve a intentarlo: ¡tú puedes!';
-  return '<div class="v39-nivel' + (logrado ? '' : ' pendiente') + '" data-test="nivel-superado" data-logrado="' + (logrado ? 1 : 0) + '"><div class="v39-chispas a" style="--v39-chispas:url(' + V39_CHISPAS + ')" aria-hidden="true"></div><div class="v39-chispas b" style="--v39-chispas:url(' + V39_CHISPAS + ')" aria-hidden="true"></div>' +
-    '<img class="v39-corona" src="' + V39_CORONA + '" alt=""><h2>' + titulo + '</h2><p>' + sub + '</p></div>';
-}
-const v39Final0 = RENDER.final;
-RENDER.final = function (s) {
-  const base = v39Final0(s);
-  try { return v39Banner() + base; } catch (e) { return base; }   // si el banner falla, la pantalla final sale igual
-};
-
-// ── enganche único desde render(): al abrir la final por primera vez, un estallido de celebración sobre el banner ──
-function v39Escena(s) {
-  if (s.type !== 'final' || v39FinalVisto[s.id]) return;
-  v39FinalVisto[s.id] = true;
-  const b = document.querySelector('#stage .v39-nivel[data-logrado="1"]'); if (!b || v37SinMovimiento()) return;
-  const r = b.getBoundingClientRect(); v39Ult = 0; v39Estallido(r.left + r.width / 2, r.top + r.height / 2);
-}
-
-// ═══ v40 · MUNDO VIVO (arte y lógica del juego «Ninja Multiplicación» llevados a las clases) ═══
-//   assets/environment/sky/clouds/*   → v40Capas(): nubes en 2 capas que derivan solas y se desplazan con el avance (parallax); las montañas del tema (v37) también
-//   assets/ui/hud/pantalla/esquina_roja_*  → v40Peligro(): 4 esquinas rojas cuando queda 1 oportunidad en una actividad evaluable
-//   assets/ui/hud/progreso/progreso_marco  → barra de progreso con shuriken en los extremos (borde en 3 partes, ancho libre)
-//   ARIA (poses v2 en versión ligera)      → v40Aria(): mascota reactiva con globo (racha, error, subida de nivel, vida baja)
-//   poderes (iconos del juego)             → el botón «🆘 No me sale» se vuelve un poder de ayuda con aura (el texto no cambia)
-//   (nuevo) música de ambiente suave generada con WebAudio (sin archivos), apagada por defecto, con botón 🎵 en los ajustes
-//   (nuevo) aviso «Sin internet»: la clase ya es un solo archivo y funciona sin conexión; el aviso tranquiliza al estudiante
-// REGLAS (iguales a v36–v39): SOLO presentación. No escribe en `st`, no cambia nota, avance ni XP. Todo en try/catch.
-// Con «reducir movimiento» o modo ahorro (html.fx-low): sin nubes, sin latido, sin música animada; las esquinas de peligro salen quietas.
-
-const V40_NUBES = '../../recursos/imagenes/incrustadas/3f1b79e459c46f.webp', V40_PELIGRO = '../../recursos/imagenes/incrustadas/9840532422399c.webp', V40_MARCO = '../../recursos/imagenes/incrustadas/12f5b30a3c8ab7.webp', V40_PODER_AYUDA = '../../recursos/imagenes/incrustadas/faedc3ce92b86b.webp';
-const V40_ARIA = { celebra: '../../recursos/imagenes/incrustadas/fab2003717320c.webp', piensa: '../../recursos/imagenes/incrustadas/19e608cd30777f.webp', pulgar: '../../recursos/imagenes/incrustadas/64eb678bc4bb5d.webp', senala: '../../recursos/imagenes/incrustadas/44b730ae489a4b.webp' };
-let v40Racha = 0, v40AriaUlt = 0, v40Fallos = 0, v40AvisoVida = -1, v40Mus = null;
-
-(function () {
-  const c = document.createElement('style');
-  c.textContent =
-    /* capas de nubes (parallax): .cap se mueve con el avance, .n deriva sola */
-    '#v40-capas{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}#v40-capas .cap{position:absolute;left:0;right:0;transition:transform .9s ease-out}' +
-    '#v40-capas .n{height:100%;background-image:url(' + V40_NUBES + ');background-repeat:repeat-x;background-size:auto 100%;animation:v40Deriva var(--t) linear infinite}' +
-    '#v40-capas .c1{top:5vh;height:80px;opacity:.28;transform:translateX(calc(var(--p,0) * -4vw))}#v40-capas .c1 .n{--t:150s;--w:850px}' +
-    '#v40-capas .c2{top:20vh;height:120px;opacity:.42;transform:translateX(calc(var(--p,0) * -10vw))}#v40-capas .c2 .n{--t:95s;--w:1270px}' +
-    '@keyframes v40Deriva{to{background-position-x:calc(var(--w) * -1)}}#v37-fondo{transition:background-position .9s ease-out}' +
-    /* esquinas de peligro */
-    '#v40-peligro{position:fixed;inset:0;z-index:40;pointer-events:none}#v40-peligro i{position:absolute;width:min(26vmin,190px);height:min(26vmin,190px);background:url(' + V40_PELIGRO + ') center/contain no-repeat;opacity:.4}' +
-    '#v40-peligro i:nth-child(1){left:0;top:0}#v40-peligro i:nth-child(2){right:0;top:0;transform:scaleX(-1)}#v40-peligro i:nth-child(3){left:0;bottom:0;transform:scaleY(-1)}#v40-peligro i:nth-child(4){right:0;bottom:0;transform:scale(-1,-1)}' +
-    '#v40-peligro.late i{animation:v40Peligro 1.1s ease-in-out 4}@keyframes v40Peligro{0%,100%{opacity:.25}50%{opacity:.85}}' +
-    /* barra de progreso con marco del juego: extremos con shuriken, centro estirable */
-    '#progreso{height:22px;margin:6px 2px;padding:0;border:solid transparent;border-width:0 22px;border-image:url(' + V40_MARCO + ') 0 53 0 53 fill / 0 22px / 0 stretch;background:none;border-radius:0;overflow:hidden}#progreso i{height:calc(100% - 8px);margin:4px 0;border-radius:99px}' +
-    /* ayuda como poder */
-    '.btn-rescate{display:inline-flex;align-items:center;justify-content:center;gap:8px;animation:v40Pop .5s cubic-bezier(.2,1.6,.4,1) both}.btn-rescate::before{content:"";flex:none;width:30px;height:30px;background:url(' + V40_PODER_AYUDA + ') center/contain no-repeat;border-radius:50%;filter:drop-shadow(0 0 6px #FFB800);animation:v40Aura 1.8s ease-in-out infinite}' +
-    '@keyframes v40Pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}@keyframes v40Aura{0%,100%{filter:drop-shadow(0 0 3px #FFB800)}50%{filter:drop-shadow(0 0 10px #ffe27a)}}' +
-    /* mascota reactiva (a la izquierda: la ARIA de esquina del motor sigue a la derecha) */
-    '.v40-aria{position:fixed;left:8px;bottom:84px;z-index:44;pointer-events:none;display:flex;align-items:flex-end;gap:6px;max-width:min(78vw,290px);animation:v40Entra .35s both}.v40-aria img{width:84px;height:auto;flex:none;filter:drop-shadow(0 3px 5px #0008)}' +
-    '.v40-aria span{background:#fff;color:#1b1b3a;font-weight:800;font-size:.86rem;line-height:1.25;padding:8px 10px;border-radius:14px 14px 14px 2px;border:2px solid #3b1585;box-shadow:0 3px 0 #3b158566;margin-bottom:18px}' +
-    '@keyframes v40Entra{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}' +
-    /* aviso sin internet */
-    '#v40-red{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:80;max-width:92vw;background:#1b1b3a;color:#fff;border:2px solid #FFB800;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.82rem;text-align:center;box-shadow:0 4px 12px #0007}' +
-    '#v40-red[hidden]{display:none}#v37-ajustes button[data-test=ajuste-musica]{font-size:inherit}' +
-    'html.fx-low #v40-peligro.late i,html.fx-low .btn-rescate,html.fx-low .btn-rescate::before,html.fx-low .v40-aria{animation:none!important}' +
-    '@media (prefers-reduced-motion:reduce){#v40-peligro.late i,.btn-rescate,.btn-rescate::before,.v40-aria{animation:none!important}#v40-capas .n{animation:none!important}}';
-  document.head.appendChild(c);
-})();
-
-// ── 1) Escena con capas (parallax): nubes + montañas del tema se mueven con el avance de la misión ──
-function v40Capas() {
-  if (v37SinMovimiento()) { const o = document.getElementById('v40-capas'); if (o) o.remove(); return; }
-  let cap = document.getElementById('v40-capas');
-  if (!cap) {
-    cap = document.createElement('div'); cap.id = 'v40-capas'; cap.setAttribute('aria-hidden', 'true');
-    cap.innerHTML = '<div class="cap c1"><div class="n"></div></div><div class="cap c2"><div class="n"></div></div>';
-    document.body.insertBefore(cap, document.body.firstChild);
-  }
-  const p = SL.length > 1 ? Math.min(1, Math.max(0, st.slide / (SL.length - 1))) : 0;
-  cap.style.setProperty('--p', p.toFixed(3));
-  const f = document.getElementById('v37-fondo'); if (f) f.style.backgroundPosition = 'calc(50% - ' + Math.round(p * 70) + 'px) bottom';
-}
-
-// ── 2) Esquinas de peligro: 1 oportunidad restante en una actividad evaluable (suave: late 4 veces y se queda quieta) ──
-function v40Peligro(s) {
-  const quedan = MAX_VIDAS - st.vidasUsadas, debe = quedan <= 1 && TIPOS_EVALUABLES.indexOf(s.type) >= 0 && notaOficial() < 5;
-  let el = document.getElementById('v40-peligro');
-  if (!debe) { if (el) el.remove(); return; }
-  if (el) return;
-  el = document.createElement('div'); el.id = 'v40-peligro'; el.setAttribute('aria-hidden', 'true'); el.setAttribute('data-test', 'peligro');
-  el.className = v37SinMovimiento() ? '' : 'late'; el.innerHTML = '<i></i><i></i><i></i><i></i>'; document.body.appendChild(el);
-}
-
-// ── 3) ARIA reactiva: globo con ánimo según lo que pasa (nunca regaña; nunca tapa los botones: no recibe toques) ──
-const V40_ANIMO = ['Casi… respira y léelo otra vez.', 'Los errores también enseñan: ¡inténtalo con calma!', '¡Tú puedes! Fíjate bien en la pista.'];
-function v40Aria(pose, texto, forzar) {
-  const t = Date.now(); if (!forzar && t - v40AriaUlt < 4500) return; v40AriaUlt = t;
-  document.querySelectorAll('.v40-aria').forEach(n => n.remove());
-  const d = document.createElement('div'); d.className = 'v40-aria'; d.setAttribute('role', 'status'); d.setAttribute('data-test', 'aria-reactiva'); d.setAttribute('data-pose', pose);
-  d.innerHTML = '<img src="' + V40_ARIA[pose] + '" alt=""><span>' + esc(texto) + '</span>'; document.body.appendChild(d);
-  setTimeout(() => d.remove(), 4200);
-}
-(function () {
-  if (typeof Juego === 'undefined' || Juego._v40) return;
-  const original = Juego.evento; Juego._v40 = true;
-  Juego.evento = function (nombre, datos) {
-    const r = original.call(Juego, nombre, datos);
-    try {
-      if (nombre === 'acierto') { v40Racha++; v40Fallos = 0; if (v40Racha === 3 || v40Racha % 5 === 0) v40Aria('celebra', '¡' + v40Racha + ' seguidas! ¡Imparable!'); else if (v40Racha === 8) v40Aria('pulgar', '¡Así se hace!'); }
-      else if (nombre === 'casi') { v40Racha = 0; v40Aria('piensa', V40_ANIMO[v40Fallos++ % V40_ANIMO.length]); }
-      else if (nombre === 'nivel') v40Aria('pulgar', '¡Subiste de nivel!', true);
-    } catch (e) { /* la mascota nunca rompe la clase */ }
-    return r;
-  };
-})();
-
-// ── 4) Música de ambiente (WebAudio, sin archivos): acorde suave + notas pentatónicas lentas. Apagada por defecto; solo si el sonido está activo ──
-function v40MusicaParar() {
-  if (!v40Mus) return; const m = v40Mus; v40Mus = null;
-  try { clearInterval(m.iv); const t = m.ctx.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(0, t + .8); setTimeout(() => { m.os.forEach(o => { try { o.stop(); } catch (e) { /* ya parado */ } }); }, 900); } catch (e) { /* idem */ }
-}
-function v40MusicaIniciar() {
-  if (v40Mus || !sonidoActivo) return false;
-  const ctx = crearAudio(); if (!ctx) return false;
-  try {
-    if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
-    const g = ctx.createGain(), f = ctx.createBiquadFilter(), lfo = ctx.createOscillator(), lg = ctx.createGain(), os = [lfo];
-    f.type = 'lowpass'; f.frequency.value = 800; lfo.frequency.value = .07; lg.gain.value = 260; lfo.connect(lg); lg.connect(f.frequency);
-    g.gain.value = 0; g.gain.linearRampToValueAtTime(.05, ctx.currentTime + 3); f.connect(g); g.connect(ctx.destination);
-    [110, 164.81, 261.63, 392].forEach((hz, i) => { const o = ctx.createOscillator(); o.type = i % 2 ? 'sine' : 'triangle'; o.frequency.value = hz; o.detune.value = (i - 1.5) * 4; o.connect(f); o.start(); os.push(o); });
-    lfo.start();
-    const nota = [440, 523.25, 587.33, 659.25, 783.99, 659.25, 523.25, 587.33]; let k = 0;
-    const iv = setInterval(() => { try { const o = ctx.createOscillator(), n = ctx.createGain(), t = ctx.currentTime; o.type = 'sine'; o.frequency.value = nota[k++ % nota.length]; n.gain.setValueAtTime(0, t); n.gain.linearRampToValueAtTime(.025, t + .05); n.gain.exponentialRampToValueAtTime(.0001, t + 2.4); o.connect(n); n.connect(g); o.start(t); o.stop(t + 2.5); } catch (e) { /* una nota perdida no importa */ } }, 5200);
-    v40Mus = { ctx, g, os, iv }; return true;
-  } catch (e) { v40Mus = null; return false; }
-}
-function v40BotonMusica() {
-  const box = document.getElementById('v37-ajustes'); if (!box || box.querySelector('[data-test=ajuste-musica]')) return;
-  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-test', 'ajuste-musica'); b.title = 'Música de ambiente';
-  const pintar = () => { const on = !!v40Mus; b.textContent = on ? '🎵' : '🎶'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', 'Música de ambiente: ' + (on ? 'activada' : 'apagada')); };
-  b.addEventListener('click', () => { if (v40Mus) v40MusicaParar(); else v40MusicaIniciar(); pintar(); });
-  document.addEventListener('click', e => { const s = e.target.closest && e.target.closest('[data-test=ajuste-sonido]'); if (s) setTimeout(() => { if (!sonidoActivo) v40MusicaParar(); pintar(); }, 0); }, true);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { v40MusicaParar(); pintar(); } });
-  box.appendChild(b); pintar();
-}
-
-// ── 5) Aviso «Sin internet» (la clase es un solo archivo: sigue funcionando y el avance queda en este equipo) ──
-function v40Red() {
-  let el = document.getElementById('v40-red');
-  if (!el) {
-    el = document.createElement('div'); el.id = 'v40-red'; el.setAttribute('role', 'status'); el.setAttribute('data-test', 'sin-internet'); el.hidden = true;
-    el.textContent = '📴 Sin internet: la clase sigue funcionando y tu avance se guarda en este equipo.'; document.body.appendChild(el);
-    window.addEventListener('offline', () => { el.hidden = false; }); window.addEventListener('online', () => { el.hidden = true; });
-  }
-  el.hidden = navigator.onLine !== false;
-}
-
-// ── enganche único desde render() ──
-function v40Escena(s) {
-  try { v40Capas(); } catch (e) { /* las capas son decoración */ }
-  try { v40Peligro(s); } catch (e) { /* idem */ }
-  try { v40BotonMusica(); } catch (e) { /* idem */ }
-  try { v40Red(); } catch (e) { /* idem */ }
-  try { const quedan = MAX_VIDAS - st.vidasUsadas; if (quedan === 1 && TIPOS_EVALUABLES.indexOf(s.type) >= 0 && v40AvisoVida !== st.vidasUsadas) { v40AvisoVida = st.vidasUsadas; v40Aria('senala', 'Te queda 1 oportunidad: ¡con calma!', true); } } catch (e) { /* idem */ }
-}
-
-// ═══ v41 · SIN CONEXIÓN DE VERDAD + HUD ANIMADO (arte del juego «Ninja Multiplicación») ═══
-//   sw.js (raíz del repo)                       → v41SwRegistro(): si la clase se abre desde un sitio web (http/https), se registra el service worker
-//                                                  y la clase se guarda sola para abrirse sin internet. Abierta como archivo (file://) no aplica y no estorba.
-//   nivel1/animados/shuriken_espiritual_8       → marca animada (8 cuadros con fuego) en la punta de la barra de progreso: «aquí vas»
-//   (nuevo) corazón de la última oportunidad    → la última oportunidad late más rápido (con calma: 3 veces y se queda quieta)
-// Ruta del service worker: <meta name="clase-sw" content="/clases/sw.js"> en la clase, o meta.sw en datos.json; si no, se deduce
-// para clases publicadas dentro de /plantilla/ (…/clases/plantilla/ejemplos/x.html → …/clases/sw.js). Sin ruta no se registra nada.
-// REGLAS (iguales a v36–v40): SOLO presentación. No escribe en `st`, no cambia nota, avance ni XP. Todo en try/catch.
-
-const V41_SHURIKEN = '../../recursos/imagenes/incrustadas/ad7657602fb17c.webp';
-let v41SwHecho = false, v41AvisoSw = false;
-
-(function () {
-  const c = document.createElement('style');
-  c.textContent =
-    '#progreso{position:relative;overflow:visible}#progreso i{overflow:hidden}' +
-    '#progreso .v41-marca{position:absolute;top:50%;width:34px;height:36px;margin:-18px 0 0 -17px;pointer-events:none;background:url(' + V41_SHURIKEN + ') 0 0/272px 36px no-repeat;transition:left .4s;animation:v41Gira .8s steps(8) infinite}' +
-    '@keyframes v41Gira{to{background-position:-272px 0}}' +
-    '#vidas-hud.v41-ultima img[alt="oportunidad disponible"]{animation:v41Late .7s ease-in-out 5}@keyframes v41Late{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}' +
-    'html.fx-low #progreso .v41-marca,html.fx-low #vidas-hud.v41-ultima img{animation:none!important}' +
-    '@media (prefers-reduced-motion:reduce){#progreso .v41-marca,#vidas-hud.v41-ultima img{animation:none!important}}';
-  document.head.appendChild(c);
-})();
-
-// ── 1) Service worker: la clase se guarda sola para abrirse sin internet (solo desde un sitio web) ──
-function v41RutaSw() {
-  const m = document.querySelector('meta[name="clase-sw"]'); if (m && m.content) return m.content;
-  if (CONFIG_CLASE.sw) return String(CONFIG_CLASE.sw);
-  const i = location.pathname.indexOf('/plantilla/'); return i >= 0 ? location.pathname.slice(0, i) + '/sw.js' : '';
-}
-function v41SwMensaje(d) {
-  if (d && d.tipo === 'guardado' && !v41AvisoSw) { v41AvisoSw = true; showToast('✅ Esta clase quedó guardada: la puedes abrir sin internet'); }
-}
-function v41SwRegistro() {
-  if (v41SwHecho) return false; v41SwHecho = true;
-  try {
-    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return false;
-    const ruta = v41RutaSw(); if (!ruta) return false;
-    const sw = navigator.serviceWorker;
-    sw.addEventListener('message', e => { try { v41SwMensaje(e.data); } catch (x) { /* el aviso es opcional */ } });
-    sw.register(ruta).then(() => sw.ready).then(reg => {
-      const w = (reg && reg.active) || sw.controller; if (w) w.postMessage({ tipo: 'guardar', url: location.href.split('#')[0] });
-    }).catch(() => { /* sin service worker la clase funciona igual */ });
-    return true;
-  } catch (e) { return false; }
-}
-
-// ── 2) Marca animada en la barra de progreso + corazón de la última oportunidad ──
-function v41Hud(s) {
-  const prog = document.getElementById('progreso'); if (!prog) return;
-  let m = prog.querySelector('.v41-marca'); if (!m) { m = document.createElement('b'); m.className = 'v41-marca'; m.setAttribute('aria-hidden', 'true'); m.setAttribute('data-test', 'marca-progreso'); prog.appendChild(m); }
-  m.style.left = Math.round(((st.slide + 1) / TOT) * 100) + '%';
-  const v = document.getElementById('vidas-hud'); if (v) v.classList.toggle('v41-ultima', MAX_VIDAS - st.vidasUsadas === 1 && TIPOS_EVALUABLES.indexOf(s.type) >= 0);
-}
-
-// ── enganche único desde render() ──
-function v41Escena(s) {
-  try { v41Hud(s); } catch (e) { /* decoración */ }
-  try { v41SwRegistro(); } catch (e) { /* idem */ }
-}
-
-// ═══ v42 · GEMAS DEL MUNDO 7 EN EL MAPA DE LA MISIÓN (arte del juego «Ninja Multiplicación») ═══
-//   assets/nivel7/gemas/*  → v42Gemas(): cada paso completado del mapa (v29) se vuelve una gema distinta (8 gemas que se repiten): «vas coleccionando»
-//   La gema recién ganada da un salto de alegría (solo si el movimiento está permitido).
-//   Temas nuevos (v42): hielo, tormenta y noche usan los fondos por bioma del juego (environment/backgrounds/themes) — ver construir_clase.py
-// REGLAS (iguales a v36–v41): SOLO presentación. No escribe en `st`, no cambia nota, avance ni XP. Todo en try/catch.
-
-const V42_GEMAS = '../../recursos/imagenes/incrustadas/01189c22eec7d0.webp', V42_N = 8;
-let v42Ultimo = -1;
-
-(function () {
-  const c = document.createElement('style');
-  c.textContent =
-    '#v29-ruta .n.ok{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}' +
-    '#v29-ruta .n .v42-g{display:block;width:20px;height:20px;background:url(' + V42_GEMAS + ') 0 0/160px 20px no-repeat;filter:drop-shadow(0 0 3px #fff8)}' +
-    '#v29-ruta .n.nueva .v42-g{animation:v42Salto .6s cubic-bezier(.2,1.6,.4,1)}' +
-    '@keyframes v42Salto{0%{transform:scale(.3) rotate(-40deg)}60%{transform:scale(1.5) rotate(10deg)}100%{transform:scale(1) rotate(0)}}' +
-    'html.fx-low #v29-ruta .n.nueva .v42-g{animation:none!important}@media (prefers-reduced-motion:reduce){#v29-ruta .n.nueva .v42-g{animation:none!important}}';
-  document.head.appendChild(c);
-})();
-
-function v42Gemas() {
-  const r = document.getElementById('v29-ruta'); if (!r) return;
-  r.querySelectorAll('.n.ok').forEach(n => {
-    if (n.querySelector('.v42-g')) return;
-    const i = parseInt(n.getAttribute('data-i'), 10); if (isNaN(i)) return;
-    n.innerHTML = '<i class="v42-g" style="background-position:-' + (i % V42_N) * 20 + 'px 0"></i>';
-    if (i === st.slide - 1 && i > v42Ultimo && !v37SinMovimiento()) n.classList.add('nueva');
-  });
-  v42Ultimo = Math.max(v42Ultimo, st.slide - 1);
-}
-
-// ── enganche: el mapa (v29) se repinta DESPUÉS de render(), así que las gemas se ponen justo después de cada repintado ──
-(function () { const _render = render; render = function () { const out = _render.apply(this, arguments); try { v42Gemas(); } catch (e) { /* decoración */ } return out; }; })();
-try { v42Gemas(); } catch (e) { /* mapa inicial */ }
-function v42Escena(s) { /* las gemas se ponen en el envoltorio de render() de arriba; este enganche existe por orden y no hace nada */ }
-
-// ═══ v43 · TESOROS Y FIESTA (sprites del Mundo 7 del juego «Ninja Multiplicación») ═══
-//   nivel7/objetos/obj_c_cofre_dorado_rubi → los cofres de práctica ABIERTOS (v35) se ven como un cofre dorado con rubí (el texto sigue ahí para lectores de pantalla)
-//   nivel7/feedback/seleccion_anillo        → marco dorado que late alrededor del paso actual del mapa de la misión (v29)
-//   nivel7/feedback/fuegos_artificiales     → fuegos en el banner «NIVEL SUPERADO» cuando la nota es 4,5 o más
-//   nivel7/feedback/petalos                 → pétalos que caen en el banner cuando se supera el nivel
-// REGLAS (iguales a v36–v42): SOLO presentación. No escribe en `st`, no cambia nota, avance ni XP. Todo en try/catch.
-// Con «reducir movimiento» o modo ahorro (html.fx-low): los fuegos salen quietos y no hay pétalos; el anillo no late.
-
-const V43_FUEGOS = '../../recursos/imagenes/incrustadas/dd11a2db131372.webp', V43_PETALOS = '../../recursos/imagenes/incrustadas/f3a8868ad834d6.webp', V43_ANILLO = '../../recursos/imagenes/incrustadas/23b912fd14eb90.webp', V43_COFRE = '../../recursos/imagenes/incrustadas/e9d6c6fa9afe3b.webp';
-
-(function () {
-  const c = document.createElement('style');
-  c.textContent =
-    /* cofres abiertos: sprite en vez de emoji (font-size:0 conserva el texto accesible) */
-    '#v35-cofre .c.ab{font-size:0;width:32px;height:30px;border:0;border-radius:0;background:url(' + V43_COFRE + ') center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 0 6px #fbbf24)}' +
-    /* anillo del paso actual */
-    '#v29-ruta .n.ya{position:relative}#v29-ruta .n.ya::before{content:"";position:absolute;inset:-6px;background:url(' + V43_ANILLO + ') center/contain no-repeat;pointer-events:none;animation:v43Anillo 1.6s ease-in-out infinite}' +
-    '@keyframes v43Anillo{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.08);opacity:1}}' +
-    /* fiesta del banner */
-    '.v39-nivel .v43-fiesta{position:absolute;inset:0;pointer-events:none;overflow:hidden}' +
-    '.v43-fiesta .fu{position:absolute;top:2px;width:84px;height:82px;background:url(' + V43_FUEGOS + ') center/contain no-repeat;opacity:.9;animation:v43Fuego 2.6s ease-out 3}.v43-fiesta .fu.a{left:4px}.v43-fiesta .fu.b{right:4px;animation-delay:.9s}' +
-    '@keyframes v43Fuego{0%{transform:scale(.2);opacity:0}25%{opacity:1}60%{transform:scale(1);opacity:.95}100%{transform:scale(1.15);opacity:.25}}' +
-    '.v43-fiesta .pe{position:absolute;top:-24px;width:22px;height:21px;background:url(' + V43_PETALOS + ') center/contain no-repeat;opacity:.9;animation:v43Cae 6s linear infinite}' +
-    '@keyframes v43Cae{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(22px,90px) rotate(160deg)}100%{transform:translate(-8px,190px) rotate(320deg);opacity:.2}}' +
-    'html.fx-low #v29-ruta .n.ya::before,html.fx-low .v43-fiesta .fu{animation:none!important}html.fx-low .v43-fiesta .pe{display:none}' +
-    '@media (prefers-reduced-motion:reduce){#v29-ruta .n.ya::before,.v43-fiesta .fu{animation:none!important}.v43-fiesta .pe{display:none}}';
-  document.head.appendChild(c);
-})();
-
-// ── Fiesta dentro del banner «NIVEL SUPERADO»: pétalos siempre que se supera; fuegos solo con nota ≥ 4,5 ──
-function v43Fiesta() {
-  const nota = notaOficial(); let h = '<div class="v43-fiesta" data-test="fiesta" aria-hidden="true">';
-  if (nota >= 4.5) h += '<i class="fu a" data-test="fuegos"></i><i class="fu b"></i>';
-  if (!v37SinMovimiento()) for (let i = 0; i < 7; i++) h += '<i class="pe" style="left:' + (8 + i * 13) + '%;animation-delay:-' + (i * 0.85).toFixed(2) + 's"></i>';
-  return h + '</div>';
-}
-const v43Final0 = RENDER.final;
-RENDER.final = function (s) {
-  const base = v43Final0(s);
-  try { return /data-logrado="1"/.test(base) ? base.replace('<img class="v39-corona"', v43Fiesta() + '<img class="v39-corona"') : base; } catch (e) { return base; }   // si la fiesta falla, la final sale igual
-};
-
 
 /* ── solución para «No me sale» ── */
 function mostrarSolucionActividad(s) {
@@ -3585,11 +3063,6 @@ function render(entrando) {
   stage.innerHTML = RENDER[s.type](s);
   try { v36Etapa(s); } catch (e) { /* lo visual nunca rompe la clase */ }
   try { v37Escena(s, entrando); } catch (e) { /* idem: el modo juego es solo presentación */ }
-  try { v38Escena(s); } catch (e) { /* idem: la aventura (villano, jefe, repaso) es solo presentación */ }
-  try { v39Escena(s); } catch (e) { /* idem: poderes y estallidos son solo presentación */ }
-  try { v40Escena(s); } catch (e) { /* idem: el mundo vivo (capas, peligro, mascota) es solo presentación */ }
-  try { v41Escena(s); } catch (e) { /* idem: marca de progreso y service worker son solo presentación */ }
-  try { v42Escena(s); } catch (e) { /* idem: las gemas del mapa son solo presentación */ }
   if (entrando) { stage.classList.remove('fx-in'); void stage.offsetWidth; stage.classList.add('fx-in'); st.seen.add(s.id); if (s.type === 'historia' && !st.acts['historia_t0_' + s.id]) st.acts['historia_t0_' + s.id] = Date.now(); }
   actualizarUIGeneral(); pintarNota(); aplicarEstadoAvance(s);
   $('btn-prev').disabled = st.slide === 0; $('btn-next').style.visibility = s.type === 'final' ? 'hidden' : 'visible';
@@ -3634,6 +3107,356 @@ window.addEventListener('beforeunload', save); document.addEventListener('visibi
 setInterval(save, 20000);
 
 /* ── API para pruebas (59) ── */
+// ═══ v38 · DISEÑO DE JUEGO A PANTALLA COMPLETA ═══
+// Mapa de misión (izquierda) · escenario ancho · panel de ARIA con meta (derecha)
+// + «pregunta previa» antes de explicar + explicación por pasos. Solo presentación: no cambia la nota.
+(function () {
+  'use strict';
+  const ICONO = { intro: '🚀', tf: '🤔', info: '📘', fill: '✏️', enlazar: '🔗', memoria: '🃏', abierta: '✍️', quiz: '📝', ordenar: '🔢', relampago: '⚡', drag: '🧲', sopa: '🔎', minijuego: '🎮', evalFinal: '🏆', candado: '🔐', final: '🏁' };
+  const CONSEJO = {
+    intro: '¡Hola! Soy ARIA. Hoy superamos misiones, ganamos 🪙 y abrimos cofres. ¡Vamos!',
+    tf: 'Calentamos el cerebro: no pasa nada si dudas, ¡así se aprende!',
+    info: 'Primero respondes la pregunta de arranque; luego te explico paso a paso.',
+    fill: 'Escribe la respuesta y pulsa «Verificar». Si fallas, te explico por qué.',
+    enlazar: 'Toca un elemento de cada columna para unirlos.',
+    memoria: 'Voltea dos cartas. ¡Si hacen pareja, se quedan!',
+    abierta: 'Cuéntalo con tus palabras: tu docente lo va a leer.',
+    quiz: 'Respira, piensa y elige. Aquí cuenta tu nota.',
+    ordenar: 'Usa las flechas ▲ ▼ para dejar todo en orden.',
+    relampago: '¡Rápido! Cada acierto suma puntos y racha.',
+    drag: 'Toca una ficha y luego la zona donde va.',
+    sopa: 'Lee la pista y busca la palabra en la sopa.',
+    minijuego: '¡Carrera! Elige la respuesta antes de que se acabe el tiempo.',
+    evalFinal: 'Reto final: demuestra todo lo que aprendiste.',
+    candado: 'Cada acertijo te da un dígito del candado.',
+    final: '¡Misión cumplida! Eres un crack.'
+  };
+  const app = $('app'), stage = $('stage');
+  document.body.classList.add('v38'); document.documentElement.classList.add('v38');
+
+  /* ── paneles laterales ── */
+  const mapa = document.createElement('aside'); mapa.id = 'mapa-v38'; mapa.className = 'v38-panel'; mapa.setAttribute('aria-label', 'Mapa de la misión');
+  const aria = document.createElement('aside'); aria.id = 'aria-v38'; aria.className = 'v38-panel'; aria.setAttribute('aria-live', 'polite');
+  app.insertBefore(mapa, stage); app.appendChild(aria);
+  const ARIA_IMG = '../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp', IMG = '../../recursos/imagenes/juego-v38/';
+  const tituloCorto = s => String(s.titulo || '').replace(/^(Misión\s*\d+\s*·\s*)/, '').replace(/^(Quiz\s*\d+:\s*)/, 'Quiz: ').slice(0, 44);
+  const maxVisto = () => Math.max(0, ...SL.map((s, i) => (st.seen.has(s.id) ? i : -1)));
+
+  function pintarMapa() {
+    const mv = maxVisto(), hecha = (s, i) => i < st.slide || (st.seen.has(s.id) && i !== st.slide && puedeAvanzar(s));
+    mapa.innerHTML = '<h3><img src="' + IMG + 'bandera-meta.webp" alt="">Mapa de la misión</h3><ol>' + SL.map((s, i) => {
+      const act = i === st.slide, ok = !act && hecha(s, i), bloq = i > mv + 1 && !act;
+      const hito = s.type === 'quiz' || s.type === 'evalFinal' || s.type === 'candado';
+      return '<li class="' + (act ? 'actual ' : '') + (ok ? 'hecho ' : '') + (bloq ? 'bloq ' : '') + (hito ? 'hito' : '') + '"><button type="button" data-v38-ir="' + i + '"' + (bloq ? ' disabled' : '') + '><span class="ic">' + (ok ? '✓' : bloq ? '🔒' : (ICONO[s.type] || '⭐')) + '</span><span>' + esc(tituloCorto(s)) + '</span></button></li>';
+    }).join('') + '</ol>';
+    const a = mapa.querySelector('li.actual'); if (a) { const ol = mapa.querySelector('ol'); ol.scrollTop = Math.max(0, a.offsetTop - ol.clientHeight / 2); }
+  }
+  mapa.addEventListener('click', e => { const b = e.target.closest('[data-v38-ir]'); if (!b || b.disabled) return; irA(+b.dataset.v38Ir); });
+
+  function pintarAria() {
+    const s = SL[st.slide], pct = Math.round((st.slide + 1) / TOT * 100);
+    const razon = (typeof razonBloqueo === 'function') ? razonBloqueo(s) : '';
+    aria.innerHTML = '<img class="aria-img" src="' + ARIA_IMG + '" alt="ARIA">' +
+      '<div class="burbuja">' + esc(s.tip || CONSEJO[s.type] || '¡Tú puedes!') + '</div>' +
+      '<div class="meta">' + (razon ? '🎯 <b>Para seguir:</b> ' + esc(razon.replace(/^[^\wÁÉÍÓÚÜÑ¡¿]+/, '')) : '✅ <b>¡Listo!</b> Pulsa «Siguiente».') + '</div>' +
+      '<div class="fila"><span class="chip-v38"><img src="' + IMG + 'moneda.webp" alt="">' + esc(String(st.xp || 0)) + ' XP' + '</span><span class="chip-v38">📍 ' + (st.slide + 1) + '/' + TOT + '</span><span class="chip-v38">⚡ ' + pct + '%</span></div>';
+  }
+
+  /* ── pregunta previa + explicación por pasos (diapositivas «info») ── */
+  RENDER.info = function (s) {
+    const pv = s.previa, r = st.acts['previa_' + s.id];
+    let h = '<h2>' + esc(s.titulo) + '</h2>';
+    if (pv) {
+      h += '<div class="v38-previa" data-test="previa"><span class="et">🧠 Antes de empezar</span><div class="q">' + esc(pv.q) + '</div>';
+      if (r == null) {
+        h += '<div class="ops">' + pv.ops.map((o, i) => '<button type="button" class="btn" data-test="previa-op" data-accion="v38-previa" data-i="' + i + '">' + esc(o) + '</button>').join('') + '</div>' +
+          '<p class="sin-nota">Elige lo que crees. No tiene nota: ¡es para activar tu cerebro!</p>';
+      } else {
+        h += '<div class="ops">' + pv.ops.map((o, i) => '<button type="button" class="btn" disabled' + (i === pv.ok ? ' style="border-color:#1FAF55;background:#d9f9e3"' : (i === r.i ? ' style="background:#fff3df"' : '')) + '>' + esc(o) + '</button>').join('') + '</div>' +
+          '<div class="fbk ' + (r.ok ? 'ok' : 'mal') + '">' + (r.ok ? '✅ ¡Muy bien pensado! ' : '💡 Buena idea, mira cómo funciona: ') + esc(pv.porQue) + '</div>';
+      }
+      h += '</div>';
+    }
+    if (pv && r == null) return h;   // la explicación aparece después de pensar
+    if (s.texto) h += '<p class="v38-lead">' + esc(s.texto) + '</p>';
+    if (s.pasos) h += '<ol class="v38-pasos" data-test="pasos">' + s.pasos.map(p => '<li><span class="t">' + esc(p.t) + '</span><span class="d">' + esc(p.d) + '</span>' + (p.ej ? '<span class="ej">' + esc(p.ej) + '</span>' : '') + '</li>').join('') + '</ol>';
+    if (s.ejemplo) h += '<div class="v38-ejemplo" data-test="ejemplo"><strong>📘 Ejemplo resuelto:</strong> ' + esc(s.ejemplo) + '</div>';
+    h += imgApoyo(s);
+    return h;
+  };
+  stage.addEventListener('click', e => {
+    const b = e.target.closest('[data-accion="v38-previa"]'); if (!b || b.disabled) return;
+    const s = SL[st.slide]; if (!s.previa || st.acts['previa_' + s.id] != null) return;
+    const i = +b.dataset.i, ok = i === s.previa.ok; st.acts['previa_' + s.id] = { i, ok };
+    sumarXP(ok ? 6 : 3); Juego.evento(ok ? 'acierto' : 'casi'); save(); render(false);
+  });
+  const puedeAvanzar0 = puedeAvanzar;
+  puedeAvanzar = function (s) { if (s && s.type === 'info' && s.previa && !st.modoAdmin && !st.acts['previa_' + s.id]) return false; return puedeAvanzar0(s); };
+  const razonBloqueo0 = razonBloqueo;
+  razonBloqueo = function (s) { if (s && s.type === 'info' && s.previa && !st.modoAdmin && !st.acts['previa_' + s.id]) return '🧠 Responde la pregunta de arranque para ver la explicación.'; return razonBloqueo0(s); };
+
+  /* ── repintar los paneles en cada pantalla ── */
+  const render0 = render;
+  render = function (entrando) { render0(entrando); try { pintarMapa(); pintarAria(); } catch (e) { /* lo visual nunca rompe la clase */ } };
+  new MutationObserver(() => { try { pintarAria(); } catch (e) {} }).observe($('razon-bloqueo'), { childList: true, characterData: true, subtree: true });
+})();
+
+// ═══ v39 · AUTOGUARDADO GARANTIZADO · MENÚ DEL ESTUDIANTE · PANEL DOCENTE ═══
+// · Guarda en cada pantalla/respuesta, cada 4 s, al ocultar la pestaña y al cerrar; y empuja al servidor (aula-sync).
+// · Menú ☰: Guardar · Guardar y salir (semanas) · Portada · Cerrar sesión.
+// · Panel docente (la «ℒ» secreta del HUD + clave numérica, igual que en el Período 4).
+(function () {
+  'use strict';
+  const CLAVE_DOC = '5813645';
+  const partes = location.pathname.split('/'), carpetaCurso = partes[partes.length - 2] || '', carpetaPer = partes[partes.length - 3] || '';
+  const per = (carpetaPer.match(/(\d+)/) || [, '1'])[1], areaGrado = carpetaCurso.replace('-', '');
+  const URL_INDICE = 'index_' + areaGrado + '_p' + per + '.html', URL_PORTADA = '../../index.html';
+  const hora = d => new Date(d).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  let ultimoGuardado = 0, estadoNube = '';
+
+  /* ───────── 1 · AUTOGUARDADO ───────── */
+  const save0 = save;
+  save = function () { save0(); ultimoGuardado = Date.now(); pintarEstadoGuardado(); };
+  const empujarNube = () => { try { return (window.AulaSync && AulaSync.activo && AulaSync.empujar) ? Promise.resolve(AulaSync.empujar()) : Promise.resolve(); } catch (e) { return Promise.resolve(); } };
+  const guardarTodo = () => { save(); return empujarNube(); };
+  setInterval(() => { save(); }, 4000);                                        // cada 4 s, pase lo que pase
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { registrarFoco('pestaña'); save(); } });
+  window.addEventListener('pagehide', () => { save(); });
+  window.addEventListener('beforeunload', () => { save(); });
+  window.addEventListener('online', () => { guardarTodo(); });
+  const render1 = render;
+  render = function (e) { render1(e); try { save(); } catch (x) { /* nunca romper la clase */ } };   // cada slide y cada respuesta se guarda
+
+  /* ───────── 2 · ESTADO DE GUARDADO VISIBLE ───────── */
+  function pintarEstadoGuardado() {
+    const t = document.getElementById('v39-estado');
+    if (t) t.textContent = '💾 Guardado ' + hora(ultimoGuardado) + (window.AulaSync && AulaSync.activo ? ' · ☁️ en línea' : ' · en este equipo');
+  }
+
+  /* ───────── 3 · MENÚ DEL ESTUDIANTE ───────── */
+  const css = document.createElement('style');
+  css.textContent = `
+  #v39-btn{order:9;flex:none;font:inherit;font-weight:900;font-size:.85rem;color:#fff;background:linear-gradient(#8b5cf6,#4F46E5);border:2px solid #1b1448;border-radius:10px;padding:3px 10px;cursor:pointer;box-shadow:0 2px 0 #0a0630}
+  #v39-pie-mapa{display:flex;gap:4px;margin-top:6px}
+  #v39-pie-mapa button{flex:1;font:inherit;font-weight:900;font-size:.68rem;color:#fff;background:#ffffff1f;border:2px solid #ffffff55;border-radius:9px;padding:4px 2px;cursor:pointer}
+  #v39-pie-mapa button:hover{background:#ffffff40}
+  .v39-ov{position:fixed;inset:0;z-index:2147483100;padding-top:calc(var(--aula-h,56px) + 8px)!important;background:rgba(5,8,26,.82);display:none;align-items:center;justify-content:center;padding:10px}
+  .v39-ov.ver{display:flex}
+  .v39-caja{width:min(94vw,440px);background:linear-gradient(180deg,#1d1566,#0e0a3c);border:3px solid #FFC933;border-radius:20px;color:#fff;padding:16px;box-shadow:0 14px 40px #000a;max-height:92vh;overflow:auto}
+  .v39-caja h2{margin:0 0 4px;font-size:1.25rem;color:#ffe27a}
+  .v39-caja .sub{font-size:.85rem;opacity:.85;margin-bottom:10px}
+  .v39-caja .estado{font-size:.8rem;background:#ffffff18;border-radius:10px;padding:6px 10px;margin-bottom:10px;font-weight:800}
+  .v39-op{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-weight:900;font-size:1rem;color:#1b1448;background:#fff;border:3px solid #1b1448;border-radius:14px;padding:11px 14px;margin:0 0 9px;cursor:pointer;box-shadow:0 4px 0 #0a0630}
+  .v39-op small{display:block;font-weight:700;opacity:.7;font-size:.74rem}
+  .v39-op.verde{background:#bbf7d0}.v39-op.rojo{background:#fecaca}.v39-op.azul{background:#dbeafe}
+  .v39-op:active{transform:translateY(2px);box-shadow:0 2px 0 #0a0630}
+  #v39-secret{order:0;flex:none;font-family:"UnifrakturMaguntia",serif;font-size:1.5rem;color:rgba(255,255,255,.28);line-height:1;cursor:default;user-select:none;padding:0 6px;background:none;border:0}
+  #v39-secret.escuchando{color:#ffd54a;text-shadow:0 0 10px #ffd54a}
+  #v39-clave{order:0;flex:none;font-size:.7rem;letter-spacing:3px;font-weight:900;background:#0008;border-radius:6px;padding:2px 8px;display:none}
+  /* panel docente */
+  #v39-doc .v39-caja{width:min(96vw,640px);background:#0d0d14;border-color:#c0392b;padding:0;display:flex;flex-direction:column;overflow:hidden;max-height:92vh}
+  .pd-hdr{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(135deg,#1a0505,#2d0808);border-bottom:1px solid #1B3E9C55}
+  .pd-hdr b{flex:1;font-size:.8rem;letter-spacing:2px;color:#e85a4a}
+  .pd-tabs{display:flex;overflow-x:auto;background:#0d0d14;border-bottom:1px solid #1B3E9C33;padding:0 8px}
+  .pd-tab{flex:none;font:inherit;font-size:.78rem;font-weight:800;color:#ffffff77;padding:10px;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+  .pd-tab.on{color:#e85a4a;border-bottom-color:#e85a4a}
+  .pd-body{flex:1;overflow-y:auto;padding:14px}
+  .pd-card{background:#ffffff0a;border:1px solid #1B3E9C44;border-radius:12px;padding:12px;margin-bottom:10px}
+  .pd-card h4{margin:0 0 8px;font-size:.72rem;letter-spacing:1px;color:#e85a4a}
+  .pd-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #ffffff10;font-size:.82rem;color:#ffffffbb}.pd-row strong{color:#fff;text-align:right}
+  .pd-btn{display:block;width:100%;font:inherit;font-weight:800;font-size:.8rem;border:1px solid;border-radius:9px;padding:8px 12px;margin:0 0 6px;cursor:pointer;background:transparent;text-align:left}
+  .pd-btn.ok{color:#22c55e;border-color:#22c55e}.pd-btn.warn{color:#f59e0b;border-color:#f59e0b}.pd-btn.danger{color:#ef4444;border-color:#ef4444}.pd-btn.blue{color:#60a5fa;border-color:#60a5fa}
+  .pd-inp{width:100%;box-sizing:border-box;font:inherit;font-size:.85rem;background:#ffffff12;border:1px solid #1B3E9C66;border-radius:8px;padding:7px 10px;color:#fff;margin-bottom:6px}
+  .pd-nota{font-size:2.4rem;text-align:center;font-weight:900;color:#FFD700}
+  .pd-timer{font-size:1.9rem;text-align:center;font-weight:900;color:#22c55e;padding:6px 0}.pd-timer.rojo{color:#ef4444}
+  .pd-flex{display:flex;gap:6px;flex-wrap:wrap}.pd-flex .pd-btn{flex:1;width:auto;text-align:center}
+  .pd-badge{font-size:.7rem;font-weight:900;padding:3px 9px;border-radius:8px;border:1px solid}.pd-badge.on{color:#22c55e;border-color:#22c55e;background:#22c55e22}.pd-badge.off{color:#ffffff77;border-color:#ffffff33}
+  .pd-resp{background:#ffffff0d;border-left:3px solid #60a5fa;border-radius:6px;padding:7px 9px;margin-bottom:6px;font-size:.82rem;color:#ffffffdd;white-space:pre-wrap}
+  @media(max-width:1100px){#v39-pie-mapa{display:none}}`;
+  document.head.appendChild(css);
+
+  const menu = document.createElement('div'); menu.className = 'v39-ov'; menu.id = 'v39-menu';
+  menu.innerHTML = '<div class="v39-caja" role="dialog" aria-label="Menú del estudiante"><h2>☰ Menú</h2><div class="sub" id="v39-quien"></div><div class="estado" id="v39-estado"></div>' +
+    '<button class="v39-op verde" data-v39="guardar">💾<span>Guardar ahora<small>Guarda tu avance y lo envía al servidor</small></span></button>' +
+    '<button class="v39-op azul" data-v39="salir">🚪<span>Guardar y salir de la clase<small>Vuelves a las semanas; tu avance queda guardado</small></span></button>' +
+    '<button class="v39-op azul" data-v39="portada">🏠<span>Guardar e ir a la portada<small>Elegir otra materia o grado</small></span></button>' +
+    '<button class="v39-op rojo" data-v39="cerrar">🔒<span>Cerrar sesión<small>Guarda y cierra tu perfil (para prestar el equipo)</small></span></button>' +
+    '<button class="v39-op" data-v39="seguir">▶️<span>Seguir en la clase</span></button></div>';
+  document.body.appendChild(menu);
+  const abrirMenu = () => { document.getElementById('v39-quien').textContent = NOMBRE + ' · Grupo ' + GRUPO; pintarEstadoGuardado(); menu.classList.add('ver'); };
+  const cerrarMenu = () => menu.classList.remove('ver');
+  menu.addEventListener('click', e => { if (e.target === menu) cerrarMenu(); });
+
+  const conTope = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+  async function accion(a) {
+    if (a === 'seguir') return cerrarMenu();
+    if (a === 'guardar') { showToast('💾 Guardando…'); await conTope(guardarTodo(), 5000); pintarEstadoGuardado(); showToast('✅ Avance guardado'); return; }
+    if (a === 'cerrar' && !confirm('¿Cerrar sesión? Tu avance se guarda primero.')) return;
+    showToast('💾 Guardando…'); await conTope(guardarTodo(), 5000);
+    if (a === 'salir') location.href = URL_INDICE;
+    if (a === 'portada') location.href = URL_PORTADA;
+    if (a === 'cerrar') { try { localStorage.removeItem('aula_sesion_v1'); } catch (e) {} try { sessionStorage.removeItem('aula_sesion_v1'); } catch (e) {} location.href = URL_PORTADA; }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-v39]'); if (b) accion(b.dataset.v39); });
+
+  const barra = $('barra');
+  const bm = document.createElement('button'); bm.id = 'v39-btn'; bm.type = 'button'; bm.textContent = '☰ Menú'; bm.title = 'Guardar, salir y cerrar sesión'; bm.addEventListener('click', abrirMenu); barra.appendChild(bm);
+  const mapaEl = $('mapa-v38');
+  if (mapaEl) { const p = document.createElement('div'); p.id = 'v39-pie-mapa'; p.innerHTML = '<button type="button" data-v39="guardar" title="Guardar ahora">💾 Guardar</button><button type="button" data-v39="salir" title="Guardar y salir">🚪 Salir</button>'; mapaEl.appendChild(p);
+    new MutationObserver(() => { if (!mapaEl.contains(p)) mapaEl.appendChild(p); }).observe(mapaEl, { childList: true }); }
+
+  /* ───────── 4 · PANEL DOCENTE ───────── */
+  let focoLog = [];
+  function registrarFoco(tipo) { try { const l = st.acts.__foco = st.acts.__foco || []; l.push({ tipo, hora: hora(Date.now()), slide: st.slide }); if (l.length > 60) l.shift(); } catch (e) {} }
+  const secret = document.createElement('button'); secret.id = 'v39-secret'; secret.type = 'button'; secret.textContent = 'ℒ'; secret.tabIndex = -1; secret.setAttribute('aria-hidden', 'true');
+  const ind = document.createElement('span'); ind.id = 'v39-clave';
+  barra.insertBefore(ind, barra.firstChild); barra.insertBefore(secret, barra.firstChild);
+  let escuchando = false, buf = '', segs = 0, tmr = null;
+  function escuchaOff(ok) { escuchando = false; buf = ''; clearInterval(tmr); document.removeEventListener('keydown', onKey); secret.classList.remove('escuchando'); ind.style.display = 'none'; if (ok) abrirDoc('stats'); }
+  function onKey(e) {
+    if (!escuchando) return;
+    if (/^\d$/.test(e.key)) { buf += e.key; ind.textContent = '●'.repeat(buf.length) + '○'.repeat(Math.max(0, CLAVE_DOC.length - buf.length)); if (buf.length >= CLAVE_DOC.length) escuchaOff(buf === CLAVE_DOC); }
+    else if (e.key === 'Backspace') { buf = buf.slice(0, -1); ind.textContent = '●'.repeat(buf.length) + '○'.repeat(CLAVE_DOC.length - buf.length); }
+    else if (e.key === 'Escape') escuchaOff(false);
+  }
+  secret.addEventListener('click', () => {
+    if (escuchando) return; escuchando = true; buf = ''; segs = 8; secret.classList.add('escuchando'); ind.style.display = 'inline'; ind.textContent = '○'.repeat(CLAVE_DOC.length);
+    tmr = setInterval(() => { if (--segs <= 0) escuchaOff(false); }, 1000); document.addEventListener('keydown', onKey);
+  });
+
+  const doc = document.createElement('div'); doc.className = 'v39-ov'; doc.id = 'v39-doc'; document.body.appendChild(doc);
+  doc.addEventListener('click', e => { if (e.target === doc) doc.classList.remove('ver'); });
+  let tabActiva = 'stats', tSecs = 0, tInt = null, tCorre = false;
+  const TABS = [['stats', '📊 Stats'], ['resps', '📝 Respuestas'], ['reset', '🔄 Reset'], ['tools', '🛠️ Herramientas'], ['foco', '👁️ Foco']];
+  function abrirDoc(t) { tabActiva = t || tabActiva; doc.innerHTML = '<div class="v39-caja"><div class="pd-hdr"><span style="font-size:1.6rem">🔐</span><b>PANEL DOCENTE<br><small style="letter-spacing:0;color:#ffffff88">' + esc(CONFIG_CLASE.materia) + ' ' + CONFIG_CLASE.grado + '° · SEMANA ' + CONFIG_CLASE.semana + '</small></b><span class="pd-badge ' + (st.modoAdmin ? 'on' : 'off') + '">' + (st.modoAdmin ? '⚡ ADMIN' : '🔒 NORMAL') + '</span><button type="button" id="pd-x" style="background:none;border:0;color:#fff9;font-size:1.4rem;cursor:pointer">✕</button></div><div class="pd-tabs">' + TABS.map(t => '<button type="button" class="pd-tab' + (t[0] === tabActiva ? ' on' : '') + '" data-pdt="' + t[0] + '">' + t[1] + '</button>').join('') + '</div><div class="pd-body" id="pd-body"></div></div>'; doc.classList.add('ver'); $('pd-body').innerHTML = PD[tabActiva](); $('pd-x').onclick = () => doc.classList.remove('ver'); }
+  doc.addEventListener('click', e => {
+    const t = e.target.closest('[data-pdt]'); if (t) { abrirDoc(t.dataset.pdt); return; }
+    const a = e.target.closest('[data-pda]'); if (a && PA[a.dataset.pda]) PA[a.dataset.pda](a.dataset.arg);
+  });
+  const fila = (k, v) => '<div class="pd-row"><span>' + k + '</span><strong>' + v + '</strong></div>';
+  const PD = {
+    stats() { const n = notaOficial(), pct = Math.round(st.seen.size / TOT * 100), col = n >= 4 ? '#22c55e' : n >= 3 ? '#f59e0b' : '#ef4444';
+      return '<div class="pd-card"><h4>ESTUDIANTE</h4>' + fila('Nombre', esc(NOMBRE)) + fila('Grupo', esc(GRUPO)) + fila('Intento', st.intentos || 1) + fila('Vidas usadas', (st.vidasUsadas || 0) + '/' + MAX_VIDAS) + fila('Modo Admin', st.modoAdmin ? '⚡ ACTIVO' : 'Inactivo') + '</div>' +
+        '<div class="pd-card"><h4>NOTA ACTUAL</h4><div class="pd-nota" style="color:' + col + '">' + n.toFixed(1) + '<small style="font-size:1rem;color:#fff5"> /5.0</small></div>' + fila('Aciertos', (st.aciertos || 0) + '/' + totalPreguntasReales()) + fila('Mejor nota', (st.mejorNota || 0).toFixed(1)) + (st.acts.__notaAj ? fila('Nota ajustada', st.acts.__notaAj.valor + ' — ' + esc(st.acts.__notaAj.motivo)) : '') + '</div>' +
+        '<div class="pd-card"><h4>PROGRESO Y GUARDADO</h4>' + fila('Diapositivas vistas', st.seen.size + '/' + TOT) + fila('Avance', pct + '%') + fila('Slide actual', (st.slide + 1) + ' — ' + esc(SL[st.slide].titulo || '')) + fila('XP', st.xp || 0) + fila('Último guardado', ultimoGuardado ? hora(ultimoGuardado) : '—') + fila('Servidor', window.AulaSync && AulaSync.activo ? '☁️ conectado' : 'solo este equipo') + fila('Clave', '<span style="font-size:.6rem;word-break:break-all">' + esc(SKEY) + '</span>') + '</div>'; },
+    resps() { const ab = SL.filter(s => s.type === 'abierta'); return ab.map(s => { const t = (st.acts['abierta_txt_' + s.id] || '').trim(); return '<div class="pd-card"><h4>' + esc(s.titulo) + '</h4>' + (t ? '<div class="pd-resp">' + esc(t) + '</div>' : '<p style="font-size:.8rem;color:#ffffff77">⏳ Sin respuesta todavía</p>') + '</div>'; }).join('') +
+        SL.filter(s => s.previa).map(s => { const r = st.acts['previa_' + s.id]; return r ? fila('Previa «' + esc(s.titulo.slice(0, 28)) + '»', r.ok ? '✅' : '💡') : ''; }).join('') ; },
+    reset() { return '<div class="pd-card"><h4>NUEVO INTENTO (consume 1 vida)</h4><button class="pd-btn warn" data-pda="intento">🔄 Reiniciar quizzes — usar 1 vida</button></div><div class="pd-card"><h4>REACTIVAR VIDAS</h4><p style="font-size:.8rem;color:#fff9;margin:0 0 8px">Usadas: ' + (st.vidasUsadas || 0) + '/' + MAX_VIDAS + '</p><button class="pd-btn ok" data-pda="vidas">❤️ Reactivar las vidas</button></div><div class="pd-card"><h4>RESET COMPLETO</h4><p style="font-size:.8rem;color:#fff9;margin:0 0 8px">⚠️ Borra TODO el progreso de este estudiante en esta clase.</p><button class="pd-btn danger" data-pda="todo">💥 Reset COMPLETO</button></div>'; },
+    tools() { const ops = '<option value="">Ir a la diapositiva…</option>' + SL.map((s, i) => '<option value="' + i + '">' + (i + 1) + '. ' + esc(String(s.titulo || '').slice(0, 40)) + '</option>').join('');
+      return '<div class="pd-card"><h4>MODO ADMINISTRADOR</h4><p style="font-size:.8rem;color:#fff9;margin:0 0 8px">Quita bloqueos y cronómetros: se puede avanzar libremente.</p><button class="pd-btn ' + (st.modoAdmin ? 'danger' : 'ok') + '" data-pda="admin">' + (st.modoAdmin ? '🔒 Desactivar Modo Admin' : '⚡ Activar Modo Admin') + '</button><select class="pd-inp" id="pd-ir">' + ops + '</select><button class="pd-btn blue" data-pda="ir">➡️ Ir a esa diapositiva</button></div>' +
+        '<div class="pd-card"><h4>AJUSTE MANUAL DE NOTA</h4><input class="pd-inp" id="pd-nota" type="number" min="0" max="5" step="0.1" placeholder="Nota (0.0 – 5.0)"><input class="pd-inp" id="pd-motivo" type="text" placeholder="Motivo del ajuste"><button class="pd-btn ok" data-pda="nota">✅ Aplicar nota manual</button></div>' +
+        '<div class="pd-card"><h4>CRONÓMETRO DOCENTE</h4><div class="pd-timer" id="pd-timer">' + fmt(tSecs) + '</div><div class="pd-flex">' + [5, 10, 15, 20].map(m => '<button class="pd-btn blue" data-pda="t" data-arg="' + m * 60 + '">' + m + ' min</button>').join('') + '</div><div class="pd-flex"><button class="pd-btn ok" data-pda="tplay">▶ Iniciar</button><button class="pd-btn warn" data-pda="tpausa">⏸ Pausar</button><button class="pd-btn danger" data-pda="tstop">⏹ Detener</button></div></div>' +
+        '<div class="pd-card"><h4>SEMÁFORO DE PARTICIPACIÓN</h4><div class="pd-flex"><button class="pd-btn" data-pda="sem" data-arg="🔴 No participa" style="font-size:1.6rem;text-align:center">🔴</button><button class="pd-btn" data-pda="sem" data-arg="🟡 Participa poco" style="font-size:1.6rem;text-align:center">🟡</button><button class="pd-btn" data-pda="sem" data-arg="🟢 Participa bien" style="font-size:1.6rem;text-align:center">🟢</button></div></div>' +
+        '<div class="pd-card"><h4>PREGUNTA ORAL ALEATORIA</h4><div class="pd-resp" id="pd-oral" style="border-color:#f59e0b">Toca el botón para ver una pregunta</div><button class="pd-btn blue" data-pda="oral">🎲 Nueva pregunta oral</button></div>'; },
+    foco() { const l = st.acts.__foco || []; return '<div class="pd-card"><h4>RESUMEN DE FOCO</h4>' + fila('Salidas de la pestaña', l.length) + fila('Intentos', st.intentos || 1) + fila('Diapositivas vistas', st.seen.size) + '</div><div class="pd-card"><h4>HISTORIAL</h4>' + (l.length ? l.slice().reverse().map((x, i) => fila((l.length - i) + '. ' + esc(x.tipo) + ' · slide ' + (x.slide + 1), x.hora)).join('') : '<p style="font-size:.8rem;color:#fff8">Sin salidas registradas</p>') + '</div>'; }
+  };
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const pintaT = () => { const d = $('pd-timer'); if (d) { d.textContent = fmt(tSecs); d.classList.toggle('rojo', tSecs <= 60 && tSecs > 0); } };
+  const PA = {
+    admin() { st.modoAdmin = !st.modoAdmin; save(); if (st.modoAdmin) habilitarBtnNext(); showToast(st.modoAdmin ? '⚡ Modo Admin ACTIVO' : '🔒 Modo Admin desactivado'); render(false); abrirDoc('tools'); },
+    ir() { const v = $('pd-ir').value; if (v === '') return; doc.classList.remove('ver'); st.modoAdmin = true; irA(+v); },
+    nota() { const n = parseFloat($('pd-nota').value); if (isNaN(n) || n < 0 || n > 5) return showToast('⚠️ Nota inválida (0.0 – 5.0)'); st.acts.__notaAj = { valor: n.toFixed(1), motivo: $('pd-motivo').value || 'Ajuste manual' }; save(); showToast('✅ Nota ajustada a ' + n.toFixed(1)); render(false); abrirDoc('stats'); },
+    intento() { if (!confirm('¿Reiniciar quizzes? Consumirá 1 vida.')) return; doc.classList.remove('ver'); iniciarNuevoIntento(); showToast('🔄 Nuevo intento · mejor nota conservada'); },
+    vidas() { st.vidasUsadas = 0; st.reintentoActivo = false; save(); render(false); abrirDoc('reset'); showToast('❤️ Vidas reactivadas'); },
+    todo() { if (!confirm('¿Borrar TODO el progreso? No se puede deshacer.')) return; st = estadoEnCero(); save(); doc.classList.remove('ver'); render(true); showToast('♻️ Reset completo realizado'); },
+    t(s) { tSecs = +s; pintaT(); }, tplay() { if (tCorre) return; tCorre = true; tInt = setInterval(() => { if (tSecs <= 0) { clearInterval(tInt); tCorre = false; showToast('⏰ ¡Tiempo!'); return; } tSecs--; pintaT(); }, 1000); },
+    tpausa() { clearInterval(tInt); tCorre = false; }, tstop() { clearInterval(tInt); tCorre = false; tSecs = 0; pintaT(); },
+    sem(t) { showToast(t); }, oral() { const q = []; SL.forEach(s => (s.preguntas || []).forEach(p => q.push(p.enunciado))); if (!q.length) return; $('pd-oral').textContent = q[Math.floor(Math.random() * q.length)]; }
+  };
+  /* la nota ajustada por el docente manda sobre el cálculo automático */
+  const notaOficial0 = notaOficial;
+  notaOficial = function () { const aj = st.acts && st.acts.__notaAj; return aj ? parseFloat(aj.valor) : notaOficial0(); };
+})();
+
+// ═══ v40 · NOTA GIGANTE AL TERMINAR + REINTENTO SOLO POR LO QUE CUENTA PARA LA NOTA ═══
+// Reglas del Profe (quedan en docs/REGLAS_DE_CLASE.md y valen para TODAS las clases nuevas):
+//  1) Apenas termina la última actividad evaluada se muestra la nota, lo más grande posible.
+//  2) La diapositiva final abre con la nota gigante y el botón «Volver a hacerla».
+//  3) «Volver a hacerla» solo pasa por lo que cuenta para la nota (quizzes y reto final); lo demás se omite,
+//     y el estudiante entra a otras diapositivas solo si quiere (mapa de la izquierda).
+(function () {
+  'use strict';
+  const EVAL = SL.filter(x => TIPOS_EVALUABLES.includes(x.type)), ULT = EVAL[EVAL.length - 1];
+  const css = document.createElement('style');
+  css.textContent = `
+  .v40-nota{text-align:center;padding:4px 0 12px;margin-bottom:10px;border-bottom:4px dashed #cfc7f7}
+  .v40-et{font-weight:900;letter-spacing:.2em;font-size:clamp(.85rem,1.5vw,1.35rem);color:#4F46E5}
+  .v40-num{font-weight:900;font-family:"Fredoka One","Nunito",system-ui,sans-serif;font-size:clamp(7rem,min(36vh,28vw),24rem);line-height:.88;margin:2px 0 0;
+    text-shadow:0 6px 0 #0002,0 0 46px currentColor;animation:v40Pop .8s cubic-bezier(.2,1.6,.4,1) both}
+  .v40-max{font-weight:900;font-size:clamp(1.2rem,2.4vw,2.2rem);color:#6b7280;margin-top:-4px}
+  .v40-msg{font-weight:900;font-size:clamp(1.3rem,2.6vw,2.4rem);color:#1b1448;margin:6px 0 2px}
+  .v40-det{font-weight:800;font-size:clamp(.95rem,1.5vw,1.3rem);color:#4b5563;margin-bottom:10px}
+  .v40-retry{font-size:clamp(1.15rem,1.9vw,1.7rem)!important;padding:12px 26px!important;max-width:100%}
+  .v40-retry small{display:block;font-size:.62em;font-weight:700;opacity:.85;margin-top:2px}
+  .v40-sin{font-weight:900;font-size:clamp(1.1rem,1.8vw,1.6rem);color:#166534}
+  @keyframes v40Pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+  .v40-ov{position:fixed;inset:0;z-index:2147483100;background:rgba(5,8,26,.92);display:none;align-items:center;justify-content:center;padding:calc(var(--aula-h,56px) + 6px) 10px 10px}
+  .v40-ov.ver{display:flex}
+  .v40-caja{width:min(96vw,980px);max-height:100%;overflow:auto;background:linear-gradient(180deg,#fff,#f1edff);border:5px solid #FFC933;border-radius:26px;padding:14px 18px 18px;box-shadow:0 0 0 4px #1b1448,0 0 60px #FFC93399;text-align:center}
+  .v40-caja .v40-seguir{margin-top:10px}
+  .v40-reintento{background:linear-gradient(90deg,#fde68a,#fbbf24);color:#4b2e00;font-weight:900;border:3px solid #92400e;border-radius:12px;padding:6px 12px;margin:0 0 10px;font-size:clamp(.85rem,1.2vw,1.05rem)}
+  #mapa-v38 li.cuenta button .ic{box-shadow:0 0 0 2px #FFC933}
+  #mapa-v38 li.cuenta button::after{content:"⭐ NOTA";margin-left:auto;flex:none;font-size:.58rem;font-weight:900;color:#3a2600;background:#FFC933;border-radius:6px;padding:1px 4px}
+  body.v38.v40-retry-on #mapa-v38 li:not(.cuenta):not(.actual) button{opacity:.55}
+  body.v38.v40-retry-on #mapa-v38 li:not(.cuenta) button::after{content:"opcional";margin-left:auto;flex:none;font-size:.55rem;font-weight:800;color:#cbd5e1;border:1px solid #cbd5e1;border-radius:6px;padding:0 4px}
+  @media(max-width:1100px){#mapa-v38 li.cuenta button::after,#mapa-v38 li:not(.cuenta) button::after{display:none}}`;
+  document.head.appendChild(css);
+
+  const color = n => n >= 4 ? '#16a34a' : n >= 3 ? '#d97706' : '#dc2626';
+  const mensaje = n => n >= 5 ? '¡PERFECTO! 🏆' : n >= 4.5 ? '¡Excelente! 🌟' : n >= 4 ? '¡Muy bien! 🎉' : n >= 3 ? '¡Aprobaste! 💪' : '¡Tú puedes mejorarla! 🌱';
+  function notaHero() {
+    const n = notaOficial(), tot = totalPreguntasReales(), ac = (st.mejorNota || 0) > calcTotal() + 1e-9 ? (st.mejorAciertos | 0) : (st.aciertos | 0);
+    const quedan = Math.max(0, MAX_VIDAS - (st.vidasUsadas || 0)), puede = quedan > 0 && n < 5;
+    return '<section class="v40-nota" data-test="nota-final" aria-live="polite"><div class="v40-et">TU NOTA EN ESTA CLASE</div>' +
+      '<div class="v40-num" data-test="nota-gigante" style="color:' + color(n) + '">' + n.toFixed(1) + '</div><div class="v40-max">de 5.0</div>' +
+      '<div class="v40-msg">' + mensaje(n) + '</div><div class="v40-det">' + ac + ' de ' + tot + ' preguntas correctas' + ((st.intentos || 1) > 1 ? ' · mejor de ' + st.intentos + ' intentos' : '') + '</div>' +
+      (puede ? '<button type="button" class="btn dorado v40-retry" data-accion="reintentar" data-test="reintentar-grande">🔁 Volver a hacerla<small>Solo repites lo que cuenta para la nota · te quedan ' + quedan + ' oportunidad' + (quedan === 1 ? '' : 'es') + '</small></button>'
+        : '<div class="v40-sin" data-test="sin-reintento">' + (n >= 5 ? '🏆 ¡Nota perfecta!' : 'Ya usaste tus oportunidades de práctica') + '</div>') + '</section>';
+  }
+
+  /* 1 · diapositiva final: la nota gigante va primero y la copia vieja del botón se quita */
+  const final0 = RENDER.final;
+  RENDER.final = function (s) {
+    let h = final0(s);
+    h = h.replace(/<p data-test="final-nota">[\s\S]*?<\/p>/, '').replace(/<p>Te quedan <strong>[\s\S]*?<\/p><button[^>]*data-test="reintentar"[\s\S]*?<\/button>/, '').replace('<p>¡Gran trabajo! Sigue practicando en tu cuaderno.</p>', '');
+    return notaHero() + h;
+  };
+
+  /* 2 · apenas termina la última actividad evaluada: pantalla completa con la nota */
+  const ov = document.createElement('div'); ov.className = 'v40-ov'; ov.id = 'v40-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Tu nota'); document.body.appendChild(ov);
+  let tNota = null;
+  function mostrarNota() { ov.innerHTML = '<div class="v40-caja">' + notaHero() + '<button type="button" class="btn verde v40-seguir" id="v40-seguir">Seguir ▶</button></div>'; ov.classList.add('ver'); try { Juego.evento('hito'); } catch (e) {} }
+  ov.addEventListener('click', e => { if (e.target.id === 'v40-seguir' || e.target === ov) ov.classList.remove('ver'); });
+  function revisarFin() {
+    if (!ULT || SL[st.slide].id !== ULT.id || !st.acts['completado_' + ULT.id]) return;
+    const k = 'nota_vista_' + (st.intentos || 1); if (st.acts[k]) return; st.acts[k] = true; save();
+    clearTimeout(tNota); tNota = setTimeout(mostrarNota, 1400);   // un respiro para leer la retroalimentación
+  }
+
+  /* 3 · «Volver a hacerla»: aviso claro y solo pasa por lo que cuenta */
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-accion="reintentar"]'); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault(); ov.classList.remove('ver');
+    const n = EVAL.map(x => x.titulo).join(' · ');
+    showModal('<h2>¿Volver a hacerla?</h2><p>Usarás <strong>1 oportunidad de práctica</strong> y <strong>tu mejor nota se queda segura</strong>.</p><p>Esta vez <strong>solo pasas por lo que cuenta para la nota</strong>: ' + esc(n) + '. Lo demás se omite; si quieres repasar algo, ábrelo desde el mapa.</p><button type="button" class="btn verde" data-test="confirmar-reintento" data-accion="confirmar-reintento">Sí, ¡vamos!</button> <button type="button" class="btn" data-test="cancelar" onclick="closeModal()">Ahora no</button>');
+  }, true);
+
+  /* 4 · marcas en el mapa, aviso de reintento y consejo de ARIA */
+  const render0 = render;
+  render = function (en) {
+    render0(en);
+    try {
+      document.body.classList.toggle('v40-retry-on', !!st.reintentoActivo);
+      document.querySelectorAll('#mapa-v38 li').forEach((li, i) => li.classList.toggle('cuenta', TIPOS_EVALUABLES.includes(SL[i].type)));
+      if (st.reintentoActivo && SL[st.slide].type !== 'final') {
+        const sg = $('stage'); sg.insertAdjacentHTML('afterbegin', '<div class="v40-reintento" data-test="aviso-reintento">🔁 Modo reintento · solo pasas por lo que cuenta para tu nota. ¿Quieres repasar algo? Ábrelo en el mapa.</div>');
+        const bur = document.querySelector('#aria-v38 .burbuja'); if (bur) bur.textContent = '🔁 Reintento: ¡vamos por una mejor nota! Lo demás lo omitimos.';
+      }
+      revisarFin();
+    } catch (x) { /* lo visual nunca rompe la clase */ }
+  };
+})();
+
 window.CLASE_API = { MOTOR_VERSION, SL, ERRORES, claseId: CLASE_ID, semana: CONFIG_CLASE.semana, SKEY, IKEY, Juego, GENERADORES, GENERAR: (g, seed) => GENERADORES[g](rngDe(seed), { id: 'x', dba: 'x', nivel: 'x' }),
   estado: () => JSON.parse(JSON.stringify({ slide: st.slide, aciertos: st.aciertos, intentos: st.intentos, vidasUsadas: st.vidasUsadas, mejorNota: st.mejorNota, reintentoActivo: st.reintentoActivo, xp: st.xp, monedas: v35Monedas(), monedasPosibles: v35Posibles(), premio: CONFIG_CLASE.premio || null, tema: CONFIG_CLASE.tema || null, cofres: v35Cofres().map(c => c.umbral), total: TOT, tipo: SL[st.slide].type, acts: st.acts })),
   notaHud: () => $('nota-hud').textContent, notaOficial, calcTotal, razonBloqueo: () => razonBloqueo(SL[st.slide]), rescate: () => usarRescate(SL[st.slide].id), puedeAvanzar: () => puedeAvanzar(SL[st.slide]),
@@ -3647,5 +3470,9 @@ if (TEST && TEST.sinIntro) $('fx-intro').hidden = true;
 </script>
 <script src="../../recursos/js/aula-minijuego-datos.js?v=20261205a"></script>
 <script src="../../recursos/js/aula-minijuego.js?v=20261205a"></script>
+<script src="../../recursos/js/aula-cuadernos-datos.js?v=20261206a"></script>
+<script src="../../recursos/js/aula-cuadernos.js?v=20261206a"></script>
+<script src="../../recursos/js/aula-jefe.js?v=20261207a"></script>
+<script src="../../recursos/js/aula-visual.js?v=20261210a"></script>
 </body>
 </html>

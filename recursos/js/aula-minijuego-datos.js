@@ -16,6 +16,68 @@ window.AULA_MINIJUEGOS = {
       { q: 'Atrapa los números de SEIS cifras', buenas: ['100.000', '345.678', '999.999', '204.050'], malas: ['99.999', '45.600', '8.450', '10.000'] }
     ] },
 
+  'mat4_p1_s2': { juego: 'atrapa', titulo: 'Atrapa el millón', despues: 't09',
+    instr: 'Caen números grandes. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!',
+    rondas: [
+      { q: 'Atrapa los que tienen un 5 en las CENTENAS DE MIL', buenas: ['1.520.000', '3.580.000', '7.540.000', '2.500.000'], malas: ['5.020.000', '4.050.000', '6.005.000', '8.250.000'] },
+      { q: 'Atrapa los números MAYORES que 5.000.000', buenas: ['5.000.001', '6.450.000', '9.999.999', '7.020.000'], malas: ['4.999.999', '1.250.000', '500.000', '4.500.000'] },
+      { q: 'Atrapa los números de SIETE cifras', buenas: ['1.000.000', '4.250.300', '9.999.999', '2.050.000'], malas: ['999.999', '45.600', '100.000', '850.000'] }
+    ] },
+
+  'mat4_p1_s3': { juego: 'canon', titulo: 'Cañón de la alcaldía',
+    instr: 'Dispara a la respuesta correcta: calcula cuánto cuestan las obras o cuánto queda del presupuesto.',
+    rondas: [
+      { q: '2.500.000 + 3.750.000 = ?', ops: ['6.250.000', '5.250.000', '6.150.000'], ok: 0 },
+      { q: 'Hay 900.000 y se gastan 250.000. ¿Cuánto queda?', ops: ['750.000', '650.000', '550.000'], ok: 1 },
+      { q: '1.000.000 − 5 = ?', ops: ['999.005', '995.000', '999.995'], ok: 2 },
+      { q: '4.500.000 + 3.600.000 = ?', ops: ['8.100.000', '7.100.000', '8.000.000'], ok: 0 }
+    ] },
+
+  'mat4_p1_s4': { juego: 'canon', titulo: 'Cañón de la fábrica',
+    instr: 'Dispara a la respuesta correcta: usa las propiedades para calcular rápido.',
+    rondas: [
+      { q: '2 × 9 × 5 = ?', ops: ['90', '19', '180'], ok: 0 },
+      { q: '4 × 7 × 25 = ?', ops: ['28', '700', '7.000'], ok: 1 },
+      { q: '8 × 6 = 6 × ?', ops: ['6', '48', '8'], ok: 2 },
+      { q: '25 × 4 × 3 = ?', ops: ['300', '100', '75'], ok: 0 }
+    ] },
+
+  'mat4_p1_s5': { juego: 'canon', titulo: 'Cañón de la constructora',
+    instr: 'Dispara a la respuesta correcta: rompe el número y calcula de cabeza.',
+    rondas: [
+      { q: '5 × 12 = ?', ops: ['60', '52', '17'], ok: 0 },
+      { q: '4 × 13 = ?', ops: ['43', '52', '17'], ok: 1 },
+      { q: '6 × 15 = ?', ops: ['65', '21', '90'], ok: 2 },
+      { q: '7 × 102 = ?', ops: ['714', '709', '7.014'], ok: 0 }
+    ] },
+
+  'mat4_p1_s6': { juego: 'canon', titulo: 'Cañón del mercado mágico',
+    instr: 'Dispara a la respuesta correcta: agrega ceros o multiplica llevando.',
+    rondas: [
+      { q: '45 × 100 = ?', ops: ['4.500', '450', '45.000'], ok: 0 },
+      { q: '34 × 1.000 = ?', ops: ['3.400', '34.000', '340.000'], ok: 1 },
+      { q: '345 × 6 = ?', ops: ['1.800', '2.007', '2.070'], ok: 2 },
+      { q: '8 × 6 = 48: escribo 8 y llevo...', ops: ['4', '8', '6'], ok: 0 }
+    ] },
+
+  'mat4_p1_s7': { juego: 'canon', titulo: 'Cañón del salón de baldosas',
+    instr: 'Dispara a la respuesta correcta: multiplica por dos cifras con el escalón.',
+    rondas: [
+      { q: '23 × 14 = ?', ops: ['322', '115', '3.220'], ok: 0 },
+      { q: '12 × 13 = ?', ops: ['36', '156', '25'], ok: 1 },
+      { q: '45 × 32 = ?', ops: ['1.350', '90', '1.440'], ok: 2 },
+      { q: '31 × 22 = ?', ops: ['682', '62', '93'], ok: 0 }
+    ] },
+
+  'mat4_p1_s8': { juego: 'canon', titulo: 'Cañón de la fábrica de juguetes',
+    instr: 'Dispara a la respuesta correcta: multiplica por tres cifras.',
+    rondas: [
+      { q: '234 × 100 = ?', ops: ['2.340', '23.400', '234.000'], ok: 1 },
+      { q: '15.000 × 4 = ?', ops: ['60.000', '30.000', '45.000'], ok: 0 },
+      { q: '1.250 × 365 = ?', ops: ['45.625', '4.562.500', '456.250'], ok: 2 },
+      { q: '¿Cuántos espacios en la fila de centenas?', ops: ['Dos', 'Uno', 'Tres'], ok: 0 }
+    ] },
+
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
   'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
     instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',

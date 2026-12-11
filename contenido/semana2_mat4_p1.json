@@ -1,0 +1,1389 @@
+{
+ "ruta": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
+ "tituloPagina": "Semana 2 · Los millones: leer, escribir y comparar · Aritmética 4° · Período 1",
+ "h1": "Misión: los millones de la feria",
+ "sub": "Aritmética 4° · Semana 2",
+ "meta": {
+  "claseId": "semana2_mat4_p1",
+  "semana": 2,
+  "grado": 4,
+  "materia": "Aritmética",
+  "titulo": "Los millones: leer, escribir y comparar",
+  "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+  "cofres": [
+   {
+    "icono": "🎫",
+    "nombre": "Boleto de la feria"
+   },
+   {
+    "icono": "🔬",
+    "nombre": "Microscopio brillante"
+   },
+   {
+    "icono": "🧪",
+    "nombre": "Probeta mágica"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona de la feria"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo de la feria"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: los millones de la feria!",
+   "mision": [
+    "🎯 Aprenderás: a leer, escribir y comparar números hasta los millones.",
+    "👆 Harás: unir, ordenar, jugar contra el reloj y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres de la feria y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "etapa": "calienta",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "En 345.678 el 3 está en las centenas de mil.",
+     "v": true,
+     "porQue": "El 3 vale 300.000: está en las centenas de mil."
+    },
+    {
+     "t": "Si a 999.999 le sumas 1, llegas a 1.000.000.",
+     "v": true,
+     "porQue": "Después de 999.999 sigue el millón: 1.000.000."
+    },
+    {
+     "t": "Predicción: un millón se escribe con cinco ceros.",
+     "v": false,
+     "porQue": "Un millón tiene seis ceros: 1.000.000."
+    },
+    {
+     "t": "Predicción: entre 4.200.000 y 4.600.000, el mayor es 4.600.000.",
+     "v": true,
+     "porQue": "Los millones son iguales; en los miles, 600 es mayor que 200."
+    }
+   ]
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · ¿Qué es un millón?",
+   "texto": "Mil miles forman un millón. Se escribe 1.000.000, con seis ceros. Los puntos separan los grupos de tres cifras.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "10 billetes de $10.000 suman $100.000. Con 100 billetes de $10.000 se completa $1.000.000.",
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-mill-billetes.svg",
+   "alt": "Cien billetes de diez mil pesos en una cuadrícula de diez por diez, que suman un millón de pesos",
+   "previa": {
+    "q": "¿Qué número viene justo después de 999.999?",
+    "ops": [
+     "Un millón (1.000.000)",
+     "Cien mil (100.000)",
+     "Diez mil (10.000)"
+    ],
+    "ok": 0,
+    "porQue": "Después de 999.999 sigue un millón: 1.000.000."
+   },
+   "pasos": [
+    {
+     "t": "Un millón es mil miles",
+     "d": "Mil grupos de 1.000 forman un millón.",
+     "ej": "1.000 × 1.000 = 1.000.000"
+    },
+    {
+     "t": "Tiene seis ceros",
+     "d": "Se escribe con un 1 y seis ceros. Los puntos separan grupos de tres cifras.",
+     "ej": "1.000.000"
+    },
+    {
+     "t": "Con billetes",
+     "d": "Cien billetes de $10.000 completan un millón de pesos.",
+     "ej": "100 × 10.000 = 1.000.000"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · Mil veces mil",
+   "texto": "Imagina una bolsa con 1.000 monedas. Si juntas 1.000 bolsas así, llenas un cofre con 1.000.000 de monedas. ¡Un millón es mil veces mil!",
+   "ejemplo": "1.000 × 1.000 = 1.000.000. Mil bolsas de mil monedas llenan el cofre.",
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-mill-bolsas-cofre.svg",
+   "alt": "Una bolsa con mil monedas, multiplicada por mil bolsas, llena un cofre con un millón de monedas",
+   "previa": {
+    "q": "Si cada bolsa tiene 1.000 monedas, ¿cuántas bolsas llenan un cofre de 1.000.000 de monedas?",
+    "ops": [
+     "1.000 bolsas",
+     "100 bolsas",
+     "10.000 bolsas"
+    ],
+    "ok": 0,
+    "porQue": "1.000 bolsas × 1.000 monedas = 1.000.000 de monedas."
+   },
+   "pasos": [
+    {
+     "t": "Una bolsa vale mil",
+     "d": "Cada bolsa guarda 1.000 monedas.",
+     "ej": "1 bolsa = 1.000 monedas"
+    },
+    {
+     "t": "Mil bolsas",
+     "d": "Si juntas 1.000 bolsas, multiplicas 1.000 por 1.000.",
+     "ej": "1.000 × 1.000"
+    },
+    {
+     "t": "El cofre del millón",
+     "d": "El resultado llena un cofre con un millón de monedas.",
+     "ej": "1.000.000 de monedas"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "Un millón tiene",
+     "ans": [
+      "6",
+      "seis"
+     ],
+     "despues": "ceros.",
+     "porQue": "1.000.000 tiene seis ceros."
+    },
+    {
+     "antes": "1.000 × 1.000 =",
+     "ans": [
+      "1.000.000",
+      "1000000"
+     ],
+     "despues": ".",
+     "porQue": "Mil veces mil es un millón."
+    },
+    {
+     "antes": "100 billetes de $10.000 valen $",
+     "ans": [
+      "1.000.000",
+      "1000000"
+     ],
+     "despues": ".",
+     "porQue": "100 × 10.000 = 1.000.000."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une el número con su nombre",
+   "intro": "Cada número tiene su nombre escrito en letras.",
+   "ejemplo": "1.200.000 se une con «Un millón doscientos mil».",
+   "pares": [
+    {
+     "izq": "3.000.000",
+     "der": "Tres millones",
+     "porQue": "3 en los millones y seis ceros."
+    },
+    {
+     "izq": "2.500.000",
+     "der": "Dos millones quinientos mil",
+     "porQue": "2 millones y 500 miles."
+    },
+    {
+     "izq": "4.200.000",
+     "der": "Cuatro millones doscientos mil",
+     "porQue": "4 millones y 200 miles."
+    },
+    {
+     "izq": "6.050.000",
+     "der": "Seis millones cincuenta mil",
+     "porQue": "6 millones y 50 miles."
+    },
+    {
+     "izq": "7.300.000",
+     "der": "Siete millones trescientos mil",
+     "porQue": "7 millones y 300 miles."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada cantidad con su número.",
+   "pares": [
+    {
+     "a": "2 millones",
+     "b": "2.000.000",
+     "porQue": "2 seguido de seis ceros."
+    },
+    {
+     "a": "9 millones",
+     "b": "9.000.000",
+     "porQue": "9 seguido de seis ceros."
+    },
+    {
+     "a": "Mil miles",
+     "b": "1.000.000",
+     "porQue": "1.000 × 1.000 = 1.000.000."
+    },
+    {
+     "a": "5 millones",
+     "b": "5.000.000",
+     "porQue": "5 seguido de seis ceros."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«Un millón tiene seis ceros porque son mil miles: 1.000 por 1.000 da 1.000.000».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo cuántos ceros tiene un millón y por qué?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · ¿Qué es un millón?",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "recordar",
+     "enunciado": "¿Cuántos ceros tiene el número 1.000.000?",
+     "calc": null,
+     "retroalimentacion": "Un millón se escribe con seis ceros.",
+     "errorComun": "Cuenta los ceros uno por uno.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Seis",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Cinco",
+       "correcta": false,
+       "porQue": "Con cinco ceros sería 100.000."
+      },
+      {
+       "id": "c",
+       "texto": "Siete",
+       "correcta": false,
+       "porQue": "Con siete ceros sería 10.000.000."
+      },
+      {
+       "id": "d",
+       "texto": "Tres",
+       "correcta": false,
+       "porQue": "Tres ceros tiene el mil: 1.000."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "comprender",
+     "enunciado": "¿Cuántos miles forman un millón?",
+     "calc": null,
+     "retroalimentacion": "1.000 × 1.000 = 1.000.000.",
+     "errorComun": "Confundir cuántos ceros trae cada grupo.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.000 miles",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "100 miles",
+       "correcta": false,
+       "porQue": "100 miles son 100.000, la décima parte de un millón."
+      },
+      {
+       "id": "c",
+       "texto": "10 miles",
+       "correcta": false,
+       "porQue": "10 miles son 10.000, muy lejos de un millón."
+      },
+      {
+       "id": "d",
+       "texto": "10.000 miles",
+       "correcta": false,
+       "porQue": "10.000 miles son 10.000.000, diez millones."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "aplicar",
+     "enunciado": "Camila junta 100 billetes de $10.000. ¿Cuánto dinero tiene?",
+     "calc": {
+      "expr": "100*10000",
+      "resultado": "1.000.000"
+     },
+     "retroalimentacion": "100 × 10.000 = 1.000.000.",
+     "errorComun": "Sumar en vez de multiplicar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "$1.000.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "$100.000",
+       "correcta": false,
+       "porQue": "Eso serían 10 billetes, no 100."
+      },
+      {
+       "id": "c",
+       "texto": "$10.000.000",
+       "correcta": false,
+       "porQue": "Eso serían 1.000 billetes."
+      },
+      {
+       "id": "d",
+       "texto": "$10.100",
+       "correcta": false,
+       "porQue": "Sumaste los números en vez de multiplicar 100 × 10.000."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · La escalera de los números",
+   "texto": "Cada escalón vale 10 veces más que el anterior: 1, 10, 100, 1.000, 10.000, 100.000 y 1.000.000. Al subir el último escalón llegas al millón.",
+   "ejemplo": "De 100.000 a 1.000.000 hay un salto de 10 veces: 100.000 × 10 = 1.000.000.",
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-mill-escalera.svg",
+   "alt": "Escalera de siete escalones que van de 1 a un millón, donde cada escalón vale diez veces el anterior",
+   "previa": {
+    "q": "Si multiplicas 100.000 por 10, ¿qué número obtienes?",
+    "ops": [
+     "1.000.000",
+     "110.000",
+     "10.000.000"
+    ],
+    "ok": 0,
+    "porQue": "100.000 × 10 = 1.000.000: un cero más a la derecha."
+   },
+   "pasos": [
+    {
+     "t": "Cada escalón vale 10 veces más",
+     "d": "Al subir un escalón, el número se multiplica por 10.",
+     "ej": "10 × 10 = 100"
+    },
+    {
+     "t": "Sube de diez en diez veces",
+     "d": "Los escalones son: 1, 10, 100, 1.000, 10.000, 100.000 y 1.000.000.",
+     "ej": "1.000 × 10 = 10.000"
+    },
+    {
+     "t": "El último escalón",
+     "d": "Después de 100.000 viene el millón.",
+     "ej": "100.000 × 10 = 1.000.000"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · La tabla de valor posicional",
+   "texto": "Los números grandes se leen por grupos: millones, miles y unidades. Cada grupo tiene centenas, decenas y unidades.",
+   "ejemplo": "4.250.300 son 4 millones, 250 miles y 300 unidades. Se lee «cuatro millones doscientos cincuenta mil trescientos».",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-mill-tabla.svg",
+   "alt": "Tabla de valor posicional con tres grupos, millones, miles y unidades, que muestra el número 4.250.300",
+   "previa": {
+    "q": "En 4.250.300, ¿cuántos grupos de tres cifras hay?",
+    "ops": [
+     "Tres: millones, miles y unidades",
+     "Dos",
+     "Cuatro"
+    ],
+    "ok": 0,
+    "porQue": "4 | 250 | 300: millones, miles y unidades."
+   },
+   "pasos": [
+    {
+     "t": "Tres grupos",
+     "d": "Un número con millones tiene millones, miles y unidades.",
+     "ej": "4 | 250 | 300"
+    },
+    {
+     "t": "Cada grupo tiene sus lugares",
+     "d": "Los miles y las unidades tienen centenas, decenas y unidades.",
+     "ej": "250 = 2 centenas, 5 decenas, 0 unidades"
+    },
+    {
+     "t": "Se lee de izquierda a derecha",
+     "d": "Primero los millones, luego los miles y al final las unidades.",
+     "ej": "4.250.300 = 4 millones, 250 miles y 300 unidades"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Descompón con la tabla",
+   "items": [
+    {
+     "antes": "3.405.000 = 3.000.000 + 400.000 +",
+     "ans": [
+      "5.000",
+      "5000"
+     ],
+     "despues": ".",
+     "porQue": "El 5 está en las unidades de mil: vale 5.000."
+    },
+    {
+     "antes": "En 6.250.000, el 2 vale",
+     "ans": [
+      "200.000",
+      "200000"
+     ],
+     "despues": ".",
+     "porQue": "El 2 está en las centenas de mil: vale 200.000."
+    },
+    {
+     "antes": "En 4.700.000 el 7 vale",
+     "ans": [
+      "700.000",
+      "700000"
+     ],
+     "despues": ".",
+     "porQue": "El 7 está en las centenas de mil: vale 700.000."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "info",
+   "titulo": "Misión 2 · Se lee por grupos",
+   "texto": "Separa el número en grupos de tres cifras con puntos. Lee cada grupo y di su nombre: millones, mil o nada en el último grupo.",
+   "ejemplo": "5.320.140 se lee «cinco millones trescientos veinte mil ciento cuarenta».",
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-mill-lectura.svg",
+   "alt": "El número 5.320.140 separado en tres grupos: cinco millones, trescientos veinte mil y ciento cuarenta",
+   "previa": {
+    "q": "¿Cómo se lee el grupo 320 cuando está en el lugar de los miles?",
+    "ops": [
+     "Trescientos veinte mil",
+     "Trescientos veinte",
+     "Tres mil veinte"
+    ],
+    "ok": 0,
+    "porQue": "Al grupo de los miles se le agrega la palabra «mil»."
+   },
+   "pasos": [
+    {
+     "t": "Separa los grupos",
+     "d": "Marca con puntos grupos de tres cifras, de derecha a izquierda.",
+     "ej": "5.320.140"
+    },
+    {
+     "t": "Lee los millones",
+     "d": "Di el número del primer grupo y la palabra millones.",
+     "ej": "cinco millones"
+    },
+    {
+     "t": "Lee los miles",
+     "d": "Di el número del segundo grupo y la palabra mil.",
+     "ej": "trescientos veinte mil"
+    },
+    {
+     "t": "Lee las unidades",
+     "d": "El último grupo se lee solo, sin agregar palabra.",
+     "ej": "ciento cuarenta"
+    }
+   ]
+  },
+  {
+   "id": "t14",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Ordena los pasos para leer",
+   "instruccion": "Ordena los pasos para leer 5.320.140.",
+   "ejemplo": "Para leer 2.100.000 se dice primero «dos millones» y después «cien mil».",
+   "items": [
+    "Fíjate en los grupos de tres cifras separados por puntos",
+    "Lee el grupo de los millones y di «millones»",
+    "Lee el grupo de los miles y di «mil»",
+    "Lee el grupo de las unidades"
+   ],
+   "porQue": "Se lee de izquierda a derecha: cinco millones trescientos veinte mil ciento cuarenta."
+  },
+  {
+   "id": "t15",
+   "type": "drag",
+   "titulo": "Misión 2 · ¿Cuánto vale la cifra 5?",
+   "zonas": [
+    {
+     "id": "a",
+     "nombre": "Vale 5.000.000"
+    },
+    {
+     "id": "b",
+     "nombre": "Vale 500.000"
+    },
+    {
+     "id": "c",
+     "nombre": "Vale 5.000"
+    }
+   ],
+   "chips": [
+    {
+     "t": "5.030.000",
+     "z": "a",
+     "porQue": "El 5 está en los millones: vale 5.000.000."
+    },
+    {
+     "t": "7.500.000",
+     "z": "b",
+     "porQue": "El 5 está en las centenas de mil: vale 500.000."
+    },
+    {
+     "t": "8.005.000",
+     "z": "c",
+     "porQue": "El 5 está en las unidades de mil: vale 5.000."
+    },
+    {
+     "t": "4.500.000",
+     "z": "b",
+     "porQue": "El 5 está en las centenas de mil: vale 500.000."
+    },
+    {
+     "t": "5.900.000",
+     "z": "a",
+     "porQue": "El 5 está en los millones: vale 5.000.000."
+    },
+    {
+     "t": "6.005.200",
+     "z": "c",
+     "porQue": "El 5 está en las unidades de mil: vale 5.000."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "3.000.000 tiene seis ceros",
+     "correcta": 0,
+     "porQue": "Tres millones: 3 y seis ceros."
+    },
+    {
+     "texto": "2.000.000 se lee «dos mil»",
+     "correcta": 1,
+     "porQue": "Se lee «dos millones»."
+    },
+    {
+     "texto": "8.000.000 se lee «ocho millones»",
+     "correcta": 0,
+     "porQue": "El 8 está en los millones."
+    },
+    {
+     "texto": "En 1.250.000 el 2 vale 20.000",
+     "correcta": 1,
+     "porQue": "El 2 está en las centenas de mil: vale 200.000."
+    },
+    {
+     "texto": "Mil miles son un millón",
+     "correcta": 0,
+     "porQue": "1.000 × 1.000 = 1.000.000."
+    },
+    {
+     "texto": "9.000.000 tiene cinco ceros",
+     "correcta": 1,
+     "porQue": "Tiene seis ceros."
+    },
+    {
+     "texto": "En 6.300.000 el 3 vale 300.000",
+     "correcta": 0,
+     "porQue": "El 3 está en las centenas de mil."
+    },
+    {
+     "texto": "10 × 100.000 = 1.000.000",
+     "correcta": 0,
+     "porQue": "Diez veces cien mil es un millón."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "tf",
+   "etapa": "comprueba",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Ana escribe «tres millones cuarenta mil» como 3.400.000. Está bien.",
+     "v": false,
+     "porQue": "Cuarenta mil es 40.000: se escribe 3.040.000."
+    },
+    {
+     "t": "Beto lee 7.200.000 como «siete millones doscientos mil». Está bien.",
+     "v": true,
+     "porQue": "7 millones y 200 miles: 7.200.000."
+    },
+    {
+     "t": "Luz dice que en 5.020.000 el 2 vale 2.000. Está bien.",
+     "v": false,
+     "porQue": "El 2 está en las decenas de mil: vale 20.000."
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "quiz",
+   "titulo": "Quiz 2 · Leer y escribir millones",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "aplicar",
+     "enunciado": "¿Cómo se escribe «cuatro millones ochocientos mil» en cifras?",
+     "calc": null,
+     "retroalimentacion": "4 millones y 800 miles: 4.800.000.",
+     "errorComun": "Poner los ceros en el grupo equivocado.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "4.800.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "4.080.000",
+       "correcta": false,
+       "porQue": "Ese tiene 80 mil, no 800 mil."
+      },
+      {
+       "id": "c",
+       "texto": "4.000.800",
+       "correcta": false,
+       "porQue": "Ese tiene solo 800 unidades."
+      },
+      {
+       "id": "d",
+       "texto": "480.000",
+       "correcta": false,
+       "porQue": "Faltan las cifras de los millones."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "comprender",
+     "enunciado": "¿Qué valor tiene el 7 en 3.075.000?",
+     "calc": null,
+     "retroalimentacion": "El 7 está en las decenas de mil: vale 70.000.",
+     "errorComun": "Contar mal los lugares desde la derecha.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "70.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "7.000",
+       "correcta": false,
+       "porQue": "Ese sería el 7 en las unidades de mil."
+      },
+      {
+       "id": "c",
+       "texto": "700.000",
+       "correcta": false,
+       "porQue": "Ese sería el 7 en las centenas de mil."
+      },
+      {
+       "id": "d",
+       "texto": "7.000.000",
+       "correcta": false,
+       "porQue": "Ese sería el 7 en los millones."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "aplicar",
+     "enunciado": "¿Cómo se lee 6.030.400?",
+     "calc": null,
+     "retroalimentacion": "6 millones, 30 miles y 400 unidades.",
+     "errorComun": "Leer los ceros como si fueran cifras.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Seis millones treinta mil cuatrocientos",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Seis millones trescientos mil cuatrocientos",
+       "correcta": false,
+       "porQue": "Eso sería 6.300.400."
+      },
+      {
+       "id": "c",
+       "texto": "Sesenta millones treinta mil cuatrocientos",
+       "correcta": false,
+       "porQue": "El 6 está en los millones: son seis millones, no sesenta."
+      },
+      {
+       "id": "d",
+       "texto": "Seis millones treinta mil cuatro",
+       "correcta": false,
+       "porQue": "Faltan cifras: son cuatrocientos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · Comparar de izquierda a derecha",
+   "texto": "Para comparar, mira las cifras de izquierda a derecha. La primera cifra distinta decide cuál número es mayor.",
+   "ejemplo": "2.450.000 y 2.540.000: los millones son iguales (2 y 2). En los miles, 450 es menor que 540, así que 2.450.000 < 2.540.000.",
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-mill-comparar.svg",
+   "alt": "Comparación de 2.450.000 y 2.540.000 cifra por cifra: la primera cifra distinta es el 4 contra el 5",
+   "previa": {
+    "q": "¿Cuál número es mayor: 3.480.000 o 3.840.000?",
+    "ops": [
+     "3.840.000",
+     "3.480.000",
+     "Son iguales"
+    ],
+    "ok": 0,
+    "porQue": "Los millones son iguales; en los miles, 840 es mayor que 480."
+   },
+   "pasos": [
+    {
+     "t": "Empieza por la izquierda",
+     "d": "Compara primero la cifra de mayor valor.",
+     "ej": "2 y 2"
+    },
+    {
+     "t": "Si son iguales, avanza",
+     "d": "Sigue con la cifra de la derecha hasta encontrar una diferente.",
+     "ej": "4 y 5"
+    },
+    {
+     "t": "La primera cifra distinta decide",
+     "d": "El número con la cifra mayor es el mayor.",
+     "ej": "5 > 4"
+    },
+    {
+     "t": "Escribe el símbolo",
+     "d": "Usa <, > o = para dejarlo claro.",
+     "ej": "2.450.000 < 2.540.000"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "info",
+   "titulo": "Misión 3 · La recta de los números",
+   "texto": "En la recta numérica, cuanto más a la derecha está un número, más grande es. Así puedes comparar y ordenar sin equivocarte.",
+   "ejemplo": "En la imagen, 6.540.000 está más a la derecha que 6.150.000, así que es mayor.",
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-mill-recta.svg",
+   "alt": "Recta numérica de 6.000.000 a 6.600.000 con cuatro números marcados, el mayor está más a la derecha",
+   "previa": {
+    "q": "En una recta numérica, el número mayor está…",
+    "ops": [
+     "A la derecha",
+     "A la izquierda",
+     "En el centro"
+    ],
+    "ok": 0,
+    "porQue": "Cuanto más a la derecha, más grande es el número."
+   },
+   "pasos": [
+    {
+     "t": "Mira la recta de izquierda a derecha",
+     "d": "Los números crecen hacia la derecha.",
+     "ej": "6.000.000 → 6.600.000"
+    },
+    {
+     "t": "Ubica cada número",
+     "d": "Busca entre qué marcas queda y colócalo.",
+     "ej": "6.405.000 está entre 6.400.000 y 6.500.000"
+    },
+    {
+     "t": "Compara por posición",
+     "d": "El que está más a la derecha es el mayor.",
+     "ej": "6.150.000 < 6.540.000"
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "fill",
+   "titulo": "Misión 3 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "Entre 5.300.000 y 5.030.000, el mayor es",
+     "ans": [
+      "5.300.000",
+      "5300000"
+     ],
+     "despues": ".",
+     "porQue": "Los millones son iguales; en los miles 300 es mayor que 030."
+    },
+    {
+     "antes": "Entre 7.500.000 y 7.800.000, el menor es",
+     "ans": [
+      "7.500.000",
+      "7500000"
+     ],
+     "despues": ".",
+     "porQue": "En los miles, 500 es menor que 800."
+    },
+    {
+     "antes": "Si los millones y los miles son iguales, miro las",
+     "ans": [
+      "unidades",
+      "unidad"
+     ],
+     "despues": ".",
+     "porQue": "Se sigue hacia la derecha hasta la primera cifra distinta."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "podio",
+   "titulo": "Misión 3 · El podio de la feria",
+   "intro": "Gana el puesto 1 quien reunió más dinero. Elige el puesto de cada puesto de venta.",
+   "ejemplo": "Con $2.450.000, $2.540.000 y $2.045.000: gana $2.540.000, luego $2.450.000 y al final $2.045.000.",
+   "items": [
+    {
+     "texto": "Rifa · $3.250.000",
+     "puesto": 2,
+     "porQue": "3.250.000 es menor que 3.520.000 y mayor que 3.205.000."
+    },
+    {
+     "texto": "Empanadas · $3.520.000",
+     "puesto": 1,
+     "porQue": "En los miles, 520 es el mayor."
+    },
+    {
+     "texto": "Dulces · $3.205.000",
+     "puesto": 3,
+     "porQue": "3.205.000 es menor que 3.250.000 y mayor que 3.025.000."
+    },
+    {
+     "texto": "Camisetas · $3.025.000",
+     "puesto": 4,
+     "porQue": "En los miles, 025 es el menor."
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera de los millones",
+   "rondas": [
+    {
+     "q": "¿Cuál es el mayor?",
+     "ops": [
+      "4.560.000",
+      "4.650.000",
+      "4.506.000"
+     ],
+     "ok": 1,
+     "porQue": "En los miles, 650 es el mayor."
+    },
+    {
+     "q": "¿Cuál es el menor?",
+     "ops": [
+      "8.120.000",
+      "8.012.000",
+      "8.102.000"
+     ],
+     "ok": 1,
+     "porQue": "En los miles, 012 es el menor."
+    },
+    {
+     "q": "¿Cuál es el mayor?",
+     "ops": [
+      "9.099.000",
+      "9.909.000",
+      "9.990.000"
+     ],
+     "ok": 2,
+     "porQue": "En los miles, 990 es el mayor."
+    },
+    {
+     "q": "¿Cuál es el menor?",
+     "ops": [
+      "6.400.000",
+      "6.040.000",
+      "6.004.000"
+     ],
+     "ok": 2,
+     "porQue": "En los miles, 004 es el menor."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa de millones",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 10,
+   "palabras": [
+    {
+     "palabra": "MILLON",
+     "pista": "Mil miles forman uno"
+    },
+    {
+     "palabra": "MILES",
+     "pista": "Grupo que va después de los millones"
+    },
+    {
+     "palabra": "CIFRA",
+     "pista": "Cada número que forma un número grande"
+    },
+    {
+     "palabra": "MAYOR",
+     "pista": "El número más grande"
+    },
+    {
+     "palabra": "MENOR",
+     "pista": "El número más pequeño"
+    },
+    {
+     "palabra": "CENTENA",
+     "pista": "Grupo de cien"
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "quiz",
+   "titulo": "Quiz 3 · Comparar y ordenar",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál es mayor: 6.480.000 o 6.840.000?",
+     "calc": null,
+     "retroalimentacion": "Los millones son iguales; en los miles, 840 es mayor que 480.",
+     "errorComun": "Quedarse con el primer número que se lee.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "6.840.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "6.480.000",
+       "correcta": false,
+       "porQue": "En los miles, 480 es menor que 840."
+      },
+      {
+       "id": "c",
+       "texto": "Son iguales",
+       "correcta": false,
+       "porQue": "Empiezan igual, pero cambian en los miles."
+      },
+      {
+       "id": "d",
+       "texto": "No se puede saber",
+       "correcta": false,
+       "porQue": "Sí se puede: se compara cifra por cifra."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "aplicar",
+     "enunciado": "¿Qué símbolo va en 7.050.000 ___ 7.500.000?",
+     "calc": null,
+     "retroalimentacion": "050 es menor que 500, así que 7.050.000 < 7.500.000.",
+     "errorComun": "Ignorar el cero de la mitad.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "<",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": ">",
+       "correcta": false,
+       "porQue": "En los miles, 050 es menor que 500."
+      },
+      {
+       "id": "c",
+       "texto": "=",
+       "correcta": false,
+       "porQue": "Las cifras de los miles no son iguales."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "analizar",
+     "enunciado": "¿Cuál lista está ordenada de menor a mayor?",
+     "calc": null,
+     "retroalimentacion": "Se ordena mirando los miles: 025, 205, 250.",
+     "errorComun": "Ordenar solo por la primera cifra distinta de cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "3.025.000 · 3.205.000 · 3.250.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "3.250.000 · 3.520.000 · 3.205.000",
+       "correcta": false,
+       "porQue": "3.205.000 es menor que 3.250.000 y debería ir antes."
+      },
+      {
+       "id": "c",
+       "texto": "3.520.000 · 3.250.000 · 3.205.000",
+       "correcta": false,
+       "porQue": "Esa lista va de mayor a menor."
+      },
+      {
+       "id": "d",
+       "texto": "3.205.000 · 3.025.000 · 3.250.000",
+       "correcta": false,
+       "porQue": "3.025.000 es menor que 3.205.000 y debería ir antes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuenta con tus palabras cómo comparas. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Miro de izquierda a derecha. Si los millones son iguales, miro los miles. En 4.250.000 y 4.520.000 gana el segundo porque 520 es mayor que 250».",
+   "prompts": [
+    "¿Cómo sabes cuál de dos números en millones es mayor? Explica tus pasos con un ejemplo."
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "fill",
+   "etapa": "repaso",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "«Dos millones trescientos mil» se escribe",
+     "ans": [
+      "2.300.000",
+      "2300000"
+     ],
+     "despues": ".",
+     "porQue": "2 millones y 300 miles: 2.300.000."
+    },
+    {
+     "antes": "En 4.300.000 el 3 vale",
+     "ans": [
+      "300.000",
+      "300000"
+     ],
+     "despues": ".",
+     "porQue": "El 3 está en las centenas de mil."
+    },
+    {
+     "antes": "Entre 5.040.000 y 5.400.000 el mayor es",
+     "ans": [
+      "5.400.000",
+      "5400000"
+     ],
+     "despues": ".",
+     "porQue": "En los miles, 400 es mayor que 040."
+    },
+    {
+     "antes": "10 × 100.000 =",
+     "ans": [
+      "1.000.000",
+      "1000000"
+     ],
+     "despues": ".",
+     "porQue": "Diez veces cien mil es un millón."
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "recordar",
+     "enunciado": "¿Cómo se lee 7.040.000?",
+     "calc": null,
+     "retroalimentacion": "7 millones y 40 miles.",
+     "errorComun": "Dejar de leer el grupo de los miles.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Siete millones cuarenta mil",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Siete millones cuatrocientos mil",
+       "correcta": false,
+       "porQue": "Eso sería 7.400.000."
+      },
+      {
+       "id": "c",
+       "texto": "Setenta millones cuarenta mil",
+       "correcta": false,
+       "porQue": "El 7 está en los millones: son siete millones."
+      },
+      {
+       "id": "d",
+       "texto": "Siete millones cuarenta",
+       "correcta": false,
+       "porQue": "Falta decir mil: son 40.000."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuánto vale el 8 en 3.285.000?",
+     "calc": null,
+     "retroalimentacion": "El 8 está en las decenas de mil: vale 80.000.",
+     "errorComun": "Contar mal los lugares.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "80.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "800.000",
+       "correcta": false,
+       "porQue": "Ese sería el 8 en las centenas de mil."
+      },
+      {
+       "id": "c",
+       "texto": "8.000",
+       "correcta": false,
+       "porQue": "Ese sería el 8 en las unidades de mil."
+      },
+      {
+       "id": "d",
+       "texto": "8.000.000",
+       "correcta": false,
+       "porQue": "Ese sería el 8 en los millones."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "aplicar",
+     "enunciado": "El salón A reunió $4.320.000 y el salón B $4.230.000. ¿Cuál reunió más?",
+     "calc": null,
+     "retroalimentacion": "En los miles, 320 es mayor que 230.",
+     "errorComun": "Cambiar el orden de las cifras al comparar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El salón A",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "El salón B",
+       "correcta": false,
+       "porQue": "En los miles, 230 es menor que 320."
+      },
+      {
+       "id": "c",
+       "texto": "Reunieron lo mismo",
+       "correcta": false,
+       "porQue": "Las cifras de los miles no son iguales."
+      },
+      {
+       "id": "d",
+       "texto": "No se sabe",
+       "correcta": false,
+       "porQue": "Sí se sabe: se compara cifra por cifra."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál número es el menor?",
+     "calc": null,
+     "retroalimentacion": "En los miles, 090 es el menor.",
+     "errorComun": "Creer que 99 es menor que 90.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.090.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "2.099.000",
+       "correcta": false,
+       "porQue": "99 mil es mayor que 90 mil."
+      },
+      {
+       "id": "c",
+       "texto": "2.909.000",
+       "correcta": false,
+       "porQue": "909 mil es mucho mayor que 90 mil."
+      },
+      {
+       "id": "d",
+       "texto": "2.990.000",
+       "correcta": false,
+       "porQue": "990 mil es mayor que 90 mil."
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Valor posicional y comparación de números hasta los millones",
+     "nivel": "analizar",
+     "enunciado": "Tomás compara 6.150.000 y 6.510.000 y dice que son iguales porque empiezan con 6. ¿Qué debe hacer?",
+     "calc": null,
+     "retroalimentacion": "Primera diferencia en los miles: 150 < 510.",
+     "errorComun": "Parar de comparar en la primera cifra.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Seguir mirando hacia la derecha hasta la primera cifra distinta",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Sumar todas las cifras",
+       "correcta": false,
+       "porQue": "Sumar cifras no sirve para comparar."
+      },
+      {
+       "id": "c",
+       "texto": "Mirar solo la última cifra",
+       "correcta": false,
+       "porQue": "Se empieza por la izquierda, no por la derecha."
+      },
+      {
+       "id": "d",
+       "texto": "Contar los ceros",
+       "correcta": false,
+       "porQue": "Los dos tienen los mismos ceros."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "candado",
+   "titulo": "El candado de la feria",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro de la feria.",
+   "acertijos": [
+    {
+     "q": "¿Cuántos ceros tiene un millón?",
+     "ops": [
+      "Cuatro",
+      "Seis",
+      "Siete"
+     ],
+     "ok": 1,
+     "digito": 6,
+     "porQue": "1.000.000 tiene seis ceros."
+    },
+    {
+     "q": "¿Cuál es el mayor?",
+     "ops": [
+      "1.250.000",
+      "1.520.000",
+      "1.205.000"
+     ],
+     "ok": 1,
+     "digito": 2,
+     "porQue": "En los miles, 520 es el mayor."
+    },
+    {
+     "q": "Mil miles forman…",
+     "ops": [
+      "Cien mil",
+      "Un millón",
+      "Diez millones"
+     ],
+     "ok": 1,
+     "digito": 4,
+     "porQue": "1.000 × 1.000 = 1.000.000."
+    }
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las frases con tus palabras. Tu docente las leerá.",
+   "minPalabras": 5,
+   "ejemplo": "«Hoy aprendí que los millones se leen por grupos de tres cifras. Todavía tengo dudas cuando hay muchos ceros».",
+   "prompts": [
+    "Hoy aprendí que los números en millones se leen por grupos de…",
+    "Todavía tengo dudas sobre cómo comparar números cuando…"
+   ]
+  },
+  {
+   "id": "t31",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Lees y escribes números hasta los millones.",
+    "Encuentras el valor de cada cifra con la tabla.",
+    "Comparas y ordenas números grandes de izquierda a derecha."
+   ],
+   "siguiente": "Seguiremos con la descomposición de números grandes."
+  }
+ ]
+}

@@ -341,7 +341,9 @@
      "t": "Comprueba en voz alta",
      "d": "Léelo otra vez y revisa que cada cifra esté en su lugar."
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-p1-lectura6.svg",
+   "alt": "El número 345.678 dividido en dos grupos: trescientos cuarenta y cinco mil y seiscientos setenta y ocho"
   },
   {
    "id": "t10",
@@ -835,7 +837,9 @@
      "d": "Comprueba la fila completa.",
      "ej": "45.000 < 405.000 < 450.000"
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/mat4-p1/mate-p1-ordenar.svg",
+   "alt": "Tres números de seis cifras ordenados de menor a mayor: 120.500, 125.000 y 210.000"
   },
   {
    "id": "t23",

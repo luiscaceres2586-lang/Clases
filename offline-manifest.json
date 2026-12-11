@@ -698,7 +698,7 @@
 },
 {
 "u": "recursos/js/aula-cuadernos-datos.js",
-"s": 29268
+"s": 29963
 },
 {
 "u": "recursos/js/aula-cuadernos.js",
@@ -718,7 +718,7 @@
 },
 {
 "u": "recursos/js/aula-minijuego-datos.js",
-"s": 18201
+"s": 18647
 },
 {
 "u": "recursos/js/aula-minijuego.js",
@@ -749,7 +749,7 @@
 "1-aritmetica-4": [
 {
 "u": "periodo-1/aritmetica-4/index_aritmetica4_p1.html",
-"s": 120448
+"s": 120486
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
@@ -774,6 +774,10 @@
 {
 "u": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
 "s": 3679485
+},
+{
+"u": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
+"s": 3178701
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",

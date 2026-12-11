@@ -577,6 +577,26 @@ window.AULA_CUADERNOS = {
    "Explica por qué al multiplicar por 100 se agregan dos ceros."
   ]
  },
+ "mat4_p1_s7": {
+  "tema": "Multiplicación por 2 cifras",
+  "teoria": [
+   "**Primera fila:** multiplico por las unidades.",
+   "**El escalón:** dejo un cero porque multiplico por decenas (× 10).",
+   "**Segunda fila:** multiplico por las decenas.",
+   "**Suma:** sumo las dos filas para obtener el producto."
+  ],
+  "formulas": [
+   "23 × 14 = 23 × 4 + 23 × 10"
+  ],
+  "ejemplo": "23 × 14 = 92 + 230 = 322.",
+  "taller": [
+   "Multiplica: a) 23 × 14   b) 12 × 13   c) 31 × 22",
+   "Multiplica: a) 45 × 32   b) 36 × 24",
+   "Un salón tiene 23 filas de 14 baldosas. ¿Cuántas baldosas hay?",
+   "Estima 48 × 21 y luego calcula.",
+   "Explica por qué se deja el escalón."
+  ]
+ },
  "tec4_p1_s1": {
   "tema": "Partes del computador",
   "teoria": [

@@ -60,6 +60,15 @@ window.AULA_MINIJUEGOS = {
       { q: '8 × 6 = 48: escribo 8 y llevo...', ops: ['4', '8', '6'], ok: 0 }
     ] },
 
+  'mat4_p1_s7': { juego: 'canon', titulo: 'Cañón del salón de baldosas',
+    instr: 'Dispara a la respuesta correcta: multiplica por dos cifras con el escalón.',
+    rondas: [
+      { q: '23 × 14 = ?', ops: ['322', '115', '3.220'], ok: 0 },
+      { q: '12 × 13 = ?', ops: ['36', '156', '25'], ok: 1 },
+      { q: '45 × 32 = ?', ops: ['1.350', '90', '1.440'], ok: 2 },
+      { q: '31 × 22 = ?', ops: ['682', '62', '93'], ok: 0 }
+    ] },
+
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
   'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
     instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',

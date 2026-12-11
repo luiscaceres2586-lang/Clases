@@ -69,6 +69,15 @@ window.AULA_MINIJUEGOS = {
       { q: '31 × 22 = ?', ops: ['682', '62', '93'], ok: 0 }
     ] },
 
+  'mat4_p1_s8': { juego: 'canon', titulo: 'Cañón de la fábrica de juguetes',
+    instr: 'Dispara a la respuesta correcta: multiplica por tres cifras.',
+    rondas: [
+      { q: '234 × 100 = ?', ops: ['2.340', '23.400', '234.000'], ok: 1 },
+      { q: '15.000 × 4 = ?', ops: ['60.000', '30.000', '45.000'], ok: 0 },
+      { q: '1.250 × 365 = ?', ops: ['45.625', '4.562.500', '456.250'], ok: 2 },
+      { q: '¿Cuántos espacios en la fila de centenas?', ops: ['Dos', 'Uno', 'Tres'], ok: 0 }
+    ] },
+
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
   'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
     instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',

@@ -597,6 +597,26 @@ window.AULA_CUADERNOS = {
    "Explica por qué se deja el escalón."
   ]
  },
+ "mat4_p1_s8": {
+  "tema": "Multiplicación por 3 cifras y problemas",
+  "teoria": [
+   "**Tres filas:** unidades, decenas (un espacio) y centenas (dos espacios); luego se suman.",
+   "**Problemas (Polya):** leer y entender, planear, resolver y comprobar.",
+   "**Palabras clave:** «cada uno», «por», «veces» indican multiplicación.",
+   "**Verificar** con la calculadora y buscar el error si no coincide."
+  ],
+  "formulas": [
+   "234 × 123 = 234 × 3 + 234 × 20 + 234 × 100"
+  ],
+  "ejemplo": "234 × 123 = 702 + 4.680 + 23.400 = 28.782.",
+  "taller": [
+   "Multiplica: a) 234 × 123   b) 145 × 112   c) 321 × 105",
+   "La fábrica produce 1.250 juguetes al día. ¿Cuántos en 365 días?",
+   "Una boleta cuesta $15.000. ¿Cuánto cuestan 12 boletas?",
+   "Inventa un problema que requiera multiplicar por 3 cifras y resuélvelo.",
+   "Explica por qué la tercera fila lleva dos espacios."
+  ]
+ },
  "tec4_p1_s1": {
   "tema": "Partes del computador",
   "teoria": [

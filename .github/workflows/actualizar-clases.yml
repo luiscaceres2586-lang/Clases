@@ -1,0 +1,107 @@
+# Copia este archivo al repo donde se alojan las clases, como  .github/workflows/actualizar-clases.yml
+# Qué hace: cada día (y cuando pulses «Run workflow») toma la ÚLTIMA versión del repo creador de clases y pone al día todas las clases
+# ya publicadas SIN cambiar la lección de ninguna semana. Cada clase se verifica antes de reemplazarse; si falla, queda como estaba.
+name: Actualizar clases al último prompt
+
+on:
+  schedule:
+    - cron: '0 11 * * *'          # todos los días, 6:00 a. m. en Colombia
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Versión del repo creador (rama, etiqueta o commit)'
+        default: 'main'
+      mejoras:
+        description: 'Aplicar mejoras automáticas opcionales (p. ej. tema visual si falta)'
+        type: boolean
+        default: true
+      solo_revisar:
+        description: 'Solo informar cuáles están viejas, sin cambiar nada'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-clases
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Repo de clases
+        uses: actions/checkout@v4
+
+      - name: Repo creador de clases (última versión)
+        uses: actions/checkout@v4
+        with:
+          repository: Promptclaude/clases
+          ref: ${{ inputs.ref || 'main' }}
+          path: .creador
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias del creador
+        run: |
+          npm ci --prefix .creador
+          pip install pillow
+
+      - name: Proteger las clases hechas con el constructor de este repo
+        # Esas clases (mapa de misión a la izquierda, previa y pasos, jefe, cuadernos) NO deben pasar al motor 43: ver herramientas/proteger_clases.py
+        run: python herramientas/proteger_clases.py --proteger
+
+      - name: Actualizar clases
+        id: act
+        continue-on-error: true
+        run: |
+          OPC=""
+          if [ "${{ github.event_name == 'schedule' && 'true' || (inputs.mejoras && 'true' || 'false') }}" = "true" ]; then OPC="$OPC --mejoras"; fi
+          if [ "${{ inputs.solo_revisar }}" = "true" ]; then OPC="$OPC --revisar"; fi
+          python .creador/tools/actualizar_clases.py . $OPC --informe ESTADO_CLASES.md | tee actualizacion.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Quitar la protección y anotar el informe
+        if: always()
+        run: |
+          python herramientas/proteger_clases.py --restaurar
+          python herramientas/proteger_clases.py --anotar ESTADO_CLASES.md
+
+      - name: Aligerar imágenes y actualizar la lista de «Sin internet»
+        if: ${{ !inputs.solo_revisar }}
+        run: |
+          # Las clases reconstruidas traen sus imágenes dentro del HTML: el repo de clases las saca a archivos compartidos y regenera el manifiesto
+          if [ -f herramientas/optimizar_imagenes.py ]; then python herramientas/optimizar_imagenes.py; fi
+          if [ -f herramientas/crear_manifiesto.py ]; then python herramientas/crear_manifiesto.py; fi
+
+      - name: Resumen en la pantalla de la ejecución
+        if: always()
+        run: |
+          echo '### Actualización de clases' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; head -40 actualizacion.log >> "$GITHUB_STEP_SUMMARY" || true; echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar los cambios
+        if: ${{ !inputs.solo_revisar }}
+        run: |
+          rm -f actualizacion.log
+          git config user.name 'actualizar-clases[bot]'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A -- . ':!.creador'
+          if git diff --cached --quiet; then echo 'Nada que actualizar.'; exit 0; fi
+          V=$(grep -o "MOTOR_VERSION = '[0-9.]*'" .creador/plantilla/clase_referencia.src.html | grep -o '[0-9][0-9.]*')
+          N=$(git diff --cached --name-only | grep -c '^periodo-.*\.html$' || true)
+          git commit -m "Clases al día con el prompt $V ($N actualizadas, la lección no cambia)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
+
+      - name: Avisar si alguna clase fue rechazada
+        if: steps.act.outcome == 'failure'
+        run: |
+          echo '::error::Alguna clase NO se pudo actualizar y quedó como estaba. Revisa ESTADO_CLASES.md o el resumen de esta ejecución.'
+          exit 1

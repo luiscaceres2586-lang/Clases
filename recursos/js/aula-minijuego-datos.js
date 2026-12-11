@@ -42,6 +42,15 @@ window.AULA_MINIJUEGOS = {
       { q: '25 × 4 × 3 = ?', ops: ['300', '100', '75'], ok: 0 }
     ] },
 
+  'mat4_p1_s5': { juego: 'canon', titulo: 'Cañón de la constructora',
+    instr: 'Dispara a la respuesta correcta: rompe el número y calcula de cabeza.',
+    rondas: [
+      { q: '5 × 12 = ?', ops: ['60', '52', '17'], ok: 0 },
+      { q: '4 × 13 = ?', ops: ['43', '52', '17'], ok: 1 },
+      { q: '6 × 15 = ?', ops: ['65', '21', '90'], ok: 2 },
+      { q: '7 × 102 = ?', ops: ['714', '709', '7.014'], ok: 0 }
+    ] },
+
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
   'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
     instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',

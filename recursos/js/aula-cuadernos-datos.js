@@ -537,6 +537,26 @@ window.AULA_CUADERNOS = {
    "Explica por qué 8 − 3 no es igual a 3 − 8."
   ]
  },
+ "mat4_p1_s5": {
+  "tema": "Propiedad distributiva",
+  "teoria": [
+   "**Romper el número:** 13 = 10 + 3 · 102 = 100 + 2.",
+   "**Distributiva:** a × (b + c) = a × b + a × c.",
+   "**Esquema de áreas:** rectángulo partido en dos; el área total es la suma.",
+   "**Cuidado:** multiplica TODAS las partes (5 × 12 ≠ 5 × 10 + 2)."
+  ],
+  "formulas": [
+   "a × (b + c) = a × b + a × c"
+  ],
+  "ejemplo": "6 × 15 = 6 × 10 + 6 × 5 = 60 + 30 = 90.",
+  "taller": [
+   "Rompe y calcula: a) 5 × 12   b) 4 × 13   c) 6 × 15",
+   "Dibuja un rectángulo de 3 × 21 partido en 3 × 20 y 3 × 1.",
+   "Calcula: a) 7 × 102   b) 8 × 105",
+   "Un salón tiene 6 filas de 14 baldosas. ¿Cuántas baldosas hay?",
+   "Explica por qué 5 × 12 no es 5 × 10 + 2."
+  ]
+ },
  "tec4_p1_s1": {
   "tema": "Partes del computador",
   "teoria": [

@@ -51,6 +51,15 @@ window.AULA_MINIJUEGOS = {
       { q: '7 × 102 = ?', ops: ['714', '709', '7.014'], ok: 0 }
     ] },
 
+  'mat4_p1_s6': { juego: 'canon', titulo: 'Cañón del mercado mágico',
+    instr: 'Dispara a la respuesta correcta: agrega ceros o multiplica llevando.',
+    rondas: [
+      { q: '45 × 100 = ?', ops: ['4.500', '450', '45.000'], ok: 0 },
+      { q: '34 × 1.000 = ?', ops: ['3.400', '34.000', '340.000'], ok: 1 },
+      { q: '345 × 6 = ?', ops: ['1.800', '2.007', '2.070'], ok: 2 },
+      { q: '8 × 6 = 48: escribo 8 y llevo...', ops: ['4', '8', '6'], ok: 0 }
+    ] },
+
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
   'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
     instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',

@@ -557,6 +557,26 @@ window.AULA_CUADERNOS = {
    "Explica por qué 5 × 12 no es 5 × 10 + 2."
   ]
  },
+ "mat4_p1_s6": {
+  "tema": "Multiplicación por 1 cifra y por 10, 100, 1.000",
+  "teoria": [
+   "**Cero mágico:** × 10 agrega 1 cero, × 100 agrega 2 y × 1.000 agrega 3.",
+   "**Por una cifra:** de derecha a izquierda, escribo la unidad y llevo el resto.",
+   "**Lo que llevo** vale decenas, centenas o miles según la columna.",
+   "**Estimar:** 345 × 6 ≈ 300 × 6 = 1.800."
+  ],
+  "formulas": [
+   "n × 10 = n0  ·  n × 100 = n00  ·  n × 1.000 = n000"
+  ],
+  "ejemplo": "345 × 6 = 2.070 · 45 × 100 = 4.500.",
+  "taller": [
+   "Calcula: a) 5 × 100   b) 45 × 100   c) 34 × 1.000   d) 120 × 10",
+   "Multiplica: a) 345 × 6   b) 1.234 × 7   c) 4.567 × 8",
+   "Una boleta cuesta $15.000. ¿Cuánto cuestan 4 boletas?",
+   "Escribe las tablas del 6, 7, 8 y 9.",
+   "Explica por qué al multiplicar por 100 se agregan dos ceros."
+  ]
+ },
  "tec4_p1_s1": {
   "tema": "Partes del computador",
   "teoria": [

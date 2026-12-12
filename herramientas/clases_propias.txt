@@ -2,3 +2,4 @@
 # Además de estas, se protegen solas todas las clases que tienen su archivo en contenido/*.json
 # (las hechas con herramientas/construir_clase.py: mapa de misión a la izquierda, previa y pasos, jefe, cuadernos).
 periodo-1/tecnologia-4/semana1_tec4_p1.html
+periodo-1/aritmetica-4/semana2_mat4_p1_islas.html   # portada selector de mundos: no pasar sola al motor

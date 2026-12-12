@@ -30,7 +30,7 @@ Estas reglas son del Profe. Se aplican **solas** a toda clase que se cree con `h
 ## 3b. Guías: los personajes del juego (aula-guias.js)
 - **Sakura** (pelo rosa con morado) reemplaza a ARIA: panel derecho, reacciones, botón flotante, asistente y textos. Lo hace `recursos/js/aula-guias.js`
   (una sola capa visual, se carga al final de cada clase; si falla, la clase funciona igual). Imágenes livianas en `recursos/imagenes/guias/` (WebP, sí van en la descarga sin internet).
-- En cada diapositiva aparece un guía según la actividad: **Maestro Sensei** = teoría y explicar · **Sakura** = guiar, repasar y final · **Antarez** = práctica y juegos · **Kage** = comprobar y reto final.
+- En cada diapositiva aparece un guía según la actividad: **Maestro Sensei** = teoría y explicar · **Sakura** = guiar, repasar y final · **Antarez** = práctica, juegos y comprobar · **Fénec** = ayudante y festejo.
 - Pantallas con poco alto (semanas 1 y 2): el guía sale como figura pequeña en la esquina (no quita espacio); con pantalla alta sale la tarjeta completa. En la plantilla P4 (semanas 3 en adelante) siempre sale la tarjeta.
 - Convive con los **Profes héroes** (sección 10): en las lecturas con previa/pasos de la plantilla v38 el guía de `aula-guias.js` no aparece, para no duplicar.
 - Está en todas las clases de Aritmética y Tecnología (Período 1 y Período 4) y en la plantilla `clase-motor.html`: las clases nuevas lo traen solo. Si falta, agrega `<script src="../../recursos/js/aula-guias.js?v=..."></script>` al final del HTML (después de los demás scripts) y regenera el manifiesto. Para quitarlo en una clase: borra esa línea.
@@ -75,7 +75,7 @@ Reglas del Profe. Valen para **todas** las clases (ya hechas y nuevas):
 Regla del Profe: **todo quiz y el reto final son una batalla**. Es solo presentación: **la nota, los aciertos y las vidas los calcula la clase igual que siempre**.
 - **Jefe**: aparece con una escena cinemática (saltable) al empezar cada quiz: 1.º SOMBRA DE LA DUDA · 2.º GUARDIÁN DEL ERROR · 3.º SEÑOR DEL CAOS · reto final REY DEL CAOS.
 - **Franja de batalla** siempre arriba del quiz: retrato del estudiante (radiante / normal / herido / agotado según sus errores), barra de vida de cada uno, racha 🔥.
-- **Cada respuesta es un combate** (≈1,2 s) antes de ver la retroalimentación: acierto = Kage golpea al jefe (con **CRÍTICO** si lleva racha ×3); fallo = el jefe golpea y se pierde un corazón.
+- **Cada respuesta es un combate** (≈1,2 s) antes de ver la retroalimentación: acierto = Sakura o Antarez golpea al jefe (con **CRÍTICO** si lleva racha ×3); fallo = el jefe golpea y se pierde un corazón.
 - **Final**: si acierta al menos el 60 % → «🏆 ¡JEFE DERROTADO!»; si no → «el jefe escapa herido… repasa y vuelve». No es la nota: la nota gigante se muestra aparte (§1).
 - Estado derivado de las respuestas reales del quiz (no se guarda nada aparte): se reinicia solo en «Volver a hacerla».
 - Funciona en cualquier clase sin tocar su código: toda página de clase carga `recursos/js/aula-jefe.js` al final de `<body>` (el constructor ya lo incluye).

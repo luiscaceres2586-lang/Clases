@@ -1,7 +1,7 @@
 /* aula-guias.js · Los personajes del juego guían las clases.
    - Sakura (pelo rosa con morado) reemplaza a ARIA: panel, reacciones, botón flotante y textos.
    - En cada diapositiva aparece un guía según el tipo de actividad:
-       Sensei = teoría · Sakura = guía y repaso · Antarez = práctica y juegos · Kage = comprobar y reto final.
+       Sensei = teoría · Sakura = guía y repaso · Antarez = práctica, juegos y comprobar · Fénec = ayuda y festejo.
    - Sirve para las dos plantillas: «v38» (#stage) y «P4» (#slide-content con SL[]).
    - Es solo una capa visual: si algo falla, la clase sigue funcionando igual (todo va en try/catch).
    Imágenes: recursos/imagenes/guias/ (WebP livianos). Respeta «reducir movimiento». */
@@ -19,7 +19,7 @@
   var CAST = {
     sakura:  { n: 'Sakura',         rol: 'Guía de la misión',     col: '#db2777' },
     antarez: { n: 'Antarez',        rol: 'Retos y práctica',      col: '#2563eb' },
-    kage:    { n: 'Kage',           rol: 'Comprobar y reto final', col: '#b91c1c' },
+    fenec:   { n: 'Fénec',          rol: 'Ayudante y festejo',    col: '#d97706' },
     sensei:  { n: 'Maestro Sensei', rol: 'Explica la teoría',     col: '#a16207' }
   };
 
@@ -32,11 +32,11 @@
     juntos:   { g: 'sakura',  figs: ['sakura-guardia'], alt: { g: 'sensei', figs: ['sensei'] }, l: ['Vamos juntos: yo te muestro el paso y luego lo repites tú.', 'Mira cómo se hace y después inténtalo a tu manera.'] },
     tu:       { g: 'antarez', figs: ['antarez-3'],     l: ['¡Tu turno! Ya sabes cómo hacerlo. Revisa antes de responder.', 'Hazlo a tu ritmo. Un paso a la vez te lleva lejos.', 'Piensa, resuelve y comprueba. ¡Tú puedes!'] },
     juego:    { g: 'antarez', figs: ['antarez-2'],     l: ['¡A jugar! Aprender también puede ser divertido.', 'Cada acierto te acerca a la meta. ¡Con ganas!'], compacta: true },
-    comprueba:{ g: 'kage',    figs: ['kage-1'],        l: ['Comprobemos lo que aprendiste. Lee bien cada pregunta.', 'Sin prisa: piensa y luego responde.'] },
+    comprueba:{ g: 'antarez', figs: ['antarez-1'],        l: ['Comprobemos lo que aprendiste. Lee bien cada pregunta.', 'Sin prisa: piensa y luego responde.'] },
     explica:  { g: 'sensei',  figs: ['sensei'],        l: ['Explícalo con tus palabras: si puedes enseñarlo, ya lo aprendiste.', 'Cuéntalo como si se lo explicaras a un amigo.'] },
-    reto:     { g: 'kage',    figs: ['kage-3'],        l: ['¡Reto final! Respira, repasa tus pasos y confía en ti.', 'Todo lo que practicaste te prepara para esto.'] },
-    repaso:   { g: 'sakura',  figs: ['sakura-pensando'], alt: { g: 'kage', figs: ['kage-2'] }, l: ['Repasemos lo importante antes de seguir.', 'Volver a mirar lo aprendido lo deja bien guardado.'] },
-    final:    { g: 'sakura',  figs: ['sakura-festeja', 'zorro-celebra'], l: ['¡Misión cumplida! Lo lograste. ¡Estoy muy orgullosa de ti!', '¡Gran trabajo! Cada semana aprendes más y mejor.'] }
+    reto:     { g: 'sakura',  figs: ['sakura-reto'],        l: ['¡Reto final! Respira, repasa tus pasos y confía en ti.', 'Todo lo que practicaste te prepara para esto.'] },
+    repaso:   { g: 'sakura',  figs: ['sakura-piensa'], alt: { g: 'antarez', figs: ['antarez-piensa'] }, l: ['Repasemos lo importante antes de seguir.', 'Volver a mirar lo aprendido lo deja bien guardado.'] },
+    final:    { g: 'sakura',  figs: ['sakura-celebra', 'antarez-celebra'], l: ['¡Misión cumplida! Lo lograste. ¡Estoy muy orgullosa de ti!', '¡Gran trabajo! Cada semana aprendes más y mejor.'] }
   };
 
   /* Plantilla v38: tipo de diapositiva → etapa (por si falta la cinta de etapa) */
@@ -160,9 +160,9 @@
       '<div class="fila">' +
       '<img class="g1" src="' + G('antarez-1') + '" alt="Antarez, el héroe de los retos">' +
       '<img class="g2" src="' + G('sakura-saludo') + '" alt="Sakura, tu guía ninja">' +
-      '<img class="g3" src="' + G('kage-1') + '" alt="Kage, el héroe del reto final">' +
+      '<img class="g3" src="' + G('zorro-celebra') + '" alt="Fénec, el zorro ayudante">' +
       '<img class="g4" src="' + G('sensei') + '" alt="El Maestro Sensei">' +
-      '</div><div class="pie">Hoy te acompañan <b>Sakura</b>, <b>Antarez</b>, <b>Kage</b> y el <b>Maestro Sensei</b>. ¡Vamos!</div>';
+      '</div><div class="pie">Hoy te acompañan <b>Sakura</b>, <b>Antarez</b>, <b>Fénec</b> y el <b>Maestro Sensei</b>. ¡Vamos!</div>';
     return d;
   }
 

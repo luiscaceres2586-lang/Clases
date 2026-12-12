@@ -249,6 +249,22 @@
 "s": 27102
 },
 {
+"u": "recursos/imagenes/guias/antarez-asustada.webp",
+"s": 30336
+},
+{
+"u": "recursos/imagenes/guias/antarez-celebra.webp",
+"s": 22778
+},
+{
+"u": "recursos/imagenes/guias/antarez-celebra2.webp",
+"s": 28614
+},
+{
+"u": "recursos/imagenes/guias/antarez-piensa.webp",
+"s": 25878
+},
+{
 "u": "recursos/imagenes/guias/cofre-abierto.webp",
 "s": 20346
 },
@@ -265,24 +281,8 @@
 "s": 9404
 },
 {
-"u": "recursos/imagenes/guias/insignia-kage.webp",
-"s": 16462
-},
-{
 "u": "recursos/imagenes/guias/insignia-sakura.webp",
 "s": 18114
-},
-{
-"u": "recursos/imagenes/guias/kage-1.webp",
-"s": 30898
-},
-{
-"u": "recursos/imagenes/guias/kage-2.webp",
-"s": 26794
-},
-{
-"u": "recursos/imagenes/guias/kage-3.webp",
-"s": 30478
 },
 {
 "u": "recursos/imagenes/guias/moneda.webp",
@@ -305,8 +305,20 @@
 "s": 24204
 },
 {
+"u": "recursos/imagenes/guias/sakura-asustada.webp",
+"s": 24270
+},
+{
 "u": "recursos/imagenes/guias/sakura-caida.webp",
 "s": 38148
+},
+{
+"u": "recursos/imagenes/guias/sakura-celebra.webp",
+"s": 22686
+},
+{
+"u": "recursos/imagenes/guias/sakura-celebra2.webp",
+"s": 25264
 },
 {
 "u": "recursos/imagenes/guias/sakura-correr.webp",
@@ -331,6 +343,10 @@
 {
 "u": "recursos/imagenes/guias/sakura-pensando.webp",
 "s": 28162
+},
+{
+"u": "recursos/imagenes/guias/sakura-piensa.webp",
+"s": 22070
 },
 {
 "u": "recursos/imagenes/guias/sakura-pista.webp",
@@ -445,36 +461,64 @@
 "s": 144332
 },
 {
-"u": "recursos/imagenes/jefe/kage_atk.webp",
-"s": 91148
+"u": "recursos/imagenes/jefe/antarez_atk.webp",
+"s": 97880
 },
 {
-"u": "recursos/imagenes/jefe/kage_hurt.webp",
-"s": 71380
+"u": "recursos/imagenes/jefe/antarez_hurt.webp",
+"s": 69664
 },
 {
-"u": "recursos/imagenes/jefe/kage_idle.webp",
-"s": 87350
+"u": "recursos/imagenes/jefe/antarez_idle.webp",
+"s": 64496
 },
 {
-"u": "recursos/imagenes/jefe/ret_kage_agotado.webp",
-"s": 5612
+"u": "recursos/imagenes/jefe/ret_antarez_agotado.webp",
+"s": 7644
 },
 {
-"u": "recursos/imagenes/jefe/ret_kage_herido.webp",
-"s": 5284
+"u": "recursos/imagenes/jefe/ret_antarez_herido.webp",
+"s": 7306
 },
 {
-"u": "recursos/imagenes/jefe/ret_kage_normal.webp",
-"s": 5366
+"u": "recursos/imagenes/jefe/ret_antarez_normal.webp",
+"s": 8092
 },
 {
-"u": "recursos/imagenes/jefe/ret_kage_radiante.webp",
-"s": 6120
+"u": "recursos/imagenes/jefe/ret_antarez_radiante.webp",
+"s": 8376
+},
+{
+"u": "recursos/imagenes/jefe/ret_sakura_agotado.webp",
+"s": 3836
+},
+{
+"u": "recursos/imagenes/jefe/ret_sakura_herido.webp",
+"s": 4008
+},
+{
+"u": "recursos/imagenes/jefe/ret_sakura_normal.webp",
+"s": 3974
+},
+{
+"u": "recursos/imagenes/jefe/ret_sakura_radiante.webp",
+"s": 5018
 },
 {
 "u": "recursos/imagenes/jefe/ret_villano.webp",
 "s": 6406
+},
+{
+"u": "recursos/imagenes/jefe/sakura_atk.webp",
+"s": 81714
+},
+{
+"u": "recursos/imagenes/jefe/sakura_hurt.webp",
+"s": 55008
+},
+{
+"u": "recursos/imagenes/jefe/sakura_idle.webp",
+"s": 68894
 },
 {
 "u": "recursos/imagenes/jefe/villano.webp",
@@ -894,7 +938,7 @@
 },
 {
 "u": "recursos/js/aula-guias.js",
-"s": 21918
+"s": 21947
 },
 {
 "u": "recursos/js/aula-heroes.js",
@@ -902,7 +946,7 @@
 },
 {
 "u": "recursos/js/aula-jefe.js",
-"s": 24938
+"s": 25470
 },
 {
 "u": "recursos/js/aula-lista.js",

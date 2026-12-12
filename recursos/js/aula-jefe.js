@@ -2,13 +2,19 @@
    Cada quiz es un combate: cada acierto golpea al jefe, cada fallo te golpea a ti. Es SOLO presentación:
    la nota, los aciertos y las vidas los calcula la clase exactamente igual que antes (nunca se tocan aquí).
    Funciona en cualquier clase (motor del Período 4 o motor nuevo) sin modificar su código: se engancha a las respuestas del quiz.
-   Arte y animación: juego de Luis (Kage y el Mago del Caos). Reglas: docs/REGLAS_DE_CLASE.md §8. */
+   Arte y animación: juego de Luis (Sakura, Antarez y el Mago del Caos). Reglas: docs/REGLAS_DE_CLASE.md §8. */
 (function () {
   'use strict';
   if (window.AulaJefe) return;
   var scr = document.currentScript;
   var BASE = (scr && scr.src) ? scr.src.replace(/js\/[^\/?#]*(\?.*)?$/, '') : '../../recursos/';
   var IMG = function (n) { return BASE + 'imagenes/jefe/' + n + '.webp'; };
+  /* Héroe del combate: Sakura (pelo rosa y morado) o Antarez (pelo plateado). Se alterna por clase; se puede fijar con localStorage aula_heroe_jefe. */
+  var HEROE = (function () {
+    try { var h = localStorage.getItem('aula_heroe_jefe'); if (h === 'sakura' || h === 'antarez') return h; } catch (e) {}
+    var t = 0, r = String(location.pathname || ''); for (var i = 0; i < r.length; i++) t += r.charCodeAt(i);
+    return t % 2 ? 'sakura' : 'antarez';
+  })();
   var FONDO = BASE + 'imagenes/juego-v38/fondo-noche.webp';
   var REDUCIR = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var JEFES = [
@@ -101,9 +107,9 @@
     '.jf-heroe.dash{transform:translateX(var(--dx))}.jf-boss.dash{transform:translateX(calc(var(--dx)*-1))}' +
     '.jf-flip{width:100%;height:100%;transform:scaleX(-1)}' +
     '.jf-spr{width:290px;height:290px;background-repeat:no-repeat;transform:scale(var(--k));transform-origin:0 100%;position:absolute;left:0;bottom:0}' +
-    '.jf-heroe .jf-spr{background-image:url(' + IMG('kage_idle') + ');background-size:1740px 290px;animation:jfH .72s steps(6) infinite}' +
-    '.jf-heroe.atk .jf-spr{background-image:url(' + IMG('kage_atk') + ');animation:jfHA .5s steps(5) forwards}' +
-    '.jf-heroe.hurt .jf-spr{background-image:url(' + IMG('kage_hurt') + ');animation:jfHA .55s steps(5) forwards}' +
+    '.jf-heroe .jf-spr{background-image:url(' + IMG(HEROE + '_idle') + ');background-size:1740px 290px;animation:jfH .72s steps(6) infinite}' +
+    '.jf-heroe.atk .jf-spr{background-image:url(' + IMG(HEROE + '_atk') + ');animation:jfHA .5s steps(5) forwards}' +
+    '.jf-heroe.hurt .jf-spr{background-image:url(' + IMG(HEROE + '_hurt') + ');animation:jfHA .55s steps(5) forwards}' +
     '@keyframes jfH{to{background-position:-1740px 0}}@keyframes jfHA{from{background-position:0 0}to{background-position:-1450px 0}}' +
     '.jf-boss .jf-spr{width:270px;height:270px;background-image:url(' + IMG('villano') + ');background-size:3510px 270px;animation:jfV 1.15s steps(13) infinite;' +
       'filter:hue-rotate(var(--hue,0deg)) drop-shadow(0 0 16px var(--aura,#a855f7));transform-origin:100% 100%;left:auto;right:0}' +
@@ -140,7 +146,7 @@
 
   /* ───────── franja de estado (siempre visible en el quiz) ───────── */
   var HPPREV = {};
-  function retrato(pct) { return IMG(pct >= 75 ? 'ret_kage_radiante' : pct >= 50 ? 'ret_kage_normal' : pct >= 25 ? 'ret_kage_herido' : 'ret_kage_agotado'); }
+  function retrato(pct) { return IMG(pct >= 75 ? 'ret_' + HEROE + '_radiante' : pct >= 50 ? 'ret_' + HEROE + '_normal' : pct >= 25 ? 'ret_' + HEROE + '_herido' : 'ret_' + HEROE + '_agotado'); }
   function franja(c) {
     var heroe = Math.round((c.total - c.mal) / c.total * 100), jefe = Math.round((c.total - c.bien) / c.total * 100), k = c.id + '_' + c.intento;
     var prev = HPPREV[k] || { h: 100, b: 100 }; HPPREV[k] = { h: heroe, b: jefe };
@@ -164,7 +170,7 @@
     ov.textContent = '';
     var es = el('div', 'jf-escena'); es.style.setProperty('--hue', c.jefe.hue + 'deg'); es.style.setProperty('--aura', c.jefe.aura); if (c.final) es.style.setProperty('--k', 'var(--kf,.72)');
     var hud = el('div', 'jf-hud'), l = el('div', 'jf-lado'), r = el('div', 'jf-lado jf-der');
-    var ih = el('img', 'jf-ret'); ih.src = IMG('ret_kage_normal'); ih.alt = ''; l.appendChild(ih);
+    var ih = el('img', 'jf-ret'); ih.src = IMG('ret_' + HEROE + '_normal'); ih.alt = ''; l.appendChild(ih);
     var bh = el('div', 'jf-barra'); bh.appendChild(el('span', 'jf-nom', 'TÚ')); var hh = el('div', 'jf-hp h'), ii = el('i'); hh.appendChild(ii); bh.appendChild(hh); l.appendChild(bh);
     var ib2 = el('img', 'jf-ret'); ib2.src = IMG('ret_villano'); ib2.alt = ''; ib2.style.filter = 'hue-rotate(' + c.jefe.hue + 'deg)'; r.appendChild(ib2);
     var bb = el('div', 'jf-barra'); bb.appendChild(el('span', 'jf-nom', c.jefe.n)); var hb = el('div', 'jf-hp b'), ij = el('i'); hb.appendChild(ij); bb.appendChild(hb); r.appendChild(bb);

@@ -33,7 +33,7 @@ Estas reglas son del Profe. Se aplican **solas** a toda clase que se cree con `h
 - En cada diapositiva aparece un guía según la actividad: **Maestro Sensei** = teoría y explicar · **Sakura** = guiar, repasar y final · **Antarez** = práctica y juegos · **Kage** = comprobar y reto final.
 - Pantallas con poco alto (semanas 1 y 2): el guía sale como figura pequeña en la esquina (no quita espacio); con pantalla alta sale la tarjeta completa. En la plantilla P4 (semanas 3 en adelante) siempre sale la tarjeta.
 - Convive con los **Profes héroes** (sección 10): en las lecturas con previa/pasos de la plantilla v38 el guía de `aula-guias.js` no aparece, para no duplicar.
-- Clase nueva: agrega `<script src="../../recursos/js/aula-guias.js?v=..."></script>` después de `aula-visual.js` y regenera el manifiesto. Para quitarlo en una clase: borra esa línea.
+- Está en todas las clases de Aritmética y Tecnología (Período 1 y Período 4) y en la plantilla `clase-motor.html`: las clases nuevas lo traen solo. Si falta, agrega `<script src="../../recursos/js/aula-guias.js?v=..."></script>` al final del HTML (después de los demás scripts) y regenera el manifiesto. Para quitarlo en una clase: borra esa línea.
 
 ## 4. Diseño de juego a pantalla completa (v38)
 - La clase usa **todo el alto y el ancho**: mapa de misión (izquierda, delgado) · escenario ancho (centro) · Sakura y metas (derecha, delgado).

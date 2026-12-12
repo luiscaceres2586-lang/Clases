@@ -36,7 +36,7 @@
     explica:  { g: 'sensei',  figs: ['sensei'],        l: ['Explícalo con tus palabras: si puedes enseñarlo, ya lo aprendiste.', 'Cuéntalo como si se lo explicaras a un amigo.'] },
     reto:     { g: 'kage',    figs: ['kage-3'],        l: ['¡Reto final! Respira, repasa tus pasos y confía en ti.', 'Todo lo que practicaste te prepara para esto.'] },
     repaso:   { g: 'sakura',  figs: ['sakura-pensando'], alt: { g: 'kage', figs: ['kage-2'] }, l: ['Repasemos lo importante antes de seguir.', 'Volver a mirar lo aprendido lo deja bien guardado.'] },
-    final:    { g: 'sakura',  figs: ['sakura-festeja', 'zorro-celebra'], l: ['¡Misión cumplida! Lo lograste. ¡Estoy muy orgullosa de ti!', '¡Gran trabajo! Cada semana eres mejor ninja de los números.'] }
+    final:    { g: 'sakura',  figs: ['sakura-festeja', 'zorro-celebra'], l: ['¡Misión cumplida! Lo lograste. ¡Estoy muy orgullosa de ti!', '¡Gran trabajo! Cada semana aprendes más y mejor.'] }
   };
 
   /* Plantilla v38: tipo de diapositiva → etapa (por si falta la cinta de etapa) */
@@ -184,12 +184,12 @@
   /* ───────── 3) El guía de cada diapositiva ───────── */
   function contexto() {
     var st = document.getElementById('stage');
-    if (st && st.hasAttribute('data-tipo')) {                      // plantilla v38
+    if (st && (st.hasAttribute('data-tipo') || st.querySelector('.v36-etapa'))) {   // plantilla v38 (y variantes anteriores con cinta de etapa)
       var cinta = st.querySelector('.v36-etapa'), clave = cinta && cinta.getAttribute('data-etapa');
       var et = (clave && ETAPAS[clave]) ? clave : POR_TIPO_V38[st.getAttribute('data-tipo')];
       var ancla = null, hijos = st.children;
       for (var i = 0; i < hijos.length; i++) { if (/^H[12]$/.test(hijos[i].nodeName)) { ancla = hijos[i]; break; } }
-      return et && { cont: st, etapa: et, clave: st.getAttribute('data-slide') || et, ancla: ancla || cinta, panel: !!document.getElementById('aria-v38'), v38: true };
+      return et && { cont: st, etapa: et, clave: st.getAttribute('data-slide') || (et + '|' + (ancla ? ancla.textContent.slice(0, 40) : '')), ancla: ancla || cinta, panel: !!document.getElementById('aria-v38'), v38: true };
     }
     var sc = document.getElementById('slide-content');
     if (sc) {                                                      // plantilla P4

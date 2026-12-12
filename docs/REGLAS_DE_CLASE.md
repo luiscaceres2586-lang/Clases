@@ -78,3 +78,8 @@ Regla del Profe: **todo quiz y el reto final son una batalla**. Es solo presenta
 - Botón morado dentro de las misiones (diapositivas «info»), **solo después de la pregunta de arranque**: abre un **constructor de números** (flechas ▲▼, lectura en letras, descomposición, valor de cada cifra) o un **comparador cifra por cifra**.
 - Es solo explicación: **no toca la nota, el avance ni las monedas**. Cada clase se activa agregando su entrada en `CFG` al inicio de `recursos/js/aula-visual.js` (clave `mat4_p1_s2`, número de cifras `n` y `mapa` de id de diapositiva → `cons` o `comp`). Sin entrada, no hace nada.
 - La plantilla `clase-motor.html` ya carga el módulo en toda clase nueva.
+
+## 10. Profes héroes (aula-heroes.js)
+- Un héroe del juego acompaña cada misión de las lecturas (diapositivas «info»): **Profe Sakura, Profe Antarez y el zorro Fénec**. Antes de la explicación aparece **pensando** y una frase corta («piensa tú, no tiene nota»); cuando se ve la explicación **celebra** y da una pista con un ejemplo.
+- Solo acompaña: **no toca la nota, el avance ni las monedas**. Cada clase se activa agregando su entrada en `CFG` al inicio de `recursos/js/aula-heroes.js` (clave `mat4_p1_s2`; por cada id de lectura: `['sakura'|'antarez'|'fenec', 'frase con un ejemplo correcto']`). Sin entrada, no hace nada.
+- Las imágenes están en `recursos/imagenes/heroes/` (`<heroe>-piensa.webp` y `<heroe>-celebra.webp`). La plantilla `clase-motor.html` ya carga el módulo en toda clase nueva.

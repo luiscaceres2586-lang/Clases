@@ -237,6 +237,30 @@
 "s": 105994
 },
 {
+"u": "recursos/imagenes/heroes/antarez-celebra.webp",
+"s": 23370
+},
+{
+"u": "recursos/imagenes/heroes/antarez-piensa.webp",
+"s": 23080
+},
+{
+"u": "recursos/imagenes/heroes/fenec-celebra.webp",
+"s": 22638
+},
+{
+"u": "recursos/imagenes/heroes/fenec-piensa.webp",
+"s": 21452
+},
+{
+"u": "recursos/imagenes/heroes/sakura-celebra.webp",
+"s": 22014
+},
+{
+"u": "recursos/imagenes/heroes/sakura-piensa.webp",
+"s": 20356
+},
+{
 "u": "recursos/imagenes/iconos/iconos_bandera-meta.png",
 "s": 96869
 },
@@ -439,6 +463,114 @@
 {
 "u": "recursos/imagenes/login/login_pin-cuatro-puntos.png",
 "s": 72526
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-alg-245x3.svg",
+"s": 2778
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-alg-305x4.svg",
+"s": 2787
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-alg-34x12.svg",
+"s": 3294
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-alg-suma.svg",
+"s": 4180
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-area-14x6.svg",
+"s": 2321
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-area-245x3.svg",
+"s": 2915
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-area-34x12.svg",
+"s": 3233
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-barra-grupos.svg",
+"s": 2075
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-barra-juntar.svg",
+"s": 1523
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-barra-quitar.svg",
+"s": 1529
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-barra-repartir.svg",
+"s": 2246
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-claves.svg",
+"s": 4847
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-cuatro-pasos.svg",
+"s": 33364
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-div-756.svg",
+"s": 3698
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-dos-pasos.svg",
+"s": 2483
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-est-prod.svg",
+"s": 1973
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-est-suma.svg",
+"s": 1990
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-familia-6x4.svg",
+"s": 2579
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-grupos-3x245.svg",
+"s": 46092
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-inversas.svg",
+"s": 2881
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-potencias-35.svg",
+"s": 3774
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-prueba-div.svg",
+"s": 1493
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-red-18650.svg",
+"s": 2391
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-red-2380.svg",
+"s": 2384
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-red-47.svg",
+"s": 2365
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-regla5.svg",
+"s": 4150
+},
+{
+"u": "recursos/imagenes/mat4-p1/mat4p1-reparto.svg",
+"s": 76140
 },
 {
 "u": "recursos/imagenes/mat4-p1/mat4p1_comparar.svg",
@@ -709,6 +841,10 @@
 "s": 20069
 },
 {
+"u": "recursos/js/aula-heroes.js",
+"s": 6025
+},
+{
 "u": "recursos/js/aula-jefe.js",
 "s": 24938
 },
@@ -753,11 +889,11 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 251463
+"s": 251532
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 256071
+"s": 256140
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",

@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 102249
+"s": 109729
 },
 {
 "u": "listas/lista.js",
@@ -823,6 +823,30 @@
 {
 "u": "recursos/imagenes/personajes/personajes_boli-v2-trofeo.png",
 "s": 136403
+},
+{
+"u": "recursos/imagenes/portada-mundos/m-a4.webp",
+"s": 30974
+},
+{
+"u": "recursos/imagenes/portada-mundos/m-a5.webp",
+"s": 23286
+},
+{
+"u": "recursos/imagenes/portada-mundos/m-t4.webp",
+"s": 33744
+},
+{
+"u": "recursos/imagenes/portada-mundos/m-t5.webp",
+"s": 16096
+},
+{
+"u": "recursos/imagenes/portada-mundos/nube.webp",
+"s": 13252
+},
+{
+"u": "recursos/imagenes/portada-mundos/sol.webp",
+"s": 7758
 },
 {
 "u": "recursos/imagenes/portada/portada_cohete-despegando.png",

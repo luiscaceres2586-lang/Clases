@@ -473,6 +473,43 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
  footer{display:none}.mas{margin:6px 0 0}
 }
 @media (max-width:340px){.q{font-size:1.3rem}.ops.per .op img{height:56px}.op b{font-size:1rem}.sl.on{padding:48px 10px 12px}}
+
+/* ===== PORTADA TIPO SELECTOR DE MUNDOS ===== */
+.sl[data-s="0"]{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:clamp(8px,2vw,16px) 0 10px;overflow:visible}
+.sl[data-s="0"] .atras{display:none}
+.pt-cielo{position:absolute;inset:-20px 0 0;pointer-events:none;overflow:hidden;z-index:0}
+.pt-sol{position:absolute;right:3%;top:0;width:clamp(56px,9vw,100px);animation:ptGira 40s linear infinite}
+.pt-nube{position:absolute;width:clamp(90px,15vw,160px);opacity:.85;animation:ptNube linear infinite}
+.pt-nube.n1{top:6%;animation-duration:46s;animation-delay:-8s}.pt-nube.n2{top:40%;animation-duration:60s;animation-delay:-30s;width:clamp(70px,11vw,120px)}.pt-nube.n3{top:70%;animation-duration:52s;animation-delay:-20s}
+@keyframes ptNube{from{transform:translateX(-25vw)}to{transform:translateX(115vw)}}@keyframes ptGira{to{transform:rotate(360deg)}}
+.pt-logo,.pt-mundos,.pt-previa,.pt-jugar{position:relative;z-index:1}
+.pt-logo{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px);margin-bottom:10px;flex-wrap:wrap}
+.pt-logo img{height:clamp(70px,12vw,110px);width:auto;filter:drop-shadow(0 8px 10px rgba(10,40,120,.35));animation:float 3.2s ease-in-out infinite}
+.pt-logo>div{text-align:left}
+.pt-cinta{display:inline-block;background:linear-gradient(#ffe97a,#f2a100);color:#4b2e00;border:3px solid #8a5a00;border-radius:99px;padding:2px 14px;font-weight:900;font-size:clamp(.62rem,1.8vw,.8rem);letter-spacing:.05em;box-shadow:0 3px 0 #8a5a00}
+.pt-logo h1{font-size:clamp(1.9rem,7vw,3.6rem);line-height:1;margin:6px 0 2px;color:#fffbe0;font-weight:900;letter-spacing:.03em;-webkit-text-stroke:2px #17338f;paint-order:stroke fill;text-shadow:0 4px 0 #1f5fe0,0 8px 0 #17338f,0 12px 18px rgba(11,42,106,.4)}
+.pt-logo p{color:#0b1a5c;font-weight:900;font-size:clamp(.95rem,2.8vw,1.2rem);margin:0}
+.pt-mundos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,16px);max-width:980px;margin:0 auto}
+.pt-card{position:relative;cursor:pointer;font-family:inherit;color:#0b1a5c;text-align:center;background:rgba(255,255,255,.88);border:5px solid #fff;border-radius:26px;padding:8px 6px 12px;box-shadow:0 8px 0 var(--sh,#5b8fe0),0 14px 24px rgba(10,50,140,.22);transition:transform .2s,box-shadow .2s}
+.pt-card.ar{--sh:#e08a00;--bd:#ffb020}.pt-card.te{--sh:#1383c9;--bd:#22d3ee}
+.pt-card:hover{transform:translateY(-5px)}
+.pt-card.on{border-color:var(--bd);transform:translateY(-8px) scale(1.04);box-shadow:0 10px 0 var(--sh),0 0 0 4px #fff9,0 0 30px rgba(255,210,63,.95);background:#fff}
+.pt-card img{display:block;width:80%;max-width:170px;height:clamp(70px,10vw,106px);object-fit:contain;margin:0 auto;animation:ptFlota 3.4s ease-in-out infinite}
+.pt-card:nth-child(2) img{animation-delay:-.8s}.pt-card:nth-child(3) img{animation-delay:-1.6s}.pt-card:nth-child(4) img{animation-delay:-2.4s}
+@keyframes ptFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pt-card b{display:block;font-size:clamp(1rem,2.6vw,1.35rem);font-weight:900;line-height:1.1}
+.pt-card small{display:block;font-size:clamp(.74rem,2vw,.9rem);font-weight:800;opacity:.85}
+.pt-gr{position:absolute;left:-8px;top:-10px;min-width:44px;height:44px;border-radius:50%;background:linear-gradient(#ffe97a,#f2a100);border:3px solid #8a5a00;display:grid;place-items:center;font-weight:900;font-size:1.15rem;color:#4b2e00;box-shadow:0 3px 0 #8a5a00}
+.pt-tu{position:absolute;right:-6px;top:-10px;background:#16a34a;color:#fff;border:3px solid #fff;border-radius:99px;padding:1px 9px;font-size:.7rem;font-weight:900;box-shadow:0 3px 0 #0f6b30}
+.pt-previa{display:flex;align-items:center;gap:14px;max-width:760px;margin:12px auto 4px;background:rgba(255,255,255,.95);border:5px solid #fff;border-radius:26px;padding:8px 16px;box-shadow:0 6px 0 rgba(23,51,143,.35);text-align:left}
+.pt-previa .ic{font-size:clamp(2.2rem,8vw,3.4rem);flex:none}
+.pt-previa h3{margin:0 0 2px;font-size:clamp(1.05rem,3vw,1.35rem);color:#17338f}
+.pt-previa p{margin:0 0 8px;font-size:clamp(.88rem,2.4vw,1rem);font-weight:700;color:#0b1a5c}
+.pt-chips{display:flex;flex-wrap:wrap;gap:6px}.pt-chips span{background:#eaf3ff;border:2px solid #2b6ff0;border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:800;color:#17338f}
+.pt-jugar{display:block;margin:8px auto 0;font-size:clamp(1.1rem,3.4vw,1.5rem);padding:14px 40px;animation:ptLate 1.6s ease-in-out infinite}
+@keyframes ptLate{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media(max-width:640px){.pt-mundos{grid-template-columns:repeat(2,1fr)}.pt-logo>div{text-align:center}}
+@media (prefers-reduced-motion:reduce){.pt-card img,.pt-logo img,.pt-jugar,.pt-nube,.pt-sol{animation:none!important}}
 </style>
 
 <script src="recursos/js/aula-config.js?v=20261110a"></script>
@@ -504,16 +541,16 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
 
 <main id="inicio">
 <div class="wiz" id="wiz">
-  <div class="pasos" id="pasos" role="status"><span>Paso <b id="pn">1</b> de 3</span><i></i><i></i><i></i></div>
+  <div class="pasos" id="pasos" role="status"><span>Paso <b id="pn">1</b> de 2</span><i></i><i></i></div>
   <div class="resumen" id="resumen" aria-live="polite"></div>
 
   <div class="sl on" data-s="0">
     <button class="atras" type="button">← Atrás</button>
-    <h2 class="q">¿De qué grado eres?</h2>
-    <div class="ops">
-      <button class="op g" type="button" data-g="4" style="--bg:#e6f1ff;--sh:#5b8fe0"><img src="recursos/imagenes/grados/grados_numero-4.png" alt=""><b>Cuarto</b></button>
-      <button class="op g" type="button" data-g="5" style="--bg:#e6f1ff;--sh:#5b8fe0"><img src="recursos/imagenes/grados/grados_numero-5.png" alt=""><b>Quinto</b></button>
-    </div>
+    <div class="pt-cielo" aria-hidden="true"><img class="pt-sol" src="recursos/imagenes/portada-mundos/sol.webp" alt=""><img class="pt-nube n1" src="recursos/imagenes/portada-mundos/nube.webp" alt=""><img class="pt-nube n2" src="recursos/imagenes/portada-mundos/nube.webp" alt=""><img class="pt-nube n3" src="recursos/imagenes/portada-mundos/nube.webp" alt=""></div>
+    <div class="pt-logo"><img src="recursos/imagenes/gif/gif_boli-saluda.webp" alt="Bolí, la mascota, saluda"><div><span class="pt-cinta">🎮 COLEGIO INTEGRADO SIMÓN BOLÍVAR</span><h1>AULA GAMIFICADA</h1><p>Elige tu mundo y empieza la aventura</p></div></div>
+    <div class="pt-mundos" id="ptMundos" role="tablist" aria-label="Mundos de aprendizaje"></div>
+    <div class="pt-previa" id="ptPrevia" aria-live="polite"></div>
+    <button class="btn go pt-jugar" id="ptJugar" type="button">▶ ¡A JUGAR!</button>
   </div>
 
   <div class="sl" data-s="1">
@@ -1177,8 +1214,8 @@ var S={p:0,g:0,a:'',auto:false,pend:0},sl=[].slice.call(document.querySelectorAl
 function chip(t,k){var s=el('span','rch',t);s.style.setProperty('--k',k);return s}
 function resumen(){var r=$('resumen');r.innerHTML='';if(S.p<1){r.style.display='none';return}r.style.display='flex';
   if(S.g)r.appendChild(chip('🎒 Grado '+S.g+'°','#ffd23f'));if(S.a)r.appendChild(chip(AREAS[S.a].i+' '+AREAS[S.a].n.toUpperCase(),AREAS[S.a].k))}
-function ir(n){S.p=n;S.pend=0;sl.forEach(function(x,i){x.classList.toggle('on',i===n)});pts.forEach(function(d,i){d.className=i<=n?'on':''});
-  $('pn').textContent=String(n+1);if(n===2)periodos();resumen();try{window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}catch(e){}}
+function ir(n){S.p=n;S.pend=0;sl.forEach(function(x,i){x.classList.toggle('on',i===n)});pts.forEach(function(d,i){d.className=i<=(n>=2?1:0)?'on':''});
+  $('pn').textContent=String(n>=2?2:1);if(n===2)periodos();resumen();try{window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}catch(e){}}
 function periodos(){var box=$('opsPer');box.innerHTML='';
   for(var n=1;n<=4;n++)(function(n){var ok=LISTOS.indexOf(n)>=0,b=el('button','op'+(ok?'':' lock')+(n===ACT?' now':''));b.type='button';
     b.style.setProperty('--bg',COL[n-1][0]);b.style.setProperty('--sh',COL[n-1][1]);
@@ -1194,10 +1231,29 @@ function elegir(n,ok,b){
   Promise.race([espera,new Promise(function(ok){setTimeout(ok,4500)})]).then(function(){setTimeout(function(){window.AulaFX?AulaFX.ir(url):location.href=url},reduce?50:600)})}
 /* con perfil iniciado ya se sabe el grado: se salta directo a elegir el área */
 function vuelve(){try{var v=new URLSearchParams(location.search).get('vuelve');if(v&&/^periodo-\d\/[a-z]+-\d\/index_[a-z0-9_]+\.html$/.test(v)){window.AulaFX?AulaFX.ir(v):(location.href=v);return true}}catch(e){}return false}
-function sync(){var s=sesionAula();if(s&&s.grado&&!S.auto&&S.p===0){S.auto=true;if(vuelve())return;S.g=s.grado;ir(1)}}
-[].forEach.call(document.querySelectorAll('.atras'),function(b){b.addEventListener('click',function(){if(S.p===0)abrirGate('menu');else ir(S.p-1)})});
+function sync(){var s=sesionAula();if(s&&s.grado&&!S.auto&&S.p===0){S.auto=true;if(vuelve())return;ptTuGrado(s.grado)}}
+[].forEach.call(document.querySelectorAll('.atras'),function(b){b.addEventListener('click',function(){if(S.p===0)abrirGate('menu');else ir(S.p===2?0:S.p-1)})});
 [].forEach.call(document.querySelectorAll('[data-g]'),function(b){b.addEventListener('click',function(){S.g=+b.getAttribute('data-g');try{localStorage.setItem('aula_grado_pref',String(S.g))}catch(e){}pintarMundos();ir(1)})});
 [].forEach.call(document.querySelectorAll('[data-a]'),function(b){b.addEventListener('click',function(){S.a=b.getAttribute('data-a');ir(2)})});
+
+/* ---- portada de mundos: 4 cursos a la vez, con vista previa ---- */
+var PT=[{g:4,a:'aritmetica',ic:'🔢',im:'m-a4',cl:'ar',lema:'Números, operaciones y retos matemáticos',ch:['🔢 Valor posicional','➕ Operaciones','✖️ Multiplicación','🧩 Problemas']},
+ {g:5,a:'aritmetica',ic:'🍕',im:'m-a5',cl:'ar',lema:'Decimales, fracciones y misiones épicas',ch:['🍕 Fracciones','🔟 Decimales','📊 Porcentajes','⚖️ Razones']},
+ {g:4,a:'tecnologia',ic:'💻',im:'m-t4',cl:'te',lema:'Tecnología e Informática: crea y explora',ch:['🖥️ Partes del PC','📄 Documentos','🎮 Juegos','🛡️ Seguridad']},
+ {g:5,a:'tecnologia',ic:'🌐',im:'m-t5',cl:'te',lema:'Programa, investiga y domina la red',ch:['🌐 Internet','🕵️ Detective digital','🔐 Seguridad','💻 Programar']}];
+var ptAct=0,ptGrado=0;
+function ptVer(i){ptAct=i;[].forEach.call($('ptMundos').children,function(c,k){c.classList.toggle('on',k===i);c.setAttribute('aria-selected',String(k===i))});
+  var m=PT[i],n=AREAS[m.a].n;$('ptPrevia').innerHTML='<span class="ic" aria-hidden="true">'+m.ic+'</span><div><h3>'+n+' · Grado '+m.g+'°</h3><p>'+m.lema+'</p><div class="pt-chips">'+m.ch.map(function(c){return '<span>'+c+'</span>'}).join('')+'<span>📅 Período '+ACT+' en curso</span></div></div>';
+  $('ptJugar').textContent='▶ ¡Entrar a '+n+' '+m.g+'°!'}
+function ptTuGrado(g){ptGrado=g;[].forEach.call($('ptMundos').children,function(c,k){var t=c.querySelector('.pt-tu');if(t)t.remove();if(PT[k].g===g){var s=el('span','pt-tu','⭐ Tu grado');c.appendChild(s)}});
+  if(PT[ptAct].g!==g){for(var k=0;k<PT.length;k++)if(PT[k].g===g&&PT[k].a===PT[ptAct].a){ptVer(k);break}}}
+(function(){var box=$('ptMundos');PT.forEach(function(m,i){var b=el('button','pt-card '+m.cl);b.type='button';b.setAttribute('role','tab');b.setAttribute('data-test','portada-mundo');
+  b.innerHTML='<span class="pt-gr">'+m.g+'°</span><img src="recursos/imagenes/portada-mundos/'+m.im+'.webp" alt=""><b>'+AREAS[m.a].n+'</b><small>Grado '+m.g+'°</small>';
+  b.addEventListener('click',function(){ptVer(i)});b.addEventListener('mouseenter',function(){ptVer(i)});box.appendChild(b)});
+  var pref=0;try{pref=+localStorage.getItem('aula_grado_pref')||0}catch(e){}
+  var ini=0;for(var k=0;k<PT.length;k++)if(pref&&PT[k].g===pref){ini=k;break}
+  ptVer(ini);if(pref)ptTuGrado(pref)})();
+$('ptJugar').addEventListener('click',function(){var m=PT[ptAct];S.g=m.g;S.a=m.a;try{localStorage.setItem('aula_grado_pref',String(S.g))}catch(e){}pintarMundos();ir(2)});
 $('verLiga').addEventListener('click',function(){var x=$('extra'),a=x.hidden;x.hidden=!a;this.setAttribute('aria-expanded',String(a));if(a)x.scrollIntoView({behavior:reduce?'auto':'smooth'})});
 try{new MutationObserver(sync).observe($('hNom'),{childList:true,characterData:true,subtree:true})}catch(e){}
 ir(0);sync();
@@ -1206,9 +1262,6 @@ ir(0);sync();
 window.AulaPortada={sincronizar:sincronizar};
 })();
 </script>
-<script>try{ if(window.AulaFX){
-  AulaFX.intro({imagen:'recursos/imagenes/gif/gif_boli-saluda.webp',titulo:'AULA GAMIFICADA',sub:'Colegio Integrado Simón Bolívar · Profe Luis',boton:'▶ ¡A JUGAR!'});
-} }catch(e){}</script>
 <script src="recursos/js/aula-offline.js"></script>
 </body>
 </html>

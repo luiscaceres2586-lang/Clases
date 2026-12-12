@@ -27,8 +27,16 @@ Estas reglas son del Profe. Se aplican **solas** a toda clase que se cree con `h
 - **Panel docente**: la «ℒ» secreta del HUD + clave numérica (`herramientas/clave_docente.txt`): Stats, Respuestas, Reset,
   Herramientas (modo admin, ir a slide, ajuste de nota, cronómetro, semáforo, pregunta oral) y Foco.
 
+## 3b. Guías: los personajes del juego (aula-guias.js)
+- **Sakura** (pelo rosa con morado) reemplaza a ARIA: panel derecho, reacciones, botón flotante, asistente y textos. Lo hace `recursos/js/aula-guias.js`
+  (una sola capa visual, se carga al final de cada clase; si falla, la clase funciona igual). Imágenes livianas en `recursos/imagenes/guias/` (WebP, sí van en la descarga sin internet).
+- En cada diapositiva aparece un guía según la actividad: **Maestro Sensei** = teoría y explicar · **Sakura** = guiar, repasar y final · **Antarez** = práctica y juegos · **Kage** = comprobar y reto final.
+- Pantallas con poco alto (semanas 1 y 2): el guía sale como figura pequeña en la esquina (no quita espacio); con pantalla alta sale la tarjeta completa. En la plantilla P4 (semanas 3 en adelante) siempre sale la tarjeta.
+- Convive con los **Profes héroes** (sección 10): en las lecturas con previa/pasos de la plantilla v38 el guía de `aula-guias.js` no aparece, para no duplicar.
+- Clase nueva: agrega `<script src="../../recursos/js/aula-guias.js?v=..."></script>` después de `aula-visual.js` y regenera el manifiesto. Para quitarlo en una clase: borra esa línea.
+
 ## 4. Diseño de juego a pantalla completa (v38)
-- La clase usa **todo el alto y el ancho**: mapa de misión (izquierda, delgado) · escenario ancho (centro) · ARIA y metas (derecha, delgado).
+- La clase usa **todo el alto y el ancho**: mapa de misión (izquierda, delgado) · escenario ancho (centro) · Sakura y metas (derecha, delgado).
 - HUD y barra de contexto **compactos**; no hay scroll de página en computador (solo el escenario).
 - Arte tomado del juego (Luis): fondos, cristales, monedas, insignias (`recursos/imagenes/juego-v38/`).
 - **Cada Misión (diapositiva «info») lleva**: `previa` (pregunta de arranque sin nota, obligatoria antes de ver la explicación)

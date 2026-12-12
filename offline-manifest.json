@@ -237,6 +237,142 @@
 "s": 105994
 },
 {
+"u": "recursos/imagenes/guias/antarez-1.webp",
+"s": 29360
+},
+{
+"u": "recursos/imagenes/guias/antarez-2.webp",
+"s": 40542
+},
+{
+"u": "recursos/imagenes/guias/antarez-3.webp",
+"s": 27102
+},
+{
+"u": "recursos/imagenes/guias/cofre-abierto.webp",
+"s": 20346
+},
+{
+"u": "recursos/imagenes/guias/cofre-cerrado.webp",
+"s": 25076
+},
+{
+"u": "recursos/imagenes/guias/corazon.webp",
+"s": 8790
+},
+{
+"u": "recursos/imagenes/guias/estrella.webp",
+"s": 9404
+},
+{
+"u": "recursos/imagenes/guias/insignia-kage.webp",
+"s": 16462
+},
+{
+"u": "recursos/imagenes/guias/insignia-sakura.webp",
+"s": 18114
+},
+{
+"u": "recursos/imagenes/guias/kage-1.webp",
+"s": 30898
+},
+{
+"u": "recursos/imagenes/guias/kage-2.webp",
+"s": 26794
+},
+{
+"u": "recursos/imagenes/guias/kage-3.webp",
+"s": 30478
+},
+{
+"u": "recursos/imagenes/guias/moneda.webp",
+"s": 8698
+},
+{
+"u": "recursos/imagenes/guias/oni-jefe.webp",
+"s": 28614
+},
+{
+"u": "recursos/imagenes/guias/onigiri.webp",
+"s": 8568
+},
+{
+"u": "recursos/imagenes/guias/pergamino.webp",
+"s": 9052
+},
+{
+"u": "recursos/imagenes/guias/sakura-animo.webp",
+"s": 24204
+},
+{
+"u": "recursos/imagenes/guias/sakura-caida.webp",
+"s": 38148
+},
+{
+"u": "recursos/imagenes/guias/sakura-correr.webp",
+"s": 33690
+},
+{
+"u": "recursos/imagenes/guias/sakura-festeja.webp",
+"s": 22170
+},
+{
+"u": "recursos/imagenes/guias/sakura-frente.webp",
+"s": 21592
+},
+{
+"u": "recursos/imagenes/guias/sakura-golpe.webp",
+"s": 27320
+},
+{
+"u": "recursos/imagenes/guias/sakura-guardia.webp",
+"s": 27756
+},
+{
+"u": "recursos/imagenes/guias/sakura-pensando.webp",
+"s": 28162
+},
+{
+"u": "recursos/imagenes/guias/sakura-pista.webp",
+"s": 22960
+},
+{
+"u": "recursos/imagenes/guias/sakura-reposo.webp",
+"s": 22072
+},
+{
+"u": "recursos/imagenes/guias/sakura-reto.webp",
+"s": 25268
+},
+{
+"u": "recursos/imagenes/guias/sakura-saludo.webp",
+"s": 21492
+},
+{
+"u": "recursos/imagenes/guias/sakura-victoria.webp",
+"s": 21556
+},
+{
+"u": "recursos/imagenes/guias/sensei.webp",
+"s": 28624
+},
+{
+"u": "recursos/imagenes/guias/tanuki.webp",
+"s": 28596
+},
+{
+"u": "recursos/imagenes/guias/zorro-alerta.webp",
+"s": 13448
+},
+{
+"u": "recursos/imagenes/guias/zorro-celebra.webp",
+"s": 14034
+},
+{
+"u": "recursos/imagenes/guias/zorro-idle.webp",
+"s": 13560
+},
+{
 "u": "recursos/imagenes/heroes/antarez-celebra.webp",
 "s": 23370
 },
@@ -463,114 +599,6 @@
 {
 "u": "recursos/imagenes/login/login_pin-cuatro-puntos.png",
 "s": 72526
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-alg-245x3.svg",
-"s": 2778
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-alg-305x4.svg",
-"s": 2787
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-alg-34x12.svg",
-"s": 3294
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-alg-suma.svg",
-"s": 4180
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-area-14x6.svg",
-"s": 2321
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-area-245x3.svg",
-"s": 2915
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-area-34x12.svg",
-"s": 3233
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-barra-grupos.svg",
-"s": 2075
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-barra-juntar.svg",
-"s": 1523
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-barra-quitar.svg",
-"s": 1529
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-barra-repartir.svg",
-"s": 2246
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-claves.svg",
-"s": 4847
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-cuatro-pasos.svg",
-"s": 33364
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-div-756.svg",
-"s": 3698
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-dos-pasos.svg",
-"s": 2483
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-est-prod.svg",
-"s": 1973
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-est-suma.svg",
-"s": 1990
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-familia-6x4.svg",
-"s": 2579
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-grupos-3x245.svg",
-"s": 46092
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-inversas.svg",
-"s": 2881
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-potencias-35.svg",
-"s": 3774
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-prueba-div.svg",
-"s": 1493
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-red-18650.svg",
-"s": 2391
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-red-2380.svg",
-"s": 2384
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-red-47.svg",
-"s": 2365
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-regla5.svg",
-"s": 4150
-},
-{
-"u": "recursos/imagenes/mat4-p1/mat4p1-reparto.svg",
-"s": 76140
 },
 {
 "u": "recursos/imagenes/mat4-p1/mat4p1_comparar.svg",
@@ -841,6 +869,10 @@
 "s": 20069
 },
 {
+"u": "recursos/js/aula-guias.js",
+"s": 21812
+},
+{
 "u": "recursos/js/aula-heroes.js",
 "s": 6025
 },
@@ -889,35 +921,35 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 251532
+"s": 251600
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 256140
+"s": 256208
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",
-"s": 3320943
+"s": 3321011
 },
 {
 "u": "periodo-1/aritmetica-4/semana4_mat4_p1.html",
-"s": 3261867
+"s": 3261935
 },
 {
 "u": "periodo-1/aritmetica-4/semana5_mat4_p1.html",
-"s": 3331594
+"s": 3331662
 },
 {
 "u": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
-"s": 3679485
+"s": 3679553
 },
 {
 "u": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
-"s": 3178701
+"s": 3178769
 },
 {
 "u": "periodo-1/aritmetica-4/semana8_mat4_p1.html",
-"s": 3133783
+"s": 3133851
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",

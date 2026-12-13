@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 109729
+"s": 113914
 },
 {
 "u": "listas/lista.js",
@@ -411,6 +411,58 @@
 {
 "u": "recursos/imagenes/heroes/sakura-piensa.webp",
 "s": 20356
+},
+{
+"u": "recursos/imagenes/historia/fondo.webp",
+"s": 15554
+},
+{
+"u": "recursos/imagenes/historia/h_piensa.webp",
+"s": 38586
+},
+{
+"u": "recursos/imagenes/historia/h_punio.webp",
+"s": 36752
+},
+{
+"u": "recursos/imagenes/historia/h_saluda.webp",
+"s": 40918
+},
+{
+"u": "recursos/imagenes/historia/h_sorpresa.webp",
+"s": 42018
+},
+{
+"u": "recursos/imagenes/historia/s_celebra.webp",
+"s": 43780
+},
+{
+"u": "recursos/imagenes/historia/s_idea.webp",
+"s": 43026
+},
+{
+"u": "recursos/imagenes/historia/s_libro.webp",
+"s": 41622
+},
+{
+"u": "recursos/imagenes/historia/s_pizarra.webp",
+"s": 47798
+},
+{
+"u": "recursos/imagenes/historia/s_puntero.webp",
+"s": 43382
+},
+{
+"u": "recursos/imagenes/historia/v_derrota.webp",
+"s": 27962
+},
+{
+"u": "recursos/imagenes/historia/v_rie.webp",
+"s": 48924
+},
+{
+"u": "recursos/imagenes/historia/v_senala.webp",
+"s": 47124
 },
 {
 "u": "recursos/imagenes/iconos/iconos_bandera-meta.png",
@@ -1004,6 +1056,10 @@
 "s": 4939485
 },
 {
+"u": "periodo-1/aritmetica-4/semana2_mat4_p1_historia.html",
+"s": 1544896
+},
+{
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_islas.html",
 "s": 274674
 },
@@ -1042,10 +1098,6 @@
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",
 "s": 69704
-},
-{
-"u": "recursos/imagenes/incrustadas/0230fb6258e335.webp",
-"s": 26934
 },
 {
 "u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",
@@ -1104,10 +1156,6 @@
 "s": 52946
 },
 {
-"u": "recursos/imagenes/incrustadas/1c767d23fdb02e.webp",
-"s": 18584
-},
-{
 "u": "recursos/imagenes/incrustadas/1f142e864e9824.webp",
 "s": 15400
 },
@@ -1146,10 +1194,6 @@
 {
 "u": "recursos/imagenes/incrustadas/278aaf05cdc165.webp",
 "s": 5944
-},
-{
-"u": "recursos/imagenes/incrustadas/27d1df09dca436.webp",
-"s": 22578
 },
 {
 "u": "recursos/imagenes/incrustadas/29a55539f0ac8e.webp",
@@ -1228,10 +1272,6 @@
 "s": 26940
 },
 {
-"u": "recursos/imagenes/incrustadas/3e0e7f332cc2e5.webp",
-"s": 26400
-},
-{
 "u": "recursos/imagenes/incrustadas/3f1b79e459c46f.webp",
 "s": 48516
 },
@@ -1266,10 +1306,6 @@
 {
 "u": "recursos/imagenes/incrustadas/4a73a50cf5c917.webp",
 "s": 49788
-},
-{
-"u": "recursos/imagenes/incrustadas/4aa0569e9d33fc.webp",
-"s": 44396
 },
 {
 "u": "recursos/imagenes/incrustadas/51de167827df63.webp",
@@ -1328,10 +1364,6 @@
 "s": 39104
 },
 {
-"u": "recursos/imagenes/incrustadas/6257e4a2862eac.webp",
-"s": 24760
-},
-{
 "u": "recursos/imagenes/incrustadas/630b0e59904088.webp",
 "s": 45104
 },
@@ -1342,10 +1374,6 @@
 {
 "u": "recursos/imagenes/incrustadas/64eb678bc4bb5d.webp",
 "s": 12824
-},
-{
-"u": "recursos/imagenes/incrustadas/6645fe62b9b030.webp",
-"s": 123760
 },
 {
 "u": "recursos/imagenes/incrustadas/66b1e3701710c6.webp",
@@ -1414,10 +1442,6 @@
 {
 "u": "recursos/imagenes/incrustadas/72f32004857319.webp",
 "s": 21764
-},
-{
-"u": "recursos/imagenes/incrustadas/7393466b1f3e3a.webp",
-"s": 23658
 },
 {
 "u": "recursos/imagenes/incrustadas/75b586d77046c9.webp",
@@ -1554,10 +1578,6 @@
 {
 "u": "recursos/imagenes/incrustadas/a1ed99e58bb459.webp",
 "s": 18802
-},
-{
-"u": "recursos/imagenes/incrustadas/a3618b70ad200d.webp",
-"s": 71804
 },
 {
 "u": "recursos/imagenes/incrustadas/a4959f4918dadf.webp",
@@ -1720,10 +1740,6 @@
 "s": 24876
 },
 {
-"u": "recursos/imagenes/incrustadas/dc61f286cd3c6e.webp",
-"s": 27058
-},
-{
 "u": "recursos/imagenes/incrustadas/dc6541147e9c36.webp",
 "s": 45790
 },
@@ -1738,10 +1754,6 @@
 {
 "u": "recursos/imagenes/incrustadas/dd47a826916133.webp",
 "s": 67948
-},
-{
-"u": "recursos/imagenes/incrustadas/decc41f7b2f367.webp",
-"s": 22904
 },
 {
 "u": "recursos/imagenes/incrustadas/e3b2a9ff2ea19f.webp",
@@ -1810,14 +1822,6 @@
 {
 "u": "recursos/imagenes/incrustadas/f43bbaf5c99252.webp",
 "s": 32756
-},
-{
-"u": "recursos/imagenes/incrustadas/f672b9f1469592.webp",
-"s": 21168
-},
-{
-"u": "recursos/imagenes/incrustadas/f98dc6248916c0.webp",
-"s": 20724
 },
 {
 "u": "recursos/imagenes/incrustadas/fab2003717320c.webp",

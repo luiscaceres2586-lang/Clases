@@ -549,8 +549,9 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
     <div class="pt-cielo" aria-hidden="true"><img class="pt-sol" src="recursos/imagenes/portada-mundos/sol.webp" alt=""><img class="pt-nube n1" src="recursos/imagenes/portada-mundos/nube.webp" alt=""><img class="pt-nube n2" src="recursos/imagenes/portada-mundos/nube.webp" alt=""><img class="pt-nube n3" src="recursos/imagenes/portada-mundos/nube.webp" alt=""></div>
     <div class="pt-logo"><img src="recursos/imagenes/gif/gif_boli-saluda.webp" alt="Bolí, la mascota, saluda"><div><span class="pt-cinta">🎮 COLEGIO INTEGRADO SIMÓN BOLÍVAR</span><h1>AULA GAMIFICADA</h1><p>Elige tu mundo y empieza la aventura</p></div></div>
     <div class="pt-mundos" id="ptMundos" role="tablist" aria-label="Mundos de aprendizaje"></div>
-    <div class="pt-previa" id="ptPrevia" aria-live="polite"></div>
     <button class="btn go pt-jugar" id="ptJugar" type="button">▶ ¡A JUGAR!</button>
+    <p class="pt-pista">👆👆 Doble clic en un mundo para entrar</p>
+    <div class="pt-previa" id="ptPrevia" aria-live="polite"></div>
   </div>
 
   <div class="sl" data-s="1">
@@ -1263,5 +1264,51 @@ window.AulaPortada={sincronizar:sincronizar};
 })();
 </script>
 <script src="recursos/js/aula-offline.js"></script>
+<style id="portada-viva">
+.pt-pista{position:relative;z-index:1;margin:6px 0 0;font-weight:800;color:#0b1a5c}
+.pt-card{touch-action:manipulation;user-select:none}
+.fxb{position:relative;z-index:1;margin-top:4px;border:0;border-radius:99px;padding:5px 12px;font-weight:700;background:#ffffffcc;color:#17338f;cursor:pointer}
+.fxa{position:absolute;pointer-events:none;display:none}html.vivo .fxa{display:block}
+.fx-luz{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px #fff7a8;bottom:-10px;animation:fxSube linear infinite}
+.fx-met{width:220px;top:4%;left:-260px;transform:rotate(14deg);animation:fxMet 7s 2s ease-in infinite;opacity:0}
+.fx-brasa{width:min(520px,90%);left:0;bottom:0;mix-blend-mode:screen;animation:fxPulso 4s ease-in-out infinite}
+@keyframes fxSube{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(30px,-620px) scale(1);opacity:0}}
+@keyframes fxMet{0%{translate:0 0;opacity:1}30%,100%{translate:130vw 30vh;opacity:0}}
+@keyframes fxPulso{50%{opacity:.35;transform:scale(1.08)}}
+@keyframes fxSol{to{rotate:360deg}}
+@keyframes fxBrillo{50%{filter:drop-shadow(0 0 28px #ffb300) brightness(1.15);scale:1.12}}
+@keyframes fxNube{from{translate:-22vw 0}to{translate:100vw 0}}
+@keyframes fxFlota{50%{translate:0 -9px}}
+@keyframes fxEntra{from{opacity:0;translate:0 50px;scale:.7}}
+html.vivo .pt-sol{animation:fxSol 30s linear infinite,fxBrillo 3s ease-in-out infinite!important}
+html.vivo .pt-nube{left:0;animation:fxNube 34s -6s linear infinite!important}
+html.vivo .pt-nube.n2{animation-duration:48s!important;animation-delay:-26s!important}
+html.vivo .pt-nube.n3{animation-duration:40s!important;animation-delay:-17s!important}
+html.vivo .pt-logo img{animation:float 2.4s ease-in-out infinite!important}
+html.vivo .pt-logo h1{animation:fxEntra .8s cubic-bezier(.2,1.6,.4,1) backwards}
+html.vivo .pt-card{animation:fxEntra .6s cubic-bezier(.2,1.5,.4,1) backwards}
+html.vivo .pt-card:nth-child(2){animation-delay:.12s}html.vivo .pt-card:nth-child(3){animation-delay:.24s}html.vivo .pt-card:nth-child(4){animation-delay:.36s}
+html.vivo .pt-card img{animation:fxFlota 2.8s ease-in-out infinite!important}
+html.vivo .pt-jugar{animation:ptLate 1.4s ease-in-out infinite!important}
+.fx-boom{position:fixed;z-index:9999;width:640px;margin:-183px 0 0 -320px;pointer-events:none;animation:fxBoom .7s ease-out forwards}
+@keyframes fxBoom{from{scale:.1;opacity:1}to{scale:2.2;opacity:0}}
+</style>
+<script id="portada-viva-js">(function(){
+var D=document,R=D.documentElement,F='recursos/imagenes/juego-ninja/efectos/',cielo=D.querySelector('.pt-cielo'),box=D.getElementById('ptMundos');
+if(!cielo||!box)return;
+function add(tag,cls,src){var e=D.createElement(tag);e.className='fxa '+cls;if(src){e.src=F+src+'.webp';e.alt=''}cielo.appendChild(e);return e}
+add('img','fx-met','meteoro_estela');add('img','fx-brasa','fx_brasas_magia');
+for(var i=0;i<18;i++){var p=add('i','fx-luz');p.style.left=(i*5.7+2)+'%';p.style.animationDuration=(5+i%6)+'s';p.style.animationDelay=(-i*.7)+'s'}
+var pref=null;try{pref=localStorage.getItem('aula_efectos')}catch(e){}
+var on=pref?pref==='1':!matchMedia('(prefers-reduced-motion: reduce)').matches;
+var b=D.createElement('button');b.type='button';b.className='fxb';
+function pintar(){R.classList.toggle('vivo',on);b.textContent=on?'⏸ Pausar efectos':'✨ Activar efectos'}
+b.onclick=function(){on=!on;try{localStorage.setItem('aula_efectos',on?'1':'0')}catch(e){}pintar()};
+D.querySelector('.pt-pista').appendChild(D.createElement('br'));D.querySelector('.pt-pista').appendChild(b);pintar();
+var yendo=false;
+box.addEventListener('dblclick',function(ev){var c=ev.target.closest('.pt-card');if(!c||yendo)return;yendo=true;c.click();
+var espera=50;if(on){var r=c.getBoundingClientRect(),x=D.createElement('img');x.className='fx-boom';x.alt='';x.src=F+'fx_anillos_magia.webp';x.style.left=(r.left+r.width/2)+'px';x.style.top=(r.top+r.height/2)+'px';D.body.appendChild(x);setTimeout(function(){x.remove()},750);espera=450}
+setTimeout(function(){yendo=false;D.getElementById('ptJugar').click()},espera)});
+})();</script>
 </body>
 </html>

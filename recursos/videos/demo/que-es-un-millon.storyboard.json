@@ -1,0 +1,297 @@
+{
+ "titulo": "Qué es un millón",
+ "fps": 30,
+ "subtitulos": {
+  "activo": false
+ },
+ "musica": null,
+ "look": {
+  "vineta": 0.25,
+  "grano": 0.02,
+  "brillo_bloom": 0.15
+ },
+ "escenas": [
+  {
+   "dur": 3.4,
+   "cielo": [
+    "#4cc3ff",
+    "#8fe0ff",
+    "#d9fbff"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/levels/nivel1/n1_bg_montanas_lejos.webp",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffffff"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.22,
+     "y": 0.96,
+     "altura": 0.42,
+     "sombra": true
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "antarez",
+     "anim": "frente",
+     "x": 0.78,
+     "y": 0.96,
+     "altura": 0.42,
+     "sombra": true
+    },
+    {
+     "tipo": "texto",
+     "t": "¿Qué es un millón?",
+     "x": 0.5,
+     "y": 0.14,
+     "tam": 62,
+     "ini": 0.2,
+     "fin": 99,
+     "borde": 8,
+     "rebote": true
+    },
+    {
+     "tipo": "texto",
+     "t": "Misión de hoy",
+     "x": 0.5,
+     "y": 0.24,
+     "tam": 36,
+     "ini": 0.8,
+     "fin": 99,
+     "borde": 8,
+     "rebote": true
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "cielo": [
+    "#4cc3ff",
+    "#8fe0ff",
+    "#d9fbff"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/levels/nivel1/n1_bg_montanas_lejos.webp",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffffff"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "1.000",
+      "×",
+      "1.000",
+      "=",
+      "1.000.000"
+     ],
+     "x": 0.5,
+     "y": 0.38,
+     "tam": 70,
+     "ini": 0.4,
+     "paso": 0.7,
+     "resultado": null,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.22,
+     "y": 0.96,
+     "altura": 0.42,
+     "sombra": true
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "antarez",
+     "anim": "frente",
+     "x": 0.78,
+     "y": 0.96,
+     "altura": 0.42,
+     "sombra": true
+    },
+    {
+     "tipo": "texto",
+     "t": "Mil veces mil",
+     "x": 0.5,
+     "y": 0.14,
+     "tam": 56,
+     "ini": 0.1,
+     "fin": 99,
+     "borde": 8,
+     "rebote": true
+    }
+   ]
+  },
+  {
+   "dur": 4.0,
+   "cielo": [
+    "#4cc3ff",
+    "#8fe0ff",
+    "#d9fbff"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/levels/nivel1/n1_bg_montanas_lejos.webp",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffffff"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.22,
+     "y": 0.96,
+     "altura": 0.42,
+     "sombra": true
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "antarez",
+     "anim": "frente",
+     "x": 0.78,
+     "y": 0.96,
+     "altura": 0.42,
+     "sombra": true
+    },
+    {
+     "tipo": "texto",
+     "t": "1.000.000",
+     "x": 0.5,
+     "y": 0.25,
+     "tam": 96,
+     "ini": 0.2,
+     "fin": 99,
+     "borde": 8,
+     "rebote": true
+    },
+    {
+     "tipo": "texto",
+     "t": "un 1 y seis ceros",
+     "x": 0.5,
+     "y": 0.38,
+     "tam": 44,
+     "ini": 1.2,
+     "fin": 99,
+     "borde": 8,
+     "rebote": true
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "cielo": [
+    "#ffd36b",
+    "#ffe9a8",
+    "#fff6d6"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/levels/nivel1/n1_bg_montanas_lejos.webp",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffffff"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.22,
+     "y": 0.96,
+     "altura": 0.42,
+     "sombra": true
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "antarez",
+     "anim": "frente",
+     "x": 0.78,
+     "y": 0.96,
+     "altura": 0.42,
+     "sombra": true
+    },
+    {
+     "tipo": "texto",
+     "t": "¡Ya sabes qué es un millón!",
+     "x": 0.5,
+     "y": 0.18,
+     "tam": 49,
+     "ini": 0.2,
+     "fin": 99,
+     "borde": 8,
+     "rebote": true
+    }
+   ]
+  }
+ ],
+ "ancho": 960,
+ "alto": 540
+}

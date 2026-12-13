@@ -1265,50 +1265,73 @@ window.AulaPortada={sincronizar:sincronizar};
 </script>
 <script src="recursos/js/aula-offline.js"></script>
 <style id="portada-viva">
-.pt-pista{position:relative;z-index:1;margin:6px 0 0;font-weight:800;color:#0b1a5c}
 .pt-card{touch-action:manipulation;user-select:none}
-.fxb{position:relative;z-index:1;margin-top:4px;border:0;border-radius:99px;padding:5px 12px;font-weight:700;background:#ffffffcc;color:#17338f;cursor:pointer}
-.fxa{position:absolute;pointer-events:none;display:none}html.vivo .fxa{display:block}
-.fx-luz{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px #fff7a8;bottom:-10px;animation:fxSube linear infinite}
-.fx-met{width:220px;top:4%;left:-260px;transform:rotate(14deg);animation:fxMet 7s 2s ease-in infinite;opacity:0}
-.fx-brasa{width:min(520px,90%);left:0;bottom:0;mix-blend-mode:screen;animation:fxPulso 4s ease-in-out infinite}
-@keyframes fxSube{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(30px,-620px) scale(1);opacity:0}}
-@keyframes fxMet{0%{translate:0 0;opacity:1}30%,100%{translate:130vw 30vh;opacity:0}}
-@keyframes fxPulso{50%{opacity:.35;transform:scale(1.08)}}
-@keyframes fxSol{to{rotate:360deg}}
-@keyframes fxBrillo{50%{filter:drop-shadow(0 0 28px #ffb300) brightness(1.15);scale:1.12}}
-@keyframes fxNube{from{translate:-22vw 0}to{translate:100vw 0}}
-@keyframes fxFlota{50%{translate:0 -9px}}
-@keyframes fxEntra{from{opacity:0;translate:0 50px;scale:.7}}
-html.vivo .pt-sol{animation:fxSol 30s linear infinite,fxBrillo 3s ease-in-out infinite!important}
-html.vivo .pt-nube{left:0;animation:fxNube 34s -6s linear infinite!important}
-html.vivo .pt-nube.n2{animation-duration:48s!important;animation-delay:-26s!important}
-html.vivo .pt-nube.n3{animation-duration:40s!important;animation-delay:-17s!important}
-html.vivo .pt-logo img{animation:float 2.4s ease-in-out infinite!important}
-html.vivo .pt-logo h1{animation:fxEntra .8s cubic-bezier(.2,1.6,.4,1) backwards}
-html.vivo .pt-card{animation:fxEntra .6s cubic-bezier(.2,1.5,.4,1) backwards}
-html.vivo .pt-card:nth-child(2){animation-delay:.12s}html.vivo .pt-card:nth-child(3){animation-delay:.24s}html.vivo .pt-card:nth-child(4){animation-delay:.36s}
-html.vivo .pt-card img{animation:fxFlota 2.8s ease-in-out infinite!important}
+.sl[data-s="0"] .pt-cielo{left:calc(50% - 50vw);right:auto;width:100vw}
+.pt-cielo>img:not(.vv){display:none}
+body:has(.sl.on[data-s="0"]) .aria{display:none!important}
+.vv{position:absolute;pointer-events:none;height:auto}
+.sl[data-s="0"] .pt-mundos .pt-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important;overflow:visible}
+.pt-card img.isla{width:min(100%,170px)!important;height:135px!important;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 14px 10px rgba(10,40,110,.35));transition:scale .25s}
+.pt-card b,.pt-card strong,.pt-card small{text-shadow:0 0 6px #fff,0 0 3px #fff}
+.pt-card:hover img.isla,.pt-card.on img.isla{scale:1.14}
+.pt-card.on::after{content:""!important;display:block!important;opacity:1!important;z-index:0;position:absolute!important;left:4%;right:4%;top:66px;height:90px;background:url(recursos/imagenes/portada-viva/aro.webp) center/contain no-repeat;pointer-events:none}
+.pt-logo img.boli{height:clamp(84px,13vw,128px);animation:none!important}
+.pt-mano{width:40px;vertical-align:middle}
+.pt-pista{position:relative;z-index:1;margin:4px 0 0;font-weight:800;color:#0b1a5c}
+.fxb{margin-left:10px;border:0;border-radius:99px;padding:5px 12px;font-weight:700;background:#ffffffd9;color:#17338f;cursor:pointer}
+.viaje{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden}
+.viaje img{position:absolute;left:50%;top:50%;translate:-50% -50%}
+.viaje .v{width:70vmax;animation:vGira .9s ease-in forwards}
+.viaje .d{width:60vmax;animation:vDest .5s .45s ease-out both}
+.viaje .n{width:90vmax;animation:vIzq .9s ease-in-out both}.viaje .m{width:90vmax;animation:vDer .9s ease-in-out both}
+@keyframes vGira{from{scale:0;rotate:0deg}to{scale:2.4;rotate:420deg}}
+@keyframes vDest{from{scale:0;opacity:1}to{scale:2.2;opacity:0}}
+@keyframes vIzq{from{left:-50%}to{left:25%}}@keyframes vDer{from{left:150%}to{left:75%}}
+@keyframes vvGira{to{rotate:360deg}}
+@keyframes vvCruza{from{translate:-30vw 0}to{translate:115vw -30px}}
+@keyframes vvFlota{50%{translate:0 -16px}}
+@keyframes vvMece{50%{rotate:9deg;translate:8px -10px}}
+@keyframes vvFugaz{0%{translate:-20vw -10vh;opacity:1}25%,100%{translate:110vw 45vh;opacity:0}}
+html.vivo .pt-card img.isla{animation:vvFlota 3s ease-in-out infinite!important}
+html.vivo .pt-card:nth-child(2) img.isla{animation-delay:-.8s!important}html.vivo .pt-card:nth-child(3) img.isla{animation-delay:-1.6s!important}html.vivo .pt-card:nth-child(4) img.isla{animation-delay:-2.3s!important}
+html.vivo .pt-card.on::after{animation:vvFlota 2s ease-in-out infinite}
 html.vivo .pt-jugar{animation:ptLate 1.4s ease-in-out infinite!important}
-.fx-boom{position:fixed;z-index:9999;width:640px;margin:-183px 0 0 -320px;pointer-events:none;animation:fxBoom .7s ease-out forwards}
-@keyframes fxBoom{from{scale:.1;opacity:1}to{scale:2.2;opacity:0}}
+html.vivo .pt-mano{animation:vvFlota .9s ease-in-out infinite}
+@media(max-width:700px){.vv.pc{display:none}.pt-card img.isla{height:100px!important}}
+.sl[data-s="0"] .pt-mundos .pt-card.on{background:url(recursos/imagenes/portada-viva/aro.webp) center 68px/96% auto no-repeat!important}
 </style>
 <script id="portada-viva-js">(function(){
-var D=document,R=D.documentElement,F='recursos/imagenes/juego-ninja/efectos/',cielo=D.querySelector('.pt-cielo'),box=D.getElementById('ptMundos');
+var D=document,R=D.documentElement,F='recursos/imagenes/portada-viva/',cielo=D.querySelector('.pt-cielo'),box=D.getElementById('ptMundos'),jugar=D.getElementById('ptJugar');
 if(!cielo||!box)return;
-function add(tag,cls,src){var e=D.createElement(tag);e.className='fxa '+cls;if(src){e.src=F+src+'.webp';e.alt=''}cielo.appendChild(e);return e}
-add('img','fx-met','meteoro_estela');add('img','fx-brasa','fx_brasas_magia');
-for(var i=0;i<18;i++){var p=add('i','fx-luz');p.style.left=(i*5.7+2)+'%';p.style.animationDuration=(5+i%6)+'s';p.style.animationDelay=(-i*.7)+'s'}
 var pref=null;try{pref=localStorage.getItem('aula_efectos')}catch(e){}
 var on=pref?pref==='1':!matchMedia('(prefers-reduced-motion: reduce)').matches;
-var b=D.createElement('button');b.type='button';b.className='fxb';
-function pintar(){R.classList.toggle('vivo',on);b.textContent=on?'⏸ Pausar efectos':'✨ Activar efectos'}
-b.onclick=function(){on=!on;try{localStorage.setItem('aula_efectos',on?'1':'0')}catch(e){}pintar()};
-D.querySelector('.pt-pista').appendChild(D.createElement('br'));D.querySelector('.pt-pista').appendChild(b);pintar();
+/* nombre, ancho, posición, animación, solo computador */
+[['arco','26vw','left:-3vw;top:42%;opacity:.55','',1],['sol','clamp(70px,10vw,140px)','right:1%;top:0','vvGira 40s linear infinite'],
+['nube','17vw','left:0;top:5%','vvCruza 48s -14s linear infinite'],['nube','11vw','left:0;top:58%;opacity:.8','vvCruza 66s -40s linear infinite'],['nube','14vw','left:0;top:80%','vvCruza 56s -5s linear infinite'],
+['globo','7vw','left:4%;top:30%','vvFlota 6s ease-in-out infinite',1],['dirigible','10vw','left:0;top:24%;opacity:.9','vvCruza 70s -52s linear infinite',1],
+['aves','8vw','left:0;top:2%','vvCruza 26s -8s linear infinite'],['avion','5vw','left:0;top:48%','vvCruza 19s linear infinite'],
+['cometa','7vw','right:3%;top:58%','vvMece 4s ease-in-out infinite',1],['isla','11vw','right:3%;top:80%','vvFlota 8s ease-in-out infinite',1],
+['roca','4vw','left:12%;top:68%','vvFlota 5s -2s ease-in-out infinite',1],['signos','5vw','left:9%;top:52%','vvMece 5s ease-in-out infinite',1],
+['dron','6vw','right:2%;top:40%','vvFlota 2.4s ease-in-out infinite',1],['satelite','5vw','right:13%;top:0','vvMece 7s ease-in-out infinite',1],
+['estrella','11vw','left:0;top:0;opacity:0','vvFugaz 9s 2s ease-in infinite'],['moneda','3vw','left:13%;top:20%','vvFlota 2s ease-in-out infinite',1],['confeti','4vw','right:18%;top:70%','vvMece 3s ease-in-out infinite',1]
+].forEach(function(s,i){var e=D.createElement('img');e.src=F+s[0]+'.webp';e.alt='';e.className='vv'+(s[4]?' pc':'');e.style.cssText='width:'+s[1]+';min-width:'+(s[4]?0:52)+'px;'+s[2];e.dataset.a=s[3];cielo.appendChild(e)});
+var cards=box.querySelectorAll('.pt-card');
+['i_a4','i_a5','i_t4','i_t5'].forEach(function(n,i){var im=cards[i]&&cards[i].querySelector('img');if(im){im.src=F+n+'.webp';im.className='isla'}});
+var boli=D.querySelector('.pt-logo img'),hasta=0;
+function pose(n,ms){if(!boli)return;boli.src=F+'b_'+n+'.webp';hasta=ms?Date.now()+ms:0}
+if(boli){boli.classList.add('boli');pose('saluda')}
+var t=0;setInterval(function(){if(!on||Date.now()<hasta)return;t++;pose(['saluda','saluda','guino','saluda','senala','senala','saluda','vuela','vuela2','vuela','saluda','saluda'][t%12])},600);
+var pista=D.querySelector('.pt-pista');
+if(!pista){pista=D.createElement('p');pista.className='pt-pista';jugar.insertAdjacentElement('afterend',pista)}
+pista.innerHTML='<img class="pt-mano" alt="" src="'+F+'mano.webp"> Doble clic en un mundo para entrar';
+var b=D.createElement('button');b.type='button';b.className='fxb';pista.appendChild(b);
+function pintar(){R.classList.toggle('vivo',on);b.textContent=on?'⏸ Pausar efectos':'✨ Activar efectos';[].forEach.call(cielo.querySelectorAll('.vv'),function(e){e.style.animation=on?e.dataset.a:'none'})}
+b.onclick=function(){on=!on;try{localStorage.setItem('aula_efectos',on?'1':'0')}catch(e){}pintar()};pintar();
+function viaje(){if(!on)return;var v=D.createElement('div');v.className='viaje';[['vortice','v'],['nube','n'],['nube','m'],['destello','d']].forEach(function(s){var e=D.createElement('img');e.src=F+s[0]+'.webp';e.alt='';e.className=s[1];v.appendChild(e)});D.body.appendChild(v);setTimeout(function(){v.remove()},950)}
 var yendo=false;
-box.addEventListener('dblclick',function(ev){var c=ev.target.closest('.pt-card');if(!c||yendo)return;yendo=true;c.click();
-var espera=50;if(on){var r=c.getBoundingClientRect(),x=D.createElement('img');x.className='fx-boom';x.alt='';x.src=F+'fx_anillos_magia.webp';x.style.left=(r.left+r.width/2)+'px';x.style.top=(r.top+r.height/2)+'px';D.body.appendChild(x);setTimeout(function(){x.remove()},750);espera=450}
-setTimeout(function(){yendo=false;D.getElementById('ptJugar').click()},espera)});
+box.addEventListener('click',function(){pose('celebra',1200)});
+jugar.addEventListener('click',function(){if(!yendo)viaje()});
+box.addEventListener('dblclick',function(ev){var c=ev.target.closest('.pt-card');if(!c||yendo)return;yendo=true;c.click();viaje();setTimeout(function(){jugar.click();yendo=false},on?600:50)});
 })();</script>
 </body>
 </html>

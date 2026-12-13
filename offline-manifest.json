@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 113914
+"s": 116714
 },
 {
 "u": "listas/lista.js",
@@ -965,6 +965,126 @@
 "s": 7758
 },
 {
+"u": "recursos/imagenes/portada-viva/arco.webp",
+"s": 12336
+},
+{
+"u": "recursos/imagenes/portada-viva/aro.webp",
+"s": 25794
+},
+{
+"u": "recursos/imagenes/portada-viva/aves.webp",
+"s": 22256
+},
+{
+"u": "recursos/imagenes/portada-viva/avion.webp",
+"s": 11186
+},
+{
+"u": "recursos/imagenes/portada-viva/b_celebra.webp",
+"s": 20604
+},
+{
+"u": "recursos/imagenes/portada-viva/b_guino.webp",
+"s": 17506
+},
+{
+"u": "recursos/imagenes/portada-viva/b_saluda.webp",
+"s": 17780
+},
+{
+"u": "recursos/imagenes/portada-viva/b_senala.webp",
+"s": 17274
+},
+{
+"u": "recursos/imagenes/portada-viva/b_vuela.webp",
+"s": 22674
+},
+{
+"u": "recursos/imagenes/portada-viva/b_vuela2.webp",
+"s": 19580
+},
+{
+"u": "recursos/imagenes/portada-viva/cometa.webp",
+"s": 17136
+},
+{
+"u": "recursos/imagenes/portada-viva/confeti.webp",
+"s": 37810
+},
+{
+"u": "recursos/imagenes/portada-viva/destello.webp",
+"s": 29402
+},
+{
+"u": "recursos/imagenes/portada-viva/dirigible.webp",
+"s": 19450
+},
+{
+"u": "recursos/imagenes/portada-viva/dron.webp",
+"s": 25758
+},
+{
+"u": "recursos/imagenes/portada-viva/estrella.webp",
+"s": 23806
+},
+{
+"u": "recursos/imagenes/portada-viva/globo.webp",
+"s": 18016
+},
+{
+"u": "recursos/imagenes/portada-viva/i_a4.webp",
+"s": 20360
+},
+{
+"u": "recursos/imagenes/portada-viva/i_a5.webp",
+"s": 23016
+},
+{
+"u": "recursos/imagenes/portada-viva/i_t4.webp",
+"s": 30782
+},
+{
+"u": "recursos/imagenes/portada-viva/i_t5.webp",
+"s": 28662
+},
+{
+"u": "recursos/imagenes/portada-viva/isla.webp",
+"s": 28562
+},
+{
+"u": "recursos/imagenes/portada-viva/mano.webp",
+"s": 11630
+},
+{
+"u": "recursos/imagenes/portada-viva/moneda.webp",
+"s": 17092
+},
+{
+"u": "recursos/imagenes/portada-viva/nube.webp",
+"s": 12526
+},
+{
+"u": "recursos/imagenes/portada-viva/roca.webp",
+"s": 19218
+},
+{
+"u": "recursos/imagenes/portada-viva/satelite.webp",
+"s": 20426
+},
+{
+"u": "recursos/imagenes/portada-viva/signos.webp",
+"s": 20176
+},
+{
+"u": "recursos/imagenes/portada-viva/sol.webp",
+"s": 19978
+},
+{
+"u": "recursos/imagenes/portada-viva/vortice.webp",
+"s": 37766
+},
+{
 "u": "recursos/imagenes/portada/portada_cohete-despegando.png",
 "s": 137769
 },
@@ -1112,10 +1232,6 @@
 "s": 13254
 },
 {
-"u": "recursos/imagenes/incrustadas/01d4a6b87df41e.webp",
-"s": 20884
-},
-{
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",
 "s": 69704
 },
@@ -1198,10 +1314,6 @@
 {
 "u": "recursos/imagenes/incrustadas/246e94120e8a93.webp",
 "s": 47218
-},
-{
-"u": "recursos/imagenes/incrustadas/255f9c0f0594b4.webp",
-"s": 25628
 },
 {
 "u": "recursos/imagenes/incrustadas/25d34587cc5f4e.webp",
@@ -1316,10 +1428,6 @@
 "s": 762
 },
 {
-"u": "recursos/imagenes/incrustadas/47f41594128f1f.webp",
-"s": 27248
-},
-{
 "u": "recursos/imagenes/incrustadas/4a679ccd19aa2e.webp",
 "s": 49524
 },
@@ -1334,10 +1442,6 @@
 {
 "u": "recursos/imagenes/incrustadas/51f880943c4088.webp",
 "s": 39924
-},
-{
-"u": "recursos/imagenes/incrustadas/54b8194132c4c0.webp",
-"s": 90990
 },
 {
 "u": "recursos/imagenes/incrustadas/5518909ef2171f.svg",
@@ -1368,10 +1472,6 @@
 "s": 226888
 },
 {
-"u": "recursos/imagenes/incrustadas/5d90b157064cb1.webp",
-"s": 76628
-},
-{
 "u": "recursos/imagenes/incrustadas/5dfc68df7920df.webp",
 "s": 32544
 },
@@ -1382,10 +1482,6 @@
 {
 "u": "recursos/imagenes/incrustadas/600c2b37eed69b.webp",
 "s": 39104
-},
-{
-"u": "recursos/imagenes/incrustadas/630b0e59904088.webp",
-"s": 45104
 },
 {
 "u": "recursos/imagenes/incrustadas/637a208e9de487.webp",
@@ -1440,10 +1536,6 @@
 "s": 45868
 },
 {
-"u": "recursos/imagenes/incrustadas/6e2140ad57be69.webp",
-"s": 41260
-},
-{
 "u": "recursos/imagenes/incrustadas/6e7d20814f7393.webp",
 "s": 289570
 },
@@ -1480,10 +1572,6 @@
 "s": 22770
 },
 {
-"u": "recursos/imagenes/incrustadas/7c150509ca6dbc.webp",
-"s": 25450
-},
-{
 "u": "recursos/imagenes/incrustadas/7d073567e7d641.webp",
 "s": 36174
 },
@@ -1516,10 +1604,6 @@
 "s": 7648
 },
 {
-"u": "recursos/imagenes/incrustadas/89c6ab404a5520.webp",
-"s": 59524
-},
-{
 "u": "recursos/imagenes/incrustadas/89e180ae521076.webp",
 "s": 52124
 },
@@ -1544,10 +1628,6 @@
 "s": 24356
 },
 {
-"u": "recursos/imagenes/incrustadas/90a52a15b52a18.webp",
-"s": 32930
-},
-{
 "u": "recursos/imagenes/incrustadas/924066a07cc5e5.webp",
 "s": 266200
 },
@@ -1562,10 +1642,6 @@
 {
 "u": "recursos/imagenes/incrustadas/96477f9729153a.webp",
 "s": 52164
-},
-{
-"u": "recursos/imagenes/incrustadas/973bdbae03b527.webp",
-"s": 21800
 },
 {
 "u": "recursos/imagenes/incrustadas/97f5228bb48e5a.webp",
@@ -1596,10 +1672,6 @@
 "s": 37388
 },
 {
-"u": "recursos/imagenes/incrustadas/a1ed99e58bb459.webp",
-"s": 18802
-},
-{
 "u": "recursos/imagenes/incrustadas/a4959f4918dadf.webp",
 "s": 17646
 },
@@ -1624,20 +1696,12 @@
 "s": 65570
 },
 {
-"u": "recursos/imagenes/incrustadas/af2f82123002da.webp",
-"s": 40640
-},
-{
 "u": "recursos/imagenes/incrustadas/af78441c4f526b.webp",
 "s": 41650
 },
 {
 "u": "recursos/imagenes/incrustadas/b2fa17dfc84b2c.webp",
 "s": 19930
-},
-{
-"u": "recursos/imagenes/incrustadas/b415f41e6027e4.webp",
-"s": 35606
 },
 {
 "u": "recursos/imagenes/incrustadas/b5d7a1bfe2c900.webp",
@@ -1664,10 +1728,6 @@
 "s": 21892
 },
 {
-"u": "recursos/imagenes/incrustadas/ba64095061345e.webp",
-"s": 24662
-},
-{
 "u": "recursos/imagenes/incrustadas/bb17461035cbfd.webp",
 "s": 6066
 },
@@ -1690,10 +1750,6 @@
 {
 "u": "recursos/imagenes/incrustadas/c02296d1f6e965.webp",
 "s": 76346
-},
-{
-"u": "recursos/imagenes/incrustadas/c0eb033fadee2c.webp",
-"s": 22656
 },
 {
 "u": "recursos/imagenes/incrustadas/c3fefa0400193c.webp",
@@ -1736,24 +1792,12 @@
 "s": 1784
 },
 {
-"u": "recursos/imagenes/incrustadas/d2bdfe74f81b4c.webp",
-"s": 43100
-},
-{
 "u": "recursos/imagenes/incrustadas/d492d66003b1c8.webp",
 "s": 19086
 },
 {
 "u": "recursos/imagenes/incrustadas/d505128d80c06e.webp",
 "s": 58716
-},
-{
-"u": "recursos/imagenes/incrustadas/d923e488e13a0d.webp",
-"s": 19508
-},
-{
-"u": "recursos/imagenes/incrustadas/db1f45e27f8557.webp",
-"s": 19072
 },
 {
 "u": "recursos/imagenes/incrustadas/dbb392a6be1a1e.webp",
@@ -1776,10 +1820,6 @@
 "s": 67948
 },
 {
-"u": "recursos/imagenes/incrustadas/e3b2a9ff2ea19f.webp",
-"s": 25292
-},
-{
 "u": "recursos/imagenes/incrustadas/e5a1e009449c39.webp",
 "s": 12988
 },
@@ -1800,28 +1840,12 @@
 "s": 165192
 },
 {
-"u": "recursos/imagenes/incrustadas/ecb0c074680e44.webp",
-"s": 20780
-},
-{
 "u": "recursos/imagenes/incrustadas/ed66305c93ae3d.webp",
 "s": 231082
 },
 {
-"u": "recursos/imagenes/incrustadas/ed9feb5bfcc848.webp",
-"s": 70878
-},
-{
 "u": "recursos/imagenes/incrustadas/ee53ed212b8408.webp",
 "s": 6934
-},
-{
-"u": "recursos/imagenes/incrustadas/f13ef56af7f818.webp",
-"s": 77906
-},
-{
-"u": "recursos/imagenes/incrustadas/f187a5adff25e8.webp",
-"s": 19144
 },
 {
 "u": "recursos/imagenes/incrustadas/f215f4246791a0.webp",

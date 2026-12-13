@@ -32,9 +32,9 @@
     juntos:   { g: 'sakura',  figs: ['sakura-guardia'], alt: { g: 'sensei', figs: ['sensei'] }, l: ['Vamos juntos: yo te muestro el paso y luego lo repites tú.', 'Mira cómo se hace y después inténtalo a tu manera.'] },
     tu:       { g: 'antarez', figs: ['antarez-3'],     l: ['¡Tu turno! Ya sabes cómo hacerlo. Revisa antes de responder.', 'Hazlo a tu ritmo. Un paso a la vez te lleva lejos.', 'Piensa, resuelve y comprueba. ¡Tú puedes!'] },
     juego:    { g: 'antarez', figs: ['antarez-2'],     l: ['¡A jugar! Aprender también puede ser divertido.', 'Cada acierto te acerca a la meta. ¡Con ganas!'], compacta: true },
-    comprueba:{ g: 'antarez', figs: ['antarez-1'],        l: ['Comprobemos lo que aprendiste. Lee bien cada pregunta.', 'Sin prisa: piensa y luego responde.'] },
+    comprueba:{ g: 'antarez', figs: ['antarez-guardia'],        l: ['Comprobemos lo que aprendiste. Lee bien cada pregunta.', 'Sin prisa: piensa y luego responde.'] },
     explica:  { g: 'sensei',  figs: ['sensei'],        l: ['Explícalo con tus palabras: si puedes enseñarlo, ya lo aprendiste.', 'Cuéntalo como si se lo explicaras a un amigo.'] },
-    reto:     { g: 'sakura',  figs: ['sakura-reto'],        l: ['¡Reto final! Respira, repasa tus pasos y confía en ti.', 'Todo lo que practicaste te prepara para esto.'] },
+    reto:     { g: 'sakura',  figs: ['sakura-tajo'],        l: ['¡Reto final! Respira, repasa tus pasos y confía en ti.', 'Todo lo que practicaste te prepara para esto.'] },
     repaso:   { g: 'sakura',  figs: ['sakura-piensa'], alt: { g: 'antarez', figs: ['antarez-piensa'] }, l: ['Repasemos lo importante antes de seguir.', 'Volver a mirar lo aprendido lo deja bien guardado.'] },
     final:    { g: 'sakura',  figs: ['sakura-celebra', 'antarez-celebra'], l: ['¡Misión cumplida! Lo lograste. ¡Estoy muy orgullosa de ti!', '¡Gran trabajo! Cada semana aprendes más y mejor.'] }
   };

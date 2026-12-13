@@ -261,8 +261,20 @@
 "s": 28614
 },
 {
+"u": "recursos/imagenes/guias/antarez-guardia.webp",
+"s": 14894
+},
+{
 "u": "recursos/imagenes/guias/antarez-piensa.webp",
 "s": 25878
+},
+{
+"u": "recursos/imagenes/guias/antarez-raiden.webp",
+"s": 24372
+},
+{
+"u": "recursos/imagenes/guias/antarez-tajo.webp",
+"s": 18482
 },
 {
 "u": "recursos/imagenes/guias/cofre-abierto.webp",
@@ -353,6 +365,10 @@
 "s": 22960
 },
 {
+"u": "recursos/imagenes/guias/sakura-poder.webp",
+"s": 27616
+},
+{
 "u": "recursos/imagenes/guias/sakura-reposo.webp",
 "s": 22072
 },
@@ -363,6 +379,10 @@
 {
 "u": "recursos/imagenes/guias/sakura-saludo.webp",
 "s": 21492
+},
+{
+"u": "recursos/imagenes/guias/sakura-tajo.webp",
+"s": 14728
 },
 {
 "u": "recursos/imagenes/guias/sakura-victoria.webp",
@@ -514,47 +534,47 @@
 },
 {
 "u": "recursos/imagenes/jefe/antarez_atk.webp",
-"s": 97880
+"s": 92136
 },
 {
 "u": "recursos/imagenes/jefe/antarez_hurt.webp",
-"s": 69664
+"s": 61876
 },
 {
 "u": "recursos/imagenes/jefe/antarez_idle.webp",
-"s": 64496
+"s": 61492
 },
 {
 "u": "recursos/imagenes/jefe/ret_antarez_agotado.webp",
-"s": 7644
+"s": 4424
 },
 {
 "u": "recursos/imagenes/jefe/ret_antarez_herido.webp",
-"s": 7306
+"s": 3954
 },
 {
 "u": "recursos/imagenes/jefe/ret_antarez_normal.webp",
-"s": 8092
+"s": 4700
 },
 {
 "u": "recursos/imagenes/jefe/ret_antarez_radiante.webp",
-"s": 8376
+"s": 5570
 },
 {
 "u": "recursos/imagenes/jefe/ret_sakura_agotado.webp",
-"s": 3836
+"s": 4392
 },
 {
 "u": "recursos/imagenes/jefe/ret_sakura_herido.webp",
-"s": 4008
+"s": 3594
 },
 {
 "u": "recursos/imagenes/jefe/ret_sakura_normal.webp",
-"s": 3974
+"s": 4592
 },
 {
 "u": "recursos/imagenes/jefe/ret_sakura_radiante.webp",
-"s": 5018
+"s": 4472
 },
 {
 "u": "recursos/imagenes/jefe/ret_villano.webp",
@@ -562,15 +582,15 @@
 },
 {
 "u": "recursos/imagenes/jefe/sakura_atk.webp",
-"s": 81714
+"s": 90684
 },
 {
 "u": "recursos/imagenes/jefe/sakura_hurt.webp",
-"s": 55008
+"s": 59292
 },
 {
 "u": "recursos/imagenes/jefe/sakura_idle.webp",
-"s": 68894
+"s": 60856
 },
 {
 "u": "recursos/imagenes/jefe/villano.webp",
@@ -990,7 +1010,7 @@
 },
 {
 "u": "recursos/js/aula-guias.js",
-"s": 21947
+"s": 21953
 },
 {
 "u": "recursos/js/aula-heroes.js",

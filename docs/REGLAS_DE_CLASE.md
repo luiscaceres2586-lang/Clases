@@ -35,6 +35,14 @@ Estas reglas son del Profe. Se aplican **solas** a toda clase que se cree con `h
 - Convive con los **Profes héroes** (sección 10): en las lecturas con previa/pasos de la plantilla v38 el guía de `aula-guias.js` no aparece, para no duplicar.
 - Está en todas las clases de Aritmética y Tecnología (Período 1 y Período 4) y en la plantilla `clase-motor.html`: las clases nuevas lo traen solo. Si falta, agrega `<script src="../../recursos/js/aula-guias.js?v=..."></script>` al final del HTML (después de los demás scripts) y regenera el manifiesto. Para quitarlo en una clase: borra esa línea.
 
+## 3c. Menú de juego único (aula-menu.js)
+- **Una sola barra delgada** (≈45 px) reemplaza las tres franjas de antes (barra Período/Área/Semana + aviso rojo + encabezado de la clase). Orbe de Sakura · período/área/semana · título · nota · botón ▲ para retraer.
+- **Retraída**, solo queda el orbe flotando arriba a la derecha: la clase usa toda la pantalla. La preferencia se recuerda (`aula_menu_retraido`).
+- **El orbe abre el panel** tipo videojuego: título de la clase, jugador y nota, tablero (monedas, XP, vidas, cofres en las clases con juego) y las acciones: Copiar teoría, Taller en clase, Guardar, Reintentar, Semanas, Inicio, En línea/Sin internet y «Guardar y volver al índice». El aviso «esta clase es del Período X y ahora vamos en el Período Y» vive en el panel (y un punto rojo en el orbe avisa).
+- **No duplica lógica**: cada botón del panel «pulsa» el botón original de la clase (el encabezado original queda oculto, no borrado). Si el menú falla, vuelve la barra de siempre.
+- **Cómo se carga**: `aula-contexto.js` lo trae solo en las clases (archivos `semanaN_...`); no hay que agregar nada a cada clase. Los índices del curso conservan la barra anterior.
+- Arte del juego (`recursos/imagenes/menu/`): iconos, placa dorada, botón principal, cofres y retratos. Para cambiar el orbe o los iconos, cambia esos archivos.
+
 ## 4. Diseño de juego a pantalla completa (v38)
 - La clase usa **todo el alto y el ancho**: mapa de misión (izquierda, delgado) · escenario ancho (centro) · Sakura y metas (derecha, delgado).
 - HUD y barra de contexto **compactos**; no hay scroll de página en computador (solo el escenario).

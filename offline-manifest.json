@@ -785,6 +785,106 @@
 "s": 13935
 },
 {
+"u": "recursos/imagenes/menu/btn-config.webp",
+"s": 5808
+},
+{
+"u": "recursos/imagenes/menu/btn-principal.webp",
+"s": 19402
+},
+{
+"u": "recursos/imagenes/menu/btn-regreso.webp",
+"s": 5266
+},
+{
+"u": "recursos/imagenes/menu/btn-secundario.webp",
+"s": 13230
+},
+{
+"u": "recursos/imagenes/menu/cofre-abierto.webp",
+"s": 3414
+},
+{
+"u": "recursos/imagenes/menu/cofre-cerrado.webp",
+"s": 4268
+},
+{
+"u": "recursos/imagenes/menu/corazon.webp",
+"s": 2070
+},
+{
+"u": "recursos/imagenes/menu/divisor.webp",
+"s": 13496
+},
+{
+"u": "recursos/imagenes/menu/estrella.webp",
+"s": 2248
+},
+{
+"u": "recursos/imagenes/menu/ico-corazon.webp",
+"s": 5262
+},
+{
+"u": "recursos/imagenes/menu/ico-escudo.webp",
+"s": 5788
+},
+{
+"u": "recursos/imagenes/menu/ico-estrella.webp",
+"s": 5582
+},
+{
+"u": "recursos/imagenes/menu/ico-fuego.webp",
+"s": 5060
+},
+{
+"u": "recursos/imagenes/menu/ico-medalla.webp",
+"s": 4536
+},
+{
+"u": "recursos/imagenes/menu/ico-pergamino.webp",
+"s": 4262
+},
+{
+"u": "recursos/imagenes/menu/ico-rayo.webp",
+"s": 5612
+},
+{
+"u": "recursos/imagenes/menu/ico-sakura.webp",
+"s": 5742
+},
+{
+"u": "recursos/imagenes/menu/ico-trofeo.webp",
+"s": 4804
+},
+{
+"u": "recursos/imagenes/menu/moneda.webp",
+"s": 1670
+},
+{
+"u": "recursos/imagenes/menu/orbe-antarez.webp",
+"s": 6206
+},
+{
+"u": "recursos/imagenes/menu/orbe-fenec.webp",
+"s": 6194
+},
+{
+"u": "recursos/imagenes/menu/orbe-sakura-feliz.webp",
+"s": 6106
+},
+{
+"u": "recursos/imagenes/menu/orbe-sakura.webp",
+"s": 5914
+},
+{
+"u": "recursos/imagenes/menu/ornamento.webp",
+"s": 32554
+},
+{
+"u": "recursos/imagenes/menu/placa-dorada.webp",
+"s": 24936
+},
+{
 "u": "recursos/imagenes/minijuegos/mj_boli-celebra.webp",
 "s": 13572
 },
@@ -1130,7 +1230,7 @@
 },
 {
 "u": "recursos/js/aula-contexto.js",
-"s": 10279
+"s": 11200
 },
 {
 "u": "recursos/js/aula-cuadernos-datos.js",
@@ -1159,6 +1259,10 @@
 {
 "u": "recursos/js/aula-lista.js",
 "s": 5162
+},
+{
+"u": "recursos/js/aula-menu.js",
+"s": 29160
 },
 {
 "u": "recursos/js/aula-minijuego-datos.js",
@@ -1205,11 +1309,11 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 442912
+"s": 442900
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 4939485
+"s": 4939462
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_historia.html",
@@ -1217,7 +1321,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_islas.html",
-"s": 274674
+"s": 274675
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",
@@ -1225,23 +1329,23 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana4_mat4_p1.html",
-"s": 4936905
+"s": 4936906
 },
 {
 "u": "periodo-1/aritmetica-4/semana5_mat4_p1.html",
-"s": 4759814
+"s": 4759801
 },
 {
 "u": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
-"s": 4632010
+"s": 4632023
 },
 {
 "u": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
-"s": 4702992
+"s": 4702987
 },
 {
 "u": "periodo-1/aritmetica-4/semana8_mat4_p1.html",
-"s": 4760289
+"s": 4760294
 },
 {
 "u": "recursos/imagenes/incrustadas/01189c22eec7d0.webp",
@@ -1915,7 +2019,7 @@
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
-"s": 210452
+"s": 210592
 },
 {
 "u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",

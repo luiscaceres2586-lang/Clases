@@ -59,6 +59,12 @@
     : { n: 'TECNOLOGÍA', i: '💻', c: '#22d3ee', d: '#2563ff' };
   var fuera = per !== +CFG.PERIODO_ACTUAL;
 
+  /* Menú de juego (aula-menu.js): en las clases (semanaN_...) reemplaza estas franjas por una sola barra retráctil.
+     Se carga aquí, en el <head>, para que la barra vieja no llegue a verse. Si no carga, queda la barra de siempre. */
+  if (sem && document.readyState === 'loading' && me && me.src) {
+    try { document.write('<script src="' + new URL('aula-menu.js?v=20261212a', me.src).href + '"><\/script>'); } catch (e) { /* queda la barra de siempre */ }
+  }
+
   var css = '#aula-ctx{position:fixed;top:0;left:0;right:0;z-index:2147483000;font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;color:#fff;background:#0d1b3d;border-bottom:4px solid ' + A.c + ';box-shadow:0 4px 22px ' + A.c + '88}' +
     '#aula-ctx .fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 10px}' +
     '#aula-ctx .p{font-weight:900;letter-spacing:.04em;border-radius:12px;padding:4px 12px;font-size:clamp(.95rem,3.6vw,1.5rem);line-height:1.15;white-space:nowrap}' +
@@ -93,6 +99,12 @@
     f.appendChild(bt); b.appendChild(f);
     if (fuera) { var al = document.createElement('div'); al.className = 'alerta'; al.textContent = '⚠️ ¡Cuidado! Esta clase es del PERÍODO ' + per + ' y ahora vamos en el PERÍODO ' + CFG.PERIODO_ACTUAL; b.appendChild(al); }
     document.body.insertBefore(b, document.body.firstChild);
+    if (sem && window.AulaMenu) {
+      try {
+        window.AulaMenu.montar(b, { per: per, area: A.n.charAt(0) + A.n.slice(1).toLowerCase(), icono: A.i, grado: grado, sem: sem, c: A.c, d: A.d, fuera: fuera, actual: CFG.PERIODO_ACTUAL,
+          hrefSemanas: typeof a1 !== 'undefined' && a1 ? a1.href : '', hrefInicio: typeof a2 !== 'undefined' && a2 ? a2.href : '', bt: bt });
+      } catch (e) { /* si falla, se queda la barra de siempre */ }
+    }
     var ajustar = function () { document.documentElement.style.setProperty('--aula-h', b.offsetHeight + 'px'); };
     /* Encabezados propios de la clase (fijos o pegados arriba) bajan para no quedar tapados */
     var acomodar = function () {

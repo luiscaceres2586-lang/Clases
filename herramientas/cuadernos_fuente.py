@@ -391,3 +391,13 @@ c('tec4_p1_s1', 'Normas y cuidado de la sala',
    'Escribe en orden los pasos para apagar bien el computador.',
    'Dibuja una postura sana frente al computador y escribe dos cuidados del cuerpo.',
    'Escribe qué harías si ves a un compañero borrando el trabajo de otro.'])
+c('tec4_p1_s2', '¿Qué es la tecnología?',
+  ['La **tecnología** son los conocimientos y objetos que las personas inventan para resolver problemas y necesidades.',
+   'Un **artefacto** es un objeto creado por las personas: lápiz, tijeras, bicicleta, computador.',
+   'Lo **natural** existe sin que las personas lo fabriquen: río, montaña, árbol.'],
+  'El lápiz es un artefacto: lo inventaron las personas para escribir.',
+  ['Escribe qué es la tecnología con tus palabras.',
+   'Dibuja tres artefactos de tu casa y escribe para qué sirve cada uno.',
+   'Escribe tres elementos naturales y tres artefactos.',
+   'Escribe qué necesidad resuelve el teléfono.',
+   'Escribe dos formas de usar la tecnología con responsabilidad.'])

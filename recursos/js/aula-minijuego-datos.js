@@ -88,6 +88,15 @@ window.AULA_MINIJUEGOS = {
       { q: 'Si el mouse no responde, ¿qué haces?', ops: ['Lo golpeo', 'Aviso al docente', 'Lo cambio sin avisar'], ok: 1 }
     ] },
 
+  'tec4_p1_s2': { juego: 'canon', titulo: 'Cañón del detective', despues: 't08',
+    instr: 'Dispara a la respuesta correcta para descubrir la tecnología. Apunta arrastrando y suelta para lanzar.',
+    rondas: [
+      { q: '¿Qué parte de la naturaleza NO es un artefacto?', ops: ['Una piedra', 'Un lápiz', 'Un reloj'], ok: 0 },
+      { q: '¿Qué artefacto sirve para cortar papel?', ops: ['Tijeras', 'Cuchara', 'Linterna'], ok: 0 },
+      { q: '¿Qué necesidad resuelve el teléfono?', ops: ['Cocinar', 'Comunicarse', 'Cortar'], ok: 1 },
+      { q: '¿Cuál es un buen uso de la tecnología?', ops: ['Golpear el teclado', 'Hacer la tarea', 'Mojar el equipo'], ok: 1 }
+    ] },
+
   /* ================= ARITMÉTICA 4° · PERÍODO 4 ================= */
   'mat4_p4_s1': { juego: 'atrapa', titulo: 'Atrapa el decimal',
     instr: 'Caen números decimales. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!',

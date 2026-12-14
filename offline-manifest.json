@@ -1386,7 +1386,7 @@
 },
 {
 "u": "recursos/js/aula-cuadernos-datos.js",
-"s": 31030
+"s": 31848
 },
 {
 "u": "recursos/js/aula-cuadernos.js",
@@ -1418,7 +1418,7 @@
 },
 {
 "u": "recursos/js/aula-minijuego-datos.js",
-"s": 19203
+"s": 19889
 },
 {
 "u": "recursos/js/aula-minijuego.js",
@@ -2495,11 +2495,15 @@
 "1-tecnologia-4": [
 {
 "u": "periodo-1/tecnologia-4/index_tecnologia4_p1.html",
-"s": 12176
+"s": 12220
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
 "s": 255141
+},
+{
+"u": "periodo-1/tecnologia-4/semana2_tec4_p1.html",
+"s": 249899
 },
 {
 "u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",

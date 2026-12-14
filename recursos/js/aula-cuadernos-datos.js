@@ -633,5 +633,22 @@ window.AULA_CUADERNOS = {
    "Dibuja una postura sana frente al computador y escribe dos cuidados del cuerpo.",
    "Escribe qué harías si ves a un compañero borrando el trabajo de otro."
   ]
+ },
+ "tec4_p1_s2": {
+  "tema": "¿Qué es la tecnología?",
+  "teoria": [
+   "La **tecnología** son los conocimientos y objetos que las personas inventan para resolver problemas y necesidades.",
+   "Un **artefacto** es un objeto creado por las personas: lápiz, tijeras, bicicleta, computador.",
+   "Lo **natural** existe sin que las personas lo fabriquen: río, montaña, árbol."
+  ],
+  "formulas": [],
+  "ejemplo": "El lápiz es un artefacto: lo inventaron las personas para escribir.",
+  "taller": [
+   "Escribe qué es la tecnología con tus palabras.",
+   "Dibuja tres artefactos de tu casa y escribe para qué sirve cada uno.",
+   "Escribe tres elementos naturales y tres artefactos.",
+   "Escribe qué necesidad resuelve el teléfono.",
+   "Escribe dos formas de usar la tecnología con responsabilidad."
+  ]
  }
 };

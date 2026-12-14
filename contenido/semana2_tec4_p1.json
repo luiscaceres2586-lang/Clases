@@ -1,0 +1,1254 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana2_tec4_p1.html",
+ "tituloPagina": "Semana 2 · ¿Qué es la tecnología? · Tecnología 4° · Período 1",
+ "h1": "Misión: detectives de la tecnología",
+ "sub": "Tecnología 4° · Semana 2",
+ "meta": {
+  "claseId": "semana2_tec4_p1",
+  "semana": 2,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "Misión: detectives de la tecnología",
+  "dba": "DBA: Reconoce artefactos de su entorno, explica para qué sirven y los usa de forma responsable",
+  "cofres": [
+   {
+    "icono": "🔍",
+    "nombre": "Lupa"
+   },
+   {
+    "icono": "🧰",
+    "nombre": "Caja de herramientas"
+   },
+   {
+    "icono": "💡",
+    "nombre": "Idea brillante"
+   },
+   {
+    "icono": "🛠️",
+    "nombre": "Inventor"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Detective maestro"
+   }
+  ],
+  "tema": "oceano"
+ },
+ "slides": [
+  {
+   "type": "intro",
+   "titulo": "¡Misión: detectives de la tecnología!",
+   "mision": [
+    "🎯 Aprenderás: qué es la tecnología y qué artefactos usamos todos los días.",
+    "👆 Harás: unir, clasificar, jugar contra reloj, buscar palabras y abrir un candado secreto.",
+    "🏆 Ganarás: monedas, cofres, estrellas y el título de Detective de la tecnología."
+   ],
+   "id": "t01"
+  },
+  {
+   "type": "tf",
+   "titulo": "Calentamiento: ¿qué crees tú?",
+   "items": [
+    {
+     "t": "Un lápiz es un objeto creado por las personas.",
+     "v": true,
+     "porQue": "El lápiz lo fabrican las personas para escribir."
+    },
+    {
+     "t": "Un árbol es un artefacto tecnológico.",
+     "v": false,
+     "porQue": "El árbol es natural: nació sin que lo fabricaran las personas."
+    },
+    {
+     "t": "La tecnología sirve para resolver problemas y necesidades.",
+     "v": true,
+     "porQue": "Por eso inventamos herramientas y máquinas."
+    }
+   ],
+   "etapa": "calienta",
+   "id": "t02"
+  },
+  {
+   "type": "info",
+   "titulo": "Misión 1 · ¿Qué es la tecnología?",
+   "texto": "La tecnología es el conjunto de conocimientos y objetos que las personas inventan para resolver problemas y satisfacer necesidades.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "Para cortar papel con facilidad, las personas inventaron las tijeras: son un artefacto tecnológico.",
+   "previa": {
+    "q": "Tienes sed y quieres tomar agua sin mojarte las manos. ¿Qué inventó la gente para ayudarte?",
+    "ops": [
+     "Un vaso",
+     "Una nube",
+     "Una piedra"
+    ],
+    "ok": 0,
+    "porQue": "El vaso es un artefacto: lo hicieron las personas para resolver una necesidad."
+   },
+   "pasos": [
+    {
+     "t": "Hay un problema o necesidad",
+     "d": "Primero aparece algo que queremos resolver.",
+     "ej": "Necesito escribir"
+    },
+    {
+     "t": "Las personas inventan",
+     "d": "Con ideas y conocimientos crean un objeto que ayuda.",
+     "ej": "Se inventó el lápiz"
+    },
+    {
+     "t": "Ese objeto es un artefacto",
+     "d": "Un artefacto es un objeto creado por las personas para un fin.",
+     "ej": "Lápiz, tijeras, bicicleta"
+    },
+    {
+     "t": "La tecnología mejora la vida",
+     "d": "Nos ayuda a comunicarnos, movernos, estudiar y cuidarnos."
+    }
+   ],
+   "id": "t03"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "Ahora tú: une el artefacto con su utilidad",
+   "intro": "Cada artefacto fue inventado para algo.",
+   "ejemplo": "El lápiz se une con «Escribir» porque se inventó para dejar marcas.",
+   "pares": [
+    {
+     "izq": "Lápiz",
+     "der": "Escribir",
+     "porQue": "Deja marcas sobre el papel."
+    },
+    {
+     "izq": "Tijeras",
+     "der": "Cortar",
+     "porQue": "Sus filos cortan papel y tela."
+    },
+    {
+     "izq": "Bicicleta",
+     "der": "Transportarse",
+     "porQue": "Nos mueve de un lugar a otro."
+    },
+    {
+     "izq": "Reloj",
+     "der": "Saber la hora",
+     "porQue": "Mide el tiempo."
+    },
+    {
+     "izq": "Teléfono",
+     "der": "Comunicarse a distancia",
+     "porQue": "Permite hablar con otras personas lejos."
+    }
+   ],
+   "id": "t04"
+  },
+  {
+   "type": "drag",
+   "titulo": "¿Natural o artefacto?",
+   "zonas": [
+    {
+     "id": "n",
+     "nombre": "Natural"
+    },
+    {
+     "id": "a",
+     "nombre": "Artefacto"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Montaña",
+     "z": "n",
+     "porQue": "Existe en la naturaleza sin que nadie la fabrique."
+    },
+    {
+     "t": "Computador",
+     "z": "a",
+     "porQue": "Lo fabricaron personas."
+    },
+    {
+     "t": "Río",
+     "z": "n",
+     "porQue": "Es parte de la naturaleza."
+    },
+    {
+     "t": "Cuaderno",
+     "z": "a",
+     "porQue": "Lo fabricaron personas para escribir."
+    },
+    {
+     "t": "Nube",
+     "z": "n",
+     "porQue": "Se forma sola en el cielo."
+    },
+    {
+     "t": "Silla",
+     "z": "a",
+     "porQue": "Las personas la construyen para sentarse."
+    }
+   ],
+   "id": "t05"
+  },
+  {
+   "type": "memoria",
+   "titulo": "Memoria de artefactos",
+   "intro": "Une cada artefacto con lo que hace.",
+   "pares": [
+    {
+     "a": "Calculadora",
+     "b": "Hace operaciones",
+     "porQue": "Suma, resta, multiplica y divide."
+    },
+    {
+     "a": "Linterna",
+     "b": "Da luz",
+     "porQue": "Alumbra en la oscuridad."
+    },
+    {
+     "a": "Paraguas",
+     "b": "Protege de la lluvia",
+     "porQue": "Evita que nos mojemos."
+    },
+    {
+     "a": "Cámara",
+     "b": "Guarda imágenes",
+     "porQue": "Toma fotos y videos."
+    }
+   ],
+   "id": "t06"
+  },
+  {
+   "type": "abierta",
+   "etapa": "explica",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«La tecnología son cosas que inventan las personas para ayudarnos, como el lápiz».",
+   "prompts": [
+    "Explica con tus palabras qué es un artefacto y da dos ejemplos."
+   ],
+   "id": "t07"
+  },
+  {
+   "type": "quiz",
+   "etapa": "comprueba",
+   "titulo": "Quiz 1: ¿qué es la tecnología?",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Qué es la tecnología",
+     "nivel": "recordar",
+     "enunciado": "¿Para qué inventan las personas la tecnología?",
+     "calc": null,
+     "retroalimentacion": "La tecnología nace para resolver problemas y necesidades.",
+     "errorComun": "Creer que tecnología es solo computadores.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Para adornar la naturaleza",
+       "correcta": false,
+       "porQue": "La tecnología busca resolver necesidades, no solo adornar."
+      },
+      {
+       "id": "b",
+       "texto": "Para resolver problemas y necesidades",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Para que existan más árboles",
+       "correcta": false,
+       "porQue": "Los árboles son naturales, no los inventamos."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Artefactos de la vida diaria",
+     "nivel": "comprender",
+     "enunciado": "¿Cuál de estos es un artefacto?",
+     "calc": null,
+     "retroalimentacion": "La bicicleta la fabrican las personas para transportarse.",
+     "errorComun": "Pensar que un artefacto debe ser eléctrico.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El río",
+       "correcta": false,
+       "porQue": "El río es natural."
+      },
+      {
+       "id": "b",
+       "texto": "La lluvia",
+       "correcta": false,
+       "porQue": "La lluvia es un fenómeno natural."
+      },
+      {
+       "id": "c",
+       "texto": "La bicicleta",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Qué es la tecnología",
+     "nivel": "aplicar",
+     "enunciado": "Necesitas cortar una hoja de papel. ¿Qué artefacto usas?",
+     "calc": null,
+     "retroalimentacion": "Las tijeras se inventaron para cortar.",
+     "errorComun": "Usar un objeto para algo distinto de lo que fue creado.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Las tijeras",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Una cuchara",
+       "correcta": false,
+       "porQue": "La cuchara sirve para comer."
+      },
+      {
+       "id": "c",
+       "texto": "Una regla de plástico",
+       "correcta": false,
+       "porQue": "La regla sirve para medir, no para cortar."
+      }
+     ]
+    }
+   ],
+   "id": "t08"
+  },
+  {
+   "type": "info",
+   "titulo": "Misión 2 · Artefactos de la casa y de la escuela",
+   "texto": "Cada lugar tiene sus artefactos: en la casa hay nevera, estufa y televisor; en la escuela hay pizarra, computador y libros.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "La estufa se usa en la casa para cocinar; el tablero se usa en la escuela para enseñar.",
+   "previa": {
+    "q": "¿Cuál de estos artefactos encuentras sobre todo en la escuela?",
+    "ops": [
+     "El tablero",
+     "La cama",
+     "La estufa"
+    ],
+    "ok": 0,
+    "porQue": "El tablero sirve para enseñar, por eso está en el salón."
+   },
+   "pasos": [
+    {
+     "t": "Mira a tu alrededor",
+     "d": "Observa qué objetos hechos por personas hay en el lugar."
+    },
+    {
+     "t": "Pregúntate para qué sirven",
+     "d": "Cada artefacto tiene un uso principal.",
+     "ej": "Nevera: conservar alimentos"
+    },
+    {
+     "t": "Agrúpalos por lugar",
+     "d": "Algunos están en la casa, otros en la escuela o en la calle.",
+     "ej": "Semáforo: calle"
+    },
+    {
+     "t": "Úsalos como fueron hechos",
+     "d": "Así duran más y no hay accidentes."
+    }
+   ],
+   "id": "t09"
+  },
+  {
+   "type": "drag",
+   "titulo": "¿Dónde lo encuentras?",
+   "zonas": [
+    {
+     "id": "c",
+     "nombre": "En la casa"
+    },
+    {
+     "id": "e",
+     "nombre": "En la escuela"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Nevera",
+     "z": "c",
+     "porQue": "Conserva los alimentos en la casa."
+    },
+    {
+     "t": "Tablero",
+     "z": "e",
+     "porQue": "Se usa para enseñar en el salón."
+    },
+    {
+     "t": "Estufa",
+     "z": "c",
+     "porQue": "Se usa para cocinar en la casa."
+    },
+    {
+     "t": "Sala de informática",
+     "z": "e",
+     "porQue": "Es un espacio de la escuela con computadores."
+    },
+    {
+     "t": "Lavadora",
+     "z": "c",
+     "porQue": "Lava la ropa en la casa."
+    },
+    {
+     "t": "Timbre",
+     "z": "e",
+     "porQue": "Marca los cambios de clase en la escuela."
+    }
+   ],
+   "id": "t10"
+  },
+  {
+   "type": "relampago",
+   "titulo": "Relámpago: ¿natural o artefacto?",
+   "intro": "Decide rápido. ¡Cuida tus vidas!",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Natural",
+    "Artefacto"
+   ],
+   "items": [
+    {
+     "texto": "Un volcán",
+     "correcta": 0,
+     "porQue": "Se forma en la naturaleza."
+    },
+    {
+     "texto": "Un celular",
+     "correcta": 1,
+     "porQue": "Lo fabrican las personas."
+    },
+    {
+     "texto": "El sol",
+     "correcta": 0,
+     "porQue": "Es natural."
+    },
+    {
+     "texto": "Un puente",
+     "correcta": 1,
+     "porQue": "Lo construyen las personas."
+    },
+    {
+     "texto": "Una piedra",
+     "correcta": 0,
+     "porQue": "Existe en la naturaleza."
+    },
+    {
+     "texto": "Un televisor",
+     "correcta": 1,
+     "porQue": "Es un artefacto."
+    },
+    {
+     "texto": "El viento",
+     "correcta": 0,
+     "porQue": "Es un fenómeno natural."
+    },
+    {
+     "texto": "Un martillo",
+     "correcta": 1,
+     "porQue": "Es una herramienta hecha por personas."
+    }
+   ],
+   "id": "t11"
+  },
+  {
+   "type": "fill",
+   "titulo": "Lo hacemos juntos: completa",
+   "items": [
+    {
+     "antes": "Un objeto creado por las personas para un fin se llama",
+     "ans": [
+      "artefacto"
+     ],
+     "despues": ".",
+     "porQue": "Artefacto es el objeto creado por las personas."
+    },
+    {
+     "antes": "La tecnología nos ayuda a resolver",
+     "ans": [
+      "problemas",
+      "necesidades"
+     ],
+     "despues": ".",
+     "porQue": "Nace para resolver problemas y necesidades."
+    },
+    {
+     "antes": "El río y la montaña son elementos",
+     "ans": [
+      "naturales",
+      "natural"
+     ],
+     "despues": ".",
+     "porQue": "No fueron fabricados por las personas."
+    },
+    {
+     "antes": "Las tijeras sirven para",
+     "ans": [
+      "cortar"
+     ],
+     "despues": ".",
+     "porQue": "Es su uso principal."
+    }
+   ],
+   "id": "t12"
+  },
+  {
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Carrera del detective",
+   "rondas": [
+    {
+     "q": "¿Cuál es un artefacto?",
+     "ops": [
+      "Un árbol",
+      "Una silla",
+      "Una nube"
+     ],
+     "ok": 1,
+     "porQue": "La silla la fabrican las personas."
+    },
+    {
+     "q": "¿Para qué sirve una calculadora?",
+     "ops": [
+      "Hacer operaciones",
+      "Dar luz",
+      "Cortar papel"
+     ],
+     "ok": 0,
+     "porQue": "Suma, resta, multiplica y divide."
+    },
+    {
+     "q": "¿Cuál es natural?",
+     "ops": [
+      "Un río",
+      "Un reloj",
+      "Una radio"
+     ],
+     "ok": 0,
+     "porQue": "El río existe sin que lo fabriquen."
+    },
+    {
+     "q": "¿Dónde está la nevera?",
+     "ops": [
+      "En el tablero",
+      "En la casa",
+      "En el patio de la escuela"
+     ],
+     "ok": 1,
+     "porQue": "Se usa en la casa para conservar alimentos."
+    }
+   ],
+   "id": "t13"
+  },
+  {
+   "type": "info",
+   "titulo": "Misión 3 · La tecnología nos ayuda",
+   "texto": "La tecnología nos ayuda a comunicarnos (teléfono), transportarnos (bus), aprender (computador), cuidar la salud (termómetro) y trabajar (herramientas).",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "El termómetro mide la temperatura del cuerpo y ayuda a saber si alguien tiene fiebre.",
+   "previa": {
+    "q": "¿Qué necesidad resuelve el teléfono?",
+    "ops": [
+     "Cortar alimentos",
+     "Comunicarnos a distancia",
+     "Medir la lluvia"
+    ],
+    "ok": 1,
+    "porQue": "El teléfono permite hablar con alguien que está lejos."
+   },
+   "pasos": [
+    {
+     "t": "Piensa en la necesidad",
+     "d": "Comunicarse, moverse, aprender, cuidarse, trabajar."
+    },
+    {
+     "t": "Busca el artefacto",
+     "d": "Cada necesidad tiene artefactos que ayudan.",
+     "ej": "Moverse → bus, bicicleta, carro"
+    },
+    {
+     "t": "Compara antes y ahora",
+     "d": "Hoy hay artefactos que hacen la vida más fácil y rápida.",
+     "ej": "Cartas → mensajes de celular"
+    }
+   ],
+   "id": "t14"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "Une la necesidad con el artefacto",
+   "intro": "Cada necesidad se resuelve con un artefacto.",
+   "ejemplo": "«Aprender» se une con «Computador» porque permite buscar y estudiar.",
+   "pares": [
+    {
+     "izq": "Comunicarse",
+     "der": "Teléfono",
+     "porQue": "Permite hablar a distancia."
+    },
+    {
+     "izq": "Moverse por la ciudad",
+     "der": "Bus",
+     "porQue": "Lleva muchas personas."
+    },
+    {
+     "izq": "Medir la fiebre",
+     "der": "Termómetro",
+     "porQue": "Mide la temperatura."
+    },
+    {
+     "izq": "Aprender",
+     "der": "Computador",
+     "porQue": "Permite buscar y estudiar."
+    },
+    {
+     "izq": "Escuchar música",
+     "der": "Radio",
+     "porQue": "Reproduce sonidos."
+    }
+   ],
+   "id": "t15"
+  },
+  {
+   "type": "ordenar",
+   "titulo": "Ordena los pasos para resolver un problema",
+   "instruccion": "Pon los pasos en el orden correcto.",
+   "items": [
+    "Identifico el problema",
+    "Pienso cómo resolverlo",
+    "Elijo un artefacto adecuado",
+    "Lo uso con cuidado",
+    "Reviso si resolvió el problema"
+   ],
+   "porQue": "Resolver con tecnología sigue pasos: entender, pensar, elegir, usar y revisar.",
+   "id": "t16"
+  },
+  {
+   "type": "tf",
+   "titulo": "Comprueba: ¿verdadero o falso?",
+   "items": [
+    {
+     "t": "Una cuchara es un artefacto.",
+     "v": true,
+     "porQue": "La fabrican las personas para comer."
+    },
+    {
+     "t": "Todos los artefactos funcionan con electricidad.",
+     "v": false,
+     "porQue": "Muchos no: lápiz, tijeras, martillo."
+    },
+    {
+     "t": "La tecnología solo existe en los computadores.",
+     "v": false,
+     "porQue": "Está en objetos simples y complejos."
+    },
+    {
+     "t": "Los artefactos se inventan para ayudar a las personas.",
+     "v": true,
+     "porQue": "Resuelven necesidades."
+    }
+   ],
+   "etapa": "comprueba",
+   "id": "t17"
+  },
+  {
+   "type": "quiz",
+   "etapa": "comprueba",
+   "titulo": "Quiz 2: artefactos y necesidades",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Artefactos de la vida diaria",
+     "nivel": "recordar",
+     "enunciado": "¿Qué artefacto sirve para medir la fiebre?",
+     "calc": null,
+     "retroalimentacion": "El termómetro mide la temperatura.",
+     "errorComun": "Confundir el uso de los artefactos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El termómetro",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "El semáforo",
+       "correcta": false,
+       "porQue": "El semáforo ordena el tránsito."
+      },
+      {
+       "id": "c",
+       "texto": "La brújula",
+       "correcta": false,
+       "porQue": "La brújula indica direcciones."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Natural y artificial",
+     "nivel": "comprender",
+     "enunciado": "¿Por qué una montaña NO es un artefacto?",
+     "calc": null,
+     "retroalimentacion": "Los artefactos los fabrican las personas.",
+     "errorComun": "Creer que lo grande no puede ser natural.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque es muy grande",
+       "correcta": false,
+       "porQue": "El tamaño no decide si es artefacto."
+      },
+      {
+       "id": "b",
+       "texto": "Porque existe en la naturaleza sin ser fabricada",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Porque está lejos",
+       "correcta": false,
+       "porQue": "La distancia no importa."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Artefactos de la vida diaria",
+     "nivel": "aplicar",
+     "enunciado": "Quieres hablar con tu abuela que vive lejos. ¿Qué artefacto te sirve?",
+     "calc": null,
+     "retroalimentacion": "El teléfono permite comunicarse a distancia.",
+     "errorComun": "Elegir un artefacto que no resuelve la necesidad.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "La cuchara",
+       "correcta": false,
+       "porQue": "No sirve para comunicarse."
+      },
+      {
+       "id": "b",
+       "texto": "El martillo",
+       "correcta": false,
+       "porQue": "Es una herramienta de construcción."
+      },
+      {
+       "id": "c",
+       "texto": "El teléfono",
+       "correcta": true
+      }
+     ]
+    }
+   ],
+   "id": "t18"
+  },
+  {
+   "type": "info",
+   "titulo": "Misión 4 · Uso responsable de la tecnología",
+   "texto": "Usamos la tecnología con responsabilidad cuando la cuidamos, la usamos para lo que fue hecha y la compartimos con respeto.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "Usar el computador para hacer la tarea es un buen uso; usarlo para molestar a otros es un mal uso.",
+   "previa": {
+    "q": "Tu compañero quiere usar el computador que tú ya terminaste. ¿Qué haces?",
+    "ops": [
+     "Lo escondo",
+     "Se lo presto con respeto y cuidado",
+     "Lo dejo prendido sin avisar"
+    ],
+    "ok": 1,
+    "porQue": "Compartir con respeto es un uso responsable."
+   },
+   "pasos": [
+    {
+     "t": "Úsala para lo que sirve",
+     "d": "Cada artefacto tiene un uso correcto.",
+     "ej": "El lápiz es para escribir, no para golpear"
+    },
+    {
+     "t": "Cuídala",
+     "d": "No la golpees ni la mojes."
+    },
+    {
+     "t": "Compártela con respeto",
+     "d": "Espera tu turno y no uses lo de otros sin permiso."
+    },
+    {
+     "t": "Pide ayuda si no sabes",
+     "d": "Pregunta al docente antes de probar algo nuevo."
+    }
+   ],
+   "id": "t19"
+  },
+  {
+   "type": "drag",
+   "titulo": "¿Buen uso o mal uso?",
+   "zonas": [
+    {
+     "id": "b",
+     "nombre": "Buen uso"
+    },
+    {
+     "id": "m",
+     "nombre": "Mal uso"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Usar el computador para hacer la tarea",
+     "z": "b",
+     "porQue": "Aprovecha la tecnología para aprender."
+    },
+    {
+     "t": "Golpear el teclado",
+     "z": "m",
+     "porQue": "Daña el artefacto."
+    },
+    {
+     "t": "Esperar mi turno",
+     "z": "b",
+     "porQue": "Respeta a los demás."
+    },
+    {
+     "t": "Usar el celular de otro sin permiso",
+     "z": "m",
+     "porQue": "No se usa lo ajeno sin permiso."
+    },
+    {
+     "t": "Pedir ayuda si no sé",
+     "z": "b",
+     "porQue": "Evita daños y errores."
+    },
+    {
+     "t": "Dejar el equipo mojado",
+     "z": "m",
+     "porQue": "El agua daña los artefactos."
+    }
+   ],
+   "id": "t20"
+  },
+  {
+   "type": "sopa",
+   "titulo": "Sopa del detective",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 10,
+   "palabras": [
+    {
+     "palabra": "TECNOLOGIA",
+     "pista": "Inventos para resolver necesidades"
+    },
+    {
+     "palabra": "ARTEFACTO",
+     "pista": "Objeto creado por las personas"
+    },
+    {
+     "palabra": "NATURAL",
+     "pista": "Existe sin que lo fabriquen"
+    },
+    {
+     "palabra": "RELOJ",
+     "pista": "Mide el tiempo"
+    },
+    {
+     "palabra": "LAPIZ",
+     "pista": "Sirve para escribir"
+    }
+   ],
+   "id": "t21"
+  },
+  {
+   "type": "relampago",
+   "titulo": "Relámpago 2: ¿verdadero o falso?",
+   "intro": "Responde rápido sobre tecnología.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "La tecnología resuelve necesidades",
+     "correcta": 0,
+     "porQue": "Es su propósito."
+    },
+    {
+     "texto": "Un árbol es un artefacto",
+     "correcta": 1,
+     "porQue": "Es natural."
+    },
+    {
+     "texto": "El teléfono sirve para comunicarse",
+     "correcta": 0,
+     "porQue": "Permite hablar a distancia."
+    },
+    {
+     "texto": "Se puede golpear el computador si falla",
+     "correcta": 1,
+     "porQue": "Los golpes lo dañan."
+    },
+    {
+     "texto": "Una silla es un artefacto",
+     "correcta": 0,
+     "porQue": "La fabrican las personas."
+    },
+    {
+     "texto": "La lluvia es un artefacto",
+     "correcta": 1,
+     "porQue": "Es un fenómeno natural."
+    },
+    {
+     "texto": "Se debe esperar el turno para usar un equipo",
+     "correcta": 0,
+     "porQue": "Es respeto."
+    },
+    {
+     "texto": "Los artefactos solo existen en las casas",
+     "correcta": 1,
+     "porQue": "También en escuelas, calles y hospitales."
+    }
+   ],
+   "id": "t22"
+  },
+  {
+   "type": "quiz",
+   "etapa": "comprueba",
+   "titulo": "Quiz 3: uso responsable y repaso",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Uso responsable",
+     "nivel": "recordar",
+     "enunciado": "¿Cuál es un buen uso de la tecnología?",
+     "calc": null,
+     "retroalimentacion": "Usar el equipo para aprender es buen uso.",
+     "errorComun": "Creer que usar es lo mismo que jugar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Golpear el teclado",
+       "correcta": false,
+       "porQue": "Daña el equipo."
+      },
+      {
+       "id": "b",
+       "texto": "Hacer la tarea en el computador",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Usar el equipo de otro sin permiso",
+       "correcta": false,
+       "porQue": "No se debe usar lo ajeno sin permiso."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Uso responsable",
+     "nivel": "comprender",
+     "enunciado": "¿Por qué debemos cuidar los artefactos?",
+     "calc": null,
+     "retroalimentacion": "Cuidarlos hace que duren más.",
+     "errorComun": "Pensar que los artefactos no se dañan.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque son bonitos",
+       "correcta": false,
+       "porQue": "Lo importante es que funcionen."
+      },
+      {
+       "id": "b",
+       "texto": "Porque si no, desaparecen solos",
+       "correcta": false,
+       "porQue": "Se dañan por mal uso."
+      },
+      {
+       "id": "c",
+       "texto": "Para que duren y todos puedan usarlos",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Qué es la tecnología",
+     "nivel": "aplicar",
+     "enunciado": "Necesitas medir un pedazo de tela. ¿Qué artefacto eliges?",
+     "calc": null,
+     "retroalimentacion": "La cinta métrica mide longitudes.",
+     "errorComun": "Elegir un artefacto por costumbre.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una cinta métrica",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Una linterna",
+       "correcta": false,
+       "porQue": "Da luz, no mide."
+      },
+      {
+       "id": "c",
+       "texto": "Un paraguas",
+       "correcta": false,
+       "porQue": "Protege de la lluvia."
+      }
+     ]
+    }
+   ],
+   "id": "t23"
+  },
+  {
+   "type": "evalFinal",
+   "etapa": "reto",
+   "titulo": "Reto final",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Qué es la tecnología",
+     "nivel": "recordar",
+     "enunciado": "¿Qué es un artefacto?",
+     "calc": null,
+     "retroalimentacion": "Un artefacto lo fabrican las personas.",
+     "errorComun": "Confundir artefacto con cualquier objeto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un animal del campo",
+       "correcta": false,
+       "porQue": "Los animales son naturales."
+      },
+      {
+       "id": "b",
+       "texto": "Un objeto creado por las personas para un fin",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Un fenómeno del clima",
+       "correcta": false,
+       "porQue": "Es natural."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Natural y artificial",
+     "nivel": "recordar",
+     "enunciado": "¿Cuál de estos es natural?",
+     "calc": null,
+     "retroalimentacion": "El río existe en la naturaleza.",
+     "errorComun": "Creer que lo útil siempre es artefacto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El reloj",
+       "correcta": false,
+       "porQue": "Lo fabrican las personas."
+      },
+      {
+       "id": "b",
+       "texto": "La radio",
+       "correcta": false,
+       "porQue": "Es un artefacto."
+      },
+      {
+       "id": "c",
+       "texto": "El río",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Qué es la tecnología",
+     "nivel": "comprender",
+     "enunciado": "¿Para qué se creó la tecnología?",
+     "calc": null,
+     "retroalimentacion": "Resuelve necesidades de las personas.",
+     "errorComun": "Pensar que tecnología es solo entretenimiento.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Para resolver problemas y necesidades",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Para quitarle trabajo a la naturaleza",
+       "correcta": false,
+       "porQue": "No es su propósito."
+      },
+      {
+       "id": "c",
+       "texto": "Solo para jugar",
+       "correcta": false,
+       "porQue": "Sirve para muchas necesidades."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Artefactos de la vida diaria",
+     "nivel": "comprender",
+     "enunciado": "¿Qué artefacto ayuda a transportarse?",
+     "calc": null,
+     "retroalimentacion": "La bicicleta nos mueve de un lugar a otro.",
+     "errorComun": "Confundir el uso.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "La cuchara",
+       "correcta": false,
+       "porQue": "Sirve para comer."
+      },
+      {
+       "id": "b",
+       "texto": "La bicicleta",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "El tablero",
+       "correcta": false,
+       "porQue": "Sirve para enseñar."
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Uso responsable",
+     "nivel": "aplicar",
+     "enunciado": "Un compañero golpea el teclado porque se trabó. ¿Qué le dices?",
+     "calc": null,
+     "retroalimentacion": "Los equipos se cuidan y se pide ayuda.",
+     "errorComun": "Creer que la fuerza arregla las fallas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Que lo golpee más fuerte",
+       "correcta": false,
+       "porQue": "Empeora el daño."
+      },
+      {
+       "id": "b",
+       "texto": "Que lo desconecte halando el cable",
+       "correcta": false,
+       "porQue": "Puede romperlo."
+      },
+      {
+       "id": "c",
+       "texto": "Que avise al docente y lo cuide",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Artefactos de la vida diaria",
+     "nivel": "analizar",
+     "enunciado": "Si no existieran los teléfonos ni internet, ¿qué sería más difícil?",
+     "calc": null,
+     "retroalimentacion": "Sin ellos sería más lento hablar a distancia.",
+     "errorComun": "No relacionar la necesidad con el artefacto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Comunicarse con personas que están lejos",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Respirar",
+       "correcta": false,
+       "porQue": "No depende de la tecnología."
+      },
+      {
+       "id": "c",
+       "texto": "Ver el cielo",
+       "correcta": false,
+       "porQue": "Es natural."
+      }
+     ]
+    }
+   ],
+   "id": "t24"
+  },
+  {
+   "type": "candado",
+   "titulo": "El candado secreto",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Eres un Detective de la tecnología! Ganaste un tesoro de XP.",
+   "acertijos": [
+    {
+     "q": "¿Cuál es un artefacto?",
+     "ops": [
+      "Un río",
+      "Una tijera",
+      "Una nube"
+     ],
+     "ok": 1,
+     "digito": 3,
+     "porQue": "La tijera la fabrican las personas."
+    },
+    {
+     "q": "¿Para qué sirve un termómetro?",
+     "ops": [
+      "Medir la fiebre",
+      "Cortar papel",
+      "Escribir"
+     ],
+     "ok": 0,
+     "digito": 8,
+     "porQue": "Mide la temperatura."
+    },
+    {
+     "q": "¿Qué es un buen uso de la tecnología?",
+     "ops": [
+      "Golpear el teclado",
+      "Hacer la tarea",
+      "Mojar el computador"
+     ],
+     "ok": 1,
+     "digito": 5,
+     "porQue": "Es un uso responsable."
+    }
+   ],
+   "id": "t25"
+  },
+  {
+   "type": "abierta",
+   "etapa": "explica",
+   "titulo": "Ticket de salida",
+   "intro": "Antes de irte, cuéntanos. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«Hoy aprendí que la tecnología es todo lo que inventan las personas para ayudarnos, como las tijeras».",
+   "prompts": [
+    "Escribe un artefacto de tu casa, para qué sirve y cómo lo cuidas."
+   ],
+   "id": "t26"
+  },
+  {
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Sabes qué es la tecnología y para qué la inventan las personas.",
+    "Distingues lo natural de los artefactos.",
+    "Usas la tecnología con cuidado y respeto."
+   ],
+   "siguiente": "En la semana 3 viajaremos al pasado: la evolución de los artefactos.",
+   "id": "t27"
+  }
+ ]
+}

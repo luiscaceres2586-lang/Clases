@@ -1390,5 +1390,12 @@ html.vivo .pt-card.on .placa .pt-gr{animation:numLate 1.2s ease-in-out infinite!
 .sl[data-s="0"] .pt-card img.isla{height:134px!important;width:min(100%,190px)!important}
 @media(max-width:700px){.sl[data-s="0"] .pt-card img.isla{height:88px!important}}
 </style>
+<style id="portada-titulo">
+.sl[data-s="0"] .pt-logo{justify-content:center!important;margin-left:auto!important;margin-right:auto!important;width:100%}
+.sl[data-s="0"] .pt-logo>div{text-align:center!important}
+.sl[data-s="0"] .pt-logo h1,.sl[data-s="0"] .pt-logo p{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+/* columnas iguales a los lados, para que el título quede en el centro real */
+@media(min-width:701px){.sl[data-s="0"] .pt-logo{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px}.sl[data-s="0"] .pt-logo>img.boli{grid-column:1;grid-row:1;justify-self:end}.sl[data-s="0"] .pt-logo>div{grid-column:2;grid-row:1}}
+</style>
 </body>
 </html>

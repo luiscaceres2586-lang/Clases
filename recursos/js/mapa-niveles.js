@@ -30,7 +30,17 @@ var st=D.createElement('style');st.textContent=`
 .mn .cam-avatar img{width:34px!important;height:34px!important;border-radius:50%;border:3px solid #ffd400;box-shadow:0 0 10px #ffd400}
 .mn-meta{flex:none;width:66px;margin-left:4px;filter:drop-shadow(0 0 12px #ffd400)}.mn-meta.no{filter:drop-shadow(0 4px 4px #0007)}
 @keyframes mnFlota{50%{translate:0 -5px}}@keyframes mnSalta{50%{translate:-50% -6px}}
-@media(prefers-reduced-motion:no-preference){.mn .mn-isla{animation:mnFlota 3s ease-in-out infinite}.mn .mn-alto .mn-isla{animation-delay:-1.5s}.mn .cam-avatar{animation:mnSalta 1.2s ease-in-out infinite}}`;
+@media(prefers-reduced-motion:no-preference){.mn .mn-isla{animation:mnFlota 3s ease-in-out infinite}.mn .mn-alto .mn-isla{animation-delay:-1.5s}.mn .cam-avatar{animation:mnSalta 1.2s ease-in-out infinite}}
+.mn .cam-casilla{height:124px!important}
+.mn-info{position:absolute;left:50%;bottom:0;translate:-50% 0;width:78px;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2}
+.mn-info b{font-size:1.15rem;font-weight:900;line-height:1.2;padding:0 10px;border-radius:99px;border:2px solid #fff;background:#64748b;color:#fff;box-shadow:0 2px 4px #0006}
+.mn-info.fin b{background:#16a34a}.mn-info.par b{background:#e8590c}
+.mn-info>span{position:relative;width:100%;height:15px;border-radius:99px;background:#062046cc;border:1.5px solid #fff;overflow:hidden}
+.mn-info i{position:absolute;left:0;top:0;bottom:0;background:#22c55e}
+.mn-info small{position:absolute;inset:0;font-size:.68rem;font-weight:900;color:#fff;line-height:12px;text-align:center;text-shadow:0 1px 2px #000}
+body.mn-claro{background:#cdeeff!important}
+body.mn-claro::before,body.mn-claro::after,body.mn-claro #starfield,body.mn-claro .nebula-blob,body.mn-claro .bg-planet{display:none!important}
+body.mn-claro #main-wrap{padding-top:0!important}`;
 D.head.appendChild(st);card.classList.add('mn');
 var hud=D.createElement('div');hud.className='mn-hud';hud.innerHTML='<div class="mn-barra" role="progressbar" aria-label="Avance del período" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div><span class="mn-dato"></span><span class="mn-dato"></span>';
 card.querySelector('.camino-header').after(hud);
@@ -42,7 +52,11 @@ function pintar(){
     if(c.classList.contains('cam-verde')){var cr=D.createElement('img');cr.className='mn-cri';cr.alt='';cr.src=R+'imagenes/interfaz/mapa/cristal.webp';c.appendChild(cr)}
     var t=c.querySelector('.cam-nota'),v=t?parseFloat(t.textContent.replace(/[^0-9.]/g,'')):0,e=v>=4.5?3:v>=3.8?2:v>=3?1:0;
     if(c.classList.contains('cam-verde'))ok++;estrellas+=e;
-    var s=D.createElement('span');s.className='mn-est';s.innerHTML='<em>'+'★'.repeat(e)+'</em>'+'★'.repeat(3-e);s.setAttribute('aria-label',e+' de 3 estrellas');c.appendChild(s);
+    var num=parseInt(c.querySelector('.cam-numero').textContent.replace(/\D/g,'')),d=null;try{d=obtenerDataSemana(null,num)}catch(x){}
+    var nota=d&&d.nota!=null?parseFloat(d.nota)||0:v,av=d?Math.max(0,Math.min(100,parseInt(d.porcentajeAvance)||0)):0,fin=av>=100;
+    var info=D.createElement('span');info.className='mn-info'+(nota>0?(fin?' fin':' par'):'');
+    var nt=D.createElement('b');nt.textContent=nota>0?nota.toFixed(1):'—';var br=D.createElement('span'),fi=D.createElement('i'),tx=D.createElement('small');fi.style.width=av+'%';tx.textContent=av+'%';br.appendChild(fi);br.appendChild(tx);info.appendChild(nt);info.appendChild(br);c.appendChild(info);
+    c.title='Semana '+num+': '+(nota>0?'nota '+(fin?'final ':'parcial ')+nota.toFixed(1):'sin nota')+', avance '+av+'%';c.setAttribute('aria-label',c.title);
     if(c.querySelector('.cam-avatar'))actual=c;});
   if(actual)actual.classList.add('mn-actual');
   var m=D.createElement('img');m.className='mn-meta'+(ok<n.length?' no':'');m.alt='Cofre del final del período';m.src=R+'imagenes/interfaz/mapa/cofre_'+(ok<n.length?'c':'a')+'.webp';cont.appendChild(m);
@@ -50,5 +64,13 @@ function pintar(){
   b.querySelector('i').style.width=p+'%';b.querySelector('b').textContent='🗺️ Llevas '+p+'% · '+ok+' de '+n.length+' niveles';
   var d=hud.querySelectorAll('.mn-dato');d[0].textContent='⭐ '+estrellas+' / '+n.length*3;d[1].textContent=p===100?'🏆 ¡Período completo!':'🎯 Faltan '+(n.length-ok);
 }
+/* sin franja vacía: el contenido empieza justo debajo de la barra superior */
+var dash=D.getElementById('screen-dashboard');
+function ajustar(){
+  var ve=dash&&!dash.classList.contains('hidden');D.body.classList.toggle('mn-claro',!!ve);if(!ve)return;
+  var abajo=0;['aula-ctx','app-header'].forEach(function(i){var e=D.getElementById(i);if(e&&e.offsetHeight&&getComputedStyle(e).position==='fixed')abajo=Math.max(abajo,e.getBoundingClientRect().bottom)});
+  if(abajo)dash.style.setProperty('padding-top',Math.max(0,Math.round(abajo-(dash.getBoundingClientRect().top+scrollY)))+'px','important');
+}
+if(dash){new MutationObserver(ajustar).observe(dash,{attributes:true,attributeFilter:['class']});addEventListener('resize',ajustar);setInterval(ajustar,700);ajustar()}
 new MutationObserver(pintar).observe(cont,{childList:true});pintar();
 })();

@@ -565,6 +565,46 @@
 "s": 26438
 },
 {
+"u": "recursos/imagenes/interfaz/mapa/cofre_a.webp",
+"s": 17294
+},
+{
+"u": "recursos/imagenes/interfaz/mapa/cofre_c.webp",
+"s": 13942
+},
+{
+"u": "recursos/imagenes/interfaz/mapa/cristal.webp",
+"s": 14212
+},
+{
+"u": "recursos/imagenes/interfaz/mapa/fondo_a.webp",
+"s": 23302
+},
+{
+"u": "recursos/imagenes/interfaz/mapa/fondo_t.webp",
+"s": 27298
+},
+{
+"u": "recursos/imagenes/interfaz/mapa/isla0.webp",
+"s": 10242
+},
+{
+"u": "recursos/imagenes/interfaz/mapa/isla1.webp",
+"s": 10078
+},
+{
+"u": "recursos/imagenes/interfaz/mapa/isla2.webp",
+"s": 9424
+},
+{
+"u": "recursos/imagenes/interfaz/mapa/isla3.webp",
+"s": 10640
+},
+{
+"u": "recursos/imagenes/interfaz/mapa/isla4.webp",
+"s": 9042
+},
+{
 "u": "recursos/imagenes/interfaz/placa_aritmetica4.webp",
 "s": 33888
 },
@@ -1342,7 +1382,7 @@
 },
 {
 "u": "recursos/js/mapa-niveles.js",
-"s": 6830
+"s": 6097
 },
 {
 "u": "recursos/js/selector-niveles.js",

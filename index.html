@@ -547,7 +547,7 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
   <div class="sl on" data-s="0">
     <button class="atras" type="button">← Atrás</button>
     <div class="pt-cielo" aria-hidden="true"><img class="pt-sol" src="recursos/imagenes/portada-mundos/sol.webp" alt=""><img class="pt-nube n1" src="recursos/imagenes/portada-mundos/nube.webp" alt=""><img class="pt-nube n2" src="recursos/imagenes/portada-mundos/nube.webp" alt=""><img class="pt-nube n3" src="recursos/imagenes/portada-mundos/nube.webp" alt=""></div>
-    <div class="pt-logo"><img src="recursos/imagenes/gif/gif_boli-saluda.webp" alt="Bolí, la mascota, saluda"><div><span class="pt-cinta">🎮 COLEGIO INTEGRADO SIMÓN BOLÍVAR</span><h1>AULA GAMIFICADA</h1><p>Elige tu mundo y empieza la aventura</p></div></div>
+    <div class="pt-logo"><img src="recursos/imagenes/portada-viva/b_saluda.webp" alt="Bolí, la mascota, saluda"><div><span class="pt-cinta">🎮 COLEGIO INTEGRADO SIMÓN BOLÍVAR</span><h1>AULA GAMIFICADA</h1><p>Elige tu mundo y empieza la aventura</p></div></div>
     <div class="pt-mundos" id="ptMundos" role="tablist" aria-label="Mundos de aprendizaje"></div>
     <button class="btn go pt-jugar" id="ptJugar" type="button">▶ ¡A JUGAR!</button>
     <p class="pt-pista">👆👆 Doble clic en un mundo para entrar</p>
@@ -611,7 +611,7 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTit">
   <div class="gbox">
-    <img class="gar" src="recursos/imagenes/personajes/personajes_boli-saluda.png" alt="Bolí">
+    <img class="gar" src="recursos/imagenes/portada-viva/b_saluda.webp" alt="Bolí">
     <h2 id="gTit">¿Quién eres?</h2>
     <p id="gSub">Elige cómo quieres entrar.</p>
     <div id="gCfg" class="cfgbox" style="display:none"><b>⚠️ Para el Profe:</b> falta conectar el servidor. Abre este <code>index.html</code> y pega la URL de tu aplicación web en <code>AULA.API_URL</code> (arriba, en la configuración). Mientras tanto se puede entrar como invitado.</div>
@@ -681,20 +681,20 @@ Activa JavaScript para jugar. Enlaces directos: <a href="periodo-4/aritmetica-4/
 <script>
 /* ===== IMÁGENES (incrustadas: la portada es un solo archivo) ===== */
 window.IMG={
-"aria_asihace": "recursos/imagenes/personajes/personajes_boli-tablet.png",
-"aria_buenapreg": "recursos/imagenes/personajes/personajes_boli-piensa.png",
-"aria_corazon": "recursos/imagenes/personajes/personajes_boli-salta.png",
-"aria_duda": "recursos/imagenes/personajes/personajes_boli-piensa.png",
+"aria_asihace": "recursos/imagenes/portada-viva/b_senala.webp",
+"aria_buenapreg": "recursos/imagenes/portada-viva/b_guino.webp",
+"aria_corazon": "recursos/imagenes/portada-viva/b_celebra.webp",
+"aria_duda": "recursos/imagenes/portada-viva/b_guino.webp",
 "aria_genial": "recursos/imagenes/personajes/personajes_boli-celebra.png",
-"aria_hastaluego": "recursos/imagenes/personajes/personajes_boli-saluda.png",
-"aria_hola": "recursos/imagenes/personajes/personajes_boli-saluda.png",
-"aria_juntos": "recursos/imagenes/personajes/personajes_boli-salta.png",
+"aria_hastaluego": "recursos/imagenes/portada-viva/b_saluda.webp",
+"aria_hola": "recursos/imagenes/portada-viva/b_saluda.webp",
+"aria_juntos": "recursos/imagenes/portada-viva/b_celebra.webp",
 "aria_listo": "recursos/imagenes/personajes/personajes_boli-trofeo.png",
-"aria_momento": "recursos/imagenes/personajes/personajes_boli-piensa.png",
+"aria_momento": "recursos/imagenes/portada-viva/b_guino.webp",
 "aria_paraTi": "recursos/imagenes/personajes/personajes_boli-trofeo.png",
 "aria_pista": "recursos/imagenes/personajes/personajes_boli-senala.png",
-"aria_practicar": "recursos/imagenes/personajes/personajes_boli-tablet.png",
-"aria_tupuedes": "recursos/imagenes/personajes/personajes_boli-salta.png",
+"aria_practicar": "recursos/imagenes/portada-viva/b_senala.webp",
+"aria_tupuedes": "recursos/imagenes/portada-viva/b_celebra.webp",
 "aria_vamos": "recursos/imagenes/personajes/personajes_boli-senala.png",
 "av1": "recursos/imagenes/avatares/avatares_avatar-01-nina-trenzas.png",
 "av2": "recursos/imagenes/avatares/avatares_avatar-02-nino-gafas.png",
@@ -1332,6 +1332,20 @@ var yendo=false;
 box.addEventListener('click',function(){pose('celebra',1200)});
 jugar.addEventListener('click',function(){if(!yendo)viaje()});
 box.addEventListener('dblclick',function(ev){var c=ev.target.closest('.pt-card');if(!c||yendo)return;yendo=true;c.click();viaje();setTimeout(function(){jugar.click();yendo=false},on?600:50)});
+})();</script>
+<style id="portada-viva-2">
+.sl:not([data-s="0"])>.pt-cielo{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:auto;width:100vw;overflow:hidden;pointer-events:none;z-index:0}
+.sl:not([data-s="0"])>:not(.pt-cielo):not(.atras){position:relative;z-index:1}
+#gate .gar{object-fit:contain;filter:drop-shadow(0 10px 8px rgba(0,30,100,.35))}
+html.vivo #gate .gar{animation:vvFlota 2.6s ease-in-out infinite}
+@media(max-width:700px){.sl[data-s="0"] .pt-mundos .pt-card.on{background-position:center 52px!important;background-size:82% auto!important}.pt-card.on b,.pt-card.on small{position:relative;z-index:2}}
+</style>
+<script id="portada-viva-2-js">(function(){
+var D=document,c=D.querySelector('.sl[data-s="0"] .pt-cielo');if(!c)return;
+[].forEach.call(D.querySelectorAll('.sl:not([data-s="0"])'),function(s){var k=c.cloneNode(true);
+[].forEach.call(k.querySelectorAll('img'),function(i){if(!/\/(globo|sol|cometa|dron|isla)\.webp$/.test(i.getAttribute('src')))i.remove();else i.classList.add('pc')});
+var v=s.querySelector(':scope>.pt-cielo');if(v)v.remove();s.insertBefore(k,s.firstChild)});
+new MutationObserver(function(){var on=D.documentElement.classList.contains('vivo');[].forEach.call(D.querySelectorAll('.pt-cielo .vv'),function(e){var a=on?e.dataset.a:'none';if(e.dataset.p!==a){e.dataset.p=a;e.style.animation=a}})}).observe(D.documentElement,{attributes:true,attributeFilter:['class']});
 })();</script>
 </body>
 </html>

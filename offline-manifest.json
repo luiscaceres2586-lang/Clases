@@ -537,6 +537,70 @@
 "s": 43684
 },
 {
+"u": "recursos/imagenes/interfaz/barra/m_candado.webp",
+"s": 3946
+},
+{
+"u": "recursos/imagenes/interfaz/barra/m_continuar.webp",
+"s": 4270
+},
+{
+"u": "recursos/imagenes/interfaz/barra/m_materias.webp",
+"s": 4426
+},
+{
+"u": "recursos/imagenes/interfaz/barra/m_notas.webp",
+"s": 4724
+},
+{
+"u": "recursos/imagenes/interfaz/barra/m_pantalla.webp",
+"s": 3970
+},
+{
+"u": "recursos/imagenes/interfaz/barra/m_periodos.webp",
+"s": 5546
+},
+{
+"u": "recursos/imagenes/interfaz/barra/m_profe.webp",
+"s": 4320
+},
+{
+"u": "recursos/imagenes/interfaz/barra/m_salir.webp",
+"s": 5756
+},
+{
+"u": "recursos/imagenes/interfaz/barra/t_candado.webp",
+"s": 3976
+},
+{
+"u": "recursos/imagenes/interfaz/barra/t_continuar.webp",
+"s": 5830
+},
+{
+"u": "recursos/imagenes/interfaz/barra/t_materias.webp",
+"s": 6918
+},
+{
+"u": "recursos/imagenes/interfaz/barra/t_notas.webp",
+"s": 6316
+},
+{
+"u": "recursos/imagenes/interfaz/barra/t_pantalla.webp",
+"s": 5686
+},
+{
+"u": "recursos/imagenes/interfaz/barra/t_periodos.webp",
+"s": 6178
+},
+{
+"u": "recursos/imagenes/interfaz/barra/t_profe.webp",
+"s": 5134
+},
+{
+"u": "recursos/imagenes/interfaz/barra/t_salir.webp",
+"s": 6130
+},
+{
 "u": "recursos/imagenes/interfaz/boton_aritmetica.webp",
 "s": 30446
 },
@@ -1377,12 +1441,16 @@
 "s": 12475
 },
 {
+"u": "recursos/js/barra-curso.js",
+"s": 8676
+},
+{
 "u": "recursos/js/confetti.browser.js",
 "s": 17469
 },
 {
 "u": "recursos/js/mapa-niveles.js",
-"s": 8529
+"s": 8554
 },
 {
 "u": "recursos/js/selector-niveles.js",
@@ -1401,7 +1469,7 @@
 "1-aritmetica-4": [
 {
 "u": "periodo-1/aritmetica-4/index_aritmetica4_p1.html",
-"s": 120660
+"s": 120721
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
@@ -2569,7 +2637,7 @@
 },
 {
 "u": "periodo-4/aritmetica-4/index_aritmetica4_p4.html",
-"s": 120542
+"s": 120603
 },
 {
 "u": "periodo-4/aritmetica-4/semana1_mat4_p4.html",
@@ -3275,7 +3343,7 @@
 "4-aritmetica-5": [
 {
 "u": "periodo-4/aritmetica-5/index_aritmetica5_p4.html",
-"s": 121448
+"s": 121509
 },
 {
 "u": "periodo-4/aritmetica-5/semana1_mat5_p4.html",
@@ -4141,7 +4209,7 @@
 "4-tecnologia-4": [
 {
 "u": "periodo-4/tecnologia-4/index_tecnologia4_p4.html",
-"s": 117516
+"s": 117577
 },
 {
 "u": "periodo-4/tecnologia-4/semana1_tec4_p4.html",
@@ -4855,7 +4923,7 @@
 },
 {
 "u": "periodo-4/tecnologia-5/index_tecnologia5_p4.html",
-"s": 118847
+"s": 118908
 },
 {
 "u": "periodo-4/tecnologia-5/semana1_tec5_p4.html",

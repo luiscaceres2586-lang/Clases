@@ -69,7 +69,7 @@ var dash=D.getElementById('screen-dashboard');
 function ajustar(){
   var ve=dash&&!dash.classList.contains('hidden');D.body.classList.toggle('mn-claro',!!ve);if(!ve)return;
   var abajo=0;['aula-ctx','app-header'].forEach(function(i){var e=D.getElementById(i);if(e&&e.offsetHeight&&getComputedStyle(e).position==='fixed')abajo=Math.max(abajo,e.getBoundingClientRect().bottom)});
-  if(abajo)dash.style.setProperty('padding-top',Math.max(0,Math.round(abajo-(dash.getBoundingClientRect().top+scrollY)))+'px','important');
+  if(abajo&&!D.getElementById('bc'))dash.style.setProperty('padding-top',Math.max(0,Math.round(abajo-(dash.getBoundingClientRect().top+scrollY)))+'px','important');
 }
 if(dash){new MutationObserver(ajustar).observe(dash,{attributes:true,attributeFilter:['class']});addEventListener('resize',ajustar);setInterval(ajustar,700);ajustar()}
 new MutationObserver(pintar).observe(cont,{childList:true});pintar();

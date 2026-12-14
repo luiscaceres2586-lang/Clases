@@ -2,12 +2,13 @@
 
 Motor/prompt vigente: **44.0**. Generado por `tools/actualizar_clases.py`.
 
-**0** al día · **4** protegidas (constructor del repo) · **31** en formato antiguo / otra plantilla · **0** rechazadas
+**0** al día · **5** protegidas (constructor del repo) · **31** en formato antiguo / otra plantilla · **0** rechazadas
 
 | Clase | Motor | Estado | Nota |
 |---|---|---|---|
 | `periodo-1/aritmetica-4/semana1_mat4_p1.html` | constructor del repo | 🛡️ protegida | hecha con herramientas/construir_clase.py: no se pasa sola al motor 43 (se reconstruye con ese constructor) |
 | `periodo-1/aritmetica-4/semana2_mat4_p1.html` | constructor del repo | 🛡️ protegida | hecha con herramientas/construir_clase.py: no se pasa sola al motor 43 (se reconstruye con ese constructor) |
+| `periodo-1/aritmetica-4/semana2_mat4_p1_historia.html` | constructor del repo | 🛡️ protegida | hecha con herramientas/construir_clase.py: no se pasa sola al motor 43 (se reconstruye con ese constructor) |
 | `periodo-1/aritmetica-4/semana2_mat4_p1_islas.html` | constructor del repo | 🛡️ protegida | hecha con herramientas/construir_clase.py: no se pasa sola al motor 43 (se reconstruye con ese constructor) |
 | `periodo-1/aritmetica-4/semana3_mat4_p1.html` | anterior | 📜 formato antiguo | sin bloque de datos: recrearla con el prompt vigente (no se puede actualizar sola) |
 | `periodo-1/aritmetica-4/semana4_mat4_p1.html` | anterior | 📜 formato antiguo | sin bloque de datos: recrearla con el prompt vigente (no se puede actualizar sola) |

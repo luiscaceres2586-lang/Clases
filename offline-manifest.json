@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 124141
+"s": 128600
 },
 {
 "u": "listas/lista.js",
@@ -551,6 +551,14 @@
 {
 "u": "recursos/imagenes/interfaz/boton_tecnologia_presionado.webp",
 "s": 26264
+},
+{
+"u": "recursos/imagenes/interfaz/cofre_abierto.webp",
+"s": 41496
+},
+{
+"u": "recursos/imagenes/interfaz/cohete.webp",
+"s": 31406
 },
 {
 "u": "recursos/imagenes/interfaz/insignia_tu_grado.webp",

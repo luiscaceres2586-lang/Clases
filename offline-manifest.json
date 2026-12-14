@@ -1442,11 +1442,15 @@
 },
 {
 "u": "recursos/js/barra-curso.js",
-"s": 8676
+"s": 8760
 },
 {
 "u": "recursos/js/confetti.browser.js",
 "s": 17469
+},
+{
+"u": "recursos/js/indice-juego.js",
+"s": 3047
 },
 {
 "u": "recursos/js/mapa-niveles.js",
@@ -2491,7 +2495,7 @@
 "1-tecnologia-4": [
 {
 "u": "periodo-1/tecnologia-4/index_tecnologia4_p1.html",
-"s": 12114
+"s": 12176
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",

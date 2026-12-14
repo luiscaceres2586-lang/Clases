@@ -48,12 +48,12 @@ boton('notas','Mis notas',function(b){abrir(b,'🏆 Mis notas del período '+P,f
   c.appendChild(el('div','bc-fila on','Promedio de '+cn.length+' semana(s): '+(cn.length?(cn.reduce(function(t,x){return t+x.nota},0)/cn.length).toFixed(1):'sin notas')));
   L.forEach(function(x){var f=el('button','bc-fila','Semana '+x.s.num+' · '+x.av+'%');f.type='button';f.appendChild(el('span',x.nota>0?(x.av>=100?'fin':'par'):'',x.nota>0?x.nota.toFixed(1)+(x.av>=100?' final':' parcial'):x.ok?'sin nota':'🔒'));f.disabled=!x.ok;f.onclick=function(){cerrar();entrar(x)};c.appendChild(f)})})});
 boton('pantalla','Pantalla',function(){cerrar();var d=D.documentElement;if(D.fullscreenElement)D.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen();else mostrarToast('Este equipo no permite pantalla completa')});
-boton('profe','Profe',function(){cerrar();abrirPanelDocente()});
-boton('candado','Admin',function(){cerrar();abrirCandadoAdmin()});
+if(typeof abrirPanelDocente==='function')boton('profe','Profe',function(){cerrar();abrirPanelDocente()});
+if(typeof abrirCandadoAdmin==='function')boton('candado','Admin',function(){cerrar();abrirCandadoAdmin()});
 boton('salir','Salir',function(){cerrar();cerrarSesion()});
 D.body.appendChild(bar);
 D.addEventListener('click',function(e){if(pop&&!pop.contains(e.target))cerrar()});D.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
-var ult='';
+var ult=null;
 function sync(){
   var ve=!dash.classList.contains('hidden');D.body.classList.toggle('bc-on',ve);if(!ve){cerrar();return}
   var n=(D.getElementById('h-name')||{}).textContent||'',h=(D.getElementById('h-avatar')||{}).innerHTML||'',nb=D.getElementById('h-nota-badge'),t=nb&&!nb.classList.contains('hidden')?nb.textContent:'';

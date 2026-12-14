@@ -142,7 +142,7 @@
     if (!doc.body || reduce) return;          // accesibilidad: con "reducir movimiento" no se crea ningún efecto
     canvas = doc.createElement('canvas'); canvas.id = 'fx-canvas'; canvas.setAttribute('aria-hidden', 'true'); doc.body.appendChild(canvas); ctx = canvas.getContext('2d');
     if (fine) { ring = doc.createElement('div'); ring.id = 'fx-ring'; dot = doc.createElement('div'); dot.id = 'fx-dot'; ring.setAttribute('aria-hidden', 'true'); dot.setAttribute('aria-hidden', 'true'); doc.body.appendChild(ring); doc.body.appendChild(dot); }
-    wipe = doc.createElement('div'); wipe.id = 'fx-wipe'; wipe.setAttribute('aria-hidden', 'true'); wipe.innerHTML = '<div class="fx-load">CARGANDO<div class="fx-bar"><i></i></div></div>'; doc.body.appendChild(wipe);
+    wipe = doc.createElement('div'); wipe.id = 'fx-wipe'; wipe.setAttribute('aria-hidden', 'true'); wipe.innerHTML = pantallaDeCarga(); doc.body.appendChild(wipe);
     medir(); addEventListener('resize', medir, { passive: true });
     doc.addEventListener('pointermove', onMove, { passive: true });
     doc.addEventListener('pointerover', onOver, { passive: true });
@@ -180,6 +180,32 @@
   }
   function poner(v) { try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) {} estado(); if (v) { arrancarLoop(); } }
 
+  /* ═══ pantalla de carga estilo videojuego (sustituye la cortina circular) ═══ */
+  function pantallaDeCarga() {
+    var R = '';
+    try { R = new URL('../imagenes/', (doc.querySelector('script[src*="aula-fx.js"]') || {}).src).href; } catch (e) { R = ''; }
+    if (!doc.getElementById('fx-carga-css')) {
+      var st = doc.createElement('style'); st.id = 'fx-carga-css';
+      st.textContent =
+        '#fx-wipe,#fx-wipe.fx-held,#fx-wipe.fx-cover,#fx-wipe.fx-reveal{clip-path:none!important;background:linear-gradient(180deg,#2f8cff,#6cc8ff 60%,#d6f3ff)!important}' +
+        '#fx-wipe::before{display:none!important}' +
+        '#fx-wipe.fx-cover{animation:fxcEntra .25s ease-out both!important}#fx-wipe.fx-reveal{display:block;animation:fxcSale .5s .15s ease-in forwards!important}' +
+        '#fx-wipe .fxc{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(420px,86vw);text-align:center;font-family:Nunito,system-ui,sans-serif;color:#0b2a6b}' +
+        '#fx-wipe .fxc-boli{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 12px 8px rgba(0,30,90,.3));animation:fxcVuela .9s ease-in-out infinite}' +
+        '#fx-wipe .fxc b{display:block;margin:8px 0 14px;font-size:1.6rem;font-weight:900;text-shadow:0 2px 0 #fff}' +
+        '#fx-wipe .fxc-barra{position:relative;height:30px;border-radius:99px;background:#fff;border:4px solid #fff;box-shadow:0 7px 0 #1577c4}' +
+        '#fx-wipe .fxc-barra i{display:block;height:100%;width:100%;border-radius:99px;background:repeating-linear-gradient(45deg,#ffd23f 0 14px,#ff9d00 14px 28px);transform-origin:left;animation:fxcLlena 1.1s cubic-bezier(.3,.7,.4,1) both}' +
+        '#fx-wipe .fxc-cohete{position:absolute;top:-19px;width:56px;margin-left:-28px;rotate:45deg;animation:fxcCorre 1.1s cubic-bezier(.3,.7,.4,1) both}' +
+        '#fx-wipe .fxc small{display:block;margin-top:18px;font-size:1rem;font-weight:800}' +
+        '#fx-wipe.fx-held .fxc-barra i,#fx-wipe.fx-reveal .fxc-barra i{animation:none}#fx-wipe.fx-held .fxc-cohete,#fx-wipe.fx-reveal .fxc-cohete{animation:none;left:100%}' +
+        '@keyframes fxcEntra{from{opacity:0}to{opacity:1}}@keyframes fxcSale{to{opacity:0;visibility:hidden}}@keyframes fxcVuela{50%{transform:translateY(-14px) rotate(-4deg)}}' +
+        '@keyframes fxcLlena{from{transform:scaleX(.03)}to{transform:scaleX(1)}}@keyframes fxcCorre{from{left:3%}to{left:100%}}';
+      doc.head.appendChild(st);
+    }
+    return '<div class="fxc"><img class="fxc-boli" alt="" src="' + R + 'portada-viva/b_vuela.webp"><b>¡Preparando tu misión!</b>' +
+      '<div class="fxc-barra"><i></i><img class="fxc-cohete" alt="" src="' + R + 'interfaz/cohete.webp"></div><small>Cargando…</small></div>';
+  }
+
   /* ═══ transición de página ═══ */
   function ir(url, ev) {
     if (!on() || !wipe) { location.href = url; return; }
@@ -188,7 +214,7 @@
       wipe.style.setProperty('--fx-x', x + 'px'); wipe.style.setProperty('--fx-y', y + 'px');
       sessionStorage.setItem('fx_nav', '1'); wipe.className = 'fx-cover';
     } catch (e) { location.href = url; return; }
-    setTimeout(function () { location.href = url; }, 440);
+    setTimeout(function () { location.href = url; }, 1100);
     setTimeout(function () { try { if (wipe) wipe.className = ''; sessionStorage.removeItem('fx_nav'); } catch (e) {} }, 5000);   // por si la navegación no ocurre
   }
 

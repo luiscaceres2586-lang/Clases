@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 133411
+"s": 133432
 },
 {
 "u": "listas/lista.js",
@@ -1394,7 +1394,7 @@
 },
 {
 "u": "recursos/js/aula-fx.js",
-"s": 20069
+"s": 22731
 },
 {
 "u": "recursos/js/aula-guias.js",
@@ -1473,7 +1473,7 @@
 "1-aritmetica-4": [
 {
 "u": "periodo-1/aritmetica-4/index_aritmetica4_p1.html",
-"s": 120721
+"s": 120725
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
@@ -2495,7 +2495,7 @@
 "1-tecnologia-4": [
 {
 "u": "periodo-1/tecnologia-4/index_tecnologia4_p1.html",
-"s": 12176
+"s": 12180
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
@@ -2641,7 +2641,7 @@
 },
 {
 "u": "periodo-4/aritmetica-4/index_aritmetica4_p4.html",
-"s": 120603
+"s": 120607
 },
 {
 "u": "periodo-4/aritmetica-4/semana1_mat4_p4.html",
@@ -3347,7 +3347,7 @@
 "4-aritmetica-5": [
 {
 "u": "periodo-4/aritmetica-5/index_aritmetica5_p4.html",
-"s": 121509
+"s": 121513
 },
 {
 "u": "periodo-4/aritmetica-5/semana1_mat5_p4.html",
@@ -4213,7 +4213,7 @@
 "4-tecnologia-4": [
 {
 "u": "periodo-4/tecnologia-4/index_tecnologia4_p4.html",
-"s": 117577
+"s": 117581
 },
 {
 "u": "periodo-4/tecnologia-4/semana1_tec4_p4.html",
@@ -4927,7 +4927,7 @@
 },
 {
 "u": "periodo-4/tecnologia-5/index_tecnologia5_p4.html",
-"s": 118908
+"s": 118912
 },
 {
 "u": "periodo-4/tecnologia-5/semana1_tec5_p4.html",

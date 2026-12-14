@@ -18,8 +18,8 @@
   var FONDO = BASE + 'imagenes/juego-v38/fondo-noche.webp';
   var REDUCIR = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var JEFES = [
-    { n: 'SOMBRA DE LA DUDA', hue: 0, aura: '#a855f7' },
-    { n: 'GUARDIÁN DEL ERROR', hue: 140, aura: '#14b8a6' },
+    { n: 'ONI DE PAPEL', hue: 0, aura: '#ef4444', spr: 'oni' },
+    { n: 'ZORRO VELOZ', hue: 0, aura: '#3b82f6', spr: 'veloz' },
     { n: 'SEÑOR DEL CAOS', hue: -55, aura: '#3b82f6' },
     { n: 'REY DEL CAOS', hue: 55, aura: '#facc15', grande: true }
   ];
@@ -155,7 +155,7 @@
     var bl = el('div', 'jf-barra'); bl.appendChild(el('span', 'jf-nom', 'TÚ · ' + Math.max(0, c.total - c.mal) + '/' + c.total)); var hl = el('div', 'jf-hp h'), il = el('i'); il.style.width = prev.h + '%'; hl.appendChild(il); bl.appendChild(hl); li.appendChild(bl);
     var ce = el('div', 'jf-centro'); ce.appendChild(el('b', '', '⚔️ ' + c.jefe.n)); ce.appendChild(el('small', '', c.terminado ? 'Batalla terminada' : 'Pregunta ' + (c.hechas + 1) + ' de ' + c.total));
     if (c.racha >= 2) ce.appendChild(el('span', 'jf-racha', '🔥 racha ×' + c.racha));
-    var ld = el('div', 'jf-lado jf-der'), imb = el('img', 'jf-ret'); imb.src = IMG('ret_villano'); imb.alt = ''; imb.style.filter = 'hue-rotate(' + c.jefe.hue + 'deg)'; ld.appendChild(imb);
+    var ld = el('div', 'jf-lado jf-der'), imb = el('img', 'jf-ret'); imb.src = IMG(c.jefe.spr ? 'ret_' + c.jefe.spr : 'ret_villano'); imb.alt = ''; imb.style.filter = 'hue-rotate(' + c.jefe.hue + 'deg)'; ld.appendChild(imb);
     var br = el('div', 'jf-barra'); br.appendChild(el('span', 'jf-nom', 'JEFE · ' + Math.max(0, c.total - c.bien) + '/' + c.total)); var hb = el('div', 'jf-hp b'), ib = el('i'); ib.style.width = prev.b + '%'; hb.appendChild(ib); br.appendChild(hb); ld.appendChild(br);
     d.appendChild(li); d.appendChild(ce); d.appendChild(ld);
     requestAnimationFrame(function () { requestAnimationFrame(function () { il.style.width = heroe + '%'; ib.style.width = jefe + '%'; }); });   // las barras se deslizan desde el valor anterior
@@ -172,11 +172,11 @@
     var hud = el('div', 'jf-hud'), l = el('div', 'jf-lado'), r = el('div', 'jf-lado jf-der');
     var ih = el('img', 'jf-ret'); ih.src = IMG('ret_' + HEROE + '_normal'); ih.alt = ''; l.appendChild(ih);
     var bh = el('div', 'jf-barra'); bh.appendChild(el('span', 'jf-nom', 'TÚ')); var hh = el('div', 'jf-hp h'), ii = el('i'); hh.appendChild(ii); bh.appendChild(hh); l.appendChild(bh);
-    var ib2 = el('img', 'jf-ret'); ib2.src = IMG('ret_villano'); ib2.alt = ''; ib2.style.filter = 'hue-rotate(' + c.jefe.hue + 'deg)'; r.appendChild(ib2);
+    var ib2 = el('img', 'jf-ret'); ib2.src = IMG(c.jefe.spr ? 'ret_' + c.jefe.spr : 'ret_villano'); ib2.alt = ''; ib2.style.filter = 'hue-rotate(' + c.jefe.hue + 'deg)'; r.appendChild(ib2);
     var bb = el('div', 'jf-barra'); bb.appendChild(el('span', 'jf-nom', c.jefe.n)); var hb = el('div', 'jf-hp b'), ij = el('i'); hb.appendChild(ij); bb.appendChild(hb); r.appendChild(bb);
     hud.appendChild(l); hud.appendChild(r);
     var he = el('div', 'jf-heroe'); he.appendChild(el('div', 'jf-spr'));
-    var bo = el('div', 'jf-boss'), fl = el('div', 'jf-flip'); fl.appendChild(el('div', 'jf-spr')); bo.appendChild(fl);
+    var bo = el('div', 'jf-boss'), fl = el('div', 'jf-flip'), sp0 = el('div', 'jf-spr'); if (c.jefe.spr) sp0.style.backgroundImage = 'url(' + IMG(c.jefe.spr) + ')'; fl.appendChild(sp0); bo.appendChild(fl);
     var sl = el('div', 'jf-slash'), nu = el('div', 'jf-num'), bn = el('div', 'jf-banner');
     [hud, he, bo, sl, nu, bn].forEach(function (x) { es.appendChild(x); }); ov.appendChild(es);
     ii.style.width = Math.round((c.total - c.mal) / c.total * 100) + '%'; ij.style.width = Math.round((c.total - c.bien) / c.total * 100) + '%';
@@ -219,7 +219,7 @@
       var o = document.getElementById('jf-intro'); if (!o) { o = el('div'); o.id = 'jf-intro'; document.body.appendChild(o); }
       o.textContent = ''; o.style.setProperty('--hue', c.jefe.hue + 'deg'); o.style.setProperty('--aura', c.jefe.aura);
       var a = el('div', 'jf-bar-cine a'), b = el('div', 'jf-bar-cine b'), ci = el('div', 'jf-ci'); if (c.final) ci.style.setProperty('--k', '1.1');
-      var bo = el('div', 'jf-boss'), fl = el('div', 'jf-flip'), sp = el('div', 'jf-spr'); sp.style.setProperty('--hue', c.jefe.hue + 'deg'); sp.style.setProperty('--aura', c.jefe.aura); fl.appendChild(sp); bo.appendChild(fl); ci.appendChild(bo);
+      var bo = el('div', 'jf-boss'), fl = el('div', 'jf-flip'), sp = el('div', 'jf-spr'); sp.style.setProperty('--hue', c.jefe.hue + 'deg'); sp.style.setProperty('--aura', c.jefe.aura); if (c.jefe.spr) sp.style.backgroundImage = 'url(' + IMG(c.jefe.spr) + ')'; fl.appendChild(sp); bo.appendChild(fl); ci.appendChild(bo);
       var t = el('div', 'jf-ci-txt'); t.appendChild(el('h2', '', (c.final ? '👑 ' : '👹 ') + c.jefe.n));
       t.appendChild(el('p', '', c.final ? '¡El jefe final! Todo lo aprendido está en juego · ' + c.total + ' preguntas' : 'Responde bien para vencerlo · ' + c.total + ' preguntas'));
       var bt = el('button', 'jf-ci-btn', '⚔️ ¡A pelear!'); bt.type = 'button'; t.appendChild(bt);

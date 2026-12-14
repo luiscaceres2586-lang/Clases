@@ -545,6 +545,10 @@
 "s": 61492
 },
 {
+"u": "recursos/imagenes/jefe/oni.webp",
+"s": 125906
+},
+{
 "u": "recursos/imagenes/jefe/ret_antarez_agotado.webp",
 "s": 4424
 },
@@ -559,6 +563,10 @@
 {
 "u": "recursos/imagenes/jefe/ret_antarez_radiante.webp",
 "s": 5570
+},
+{
+"u": "recursos/imagenes/jefe/ret_oni.webp",
+"s": 2966
 },
 {
 "u": "recursos/imagenes/jefe/ret_sakura_agotado.webp",
@@ -577,6 +585,10 @@
 "s": 4472
 },
 {
+"u": "recursos/imagenes/jefe/ret_veloz.webp",
+"s": 2610
+},
+{
 "u": "recursos/imagenes/jefe/ret_villano.webp",
 "s": 6406
 },
@@ -591,6 +603,10 @@
 {
 "u": "recursos/imagenes/jefe/sakura_idle.webp",
 "s": 60856
+},
+{
+"u": "recursos/imagenes/jefe/veloz.webp",
+"s": 121056
 },
 {
 "u": "recursos/imagenes/jefe/villano.webp",
@@ -1138,7 +1154,7 @@
 },
 {
 "u": "recursos/js/aula-jefe.js",
-"s": 25470
+"s": 25713
 },
 {
 "u": "recursos/js/aula-lista.js",

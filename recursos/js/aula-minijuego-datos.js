@@ -79,13 +79,13 @@ window.AULA_MINIJUEGOS = {
     ] },
 
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
-  'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
-    instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',
+  'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del buen guardián', despues: 't06',
+    instr: 'Dispara a la respuesta correcta para cuidar la sala. Apunta arrastrando y suelta para lanzar.',
     rondas: [
-      { q: '¿Qué parte sirve para ESCRIBIR letras y números?', ops: ['Mouse', 'Teclado', 'Pantalla'], ok: 1 },
-      { q: '¿Qué parte MUESTRA lo que hace el computador?', ops: ['Pantalla', 'Teclado', 'Cable de poder'], ok: 0 },
-      { q: '¿Con qué mueves el puntero y haces clic?', ops: ['Teclado', 'Parlante', 'Mouse'], ok: 2 },
-      { q: '¿Qué le da ENERGÍA al computador?', ops: ['Cable de poder', 'Mouse', 'Pantalla'], ok: 0 }
+      { q: '¿Qué NO se lleva a la sala de informática?', ops: ['Cuaderno', 'Bebidas', 'Lápiz'], ok: 1 },
+      { q: '¿Cómo pides la palabra en clase?', ops: ['Gritando', 'Levantando la mano', 'Golpeando la mesa'], ok: 1 },
+      { q: '¿Qué haces antes de apagar el computador?', ops: ['Guardar el trabajo', 'Halar el cable', 'Cerrar de golpe'], ok: 0 },
+      { q: 'Si el mouse no responde, ¿qué haces?', ops: ['Lo golpeo', 'Aviso al docente', 'Lo cambio sin avisar'], ok: 1 }
     ] },
 
   /* ================= ARITMÉTICA 4° · PERÍODO 4 ================= */

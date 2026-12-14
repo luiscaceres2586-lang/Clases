@@ -1386,7 +1386,7 @@
 },
 {
 "u": "recursos/js/aula-cuadernos-datos.js",
-"s": 30876
+"s": 31030
 },
 {
 "u": "recursos/js/aula-cuadernos.js",
@@ -1418,7 +1418,7 @@
 },
 {
 "u": "recursos/js/aula-minijuego-datos.js",
-"s": 19153
+"s": 19203
 },
 {
 "u": "recursos/js/aula-minijuego.js",
@@ -2495,11 +2495,11 @@
 "1-tecnologia-4": [
 {
 "u": "periodo-1/tecnologia-4/index_tecnologia4_p1.html",
-"s": 12180
+"s": 12176
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
-"s": 210592
+"s": 255141
 },
 {
 "u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",
@@ -2578,36 +2578,16 @@
 "s": 39828
 },
 {
-"u": "recursos/imagenes/incrustadas/9426ca2477a8e6.svg",
-"s": 6280
-},
-{
 "u": "recursos/imagenes/incrustadas/99ea24e51fc26a.webp",
 "s": 47378
-},
-{
-"u": "recursos/imagenes/incrustadas/9d05d90785dba7.svg",
-"s": 11642
 },
 {
 "u": "recursos/imagenes/incrustadas/9d5455f60190de.webp",
 "s": 6214
 },
 {
-"u": "recursos/imagenes/incrustadas/a7991b57f1f199.svg",
-"s": 2868
-},
-{
-"u": "recursos/imagenes/incrustadas/b2e5c4cab626be.svg",
-"s": 7174
-},
-{
 "u": "recursos/imagenes/incrustadas/b885fc75625819.webp",
 "s": 5358
-},
-{
-"u": "recursos/imagenes/incrustadas/ba23d07500333d.svg",
-"s": 15850
 },
 {
 "u": "recursos/imagenes/incrustadas/bb17461035cbfd.webp",

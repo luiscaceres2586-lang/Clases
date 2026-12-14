@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script src="../../recursos/js/aula-sync.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Semana 1 · Arma tu primer computador · Tecnología 4° · Período 1</title>
+<title>Semana 1 · Guardianes de la sala · Tecnología 4° · Período 1</title>
 <style>
 :root{--mundo-primario:#4F46E5;--mundo-acento:#FFB800;--mundo-fondo:#0F0B3D;--ok:#22C55E;--casi:#F59E0B;--texto:#1b1448;--tarjeta:#fff;--contorno:#2B1B6B;--font-ui:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--font-ui);color:var(--texto)}
@@ -50,13 +51,14 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.delta-vis{opacity:1}}
 .img-apoyo{display:block;max-width:100%;max-height:230px;margin:10px auto;border-radius:12px;object-fit:contain}
 </style>
+<link rel="stylesheet" href="../../recursos/css/aula-juego-v38.css">
 <script src="../../recursos/js/aula-config.js?v=20261110a"></script>
-<script src="../../recursos/js/aula-contexto.js?v=20261214a"></script>
+<script src="../../recursos/js/aula-contexto.js?v=20261212a"></script>
 </head>
 <body>
 <div id="fx-intro" role="dialog" aria-label="Inicio de la misión">
   <img src="../../recursos/imagenes/incrustadas/e5a1e009449c39.webp" alt="ARIA saluda" width="170" height="auto">
-  <h1>Misión: arma tu primer computador</h1><p>Tecnología e Informática 4° · Semana 1</p>
+  <h1>Misión: guardianes de la sala</h1><p>Tecnología 4° · Semana 1</p>
   <button class="btn dorado" id="btn-empezar" data-test="empezar" type="button">▶ Presiona para empezar</button>
 </div>
 <div id="app">
@@ -94,28 +96,28 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
   "semana": 1,
   "grado": 4,
   "materia": "Tecnología e Informática",
-  "titulo": "Misión: arma tu primer computador",
-  "dba": "DBA: Reconoce las partes básicas de un computador y describe la función del teclado, el mouse y la pantalla",
+  "titulo": "Guardianes de la sala: normas y cuidado del equipo",
+  "dba": "DBA: Reconoce y practica normas de uso y cuidado de la sala de informática y de los equipos",
   "cofres": [
    {
+    "icono": "🧼",
+    "nombre": "Manos limpias"
+   },
+   {
     "icono": "🔌",
-    "nombre": "Cable de poder"
+    "nombre": "Cable seguro"
    },
    {
-    "icono": "🖱️",
-    "nombre": "Mouse veloz"
+    "icono": "🛡️",
+    "nombre": "Escudo del guardián"
    },
    {
-    "icono": "⌨️",
-    "nombre": "Teclado QWERTY"
-   },
-   {
-    "icono": "🖥️",
-    "nombre": "Monitor brillante"
+    "icono": "⭐",
+    "nombre": "Estrella de la sala"
    },
    {
     "icono": "🏆",
-    "nombre": "Computador completo"
+    "nombre": "Trofeo del guardián"
    }
   ],
   "tema": "espacio"
@@ -124,1070 +126,1289 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
   {
    "id": "t01",
    "type": "intro",
-   "titulo": "¡Misión: arma tu primer computador!",
+   "titulo": "¡Misión: Guardianes de la sala!",
    "mision": [
-    "🎯 Aprenderás: las partes del computador, el teclado, el mouse y la pantalla.",
-    "👆 Harás: juegos de unir, ordenar, memoria, sopa de letras y un candado secreto.",
-    "🏆 Ganarás: 🪙 monedas por cada actividad, 5 cofres y estrellas."
+    "🎯 Aprenderás: las normas de la sala de informática y cómo cuidar los computadores.",
+    "👆 Harás: clasificar, unir, ordenar pasos, jugar contra reloj, buscar palabras y abrir un candado secreto.",
+    "🏆 Ganarás: estrellas, gemas y el título de Guardián de la sala."
    ]
   },
   {
    "id": "t02",
-   "type": "tf",
-   "titulo": "Calentamiento: ¿qué crees tú?",
-   "etapa": "calienta",
-   "items": [
+   "type": "info",
+   "etapa": "aprende",
+   "titulo": "¿Para qué sirven las normas?",
+   "texto": "Las normas son acuerdos que nos ayudan a convivir y a cuidar las cosas de todos. En la sala de informática hay 40 computadores que usamos entre muchos niños: si cada uno cuida su equipo, todos podemos trabajar.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "Si un compañero deja basura en el teclado, el siguiente turno se encuentra con teclas pegajosas. Una norma evita ese problema.",
+   "previa": {
+    "q": "En la sala hay 40 computadores y muchos niños los usan. ¿Para qué sirven las normas?",
+    "ops": [
+     "Para que todos podamos trabajar y cuidar lo de todos",
+     "Para que nadie use los computadores",
+     "Para castigar a los niños"
+    ],
+    "ok": 0,
+    "porQue": "Las normas son acuerdos que ayudan a convivir y a cuidar las cosas que compartimos."
+   },
+   "pasos": [
     {
-     "t": "El monitor es la parte donde vemos las imágenes del computador.",
-     "v": true,
-     "porQue": "El monitor, o pantalla, muestra lo que hace el computador."
+     "t": "Son acuerdos",
+     "d": "Las normas las respetamos entre todos para convivir bien."
     },
     {
-     "t": "El mouse sirve para escribir letras y números.",
-     "v": false,
-     "porQue": "Para escribir se usa el teclado; el mouse mueve la flecha y hace clic."
+     "t": "Cuidan lo de todos",
+     "d": "Los 40 computadores los usan muchos niños: si uno se daña, afecta a todos.",
+     "ej": "Migas en el teclado → teclas pegajosas para el siguiente turno"
     },
     {
-     "t": "Todas las pantallas son iguales.",
-     "v": false,
-     "porQue": "Hay pantallas de tubo, planas y táctiles."
+     "t": "Cuidan a las personas",
+     "d": "También nos ayudan a respetarnos: turnos, voz baja y ayuda al compañero."
     }
    ]
   },
   {
    "id": "t03",
-   "type": "info",
-   "titulo": "Misión 1 · Las partes del computador",
-   "texto": "Un computador de escritorio trabaja con varias partes. La torre (CPU) es el cerebro: piensa y guarda. El monitor muestra las imágenes. El teclado y el mouse dan órdenes. Los parlantes sacan el sonido.",
-   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
-   "ejemplo": "Quieres escribir tu nombre: el teclado envía las letras, la torre las procesa y el monitor las muestra.",
-   "imagen": "../../recursos/imagenes/incrustadas/b2e5c4cab626be.svg",
-   "alt": "Computador de escritorio con sus partes rotuladas: monitor, parlantes, torre (CPU), teclado y mouse"
+   "type": "relampago",
+   "etapa": "calienta",
+   "titulo": "Relámpago: ¿buena o mala idea?",
+   "intro": "Decide rápido si la acción cuida la sala o la daña. ¡Cuida tus vidas!",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cuida la sala",
+    "Daña la sala"
+   ],
+   "items": [
+    {
+     "texto": "Entrar con las manos limpias",
+     "correcta": 0,
+     "porQue": "Las manos limpias no ensucian el teclado ni el mouse."
+    },
+    {
+     "texto": "Comer galletas frente al teclado",
+     "correcta": 1,
+     "porQue": "Las migas se meten entre las teclas y dañan el teclado."
+    },
+    {
+     "texto": "Pedir el turno levantando la mano",
+     "correcta": 0,
+     "porQue": "Así se respeta a los demás y se mantiene el orden."
+    },
+    {
+     "texto": "Halar el cable para desconectar",
+     "correcta": 1,
+     "porQue": "Halar el cable puede romper el conector."
+    },
+    {
+     "texto": "Guardar la silla al terminar",
+     "correcta": 0,
+     "porQue": "Deja la sala ordenada para el siguiente grupo."
+    },
+    {
+     "texto": "Golpear el mouse si se traba",
+     "correcta": 1,
+     "porQue": "Los golpes dañan las piezas internas."
+    },
+    {
+     "texto": "Hablar en voz baja",
+     "correcta": 0,
+     "porQue": "Así todos pueden escuchar las instrucciones."
+    },
+    {
+     "texto": "Dejar un vaso con agua junto al computador",
+     "correcta": 1,
+     "porQue": "Si el agua se riega, puede dañar el equipo y causar un corto."
+    }
+   ]
   },
   {
    "id": "t04",
-   "type": "fill",
-   "titulo": "Lo hacemos juntos: completa",
-   "items": [
+   "type": "info",
+   "etapa": "aprende",
+   "titulo": "Tres reglas de oro para cuidar el equipo",
+   "texto": "1) Manos limpias y secas. 2) Nada de comida ni bebidas en la sala. 3) Tocar con suavidad: las teclas se presionan, no se golpean, y los cables no se halan.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "Si el mouse no responde, no lo golpees: levanta la mano y avisa a tu docente.",
+   "previa": {
+    "q": "Un compañero entra a la sala con un jugo en la mano. ¿Qué regla de oro rompe?",
+    "ops": [
+     "Manos limpias y secas",
+     "Nada de comida ni bebidas en la sala",
+     "Tocar con suavidad"
+    ],
+    "ok": 1,
+    "porQue": "Los líquidos y las migas pueden dañar el teclado y el computador."
+   },
+   "pasos": [
     {
-     "antes": "La parte que muestra las imágenes se llama",
-     "ans": [
-      "monitor",
-      "pantalla"
-     ],
-     "despues": ".",
-     "porQue": "El monitor, o pantalla, muestra lo que hace el computador."
+     "t": "Manos limpias y secas",
+     "d": "Así no ensuciamos ni mojamos el teclado y el mouse."
     },
     {
-     "antes": "La torre también se llama",
-     "ans": [
-      "cpu",
-      "la cpu"
-     ],
-     "despues": "y es el cerebro.",
-     "porQue": "La CPU piensa y guarda la información."
+     "t": "Nada de comida ni bebidas",
+     "d": "Las migas y los líquidos dañan las piezas del computador.",
+     "ej": "Un poco de agua puede dañar un teclado para siempre"
     },
     {
-     "antes": "Para escribir letras usamos el",
-     "ans": [
-      "teclado"
-     ],
-     "despues": ".",
-     "porQue": "El teclado tiene letras, números y teclas especiales."
+     "t": "Tocar con suavidad",
+     "d": "Las teclas se presionan, no se golpean; los cables no se halan.",
+     "ej": "Si el mouse falla: levanto la mano y aviso"
     }
    ]
   },
   {
    "id": "t05",
-   "type": "enlazar",
-   "titulo": "Ahora tú: une cada parte con su trabajo",
-   "intro": "Cada parte del computador tiene una función.",
-   "ejemplo": "El monitor se une con «Muestra las imágenes» porque la pantalla enseña lo que pasa.",
-   "pares": [
+   "type": "drag",
+   "etapa": "juego",
+   "titulo": "¿Cuida o daña el equipo?",
+   "zonas": [
     {
-     "izq": "Monitor",
-     "der": "Muestra las imágenes",
-     "porQue": "La pantalla enseña lo que hace el computador."
+     "id": "c",
+     "nombre": "Cuida el equipo"
     },
     {
-     "izq": "Teclado",
-     "der": "Escribe letras y números",
-     "porQue": "Cada tecla envía una letra o un número."
+     "id": "d",
+     "nombre": "Daña el equipo"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Limpiarme las manos antes de entrar",
+     "z": "c",
+     "porQue": "Evita ensuciar teclas y mouse."
     },
     {
-     "izq": "Mouse",
-     "der": "Mueve la flecha y hace clic",
-     "porQue": "El mouse señala y elige en la pantalla."
+     "t": "Comer en el puesto",
+     "z": "d",
+     "porQue": "Las migas y los líquidos dañan el teclado."
     },
     {
-     "izq": "Torre (CPU)",
-     "der": "Piensa y guarda",
-     "porQue": "La CPU es el cerebro del computador."
+     "t": "Presionar las teclas con suavidad",
+     "z": "c",
+     "porQue": "Las teclas están hechas para presionarse, no para golpearse."
     },
     {
-     "izq": "Parlantes",
-     "der": "Sacan el sonido",
-     "porQue": "Los parlantes dejan oír música y voces."
+     "t": "Rayar la pantalla con un lápiz",
+     "z": "d",
+     "porQue": "La pantalla se raya y ya no se ve bien."
+    },
+    {
+     "t": "Avisar al docente si algo falla",
+     "z": "c",
+     "porQue": "El docente sabe cómo arreglarlo sin dañar nada."
+    },
+    {
+     "t": "Halar los cables",
+     "z": "d",
+     "porQue": "Se pueden soltar o romper."
     }
    ]
   },
   {
    "id": "t06",
-   "type": "memoria",
-   "titulo": "Memoria de las partes",
-   "intro": "Voltea las cartas y une cada parte con su dibujo.",
-   "pares": [
+   "type": "quiz",
+   "etapa": "comprueba",
+   "titulo": "Quiz 1: cuidado del equipo",
+   "preguntas": [
     {
-     "a": "Teclado",
-     "b": "⌨️",
-     "porQue": "El teclado se usa para escribir."
+     "id": "q1",
+     "dba": "Cuidado del equipo",
+     "nivel": "recordar",
+     "enunciado": "¿Cuál es una regla de oro para cuidar el equipo?",
+     "calc": null,
+     "retroalimentacion": "La comida y las bebidas dañan los equipos.",
+     "errorComun": "Pensar que un poquito de comida no hace daño: las migas se acumulan.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Golpear el mouse si se traba",
+       "correcta": false,
+       "porQue": "Los golpes dañan el mouse."
+      },
+      {
+       "id": "b",
+       "texto": "Halar el cable para apagar",
+       "correcta": false,
+       "porQue": "Se puede romper el conector."
+      },
+      {
+       "id": "c",
+       "texto": "No llevar comida ni bebidas a la sala",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Escribir muy fuerte",
+       "correcta": false,
+       "porQue": "Las teclas se presionan con suavidad."
+      }
+     ]
     },
     {
-     "a": "Mouse",
-     "b": "🖱️",
-     "porQue": "El mouse mueve la flecha."
+     "id": "q2",
+     "dba": "Cuidado del equipo",
+     "nivel": "comprender",
+     "enunciado": "¿Por qué debemos entrar con las manos limpias?",
+     "calc": null,
+     "retroalimentacion": "Las manos sucias dejan grasa y polvo en los equipos.",
+     "errorComun": "Creer que la limpieza es solo por buena presentación.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque el computador se pone triste",
+       "correcta": false,
+       "porQue": "Los computadores no sienten; la suciedad sí los daña."
+      },
+      {
+       "id": "b",
+       "texto": "Para que las teclas suenen más",
+       "correcta": false,
+       "porQue": "El sonido no cambia; lo que cambia es la limpieza."
+      },
+      {
+       "id": "c",
+       "texto": "Para ir más rápido",
+       "correcta": false,
+       "porQue": "La limpieza no hace más veloz el equipo."
+      },
+      {
+       "id": "d",
+       "texto": "Para no ensuciar el teclado ni el mouse",
+       "correcta": true
+      }
+     ]
     },
     {
-     "a": "Monitor",
-     "b": "🖥️",
-     "porQue": "El monitor muestra las imágenes."
-    },
-    {
-     "a": "Parlantes",
-     "b": "🔊",
-     "porQue": "Los parlantes sacan el sonido."
+     "id": "q3",
+     "dba": "Cuidado del equipo",
+     "nivel": "aplicar",
+     "enunciado": "El mouse de tu computador no responde. ¿Qué haces?",
+     "calc": null,
+     "retroalimentacion": "Avisar al docente es lo más seguro.",
+     "errorComun": "Querer arreglarlo solo con fuerza.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Levanto la mano y aviso a mi docente",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Lo golpeo contra la mesa",
+       "correcta": false,
+       "porQue": "Los golpes lo dañan más."
+      },
+      {
+       "id": "c",
+       "texto": "Halo el cable con fuerza",
+       "correcta": false,
+       "porQue": "Puedes soltar o romper el conector."
+      },
+      {
+       "id": "d",
+       "texto": "Me levanto y cambio el mouse de otro compañero",
+       "correcta": false,
+       "porQue": "Sin avisar, desordenas la sala y puedes dañar otros equipos."
+      }
+     ]
     }
    ]
   },
   {
    "id": "t07",
-   "type": "abierta",
-   "titulo": "Explícaselo a un amigo",
-   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
-   "minPalabras": 6,
-   "ejemplo": "«El teclado sirve para escribir, el mouse mueve la flecha y el monitor muestra lo que hago».",
-   "prompts": [
-    "¿Para qué sirven el teclado, el mouse y el monitor? Explícalo con tus palabras."
+   "type": "info",
+   "etapa": "aprende",
+   "titulo": "Normas de convivencia en la sala",
+   "texto": "Además de cuidar los equipos, cuidamos a las personas. Esperamos el turno y hablamos en voz baja. Ayudamos al compañero que lo necesita y no tocamos el computador de otro sin permiso.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "Si Ana termina primero, puede ayudar a Pedro explicándole con palabras, sin tocar su teclado.",
+   "previa": {
+    "q": "Quieres hacer una pregunta mientras tu docente explica. ¿Qué haces?",
+    "ops": [
+     "Grito el nombre del docente",
+     "Levanto la mano y espero mi turno",
+     "Me levanto y le toco el hombro"
+    ],
+    "ok": 1,
+    "porQue": "Levantar la mano respeta el turno de los demás y mantiene el orden."
+   },
+   "pasos": [
+    {
+     "t": "Espera tu turno",
+     "d": "Levanta la mano y espera a que te den la palabra."
+    },
+    {
+     "t": "Habla en voz baja",
+     "d": "Así todos pueden escuchar y concentrarse."
+    },
+    {
+     "t": "Ayuda con palabras",
+     "d": "Si un compañero necesita ayuda, explícale sin tocar su teclado.",
+     "ej": "«Presiona el botón de Inicio y busca Paint»"
+    },
+    {
+     "t": "Respeta el equipo de otro",
+     "d": "No uses el computador de otro niño sin permiso."
+    }
    ]
   },
   {
    "id": "t08",
-   "type": "quiz",
-   "titulo": "Quiz 1: partes del computador",
-   "preguntas": [
+   "type": "enlazar",
+   "etapa": "juntos",
+   "titulo": "Une la situación con la norma",
+   "intro": "Cada situación tiene una norma que la resuelve.",
+   "ejemplo": "«Quiero hablar» se une con «Levanto la mano» porque así se respeta el turno.",
+   "pares": [
     {
-     "id": "q1",
-     "dba": "Partes del computador",
-     "nivel": "recordar",
-     "enunciado": "¿Qué parte muestra las imágenes del computador?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "El teclado",
-       "correcta": false,
-       "porQue": "El teclado sirve para escribir, no para mostrar."
-      },
-      {
-       "id": "b",
-       "texto": "El monitor",
-       "correcta": true
-      },
-      {
-       "id": "c",
-       "texto": "El mouse",
-       "correcta": false,
-       "porQue": "El mouse mueve la flecha; no muestra imágenes."
-      }
-     ],
-     "retroalimentacion": "El monitor, o pantalla, muestra lo que hace el computador.",
-     "errorComun": "No confundir lo que se usa para dar órdenes con lo que muestra."
+     "izq": "Quiero hacer una pregunta",
+     "der": "Levanto la mano",
+     "porQue": "Así se respeta el turno de los demás."
     },
     {
-     "id": "q2",
-     "dba": "Partes del computador",
-     "nivel": "comprender",
-     "enunciado": "¿Cuál es el cerebro del computador?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "La torre (CPU)",
-       "correcta": true
-      },
-      {
-       "id": "b",
-       "texto": "Los parlantes",
-       "correcta": false,
-       "porQue": "Los parlantes solo sacan el sonido."
-      },
-      {
-       "id": "c",
-       "texto": "El teclado",
-       "correcta": false,
-       "porQue": "El teclado envía letras, pero no piensa."
-      },
-      {
-       "id": "d",
-       "texto": "La pantalla",
-       "correcta": false,
-       "porQue": "La pantalla solo muestra."
-      }
-     ],
-     "retroalimentacion": "La CPU piensa, guarda y ejecuta las órdenes.",
-     "errorComun": "La pantalla se ve grande, pero no es el cerebro."
+     "izq": "Mi compañero no entiende",
+     "der": "Le explico con palabras",
+     "porQue": "Se ayuda sin tocar su equipo."
     },
     {
-     "id": "q3",
-     "dba": "Partes del computador",
-     "nivel": "aplicar",
-     "enunciado": "Quieres oír una canción en el computador. ¿Qué parte necesitas?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "El mouse",
-       "correcta": false,
-       "porQue": "El mouse elige la canción, pero el sonido sale por otra parte."
-      },
-      {
-       "id": "b",
-       "texto": "El teclado",
-       "correcta": false,
-       "porQue": "El teclado escribe; no saca sonido."
-      },
-      {
-       "id": "c",
-       "texto": "Los parlantes",
-       "correcta": true
-      }
-     ],
-     "retroalimentacion": "Los parlantes sacan el sonido para que lo oigas.",
-     "errorComun": "Confundir quien elige la canción con quien la reproduce."
+     "izq": "Termina la clase",
+     "der": "Guardo la silla y dejo limpio",
+     "porQue": "La sala queda lista para el siguiente grupo."
+    },
+    {
+     "izq": "Hay mucho ruido",
+     "der": "Hablo en voz baja",
+     "porQue": "Todos pueden escuchar y concentrarse."
+    },
+    {
+     "izq": "Veo un cable suelto",
+     "der": "Aviso al docente",
+     "porQue": "Un cable suelto puede ser peligroso."
     }
    ]
   },
   {
    "id": "t09",
-   "type": "info",
-   "titulo": "Misión 2 · El teclado y las teclas",
-   "texto": "El teclado tiene letras, números y teclas especiales. Enter baja de renglón. Borrar quita lo escrito. Shift escribe mayúsculas. La barra espaciadora deja un espacio entre palabras.",
-   "ejemplo": "Para escribir «Hola»: pulsa Shift y la H, luego o, l y a.",
-   "imagen": "../../recursos/imagenes/incrustadas/9d05d90785dba7.svg",
-   "alt": "Teclado QWERTY con las letras Q W E R T Y resaltadas en la fila de arriba y las teclas Borrar, Enter, Shift y barra espaciadora"
+   "type": "tf",
+   "etapa": "comprueba",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Sara dice: «Si se me cae agua en el teclado, lo seco y sigo trabajando». Su idea es correcta.",
+     "v": false,
+     "porQue": "Primero se avisa al docente y se apaga el equipo; la humedad puede causar daños."
+    },
+    {
+     "t": "Tomás dice: «Si necesito ayuda, levanto la mano». Su idea es correcta.",
+     "v": true,
+     "porQue": "Levantar la mano mantiene el orden y el respeto."
+    },
+    {
+     "t": "Laura dice: «Puedo comer en la sala si no me ven». Su idea es correcta.",
+     "v": false,
+     "porQue": "La norma es para todos, siempre, y las migas dañan los equipos aunque nadie las vea."
+    },
+    {
+     "t": "Iván dice: «Al terminar, dejo mi puesto limpio». Su idea es correcta.",
+     "v": true,
+     "porQue": "Cuidar el puesto es cuidar a quien llega después."
+    }
+   ]
   },
   {
    "id": "t10",
-   "type": "info",
-   "titulo": "¿Por qué se llama QWERTY?",
-   "texto": "Mira la fila de arriba de las letras: empieza con Q, W, E, R, T y Y. Por eso se llama QWERTY. Se inventó hace más de 140 años para las máquinas de escribir y se cree que así las teclas no se atascaban.",
-   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
-   "ejemplo": "Q-W-E-R-T-Y: las 6 primeras letras de la fila de arriba dan el nombre QWERTY.",
-   "imagen": "../../recursos/imagenes/incrustadas/9d05d90785dba7.svg",
-   "alt": "Teclado QWERTY con las letras Q W E R T Y resaltadas en la fila de arriba y las teclas Borrar, Enter, Shift y barra espaciadora"
+   "type": "memoria",
+   "etapa": "juego",
+   "titulo": "Memoria: la sala ordenada",
+   "intro": "Encuentra cada objeto con su cuidado.",
+   "pares": [
+    {
+     "a": "Teclado",
+     "b": "Sin comida cerca",
+     "porQue": "Las migas dañan las teclas."
+    },
+    {
+     "a": "Mouse",
+     "b": "Se mueve con suavidad",
+     "porQue": "Los golpes lo estropean."
+    },
+    {
+     "a": "Pantalla",
+     "b": "No se toca ni se raya",
+     "porQue": "Se ensucia y se raya."
+    },
+    {
+     "a": "Cables",
+     "b": "No se halan",
+     "porQue": "Podrían romperse."
+    }
+   ]
   },
   {
    "id": "t11",
-   "type": "fill",
-   "titulo": "Lo hacemos juntos: el teclado",
-   "items": [
+   "type": "info",
+   "etapa": "aprende",
+   "titulo": "Cómo apagar bien el computador",
+   "texto": "Apagar de golpe, desconectando el cable, puede dañar el equipo y hacer que pierdas tu trabajo. Lo correcto es guardar, cerrar los programas y usar el menú Inicio para apagar.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "Primero guardas tu dibujo, luego cierras Paint, después Inicio → Apagar y esperas a que la pantalla se apague.",
+   "previa": {
+    "q": "¿Qué puede pasar si apagas el computador halando el cable?",
+    "ops": [
+     "Puedes perder tu trabajo y dañar el equipo",
+     "Nada, se apaga igual de bien",
+     "Tu trabajo se guarda solo"
+    ],
+    "ok": 0,
+    "porQue": "Apagar de golpe puede dañar los archivos y las piezas del computador."
+   },
+   "pasos": [
     {
-     "antes": "El teclado se llama QWERTY por las primeras letras de la fila de",
-     "ans": [
-      "arriba"
-     ],
-     "despues": ".",
-     "porQue": "Q, W, E, R, T y Y están en la fila de arriba."
+     "t": "Guarda tu trabajo",
+     "d": "Antes de apagar, guarda lo que hiciste para no perderlo.",
+     "ej": "Archivo → Guardar"
     },
     {
-     "antes": "Las seis primeras letras son Q, W, E, R, T y",
-     "ans": [
-      "y"
-     ],
-     "despues": ".",
-     "porQue": "La sexta letra es la Y."
+     "t": "Cierra los programas",
+     "d": "Cierra Paint, Word o el navegador con la X."
     },
     {
-     "antes": "La tecla más larga se llama barra",
-     "ans": [
-      "espaciadora",
-      "de espacio",
-      "espacio"
-     ],
-     "despues": ".",
-     "porQue": "Sirve para dejar espacio entre palabras."
+     "t": "Usa Inicio → Apagar",
+     "d": "El menú Inicio apaga el equipo de forma segura."
+    },
+    {
+     "t": "Espera a que se apague",
+     "d": "Cuando la pantalla se apague, puedes levantarte."
     }
    ]
   },
   {
    "id": "t12",
    "type": "ordenar",
-   "titulo": "Ahora tú: ordena QWERTY",
-   "instruccion": "Ordena las 6 primeras letras de la fila de arriba, de izquierda a derecha.",
+   "etapa": "juego",
+   "titulo": "Apaga bien el computador",
+   "instruccion": "Pon los pasos en el orden correcto.",
    "items": [
-    "Q",
-    "W",
-    "E",
-    "R",
-    "T",
-    "Y"
+    "Guarda tu trabajo",
+    "Cierra los programas",
+    "Haz clic en Inicio",
+    "Elige Apagar",
+    "Espera a que se apague la pantalla"
    ],
-   "porQue": "El orden es Q-W-E-R-T-Y, y de ahí viene el nombre QWERTY."
+   "porQue": "Así no pierdes tu trabajo ni dañas el equipo."
   },
   {
    "id": "t13",
-   "type": "info",
-   "titulo": "Tipos de teclado",
-   "texto": "Hay teclados con cable, que se conectan al computador. Hay inalámbricos, que no usan cable. El teclado de la laptop viene dentro de ella. En una tablet o celular el teclado aparece en la pantalla y se toca.",
-   "ejemplo": "En un celular escribes tocando las letras de la pantalla: es un teclado táctil.",
-   "imagen": "../../recursos/imagenes/incrustadas/ba23d07500333d.svg",
-   "alt": "Cuatro tipos de teclado: con cable, inalámbrico, de laptop y en pantalla táctil"
+   "type": "minijuego",
+   "etapa": "juego",
+   "juego": "carrera",
+   "titulo": "Carrera del buen guardián",
+   "rondas": [
+    {
+     "q": "¿Qué haces antes de apagar el computador?",
+     "ops": [
+      "Guardar el trabajo",
+      "Halar el cable",
+      "Golpear el teclado"
+     ],
+     "ok": 0,
+     "porQue": "Guardar evita perder lo que hiciste."
+    },
+    {
+     "q": "¿Cómo se apaga el computador?",
+     "ops": [
+      "Desconectándolo",
+      "Con Inicio y Apagar",
+      "Cerrando la pantalla de golpe"
+     ],
+     "ok": 1,
+     "porQue": "El menú Inicio apaga el equipo de forma segura."
+    },
+    {
+     "q": "¿Qué haces si ves humo o chispas?",
+     "ops": [
+      "Sigo trabajando",
+      "Aviso de inmediato al docente",
+      "Lo apago halando el cable"
+     ],
+     "ok": 1,
+     "porQue": "Es un peligro: se avisa al docente al instante."
+    },
+    {
+     "q": "¿Qué no se lleva a la sala?",
+     "ops": [
+      "Cuaderno",
+      "Bebidas",
+      "Lápiz"
+     ],
+     "ok": 1,
+     "porQue": "Los líquidos pueden dañar los equipos."
+    },
+    {
+     "q": "Al terminar, la silla...",
+     "ops": [
+      "Se deja tirada",
+      "Se guarda en su lugar",
+      "Se lleva al patio"
+     ],
+     "ok": 1,
+     "porQue": "La sala queda ordenada para el siguiente grupo."
+    }
+   ]
   },
   {
    "id": "t14",
-   "type": "enlazar",
-   "titulo": "Une el tipo de teclado",
-   "intro": "Cada teclado se usa de una forma.",
-   "ejemplo": "El teclado inalámbrico se une con «Sin cable» porque no necesita conectarse con un cable.",
-   "pares": [
+   "type": "quiz",
+   "etapa": "comprueba",
+   "titulo": "Quiz 2: convivencia y apagado",
+   "preguntas": [
     {
-     "izq": "Con cable",
-     "der": "Se conecta con un cable",
-     "porQue": "El cable lo une al computador."
+     "id": "q1",
+     "dba": "Normas de la sala",
+     "nivel": "recordar",
+     "enunciado": "¿Qué haces para pedir la palabra en la sala?",
+     "calc": null,
+     "retroalimentacion": "Levantar la mano mantiene el orden.",
+     "errorComun": "Pensar que gritar es más rápido.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Grito el nombre del docente",
+       "correcta": false,
+       "porQue": "Gritar interrumpe a los demás."
+      },
+      {
+       "id": "b",
+       "texto": "Me paro en la silla",
+       "correcta": false,
+       "porQue": "Es peligroso y no respeta el turno."
+      },
+      {
+       "id": "c",
+       "texto": "Golpeo la mesa",
+       "correcta": false,
+       "porQue": "El ruido molesta y no es respetuoso."
+      },
+      {
+       "id": "d",
+       "texto": "Levanto la mano",
+       "correcta": true
+      }
+     ]
     },
     {
-     "izq": "Inalámbrico",
-     "der": "Funciona sin cable",
-     "porQue": "Se comunica sin cable con el computador."
+     "id": "q2",
+     "dba": "Apagado correcto",
+     "nivel": "comprender",
+     "enunciado": "¿Por qué NO se apaga el computador halando el cable?",
+     "calc": null,
+     "retroalimentacion": "Apagar mal puede dañar los archivos y el equipo.",
+     "errorComun": "Creer que apagar es lo mismo que desconectar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque puedes dañar el equipo y perder tu trabajo",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Porque el cable se cansa",
+       "correcta": false,
+       "porQue": "Los cables no se cansan; se rompen o sueltan."
+      },
+      {
+       "id": "c",
+       "texto": "Porque se apaga muy despacio",
+       "correcta": false,
+       "porQue": "No es cuestión de velocidad, sino de seguridad."
+      },
+      {
+       "id": "d",
+       "texto": "Porque a la pantalla no le gusta",
+       "correcta": false,
+       "porQue": "Lo importante es el daño al equipo y al archivo."
+      }
+     ]
     },
     {
-     "izq": "De laptop",
-     "der": "Viene dentro de la laptop",
-     "porQue": "Está incorporado en la laptop."
-    },
-    {
-     "izq": "Táctil",
-     "der": "Se toca en la pantalla",
-     "porQue": "Las letras aparecen en la pantalla y se tocan."
+     "id": "q3",
+     "dba": "Apagado correcto",
+     "nivel": "aplicar",
+     "enunciado": "Terminaste de dibujar en Paint. ¿Cuál es el primer paso para apagar?",
+     "calc": null,
+     "retroalimentacion": "Primero se guarda el trabajo.",
+     "errorComun": "Apagar sin guardar y perder el dibujo.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Halar el cable",
+       "correcta": false,
+       "porQue": "Antes hay que guardar y cerrar."
+      },
+      {
+       "id": "b",
+       "texto": "Guardar el dibujo",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Cerrar la tapa de golpe",
+       "correcta": false,
+       "porQue": "Eso no apaga el equipo correctamente."
+      },
+      {
+       "id": "d",
+       "texto": "Apagar el monitor y listo",
+       "correcta": false,
+       "porQue": "Apagar solo el monitor deja el equipo encendido."
+      }
+     ]
     }
    ]
   },
   {
    "id": "t15",
-   "type": "relampago",
-   "titulo": "Relámpago: ¿teclado o mouse?",
-   "intro": "Decide rápido cuál parte hace cada trabajo.",
-   "segundos": 8,
-   "vidas": 3,
-   "opciones": [
-    "Teclado",
-    "Mouse"
-   ],
-   "items": [
+   "type": "info",
+   "etapa": "aprende",
+   "titulo": "Cuida tu cuerpo frente a la pantalla",
+   "texto": "Siéntate con la espalda recta, los pies en el piso y la pantalla a la altura de los ojos, a un brazo de distancia. Cada 20 minutos mira a lo lejos unos segundos y estira tus manos y cuello.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "Si tu cuello se inclina hacia abajo para ver la pantalla, pide al docente ajustarla o acomoda tu silla.",
+   "previa": {
+    "q": "Frente al computador, ¿cómo debe estar tu espalda?",
+    "ops": [
+     "Recta y apoyada en la silla",
+     "Encorvada hacia la pantalla",
+     "Recostada en la mesa"
+    ],
+    "ok": 0,
+    "porQue": "Una espalda recta cuida tu columna y evita el cansancio."
+   },
+   "pasos": [
     {
-     "texto": "Escribir una carta",
-     "correcta": 0,
-     "porQue": "Para escribir letras se usa el teclado."
+     "t": "Espalda recta",
+     "d": "Siéntate con la espalda recta y los pies en el piso."
     },
     {
-     "texto": "Mover la flecha",
-     "correcta": 1,
-     "porQue": "El mouse mueve la flecha."
+     "t": "Pantalla a la altura de los ojos",
+     "d": "A un brazo de distancia, sin inclinar el cuello."
     },
     {
-     "texto": "Pulsar Enter",
-     "correcta": 0,
-     "porQue": "Enter es una tecla del teclado."
-    },
-    {
-     "texto": "Hacer clic en un dibujo",
-     "correcta": 1,
-     "porQue": "El clic se hace con el mouse."
-    },
-    {
-     "texto": "Escribir números",
-     "correcta": 0,
-     "porQue": "Los números están en el teclado."
-    },
-    {
-     "texto": "Girar la rueda para bajar",
-     "correcta": 1,
-     "porQue": "La rueda es del mouse."
-    },
-    {
-     "texto": "Usar la barra espaciadora",
-     "correcta": 0,
-     "porQue": "La barra espaciadora es del teclado."
-    },
-    {
-     "texto": "Arrastrar una carpeta",
-     "correcta": 1,
-     "porQue": "Se arrastra con el mouse."
+     "t": "Descansa la vista",
+     "d": "Cada 20 minutos mira a lo lejos unos segundos.",
+     "ej": "Mira por la ventana y estira las manos"
     }
    ]
   },
   {
    "id": "t16",
-   "type": "tf",
-   "titulo": "Caza-errores: ¿quién se equivocó?",
-   "etapa": "comprueba",
-   "items": [
+   "type": "drag",
+   "etapa": "juego",
+   "titulo": "Postura sana o postura mala",
+   "zonas": [
     {
-     "t": "Sofía dice: «QWERTY se llama así porque es el nombre del inventor». Es correcto.",
-     "v": false,
-     "porQue": "Viene de las seis primeras letras de la fila de arriba: Q, W, E, R, T y Y."
+     "id": "s",
+     "nombre": "Postura sana"
     },
     {
-     "t": "Camilo dice: «La tecla Enter baja al siguiente renglón». Es correcto.",
-     "v": true,
-     "porQue": "Enter baja de renglón y confirma."
+     "id": "m",
+     "nombre": "Postura mala"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Espalda recta",
+     "z": "s",
+     "porQue": "Cuida tu columna."
     },
     {
-     "t": "Valeria dice: «El teclado inalámbrico necesita un cable largo». Es correcto.",
-     "v": false,
-     "porQue": "Inalámbrico significa sin cable."
+     "t": "Pies apoyados en el piso",
+     "z": "s",
+     "porQue": "Da estabilidad y evita cansancio."
+    },
+    {
+     "t": "Pantalla a la altura de los ojos",
+     "z": "s",
+     "porQue": "Evita inclinar el cuello."
+    },
+    {
+     "t": "Cara pegada a la pantalla",
+     "z": "m",
+     "porQue": "Cansa los ojos."
+    },
+    {
+     "t": "Cuerpo encorvado",
+     "z": "m",
+     "porQue": "Duele la espalda."
+    },
+    {
+     "t": "Jugar horas sin descansar",
+     "z": "m",
+     "porQue": "Cansa los ojos y el cuerpo."
     }
    ]
   },
   {
    "id": "t17",
-   "type": "quiz",
-   "titulo": "Quiz 2: el teclado",
-   "preguntas": [
+   "type": "fill",
+   "etapa": "repaso",
+   "titulo": "Completa la norma",
+   "items": [
     {
-     "id": "q1",
-     "dba": "El teclado",
-     "nivel": "recordar",
-     "enunciado": "¿Por qué se llama QWERTY el teclado?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "Por el nombre de su inventor",
-       "correcta": false,
-       "porQue": "No es un nombre de persona."
-      },
-      {
-       "id": "b",
-       "texto": "Por las primeras seis letras de la fila de arriba",
-       "correcta": true
-      },
-      {
-       "id": "c",
-       "texto": "Por su color",
-       "correcta": false,
-       "porQue": "El color no da el nombre."
-      },
-      {
-       "id": "d",
-       "texto": "Por la marca del computador",
-       "correcta": false,
-       "porQue": "No depende de ninguna marca."
-      }
+     "antes": "Para pedir la palabra, levanto la",
+     "ans": [
+      "mano"
      ],
-     "retroalimentacion": "Q, W, E, R, T y Y son las primeras letras de la fila de arriba.",
-     "errorComun": "Pensar que QWERTY es un nombre propio."
+     "despues": ".",
+     "porQue": "Así se respeta el turno."
     },
     {
-     "id": "q2",
-     "dba": "El teclado",
-     "nivel": "comprender",
-     "enunciado": "¿Cuál es un teclado sin cable?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "El inalámbrico",
-       "correcta": true
-      },
-      {
-       "id": "b",
-       "texto": "El de cable USB",
-       "correcta": false,
-       "porQue": "Ese se conecta con un cable."
-      },
-      {
-       "id": "c",
-       "texto": "Ninguno",
-       "correcta": false,
-       "porQue": "Sí existen teclados sin cable."
-      }
+     "antes": "En la sala no se come ni se toman",
+     "ans": [
+      "bebidas",
+      "líquidos",
+      "liquidos"
      ],
-     "retroalimentacion": "El teclado inalámbrico no usa cable.",
-     "errorComun": "Creer que todo teclado necesita cable."
+     "despues": ".",
+     "porQue": "Los líquidos dañan los equipos."
     },
     {
-     "id": "q3",
-     "dba": "El teclado",
-     "nivel": "aplicar",
-     "enunciado": "Escribiste una letra mal. ¿Qué tecla usas para quitarla?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "Enter",
-       "correcta": false,
-       "porQue": "Enter baja de renglón; no borra."
-      },
-      {
-       "id": "b",
-       "texto": "Borrar",
-       "correcta": true
-      },
-      {
-       "id": "c",
-       "texto": "Barra espaciadora",
-       "correcta": false,
-       "porQue": "Deja un espacio; no borra la letra."
-      }
+     "antes": "Antes de apagar, hay que",
+     "ans": [
+      "guardar"
      ],
-     "retroalimentacion": "Borrar quita la letra que escribiste.",
-     "errorComun": "Confundir Enter o espacio con Borrar."
+     "despues": "el trabajo.",
+     "porQue": "Así no se pierde lo que hiciste."
+    },
+    {
+     "antes": "Cada 20 minutos miro a lo",
+     "ans": [
+      "lejos"
+     ],
+     "despues": ".",
+     "porQue": "Descansa los ojos."
     }
    ]
   },
   {
    "id": "t18",
-   "type": "info",
-   "titulo": "Misión 3 · El mouse y sus tipos",
-   "texto": "El mouse mueve la flecha en la pantalla. El clic izquierdo elige. El clic derecho abre opciones. La rueda sube y baja la página. Puede tener cable, ser inalámbrico, ser touchpad en la laptop o de bola.",
-   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
-   "ejemplo": "Mueves el mouse hasta un dibujo y haces clic izquierdo para abrirlo.",
-   "imagen": "../../recursos/imagenes/incrustadas/9426ca2477a8e6.svg",
-   "alt": "Cuatro tipos de mouse: con cable, inalámbrico, touchpad de laptop y de bola"
-  },
-  {
-   "id": "t19",
-   "type": "fill",
-   "titulo": "Lo hacemos juntos: el mouse",
-   "items": [
-    {
-     "antes": "El mouse mueve la",
-     "ans": [
-      "flecha",
-      "cursor"
-     ],
-     "despues": "en la pantalla.",
-     "porQue": "La flecha sigue los movimientos del mouse."
-    },
-    {
-     "antes": "La laptop tiene un mouse integrado llamado",
-     "ans": [
-      "touchpad"
-     ],
-     "despues": ".",
-     "porQue": "El touchpad se maneja con el dedo."
-    },
-    {
-     "antes": "La rueda del mouse sirve para subir y",
-     "ans": [
-      "bajar"
-     ],
-     "despues": "la página.",
-     "porQue": "Al girarla, la página sube o baja."
-    }
-   ]
-  },
-  {
-   "id": "t20",
-   "type": "drag",
-   "titulo": "Ahora tú: ¿con cable o sin cable?",
-   "zonas": [
-    {
-     "id": "c",
-     "nombre": "Con cable"
-    },
-    {
-     "id": "s",
-     "nombre": "Sin cable"
-    }
-   ],
-   "chips": [
-    {
-     "t": "Mouse USB con cable",
-     "z": "c",
-     "porQue": "Un cable lo une al computador."
-    },
-    {
-     "t": "Mouse inalámbrico",
-     "z": "s",
-     "porQue": "Inalámbrico significa sin cable."
-    },
-    {
-     "t": "Mouse Bluetooth",
-     "z": "s",
-     "porQue": "Bluetooth conecta sin cable."
-    },
-    {
-     "t": "Mouse de cable largo",
-     "z": "c",
-     "porQue": "Tiene cable, aunque sea largo."
-    }
-   ]
-  },
-  {
-   "id": "t21",
    "type": "sopa",
-   "titulo": "Sopa de letras del computador",
+   "etapa": "juego",
+   "titulo": "Sopa del guardián",
    "intro": "Lee la pista y encuentra la palabra escondida.",
    "tam": 10,
    "palabras": [
-    {
-     "palabra": "MOUSE",
-     "pista": "Mueve la flecha en la pantalla"
-    },
     {
      "palabra": "TECLADO",
      "pista": "Tiene letras y números"
     },
     {
-     "palabra": "PANTALLA",
-     "pista": "Muestra lo que hace el computador"
+     "palabra": "MOUSE",
+     "pista": "Mueve la flecha en la pantalla"
     },
     {
-     "palabra": "QWERTY",
-     "pista": "Nombre de la distribución del teclado"
+     "palabra": "CABLE",
+     "pista": "No se debe halar"
     },
     {
-     "palabra": "CLIC",
-     "pista": "Se hace con el botón del mouse"
+     "palabra": "APAGAR",
+     "pista": "Se hace con Inicio, no con el cable"
+    },
+    {
+     "palabra": "TURNO",
+     "pista": "Se espera para usar el equipo"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "abierta",
+   "etapa": "explica",
+   "titulo": "Explícaselo a un compañero nuevo",
+   "intro": "Imagina que llega un compañero nuevo a la sala. Cuéntale con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«En la sala no se come, se levanta la mano y se apaga con Inicio».",
+   "prompts": [
+    "Explica con tus palabras tres normas que debe cumplir un compañero nuevo en la sala de informática."
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "info",
+   "etapa": "aprende",
+   "titulo": "Cuida tu sesión y tus archivos",
+   "texto": "Cada niño trabaja en su propio puesto. No cambies ni borres los archivos de otros, y cuando termines cierra tu sesión para que nadie use tu trabajo.",
+   "aria": "../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp",
+   "ejemplo": "Si encuentras un dibujo de otro niño, no lo borres ni lo cambies: avisa a tu docente.",
+   "previa": {
+    "q": "Encuentras en tu computador un dibujo de otro niño. ¿Qué haces?",
+    "ops": [
+     "Lo borro para tener espacio",
+     "No lo toco y aviso al docente",
+     "Lo copio y digo que es mío"
+    ],
+    "ok": 1,
+    "porQue": "Cada quien cuida su trabajo: no se borra ni se copia lo de otros."
+   },
+   "pasos": [
+    {
+     "t": "Cada niño, su puesto",
+     "d": "Trabajamos en nuestro propio puesto y en nuestros archivos."
+    },
+    {
+     "t": "No borres lo de otros",
+     "d": "Si ves un archivo ajeno, no lo cambies: avisa al docente."
+    },
+    {
+     "t": "Cierra tu sesión",
+     "d": "Al terminar, cierra tu sesión para que nadie use tu trabajo.",
+     "ej": "Inicio → Cerrar sesión"
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "relampago",
+   "etapa": "repaso",
+   "titulo": "Relámpago 2: ¿verdadero o falso?",
+   "intro": "Responde rápido sobre las normas de la sala.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "Se puede llevar una bebida a la sala",
+     "correcta": 1,
+     "porQue": "Los líquidos dañan los equipos."
+    },
+    {
+     "texto": "Se levanta la mano para pedir la palabra",
+     "correcta": 0,
+     "porQue": "Así se respeta el turno."
+    },
+    {
+     "texto": "Se debe guardar el trabajo antes de apagar",
+     "correcta": 0,
+     "porQue": "Para no perder lo que hiciste."
+    },
+    {
+     "texto": "Es válido halar el cable para apagar",
+     "correcta": 1,
+     "porQue": "Puede dañar el equipo."
+    },
+    {
+     "texto": "La espalda debe ir recta frente a la pantalla",
+     "correcta": 0,
+     "porQue": "Cuida tu espalda."
+    },
+    {
+     "texto": "Puedo borrar los archivos de otro niño",
+     "correcta": 1,
+     "porQue": "Cada quien cuida su trabajo."
+    },
+    {
+     "texto": "Se cierra la sesión al terminar",
+     "correcta": 0,
+     "porQue": "Protege tu trabajo."
+    },
+    {
+     "texto": "Se puede gritar en la sala",
+     "correcta": 1,
+     "porQue": "El ruido distrae a todos."
     }
    ]
   },
   {
    "id": "t22",
-   "type": "info",
-   "titulo": "Misión 4 · Tipos de pantalla",
-   "texto": "La pantalla muestra lo que hace el computador. Las de tubo son antiguas, gruesas y pesadas. Las planas, LED o LCD, son delgadas y livianas. Las táctiles responden cuando las tocas con el dedo.",
-   "ejemplo": "El celular tiene pantalla táctil: abres una aplicación al tocarla.",
-   "imagen": "../../recursos/imagenes/incrustadas/a7991b57f1f199.svg",
-   "alt": "Tres tipos de pantalla: de tubo antigua, plana LED o LCD y táctil"
+   "type": "quiz",
+   "etapa": "comprueba",
+   "titulo": "Quiz 3: postura y archivos",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Postura y salud",
+     "nivel": "recordar",
+     "enunciado": "¿Cada cuánto debemos descansar la vista de la pantalla?",
+     "calc": null,
+     "retroalimentacion": "Cada 20 minutos miramos a lo lejos.",
+     "errorComun": "Creer que el cansancio solo importa si hay dolor.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Cada 20 minutos",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Solo al final del día",
+       "correcta": false,
+       "porQue": "Es demasiado tiempo; los ojos se cansan."
+      },
+      {
+       "id": "c",
+       "texto": "Nunca",
+       "correcta": false,
+       "porQue": "Los ojos necesitan descansar."
+      },
+      {
+       "id": "d",
+       "texto": "Cada 5 horas",
+       "correcta": false,
+       "porQue": "Es demasiado tiempo sin descanso."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Postura y salud",
+     "nivel": "comprender",
+     "enunciado": "¿Por qué debemos tener la espalda recta?",
+     "calc": null,
+     "retroalimentacion": "Una buena postura evita dolores de espalda.",
+     "errorComun": "Pensar que la postura es solo de apariencia.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Para que el teclado funcione",
+       "correcta": false,
+       "porQue": "El teclado funciona igual; es nuestro cuerpo el que se cuida."
+      },
+      {
+       "id": "b",
+       "texto": "Para cuidar la columna y no cansarnos",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Para ver más pequeño",
+       "correcta": false,
+       "porQue": "La postura no cambia el tamaño de la pantalla."
+      },
+      {
+       "id": "d",
+       "texto": "Para que la silla dure más",
+       "correcta": false,
+       "porQue": "La postura cuida el cuerpo, no la silla."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Cuidado del equipo",
+     "nivel": "aplicar",
+     "enunciado": "Encuentras en el computador un dibujo de otro niño. ¿Qué haces?",
+     "calc": null,
+     "retroalimentacion": "Respetamos el trabajo de otros.",
+     "errorComun": "Creer que se puede usar lo de otros sin permiso.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Lo borro para hacer espacio",
+       "correcta": false,
+       "porQue": "No se borra el trabajo de otros."
+      },
+      {
+       "id": "b",
+       "texto": "Le cambio el nombre",
+       "correcta": false,
+       "porQue": "Eso confunde y no es tuyo."
+      },
+      {
+       "id": "c",
+       "texto": "No lo toco y aviso al docente",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Lo copio y lo entrego como mío",
+       "correcta": false,
+       "porQue": "Presentar el trabajo de otro como tuyo es deshonesto."
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "t23",
-   "type": "enlazar",
-   "titulo": "Une cada pantalla con su descripción",
-   "intro": "Mira bien cómo es cada pantalla.",
-   "ejemplo": "La pantalla de tubo se une con «Gruesa y antigua» porque tiene un fondo grande.",
-   "pares": [
+   "type": "evalFinal",
+   "etapa": "reto",
+   "titulo": "Reto final",
+   "preguntas": [
     {
-     "izq": "De tubo",
-     "der": "Gruesa y antigua",
-     "porQue": "Tiene una parte trasera grande y pesada."
+     "id": "e1",
+     "dba": "Cuidado del equipo",
+     "nivel": "recordar",
+     "enunciado": "¿Cuál de estas acciones cuida el equipo?",
+     "calc": null,
+     "retroalimentacion": "Las teclas se presionan suavemente.",
+     "errorComun": "Pensar que apretar fuerte las hace funcionar mejor.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Halar los cables",
+       "correcta": false,
+       "porQue": "Se pueden soltar o romper."
+      },
+      {
+       "id": "b",
+       "texto": "Comer en el puesto",
+       "correcta": false,
+       "porQue": "Las migas dañan el teclado."
+      },
+      {
+       "id": "c",
+       "texto": "Rayar la pantalla",
+       "correcta": false,
+       "porQue": "La pantalla se daña."
+      },
+      {
+       "id": "d",
+       "texto": "Presionar las teclas con suavidad",
+       "correcta": true
+      }
+     ]
     },
     {
-     "izq": "Plana LED",
-     "der": "Delgada y liviana",
-     "porQue": "Es la más usada hoy."
+     "id": "e2",
+     "dba": "Apagado correcto",
+     "nivel": "recordar",
+     "enunciado": "¿Cuál es el primer paso para apagar bien el computador?",
+     "calc": null,
+     "retroalimentacion": "Primero se guarda el trabajo.",
+     "errorComun": "Apagar sin guardar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Guardar tu trabajo",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Halar el cable",
+       "correcta": false,
+       "porQue": "Antes hay que guardar y cerrar."
+      },
+      {
+       "id": "c",
+       "texto": "Apagar la pantalla",
+       "correcta": false,
+       "porQue": "El equipo sigue encendido."
+      },
+      {
+       "id": "d",
+       "texto": "Cerrar de golpe",
+       "correcta": false,
+       "porQue": "No es una forma segura."
+      }
+     ]
     },
     {
-     "izq": "Táctil",
-     "der": "Se maneja con el dedo",
-     "porQue": "Reacciona al toque."
+     "id": "e3",
+     "dba": "Normas de la sala",
+     "nivel": "comprender",
+     "enunciado": "¿Por qué existen las normas en la sala?",
+     "calc": null,
+     "retroalimentacion": "Las normas ayudan a convivir y cuidar.",
+     "errorComun": "Creer que las normas solo son prohibiciones.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Para castigar a los niños",
+       "correcta": false,
+       "porQue": "Las normas ayudan, no castigan."
+      },
+      {
+       "id": "b",
+       "texto": "Para convivir y cuidar los equipos de todos",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Para que el docente se divierta",
+       "correcta": false,
+       "porQue": "Las normas son para todos."
+      },
+      {
+       "id": "d",
+       "texto": "Para que el computador dure menos",
+       "correcta": false,
+       "porQue": "Las normas ayudan a que dure más."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Postura y salud",
+     "nivel": "comprender",
+     "enunciado": "¿Qué puede pasar si trabajas encorvado mucho tiempo?",
+     "calc": null,
+     "retroalimentacion": "Una mala postura causa dolores.",
+     "errorComun": "Pensar que la postura no tiene consecuencias.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El computador se apaga",
+       "correcta": false,
+       "porQue": "El computador no depende de tu postura."
+      },
+      {
+       "id": "b",
+       "texto": "Tus archivos se borran",
+       "correcta": false,
+       "porQue": "La postura no afecta los archivos."
+      },
+      {
+       "id": "c",
+       "texto": "Te puede doler la espalda",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "La pantalla cambia de color",
+       "correcta": false,
+       "porQue": "La postura no cambia la pantalla."
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Cuidado del equipo",
+     "nivel": "aplicar",
+     "enunciado": "Un compañero derrama agua junto a su computador. ¿Qué es lo mejor?",
+     "calc": null,
+     "retroalimentacion": "Avisar al docente evita daños mayores.",
+     "errorComun": "Creer que secar por fuera basta.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Secarlo y seguir",
+       "correcta": false,
+       "porQue": "El agua puede dañar el equipo por dentro."
+      },
+      {
+       "id": "b",
+       "texto": "Esconderlo",
+       "correcta": false,
+       "porQue": "Esconderlo empeora el daño."
+      },
+      {
+       "id": "c",
+       "texto": "Pedir que lo encienda más rápido",
+       "correcta": false,
+       "porQue": "Encender con humedad es peligroso."
+      },
+      {
+       "id": "d",
+       "texto": "Avisar al docente de inmediato",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Normas de la sala",
+     "nivel": "analizar",
+     "enunciado": "Dos compañeros gritan en la sala mientras otros trabajan. ¿Qué norma no cumplen?",
+     "calc": null,
+     "retroalimentacion": "Gritar molesta y no respeta a los demás.",
+     "errorComun": "Creer que hablar fuerte no afecta a nadie.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Hablar en voz baja y respetar a los demás",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Guardar la silla",
+       "correcta": false,
+       "porQue": "No se trata de las sillas."
+      },
+      {
+       "id": "c",
+       "texto": "Apagar con Inicio",
+       "correcta": false,
+       "porQue": "No se trata de apagar."
+      },
+      {
+       "id": "d",
+       "texto": "Manos limpias",
+       "correcta": false,
+       "porQue": "No se trata de la limpieza."
+      }
+     ]
     }
    ]
   },
   {
    "id": "t24",
-   "type": "minijuego",
-   "juego": "carrera",
-   "titulo": "Carrera de hardware",
-   "rondas": [
+   "type": "candado",
+   "etapa": "reto",
+   "titulo": "El candado secreto",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Eres un Guardián de la sala! Te ganaste un tesoro de XP.",
+   "acertijos": [
     {
-     "q": "¿Cuál pantalla se toca con el dedo?",
+     "q": "¿Qué haces antes de apagar el computador?",
      "ops": [
-      "De tubo",
-      "Táctil",
-      "Parlante"
-     ],
-     "ok": 1,
-     "porQue": "La pantalla táctil reacciona al toque."
-    },
-    {
-     "q": "¿Cuál teclado no usa cable?",
-     "ops": [
-      "Con cable",
-      "Inalámbrico",
-      "De bola"
-     ],
-     "ok": 1,
-     "porQue": "Inalámbrico significa sin cable."
-    },
-    {
-     "q": "¿Cuál es el mouse de la laptop?",
-     "ops": [
-      "Touchpad",
-      "Trackball",
-      "Teclado"
+      "Guardar el trabajo",
+      "Halar el cable",
+      "Golpear el teclado"
      ],
      "ok": 0,
-     "porQue": "El touchpad viene en la laptop."
+     "digito": 4,
+     "porQue": "Guardar evita perder lo que hiciste."
     },
     {
-     "q": "¿Cuál pantalla es delgada y liviana?",
+     "q": "¿Qué NO se lleva a la sala?",
      "ops": [
-      "De tubo",
-      "Plana LED",
-      "Torre"
+      "Cuaderno",
+      "Bebidas",
+      "Lápiz"
      ],
      "ok": 1,
-     "porQue": "Las planas son delgadas."
+     "digito": 7,
+     "porQue": "Los líquidos dañan los equipos."
+    },
+    {
+     "q": "¿Cómo se pide la palabra?",
+     "ops": [
+      "Gritando",
+      "Levantando la mano",
+      "Golpeando la mesa"
+     ],
+     "ok": 1,
+     "digito": 2,
+     "porQue": "Levantar la mano mantiene el orden."
     }
    ]
   },
   {
    "id": "t25",
-   "type": "quiz",
-   "titulo": "Quiz 3: mouse y pantallas",
-   "preguntas": [
-    {
-     "id": "q1",
-     "dba": "El mouse",
-     "nivel": "recordar",
-     "enunciado": "¿Para qué sirve el mouse?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "Para mover la flecha y hacer clic",
-       "correcta": true
-      },
-      {
-       "id": "b",
-       "texto": "Para escribir cartas",
-       "correcta": false,
-       "porQue": "Para escribir se usa el teclado."
-      },
-      {
-       "id": "c",
-       "texto": "Para sacar el sonido",
-       "correcta": false,
-       "porQue": "El sonido sale por los parlantes."
-      }
-     ],
-     "retroalimentacion": "El mouse mueve la flecha y elige con el clic.",
-     "errorComun": "Confundir el mouse con el teclado."
-    },
-    {
-     "id": "q2",
-     "dba": "Tipos de pantalla",
-     "nivel": "comprender",
-     "enunciado": "¿Cuál pantalla es antigua, gruesa y pesada?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "La táctil",
-       "correcta": false,
-       "porQue": "La táctil es delgada y moderna."
-      },
-      {
-       "id": "b",
-       "texto": "La plana LED",
-       "correcta": false,
-       "porQue": "La LED es delgada y liviana."
-      },
-      {
-       "id": "c",
-       "texto": "La de tubo",
-       "correcta": true
-      }
-     ],
-     "retroalimentacion": "Las pantallas de tubo son gruesas y pesadas.",
-     "errorComun": "Pensar que toda pantalla es delgada."
-    },
-    {
-     "id": "q3",
-     "dba": "Tipos de mouse",
-     "nivel": "aplicar",
-     "enunciado": "Estás en una laptop sin mouse aparte. ¿Qué usas para mover la flecha?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "El touchpad",
-       "correcta": true
-      },
-      {
-       "id": "b",
-       "texto": "La barra espaciadora",
-       "correcta": false,
-       "porQue": "Esa tecla deja espacios."
-      },
-      {
-       "id": "c",
-       "texto": "Un parlante",
-       "correcta": false,
-       "porQue": "El parlante saca sonido."
-      },
-      {
-       "id": "d",
-       "texto": "La torre",
-       "correcta": false,
-       "porQue": "La torre no mueve la flecha."
-      }
-     ],
-     "retroalimentacion": "El touchpad hace de mouse en la laptop.",
-     "errorComun": "No saber que la laptop trae un mouse integrado."
-    },
-    {
-     "id": "q4",
-     "dba": "Tipos de pantalla",
-     "nivel": "analizar",
-     "enunciado": "Abres una aplicación tocando la pantalla del celular. ¿Qué pantalla usas?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "Táctil",
-       "correcta": true
-      },
-      {
-       "id": "b",
-       "texto": "De tubo",
-       "correcta": false,
-       "porQue": "Esa no se toca para dar órdenes."
-      },
-      {
-       "id": "c",
-       "texto": "Ninguna",
-       "correcta": false,
-       "porQue": "Es una pantalla táctil."
-      }
-     ],
-     "retroalimentacion": "La pantalla táctil responde al dedo.",
-     "errorComun": "Creer que solo se usa el mouse."
-    }
+   "type": "abierta",
+   "etapa": "explica",
+   "titulo": "Ticket de salida",
+   "intro": "Antes de irte, cuéntanos. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«Desde hoy voy a levantar la mano para pedir la palabra y así respetar a mis compañeros».",
+   "prompts": [
+    "Escribe una norma de la sala que vas a cumplir desde hoy y explica por qué es importante."
    ]
   },
   {
    "id": "t26",
-   "type": "abierta",
-   "titulo": "Explica con tus palabras",
-   "intro": "Tu docente leerá tu respuesta.",
-   "minPalabras": 6,
-   "ejemplo": "«El teclado QWERTY se llama así por las letras Q, W, E, R, T y Y de arriba».",
-   "prompts": [
-    "¿Por qué crees que el teclado se llama QWERTY? Cuéntalo con tus palabras."
-   ]
-  },
-  {
-   "id": "t27",
-   "type": "fill",
-   "titulo": "Repaso mezclado",
-   "etapa": "repaso",
-   "items": [
-    {
-     "antes": "La pantalla que se toca con el dedo es la",
-     "ans": [
-      "táctil",
-      "tactil"
-     ],
-     "despues": ".",
-     "porQue": "Reacciona al toque."
-    },
-    {
-     "antes": "El mouse de la laptop se llama",
-     "ans": [
-      "touchpad"
-     ],
-     "despues": ".",
-     "porQue": "Se maneja con el dedo."
-    },
-    {
-     "antes": "La parte que piensa y guarda es la",
-     "ans": [
-      "cpu",
-      "torre"
-     ],
-     "despues": ".",
-     "porQue": "La CPU es el cerebro."
-    }
-   ]
-  },
-  {
-   "id": "t28",
-   "type": "evalFinal",
-   "titulo": "Reto final",
-   "preguntas": [
-    {
-     "id": "e1",
-     "dba": "Partes del computador",
-     "nivel": "recordar",
-     "enunciado": "¿Cuál parte muestra lo que hace el computador?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "El monitor",
-       "correcta": true
-      },
-      {
-       "id": "b",
-       "texto": "El mouse",
-       "correcta": false,
-       "porQue": "El mouse no muestra imágenes."
-      },
-      {
-       "id": "c",
-       "texto": "El teclado",
-       "correcta": false,
-       "porQue": "El teclado solo escribe."
-      }
-     ],
-     "retroalimentacion": "El monitor muestra las imágenes.",
-     "errorComun": "Confundir dar órdenes con mostrar."
-    },
-    {
-     "id": "e2",
-     "dba": "El teclado",
-     "nivel": "comprender",
-     "enunciado": "¿De dónde viene el nombre QWERTY?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "De seis letras de la fila de arriba",
-       "correcta": true
-      },
-      {
-       "id": "b",
-       "texto": "De un inventor llamado Qwerty",
-       "correcta": false,
-       "porQue": "No es una persona."
-      },
-      {
-       "id": "c",
-       "texto": "De la marca del teclado",
-       "correcta": false,
-       "porQue": "No es una marca."
-      }
-     ],
-     "retroalimentacion": "Son Q, W, E, R, T y Y.",
-     "errorComun": "Creer que es nombre de una persona."
-    },
-    {
-     "id": "e3",
-     "dba": "Tipos de mouse",
-     "nivel": "aplicar",
-     "enunciado": "¿Qué mouse no usa cable?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "El de cable USB",
-       "correcta": false,
-       "porQue": "Ese sí usa cable."
-      },
-      {
-       "id": "b",
-       "texto": "El inalámbrico",
-       "correcta": true
-      },
-      {
-       "id": "c",
-       "texto": "Ninguno",
-       "correcta": false,
-       "porQue": "Sí existen mouse sin cable."
-      }
-     ],
-     "retroalimentacion": "El mouse inalámbrico no tiene cable.",
-     "errorComun": "Creer que todo mouse tiene cable."
-    },
-    {
-     "id": "e4",
-     "dba": "Tipos de pantalla",
-     "nivel": "analizar",
-     "enunciado": "Una pantalla es delgada, liviana y no se toca. ¿Cuál es?",
-     "calc": null,
-     "opciones": [
-      {
-       "id": "a",
-       "texto": "De tubo",
-       "correcta": false,
-       "porQue": "La de tubo es gruesa."
-      },
-      {
-       "id": "b",
-       "texto": "Táctil",
-       "correcta": false,
-       "porQue": "La táctil sí se toca."
-      },
-      {
-       "id": "c",
-       "texto": "Plana LED",
-       "correcta": true
-      }
-     ],
-     "retroalimentacion": "La plana LED es delgada y liviana.",
-     "errorComun": "Mezclar las características de cada pantalla."
-    }
-   ]
-  },
-  {
-   "id": "t29",
-   "type": "candado",
-   "titulo": "El candado secreto",
-   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
-   "tesoro": "¡Eres experto en las partes del computador! Ganaste un tesoro de XP.",
-   "acertijos": [
-    {
-     "q": "¿Cuál parte es el cerebro del computador?",
-     "ops": [
-      "La torre (CPU)",
-      "El parlante",
-      "El teclado"
-     ],
-     "ok": 0,
-     "digito": 3,
-     "porQue": "La CPU piensa y guarda."
-    },
-    {
-     "q": "¿Cuál tiene las letras Q W E R T Y?",
-     "ops": [
-      "El mouse",
-      "El teclado",
-      "El monitor"
-     ],
-     "ok": 1,
-     "digito": 8,
-     "porQue": "El teclado QWERTY tiene esas letras."
-    },
-    {
-     "q": "¿Cuál pantalla se toca con el dedo?",
-     "ops": [
-      "De tubo",
-      "Plana sin toque",
-      "Táctil"
-     ],
-     "ok": 2,
-     "digito": 5,
-     "porQue": "La táctil responde al toque."
-    }
-   ]
-  },
-  {
-   "id": "t30",
-   "type": "abierta",
-   "titulo": "Ticket de salida",
-   "intro": "Tu docente leerá tu respuesta.",
-   "minPalabras": 4,
-   "ejemplo": "«Hoy aprendí que el teclado se llama QWERTY por sus primeras letras».",
-   "prompts": [
-    "Hoy aprendí que el teclado sirve para",
-    "Todavía no entiendo bien cómo funciona"
-   ]
-  },
-  {
-   "id": "t31",
    "type": "final",
-   "titulo": "¡Misión cumplida!",
+   "titulo": "¡Misión cumplida, Guardián!",
    "aprendiste": [
-    "Reconoces las partes básicas del computador y sus funciones.",
-    "Sabes por qué el teclado se llama QWERTY y qué tipos de teclado hay.",
-    "Distingues tipos de mouse y tipos de pantalla."
+    "Conoces las normas de convivencia de la sala de informática.",
+    "Cuidas el equipo: manos limpias, sin comida ni bebidas y con suavidad.",
+    "Sabes apagar bien el computador, paso a paso, y cuidar tu postura."
    ],
-   "siguiente": "Conoceremos los dispositivos de entrada y salida del computador."
+   "siguiente": "En la semana 2 descubriremos qué es la tecnología y qué artefactos nos ayudan cada día."
   }
  ]
 }
@@ -2947,6 +3168,356 @@ window.addEventListener('beforeunload', save); document.addEventListener('visibi
 setInterval(save, 20000);
 
 /* ── API para pruebas (59) ── */
+// ═══ v38 · DISEÑO DE JUEGO A PANTALLA COMPLETA ═══
+// Mapa de misión (izquierda) · escenario ancho · panel de ARIA con meta (derecha)
+// + «pregunta previa» antes de explicar + explicación por pasos. Solo presentación: no cambia la nota.
+(function () {
+  'use strict';
+  const ICONO = { intro: '🚀', tf: '🤔', info: '📘', fill: '✏️', enlazar: '🔗', memoria: '🃏', abierta: '✍️', quiz: '📝', ordenar: '🔢', relampago: '⚡', drag: '🧲', sopa: '🔎', minijuego: '🎮', evalFinal: '🏆', candado: '🔐', final: '🏁' };
+  const CONSEJO = {
+    intro: '¡Hola! Soy ARIA. Hoy superamos misiones, ganamos 🪙 y abrimos cofres. ¡Vamos!',
+    tf: 'Calentamos el cerebro: no pasa nada si dudas, ¡así se aprende!',
+    info: 'Primero respondes la pregunta de arranque; luego te explico paso a paso.',
+    fill: 'Escribe la respuesta y pulsa «Verificar». Si fallas, te explico por qué.',
+    enlazar: 'Toca un elemento de cada columna para unirlos.',
+    memoria: 'Voltea dos cartas. ¡Si hacen pareja, se quedan!',
+    abierta: 'Cuéntalo con tus palabras: tu docente lo va a leer.',
+    quiz: 'Respira, piensa y elige. Aquí cuenta tu nota.',
+    ordenar: 'Usa las flechas ▲ ▼ para dejar todo en orden.',
+    relampago: '¡Rápido! Cada acierto suma puntos y racha.',
+    drag: 'Toca una ficha y luego la zona donde va.',
+    sopa: 'Lee la pista y busca la palabra en la sopa.',
+    minijuego: '¡Carrera! Elige la respuesta antes de que se acabe el tiempo.',
+    evalFinal: 'Reto final: demuestra todo lo que aprendiste.',
+    candado: 'Cada acertijo te da un dígito del candado.',
+    final: '¡Misión cumplida! Eres un crack.'
+  };
+  const app = $('app'), stage = $('stage');
+  document.body.classList.add('v38'); document.documentElement.classList.add('v38');
+
+  /* ── paneles laterales ── */
+  const mapa = document.createElement('aside'); mapa.id = 'mapa-v38'; mapa.className = 'v38-panel'; mapa.setAttribute('aria-label', 'Mapa de la misión');
+  const aria = document.createElement('aside'); aria.id = 'aria-v38'; aria.className = 'v38-panel'; aria.setAttribute('aria-live', 'polite');
+  app.insertBefore(mapa, stage); app.appendChild(aria);
+  const ARIA_IMG = '../../recursos/imagenes/incrustadas/3c09fcd92dbbbf.webp', IMG = '../../recursos/imagenes/juego-v38/';
+  const tituloCorto = s => String(s.titulo || '').replace(/^(Misión\s*\d+\s*·\s*)/, '').replace(/^(Quiz\s*\d+:\s*)/, 'Quiz: ').slice(0, 44);
+  const maxVisto = () => Math.max(0, ...SL.map((s, i) => (st.seen.has(s.id) ? i : -1)));
+
+  function pintarMapa() {
+    const mv = maxVisto(), hecha = (s, i) => i < st.slide || (st.seen.has(s.id) && i !== st.slide && puedeAvanzar(s));
+    mapa.innerHTML = '<h3><img src="' + IMG + 'bandera-meta.webp" alt="">Mapa de la misión</h3><ol>' + SL.map((s, i) => {
+      const act = i === st.slide, ok = !act && hecha(s, i), bloq = i > mv + 1 && !act;
+      const hito = s.type === 'quiz' || s.type === 'evalFinal' || s.type === 'candado';
+      return '<li class="' + (act ? 'actual ' : '') + (ok ? 'hecho ' : '') + (bloq ? 'bloq ' : '') + (hito ? 'hito' : '') + '"><button type="button" data-v38-ir="' + i + '"' + (bloq ? ' disabled' : '') + '><span class="ic">' + (ok ? '✓' : bloq ? '🔒' : (ICONO[s.type] || '⭐')) + '</span><span>' + esc(tituloCorto(s)) + '</span></button></li>';
+    }).join('') + '</ol>';
+    const a = mapa.querySelector('li.actual'); if (a) { const ol = mapa.querySelector('ol'); ol.scrollTop = Math.max(0, a.offsetTop - ol.clientHeight / 2); }
+  }
+  mapa.addEventListener('click', e => { const b = e.target.closest('[data-v38-ir]'); if (!b || b.disabled) return; irA(+b.dataset.v38Ir); });
+
+  function pintarAria() {
+    const s = SL[st.slide], pct = Math.round((st.slide + 1) / TOT * 100);
+    const razon = (typeof razonBloqueo === 'function') ? razonBloqueo(s) : '';
+    aria.innerHTML = '<img class="aria-img" src="' + ARIA_IMG + '" alt="ARIA">' +
+      '<div class="burbuja">' + esc(s.tip || CONSEJO[s.type] || '¡Tú puedes!') + '</div>' +
+      '<div class="meta">' + (razon ? '🎯 <b>Para seguir:</b> ' + esc(razon.replace(/^[^\wÁÉÍÓÚÜÑ¡¿]+/, '')) : '✅ <b>¡Listo!</b> Pulsa «Siguiente».') + '</div>' +
+      '<div class="fila"><span class="chip-v38"><img src="' + IMG + 'moneda.webp" alt="">' + esc(String(st.xp || 0)) + ' XP' + '</span><span class="chip-v38">📍 ' + (st.slide + 1) + '/' + TOT + '</span><span class="chip-v38">⚡ ' + pct + '%</span></div>';
+  }
+
+  /* ── pregunta previa + explicación por pasos (diapositivas «info») ── */
+  RENDER.info = function (s) {
+    const pv = s.previa, r = st.acts['previa_' + s.id];
+    let h = '<h2>' + esc(s.titulo) + '</h2>';
+    if (pv) {
+      h += '<div class="v38-previa" data-test="previa"><span class="et">🧠 Antes de empezar</span><div class="q">' + esc(pv.q) + '</div>';
+      if (r == null) {
+        h += '<div class="ops">' + pv.ops.map((o, i) => '<button type="button" class="btn" data-test="previa-op" data-accion="v38-previa" data-i="' + i + '">' + esc(o) + '</button>').join('') + '</div>' +
+          '<p class="sin-nota">Elige lo que crees. No tiene nota: ¡es para activar tu cerebro!</p>';
+      } else {
+        h += '<div class="ops">' + pv.ops.map((o, i) => '<button type="button" class="btn" disabled' + (i === pv.ok ? ' style="border-color:#1FAF55;background:#d9f9e3"' : (i === r.i ? ' style="background:#fff3df"' : '')) + '>' + esc(o) + '</button>').join('') + '</div>' +
+          '<div class="fbk ' + (r.ok ? 'ok' : 'mal') + '">' + (r.ok ? '✅ ¡Muy bien pensado! ' : '💡 Buena idea, mira cómo funciona: ') + esc(pv.porQue) + '</div>';
+      }
+      h += '</div>';
+    }
+    if (pv && r == null) return h;   // la explicación aparece después de pensar
+    if (s.texto) h += '<p class="v38-lead">' + esc(s.texto) + '</p>';
+    if (s.pasos) h += '<ol class="v38-pasos" data-test="pasos">' + s.pasos.map(p => '<li><span class="t">' + esc(p.t) + '</span><span class="d">' + esc(p.d) + '</span>' + (p.ej ? '<span class="ej">' + esc(p.ej) + '</span>' : '') + '</li>').join('') + '</ol>';
+    if (s.ejemplo) h += '<div class="v38-ejemplo" data-test="ejemplo"><strong>📘 Ejemplo resuelto:</strong> ' + esc(s.ejemplo) + '</div>';
+    h += imgApoyo(s);
+    return h;
+  };
+  stage.addEventListener('click', e => {
+    const b = e.target.closest('[data-accion="v38-previa"]'); if (!b || b.disabled) return;
+    const s = SL[st.slide]; if (!s.previa || st.acts['previa_' + s.id] != null) return;
+    const i = +b.dataset.i, ok = i === s.previa.ok; st.acts['previa_' + s.id] = { i, ok };
+    sumarXP(ok ? 6 : 3); Juego.evento(ok ? 'acierto' : 'casi'); save(); render(false);
+  });
+  const puedeAvanzar0 = puedeAvanzar;
+  puedeAvanzar = function (s) { if (s && s.type === 'info' && s.previa && !st.modoAdmin && !st.acts['previa_' + s.id]) return false; return puedeAvanzar0(s); };
+  const razonBloqueo0 = razonBloqueo;
+  razonBloqueo = function (s) { if (s && s.type === 'info' && s.previa && !st.modoAdmin && !st.acts['previa_' + s.id]) return '🧠 Responde la pregunta de arranque para ver la explicación.'; return razonBloqueo0(s); };
+
+  /* ── repintar los paneles en cada pantalla ── */
+  const render0 = render;
+  render = function (entrando) { render0(entrando); try { pintarMapa(); pintarAria(); } catch (e) { /* lo visual nunca rompe la clase */ } };
+  new MutationObserver(() => { try { pintarAria(); } catch (e) {} }).observe($('razon-bloqueo'), { childList: true, characterData: true, subtree: true });
+})();
+
+// ═══ v39 · AUTOGUARDADO GARANTIZADO · MENÚ DEL ESTUDIANTE · PANEL DOCENTE ═══
+// · Guarda en cada pantalla/respuesta, cada 4 s, al ocultar la pestaña y al cerrar; y empuja al servidor (aula-sync).
+// · Menú ☰: Guardar · Guardar y salir (semanas) · Portada · Cerrar sesión.
+// · Panel docente (la «ℒ» secreta del HUD + clave numérica, igual que en el Período 4).
+(function () {
+  'use strict';
+  const CLAVE_DOC = '5813645';
+  const partes = location.pathname.split('/'), carpetaCurso = partes[partes.length - 2] || '', carpetaPer = partes[partes.length - 3] || '';
+  const per = (carpetaPer.match(/(\d+)/) || [, '1'])[1], areaGrado = carpetaCurso.replace('-', '');
+  const URL_INDICE = 'index_' + areaGrado + '_p' + per + '.html', URL_PORTADA = '../../index.html';
+  const hora = d => new Date(d).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  let ultimoGuardado = 0, estadoNube = '';
+
+  /* ───────── 1 · AUTOGUARDADO ───────── */
+  const save0 = save;
+  save = function () { save0(); ultimoGuardado = Date.now(); pintarEstadoGuardado(); };
+  const empujarNube = () => { try { return (window.AulaSync && AulaSync.activo && AulaSync.empujar) ? Promise.resolve(AulaSync.empujar()) : Promise.resolve(); } catch (e) { return Promise.resolve(); } };
+  const guardarTodo = () => { save(); return empujarNube(); };
+  setInterval(() => { save(); }, 4000);                                        // cada 4 s, pase lo que pase
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { registrarFoco('pestaña'); save(); } });
+  window.addEventListener('pagehide', () => { save(); });
+  window.addEventListener('beforeunload', () => { save(); });
+  window.addEventListener('online', () => { guardarTodo(); });
+  const render1 = render;
+  render = function (e) { render1(e); try { save(); } catch (x) { /* nunca romper la clase */ } };   // cada slide y cada respuesta se guarda
+
+  /* ───────── 2 · ESTADO DE GUARDADO VISIBLE ───────── */
+  function pintarEstadoGuardado() {
+    const t = document.getElementById('v39-estado');
+    if (t) t.textContent = '💾 Guardado ' + hora(ultimoGuardado) + (window.AulaSync && AulaSync.activo ? ' · ☁️ en línea' : ' · en este equipo');
+  }
+
+  /* ───────── 3 · MENÚ DEL ESTUDIANTE ───────── */
+  const css = document.createElement('style');
+  css.textContent = `
+  #v39-btn{order:9;flex:none;font:inherit;font-weight:900;font-size:.85rem;color:#fff;background:linear-gradient(#8b5cf6,#4F46E5);border:2px solid #1b1448;border-radius:10px;padding:3px 10px;cursor:pointer;box-shadow:0 2px 0 #0a0630}
+  #v39-pie-mapa{display:flex;gap:4px;margin-top:6px}
+  #v39-pie-mapa button{flex:1;font:inherit;font-weight:900;font-size:.68rem;color:#fff;background:#ffffff1f;border:2px solid #ffffff55;border-radius:9px;padding:4px 2px;cursor:pointer}
+  #v39-pie-mapa button:hover{background:#ffffff40}
+  .v39-ov{position:fixed;inset:0;z-index:2147483100;padding-top:calc(var(--aula-h,56px) + 8px)!important;background:rgba(5,8,26,.82);display:none;align-items:center;justify-content:center;padding:10px}
+  .v39-ov.ver{display:flex}
+  .v39-caja{width:min(94vw,440px);background:linear-gradient(180deg,#1d1566,#0e0a3c);border:3px solid #FFC933;border-radius:20px;color:#fff;padding:16px;box-shadow:0 14px 40px #000a;max-height:92vh;overflow:auto}
+  .v39-caja h2{margin:0 0 4px;font-size:1.25rem;color:#ffe27a}
+  .v39-caja .sub{font-size:.85rem;opacity:.85;margin-bottom:10px}
+  .v39-caja .estado{font-size:.8rem;background:#ffffff18;border-radius:10px;padding:6px 10px;margin-bottom:10px;font-weight:800}
+  .v39-op{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-weight:900;font-size:1rem;color:#1b1448;background:#fff;border:3px solid #1b1448;border-radius:14px;padding:11px 14px;margin:0 0 9px;cursor:pointer;box-shadow:0 4px 0 #0a0630}
+  .v39-op small{display:block;font-weight:700;opacity:.7;font-size:.74rem}
+  .v39-op.verde{background:#bbf7d0}.v39-op.rojo{background:#fecaca}.v39-op.azul{background:#dbeafe}
+  .v39-op:active{transform:translateY(2px);box-shadow:0 2px 0 #0a0630}
+  #v39-secret{order:0;flex:none;font-family:"UnifrakturMaguntia",serif;font-size:1.5rem;color:rgba(255,255,255,.28);line-height:1;cursor:default;user-select:none;padding:0 6px;background:none;border:0}
+  #v39-secret.escuchando{color:#ffd54a;text-shadow:0 0 10px #ffd54a}
+  #v39-clave{order:0;flex:none;font-size:.7rem;letter-spacing:3px;font-weight:900;background:#0008;border-radius:6px;padding:2px 8px;display:none}
+  /* panel docente */
+  #v39-doc .v39-caja{width:min(96vw,640px);background:#0d0d14;border-color:#c0392b;padding:0;display:flex;flex-direction:column;overflow:hidden;max-height:92vh}
+  .pd-hdr{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(135deg,#1a0505,#2d0808);border-bottom:1px solid #1B3E9C55}
+  .pd-hdr b{flex:1;font-size:.8rem;letter-spacing:2px;color:#e85a4a}
+  .pd-tabs{display:flex;overflow-x:auto;background:#0d0d14;border-bottom:1px solid #1B3E9C33;padding:0 8px}
+  .pd-tab{flex:none;font:inherit;font-size:.78rem;font-weight:800;color:#ffffff77;padding:10px;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+  .pd-tab.on{color:#e85a4a;border-bottom-color:#e85a4a}
+  .pd-body{flex:1;overflow-y:auto;padding:14px}
+  .pd-card{background:#ffffff0a;border:1px solid #1B3E9C44;border-radius:12px;padding:12px;margin-bottom:10px}
+  .pd-card h4{margin:0 0 8px;font-size:.72rem;letter-spacing:1px;color:#e85a4a}
+  .pd-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #ffffff10;font-size:.82rem;color:#ffffffbb}.pd-row strong{color:#fff;text-align:right}
+  .pd-btn{display:block;width:100%;font:inherit;font-weight:800;font-size:.8rem;border:1px solid;border-radius:9px;padding:8px 12px;margin:0 0 6px;cursor:pointer;background:transparent;text-align:left}
+  .pd-btn.ok{color:#22c55e;border-color:#22c55e}.pd-btn.warn{color:#f59e0b;border-color:#f59e0b}.pd-btn.danger{color:#ef4444;border-color:#ef4444}.pd-btn.blue{color:#60a5fa;border-color:#60a5fa}
+  .pd-inp{width:100%;box-sizing:border-box;font:inherit;font-size:.85rem;background:#ffffff12;border:1px solid #1B3E9C66;border-radius:8px;padding:7px 10px;color:#fff;margin-bottom:6px}
+  .pd-nota{font-size:2.4rem;text-align:center;font-weight:900;color:#FFD700}
+  .pd-timer{font-size:1.9rem;text-align:center;font-weight:900;color:#22c55e;padding:6px 0}.pd-timer.rojo{color:#ef4444}
+  .pd-flex{display:flex;gap:6px;flex-wrap:wrap}.pd-flex .pd-btn{flex:1;width:auto;text-align:center}
+  .pd-badge{font-size:.7rem;font-weight:900;padding:3px 9px;border-radius:8px;border:1px solid}.pd-badge.on{color:#22c55e;border-color:#22c55e;background:#22c55e22}.pd-badge.off{color:#ffffff77;border-color:#ffffff33}
+  .pd-resp{background:#ffffff0d;border-left:3px solid #60a5fa;border-radius:6px;padding:7px 9px;margin-bottom:6px;font-size:.82rem;color:#ffffffdd;white-space:pre-wrap}
+  @media(max-width:1100px){#v39-pie-mapa{display:none}}`;
+  document.head.appendChild(css);
+
+  const menu = document.createElement('div'); menu.className = 'v39-ov'; menu.id = 'v39-menu';
+  menu.innerHTML = '<div class="v39-caja" role="dialog" aria-label="Menú del estudiante"><h2>☰ Menú</h2><div class="sub" id="v39-quien"></div><div class="estado" id="v39-estado"></div>' +
+    '<button class="v39-op verde" data-v39="guardar">💾<span>Guardar ahora<small>Guarda tu avance y lo envía al servidor</small></span></button>' +
+    '<button class="v39-op azul" data-v39="salir">🚪<span>Guardar y salir de la clase<small>Vuelves a las semanas; tu avance queda guardado</small></span></button>' +
+    '<button class="v39-op azul" data-v39="portada">🏠<span>Guardar e ir a la portada<small>Elegir otra materia o grado</small></span></button>' +
+    '<button class="v39-op rojo" data-v39="cerrar">🔒<span>Cerrar sesión<small>Guarda y cierra tu perfil (para prestar el equipo)</small></span></button>' +
+    '<button class="v39-op" data-v39="seguir">▶️<span>Seguir en la clase</span></button></div>';
+  document.body.appendChild(menu);
+  const abrirMenu = () => { document.getElementById('v39-quien').textContent = NOMBRE + ' · Grupo ' + GRUPO; pintarEstadoGuardado(); menu.classList.add('ver'); };
+  const cerrarMenu = () => menu.classList.remove('ver');
+  menu.addEventListener('click', e => { if (e.target === menu) cerrarMenu(); });
+
+  const conTope = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+  async function accion(a) {
+    if (a === 'seguir') return cerrarMenu();
+    if (a === 'guardar') { showToast('💾 Guardando…'); await conTope(guardarTodo(), 5000); pintarEstadoGuardado(); showToast('✅ Avance guardado'); return; }
+    if (a === 'cerrar' && !confirm('¿Cerrar sesión? Tu avance se guarda primero.')) return;
+    showToast('💾 Guardando…'); await conTope(guardarTodo(), 5000);
+    if (a === 'salir') location.href = URL_INDICE;
+    if (a === 'portada') location.href = URL_PORTADA;
+    if (a === 'cerrar') { try { localStorage.removeItem('aula_sesion_v1'); } catch (e) {} try { sessionStorage.removeItem('aula_sesion_v1'); } catch (e) {} location.href = URL_PORTADA; }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-v39]'); if (b) accion(b.dataset.v39); });
+
+  const barra = $('barra');
+  const bm = document.createElement('button'); bm.id = 'v39-btn'; bm.type = 'button'; bm.textContent = '☰ Menú'; bm.title = 'Guardar, salir y cerrar sesión'; bm.addEventListener('click', abrirMenu); barra.appendChild(bm);
+  const mapaEl = $('mapa-v38');
+  if (mapaEl) { const p = document.createElement('div'); p.id = 'v39-pie-mapa'; p.innerHTML = '<button type="button" data-v39="guardar" title="Guardar ahora">💾 Guardar</button><button type="button" data-v39="salir" title="Guardar y salir">🚪 Salir</button>'; mapaEl.appendChild(p);
+    new MutationObserver(() => { if (!mapaEl.contains(p)) mapaEl.appendChild(p); }).observe(mapaEl, { childList: true }); }
+
+  /* ───────── 4 · PANEL DOCENTE ───────── */
+  let focoLog = [];
+  function registrarFoco(tipo) { try { const l = st.acts.__foco = st.acts.__foco || []; l.push({ tipo, hora: hora(Date.now()), slide: st.slide }); if (l.length > 60) l.shift(); } catch (e) {} }
+  const secret = document.createElement('button'); secret.id = 'v39-secret'; secret.type = 'button'; secret.textContent = 'ℒ'; secret.tabIndex = -1; secret.setAttribute('aria-hidden', 'true');
+  const ind = document.createElement('span'); ind.id = 'v39-clave';
+  barra.insertBefore(ind, barra.firstChild); barra.insertBefore(secret, barra.firstChild);
+  let escuchando = false, buf = '', segs = 0, tmr = null;
+  function escuchaOff(ok) { escuchando = false; buf = ''; clearInterval(tmr); document.removeEventListener('keydown', onKey); secret.classList.remove('escuchando'); ind.style.display = 'none'; if (ok) abrirDoc('stats'); }
+  function onKey(e) {
+    if (!escuchando) return;
+    if (/^\d$/.test(e.key)) { buf += e.key; ind.textContent = '●'.repeat(buf.length) + '○'.repeat(Math.max(0, CLAVE_DOC.length - buf.length)); if (buf.length >= CLAVE_DOC.length) escuchaOff(buf === CLAVE_DOC); }
+    else if (e.key === 'Backspace') { buf = buf.slice(0, -1); ind.textContent = '●'.repeat(buf.length) + '○'.repeat(CLAVE_DOC.length - buf.length); }
+    else if (e.key === 'Escape') escuchaOff(false);
+  }
+  secret.addEventListener('click', () => {
+    if (escuchando) return; escuchando = true; buf = ''; segs = 8; secret.classList.add('escuchando'); ind.style.display = 'inline'; ind.textContent = '○'.repeat(CLAVE_DOC.length);
+    tmr = setInterval(() => { if (--segs <= 0) escuchaOff(false); }, 1000); document.addEventListener('keydown', onKey);
+  });
+
+  const doc = document.createElement('div'); doc.className = 'v39-ov'; doc.id = 'v39-doc'; document.body.appendChild(doc);
+  doc.addEventListener('click', e => { if (e.target === doc) doc.classList.remove('ver'); });
+  let tabActiva = 'stats', tSecs = 0, tInt = null, tCorre = false;
+  const TABS = [['stats', '📊 Stats'], ['resps', '📝 Respuestas'], ['reset', '🔄 Reset'], ['tools', '🛠️ Herramientas'], ['foco', '👁️ Foco']];
+  function abrirDoc(t) { tabActiva = t || tabActiva; doc.innerHTML = '<div class="v39-caja"><div class="pd-hdr"><span style="font-size:1.6rem">🔐</span><b>PANEL DOCENTE<br><small style="letter-spacing:0;color:#ffffff88">' + esc(CONFIG_CLASE.materia) + ' ' + CONFIG_CLASE.grado + '° · SEMANA ' + CONFIG_CLASE.semana + '</small></b><span class="pd-badge ' + (st.modoAdmin ? 'on' : 'off') + '">' + (st.modoAdmin ? '⚡ ADMIN' : '🔒 NORMAL') + '</span><button type="button" id="pd-x" style="background:none;border:0;color:#fff9;font-size:1.4rem;cursor:pointer">✕</button></div><div class="pd-tabs">' + TABS.map(t => '<button type="button" class="pd-tab' + (t[0] === tabActiva ? ' on' : '') + '" data-pdt="' + t[0] + '">' + t[1] + '</button>').join('') + '</div><div class="pd-body" id="pd-body"></div></div>'; doc.classList.add('ver'); $('pd-body').innerHTML = PD[tabActiva](); $('pd-x').onclick = () => doc.classList.remove('ver'); }
+  doc.addEventListener('click', e => {
+    const t = e.target.closest('[data-pdt]'); if (t) { abrirDoc(t.dataset.pdt); return; }
+    const a = e.target.closest('[data-pda]'); if (a && PA[a.dataset.pda]) PA[a.dataset.pda](a.dataset.arg);
+  });
+  const fila = (k, v) => '<div class="pd-row"><span>' + k + '</span><strong>' + v + '</strong></div>';
+  const PD = {
+    stats() { const n = notaOficial(), pct = Math.round(st.seen.size / TOT * 100), col = n >= 4 ? '#22c55e' : n >= 3 ? '#f59e0b' : '#ef4444';
+      return '<div class="pd-card"><h4>ESTUDIANTE</h4>' + fila('Nombre', esc(NOMBRE)) + fila('Grupo', esc(GRUPO)) + fila('Intento', st.intentos || 1) + fila('Vidas usadas', (st.vidasUsadas || 0) + '/' + MAX_VIDAS) + fila('Modo Admin', st.modoAdmin ? '⚡ ACTIVO' : 'Inactivo') + '</div>' +
+        '<div class="pd-card"><h4>NOTA ACTUAL</h4><div class="pd-nota" style="color:' + col + '">' + n.toFixed(1) + '<small style="font-size:1rem;color:#fff5"> /5.0</small></div>' + fila('Aciertos', (st.aciertos || 0) + '/' + totalPreguntasReales()) + fila('Mejor nota', (st.mejorNota || 0).toFixed(1)) + (st.acts.__notaAj ? fila('Nota ajustada', st.acts.__notaAj.valor + ' — ' + esc(st.acts.__notaAj.motivo)) : '') + '</div>' +
+        '<div class="pd-card"><h4>PROGRESO Y GUARDADO</h4>' + fila('Diapositivas vistas', st.seen.size + '/' + TOT) + fila('Avance', pct + '%') + fila('Slide actual', (st.slide + 1) + ' — ' + esc(SL[st.slide].titulo || '')) + fila('XP', st.xp || 0) + fila('Último guardado', ultimoGuardado ? hora(ultimoGuardado) : '—') + fila('Servidor', window.AulaSync && AulaSync.activo ? '☁️ conectado' : 'solo este equipo') + fila('Clave', '<span style="font-size:.6rem;word-break:break-all">' + esc(SKEY) + '</span>') + '</div>'; },
+    resps() { const ab = SL.filter(s => s.type === 'abierta'); return ab.map(s => { const t = (st.acts['abierta_txt_' + s.id] || '').trim(); return '<div class="pd-card"><h4>' + esc(s.titulo) + '</h4>' + (t ? '<div class="pd-resp">' + esc(t) + '</div>' : '<p style="font-size:.8rem;color:#ffffff77">⏳ Sin respuesta todavía</p>') + '</div>'; }).join('') +
+        SL.filter(s => s.previa).map(s => { const r = st.acts['previa_' + s.id]; return r ? fila('Previa «' + esc(s.titulo.slice(0, 28)) + '»', r.ok ? '✅' : '💡') : ''; }).join('') ; },
+    reset() { return '<div class="pd-card"><h4>NUEVO INTENTO (consume 1 vida)</h4><button class="pd-btn warn" data-pda="intento">🔄 Reiniciar quizzes — usar 1 vida</button></div><div class="pd-card"><h4>REACTIVAR VIDAS</h4><p style="font-size:.8rem;color:#fff9;margin:0 0 8px">Usadas: ' + (st.vidasUsadas || 0) + '/' + MAX_VIDAS + '</p><button class="pd-btn ok" data-pda="vidas">❤️ Reactivar las vidas</button></div><div class="pd-card"><h4>RESET COMPLETO</h4><p style="font-size:.8rem;color:#fff9;margin:0 0 8px">⚠️ Borra TODO el progreso de este estudiante en esta clase.</p><button class="pd-btn danger" data-pda="todo">💥 Reset COMPLETO</button></div>'; },
+    tools() { const ops = '<option value="">Ir a la diapositiva…</option>' + SL.map((s, i) => '<option value="' + i + '">' + (i + 1) + '. ' + esc(String(s.titulo || '').slice(0, 40)) + '</option>').join('');
+      return '<div class="pd-card"><h4>MODO ADMINISTRADOR</h4><p style="font-size:.8rem;color:#fff9;margin:0 0 8px">Quita bloqueos y cronómetros: se puede avanzar libremente.</p><button class="pd-btn ' + (st.modoAdmin ? 'danger' : 'ok') + '" data-pda="admin">' + (st.modoAdmin ? '🔒 Desactivar Modo Admin' : '⚡ Activar Modo Admin') + '</button><select class="pd-inp" id="pd-ir">' + ops + '</select><button class="pd-btn blue" data-pda="ir">➡️ Ir a esa diapositiva</button></div>' +
+        '<div class="pd-card"><h4>AJUSTE MANUAL DE NOTA</h4><input class="pd-inp" id="pd-nota" type="number" min="0" max="5" step="0.1" placeholder="Nota (0.0 – 5.0)"><input class="pd-inp" id="pd-motivo" type="text" placeholder="Motivo del ajuste"><button class="pd-btn ok" data-pda="nota">✅ Aplicar nota manual</button></div>' +
+        '<div class="pd-card"><h4>CRONÓMETRO DOCENTE</h4><div class="pd-timer" id="pd-timer">' + fmt(tSecs) + '</div><div class="pd-flex">' + [5, 10, 15, 20].map(m => '<button class="pd-btn blue" data-pda="t" data-arg="' + m * 60 + '">' + m + ' min</button>').join('') + '</div><div class="pd-flex"><button class="pd-btn ok" data-pda="tplay">▶ Iniciar</button><button class="pd-btn warn" data-pda="tpausa">⏸ Pausar</button><button class="pd-btn danger" data-pda="tstop">⏹ Detener</button></div></div>' +
+        '<div class="pd-card"><h4>SEMÁFORO DE PARTICIPACIÓN</h4><div class="pd-flex"><button class="pd-btn" data-pda="sem" data-arg="🔴 No participa" style="font-size:1.6rem;text-align:center">🔴</button><button class="pd-btn" data-pda="sem" data-arg="🟡 Participa poco" style="font-size:1.6rem;text-align:center">🟡</button><button class="pd-btn" data-pda="sem" data-arg="🟢 Participa bien" style="font-size:1.6rem;text-align:center">🟢</button></div></div>' +
+        '<div class="pd-card"><h4>PREGUNTA ORAL ALEATORIA</h4><div class="pd-resp" id="pd-oral" style="border-color:#f59e0b">Toca el botón para ver una pregunta</div><button class="pd-btn blue" data-pda="oral">🎲 Nueva pregunta oral</button></div>'; },
+    foco() { const l = st.acts.__foco || []; return '<div class="pd-card"><h4>RESUMEN DE FOCO</h4>' + fila('Salidas de la pestaña', l.length) + fila('Intentos', st.intentos || 1) + fila('Diapositivas vistas', st.seen.size) + '</div><div class="pd-card"><h4>HISTORIAL</h4>' + (l.length ? l.slice().reverse().map((x, i) => fila((l.length - i) + '. ' + esc(x.tipo) + ' · slide ' + (x.slide + 1), x.hora)).join('') : '<p style="font-size:.8rem;color:#fff8">Sin salidas registradas</p>') + '</div>'; }
+  };
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const pintaT = () => { const d = $('pd-timer'); if (d) { d.textContent = fmt(tSecs); d.classList.toggle('rojo', tSecs <= 60 && tSecs > 0); } };
+  const PA = {
+    admin() { st.modoAdmin = !st.modoAdmin; save(); if (st.modoAdmin) habilitarBtnNext(); showToast(st.modoAdmin ? '⚡ Modo Admin ACTIVO' : '🔒 Modo Admin desactivado'); render(false); abrirDoc('tools'); },
+    ir() { const v = $('pd-ir').value; if (v === '') return; doc.classList.remove('ver'); st.modoAdmin = true; irA(+v); },
+    nota() { const n = parseFloat($('pd-nota').value); if (isNaN(n) || n < 0 || n > 5) return showToast('⚠️ Nota inválida (0.0 – 5.0)'); st.acts.__notaAj = { valor: n.toFixed(1), motivo: $('pd-motivo').value || 'Ajuste manual' }; save(); showToast('✅ Nota ajustada a ' + n.toFixed(1)); render(false); abrirDoc('stats'); },
+    intento() { if (!confirm('¿Reiniciar quizzes? Consumirá 1 vida.')) return; doc.classList.remove('ver'); iniciarNuevoIntento(); showToast('🔄 Nuevo intento · mejor nota conservada'); },
+    vidas() { st.vidasUsadas = 0; st.reintentoActivo = false; save(); render(false); abrirDoc('reset'); showToast('❤️ Vidas reactivadas'); },
+    todo() { if (!confirm('¿Borrar TODO el progreso? No se puede deshacer.')) return; st = estadoEnCero(); save(); doc.classList.remove('ver'); render(true); showToast('♻️ Reset completo realizado'); },
+    t(s) { tSecs = +s; pintaT(); }, tplay() { if (tCorre) return; tCorre = true; tInt = setInterval(() => { if (tSecs <= 0) { clearInterval(tInt); tCorre = false; showToast('⏰ ¡Tiempo!'); return; } tSecs--; pintaT(); }, 1000); },
+    tpausa() { clearInterval(tInt); tCorre = false; }, tstop() { clearInterval(tInt); tCorre = false; tSecs = 0; pintaT(); },
+    sem(t) { showToast(t); }, oral() { const q = []; SL.forEach(s => (s.preguntas || []).forEach(p => q.push(p.enunciado))); if (!q.length) return; $('pd-oral').textContent = q[Math.floor(Math.random() * q.length)]; }
+  };
+  /* la nota ajustada por el docente manda sobre el cálculo automático */
+  const notaOficial0 = notaOficial;
+  notaOficial = function () { const aj = st.acts && st.acts.__notaAj; return aj ? parseFloat(aj.valor) : notaOficial0(); };
+})();
+
+// ═══ v40 · NOTA GIGANTE AL TERMINAR + REINTENTO SOLO POR LO QUE CUENTA PARA LA NOTA ═══
+// Reglas del Profe (quedan en docs/REGLAS_DE_CLASE.md y valen para TODAS las clases nuevas):
+//  1) Apenas termina la última actividad evaluada se muestra la nota, lo más grande posible.
+//  2) La diapositiva final abre con la nota gigante y el botón «Volver a hacerla».
+//  3) «Volver a hacerla» solo pasa por lo que cuenta para la nota (quizzes y reto final); lo demás se omite,
+//     y el estudiante entra a otras diapositivas solo si quiere (mapa de la izquierda).
+(function () {
+  'use strict';
+  const EVAL = SL.filter(x => TIPOS_EVALUABLES.includes(x.type)), ULT = EVAL[EVAL.length - 1];
+  const css = document.createElement('style');
+  css.textContent = `
+  .v40-nota{text-align:center;padding:4px 0 12px;margin-bottom:10px;border-bottom:4px dashed #cfc7f7}
+  .v40-et{font-weight:900;letter-spacing:.2em;font-size:clamp(.85rem,1.5vw,1.35rem);color:#4F46E5}
+  .v40-num{font-weight:900;font-family:"Fredoka One","Nunito",system-ui,sans-serif;font-size:clamp(7rem,min(36vh,28vw),24rem);line-height:.88;margin:2px 0 0;
+    text-shadow:0 6px 0 #0002,0 0 46px currentColor;animation:v40Pop .8s cubic-bezier(.2,1.6,.4,1) both}
+  .v40-max{font-weight:900;font-size:clamp(1.2rem,2.4vw,2.2rem);color:#6b7280;margin-top:-4px}
+  .v40-msg{font-weight:900;font-size:clamp(1.3rem,2.6vw,2.4rem);color:#1b1448;margin:6px 0 2px}
+  .v40-det{font-weight:800;font-size:clamp(.95rem,1.5vw,1.3rem);color:#4b5563;margin-bottom:10px}
+  .v40-retry{font-size:clamp(1.15rem,1.9vw,1.7rem)!important;padding:12px 26px!important;max-width:100%}
+  .v40-retry small{display:block;font-size:.62em;font-weight:700;opacity:.85;margin-top:2px}
+  .v40-sin{font-weight:900;font-size:clamp(1.1rem,1.8vw,1.6rem);color:#166534}
+  @keyframes v40Pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+  .v40-ov{position:fixed;inset:0;z-index:2147483100;background:rgba(5,8,26,.92);display:none;align-items:center;justify-content:center;padding:calc(var(--aula-h,56px) + 6px) 10px 10px}
+  .v40-ov.ver{display:flex}
+  .v40-caja{width:min(96vw,980px);max-height:100%;overflow:auto;background:linear-gradient(180deg,#fff,#f1edff);border:5px solid #FFC933;border-radius:26px;padding:14px 18px 18px;box-shadow:0 0 0 4px #1b1448,0 0 60px #FFC93399;text-align:center}
+  .v40-caja .v40-seguir{margin-top:10px}
+  .v40-reintento{background:linear-gradient(90deg,#fde68a,#fbbf24);color:#4b2e00;font-weight:900;border:3px solid #92400e;border-radius:12px;padding:6px 12px;margin:0 0 10px;font-size:clamp(.85rem,1.2vw,1.05rem)}
+  #mapa-v38 li.cuenta button .ic{box-shadow:0 0 0 2px #FFC933}
+  #mapa-v38 li.cuenta button::after{content:"⭐ NOTA";margin-left:auto;flex:none;font-size:.58rem;font-weight:900;color:#3a2600;background:#FFC933;border-radius:6px;padding:1px 4px}
+  body.v38.v40-retry-on #mapa-v38 li:not(.cuenta):not(.actual) button{opacity:.55}
+  body.v38.v40-retry-on #mapa-v38 li:not(.cuenta) button::after{content:"opcional";margin-left:auto;flex:none;font-size:.55rem;font-weight:800;color:#cbd5e1;border:1px solid #cbd5e1;border-radius:6px;padding:0 4px}
+  @media(max-width:1100px){#mapa-v38 li.cuenta button::after,#mapa-v38 li:not(.cuenta) button::after{display:none}}`;
+  document.head.appendChild(css);
+
+  const color = n => n >= 4 ? '#16a34a' : n >= 3 ? '#d97706' : '#dc2626';
+  const mensaje = n => n >= 5 ? '¡PERFECTO! 🏆' : n >= 4.5 ? '¡Excelente! 🌟' : n >= 4 ? '¡Muy bien! 🎉' : n >= 3 ? '¡Aprobaste! 💪' : '¡Tú puedes mejorarla! 🌱';
+  function notaHero() {
+    const n = notaOficial(), tot = totalPreguntasReales(), ac = (st.mejorNota || 0) > calcTotal() + 1e-9 ? (st.mejorAciertos | 0) : (st.aciertos | 0);
+    const quedan = Math.max(0, MAX_VIDAS - (st.vidasUsadas || 0)), puede = quedan > 0 && n < 5;
+    return '<section class="v40-nota" data-test="nota-final" aria-live="polite"><div class="v40-et">TU NOTA EN ESTA CLASE</div>' +
+      '<div class="v40-num" data-test="nota-gigante" style="color:' + color(n) + '">' + n.toFixed(1) + '</div><div class="v40-max">de 5.0</div>' +
+      '<div class="v40-msg">' + mensaje(n) + '</div><div class="v40-det">' + ac + ' de ' + tot + ' preguntas correctas' + ((st.intentos || 1) > 1 ? ' · mejor de ' + st.intentos + ' intentos' : '') + '</div>' +
+      (puede ? '<button type="button" class="btn dorado v40-retry" data-accion="reintentar" data-test="reintentar-grande">🔁 Volver a hacerla<small>Solo repites lo que cuenta para la nota · te quedan ' + quedan + ' oportunidad' + (quedan === 1 ? '' : 'es') + '</small></button>'
+        : '<div class="v40-sin" data-test="sin-reintento">' + (n >= 5 ? '🏆 ¡Nota perfecta!' : 'Ya usaste tus oportunidades de práctica') + '</div>') + '</section>';
+  }
+
+  /* 1 · diapositiva final: la nota gigante va primero y la copia vieja del botón se quita */
+  const final0 = RENDER.final;
+  RENDER.final = function (s) {
+    let h = final0(s);
+    h = h.replace(/<p data-test="final-nota">[\s\S]*?<\/p>/, '').replace(/<p>Te quedan <strong>[\s\S]*?<\/p><button[^>]*data-test="reintentar"[\s\S]*?<\/button>/, '').replace('<p>¡Gran trabajo! Sigue practicando en tu cuaderno.</p>', '');
+    return notaHero() + h;
+  };
+
+  /* 2 · apenas termina la última actividad evaluada: pantalla completa con la nota */
+  const ov = document.createElement('div'); ov.className = 'v40-ov'; ov.id = 'v40-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Tu nota'); document.body.appendChild(ov);
+  let tNota = null;
+  function mostrarNota() { ov.innerHTML = '<div class="v40-caja">' + notaHero() + '<button type="button" class="btn verde v40-seguir" id="v40-seguir">Seguir ▶</button></div>'; ov.classList.add('ver'); try { Juego.evento('hito'); } catch (e) {} }
+  ov.addEventListener('click', e => { if (e.target.id === 'v40-seguir' || e.target === ov) ov.classList.remove('ver'); });
+  function revisarFin() {
+    if (!ULT || SL[st.slide].id !== ULT.id || !st.acts['completado_' + ULT.id]) return;
+    const k = 'nota_vista_' + (st.intentos || 1); if (st.acts[k]) return; st.acts[k] = true; save();
+    clearTimeout(tNota); tNota = setTimeout(mostrarNota, 1400);   // un respiro para leer la retroalimentación
+  }
+
+  /* 3 · «Volver a hacerla»: aviso claro y solo pasa por lo que cuenta */
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-accion="reintentar"]'); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault(); ov.classList.remove('ver');
+    const n = EVAL.map(x => x.titulo).join(' · ');
+    showModal('<h2>¿Volver a hacerla?</h2><p>Usarás <strong>1 oportunidad de práctica</strong> y <strong>tu mejor nota se queda segura</strong>.</p><p>Esta vez <strong>solo pasas por lo que cuenta para la nota</strong>: ' + esc(n) + '. Lo demás se omite; si quieres repasar algo, ábrelo desde el mapa.</p><button type="button" class="btn verde" data-test="confirmar-reintento" data-accion="confirmar-reintento">Sí, ¡vamos!</button> <button type="button" class="btn" data-test="cancelar" onclick="closeModal()">Ahora no</button>');
+  }, true);
+
+  /* 4 · marcas en el mapa, aviso de reintento y consejo de ARIA */
+  const render0 = render;
+  render = function (en) {
+    render0(en);
+    try {
+      document.body.classList.toggle('v40-retry-on', !!st.reintentoActivo);
+      document.querySelectorAll('#mapa-v38 li').forEach((li, i) => li.classList.toggle('cuenta', TIPOS_EVALUABLES.includes(SL[i].type)));
+      if (st.reintentoActivo && SL[st.slide].type !== 'final') {
+        const sg = $('stage'); sg.insertAdjacentHTML('afterbegin', '<div class="v40-reintento" data-test="aviso-reintento">🔁 Modo reintento · solo pasas por lo que cuenta para tu nota. ¿Quieres repasar algo? Ábrelo en el mapa.</div>');
+        const bur = document.querySelector('#aria-v38 .burbuja'); if (bur) bur.textContent = '🔁 Reintento: ¡vamos por una mejor nota! Lo demás lo omitimos.';
+      }
+      revisarFin();
+    } catch (x) { /* lo visual nunca rompe la clase */ }
+  };
+})();
+
 window.CLASE_API = { MOTOR_VERSION, SL, ERRORES, claseId: CLASE_ID, semana: CONFIG_CLASE.semana, SKEY, IKEY, Juego, GENERADORES, GENERAR: (g, seed) => GENERADORES[g](rngDe(seed), { id: 'x', dba: 'x', nivel: 'x' }),
   estado: () => JSON.parse(JSON.stringify({ slide: st.slide, aciertos: st.aciertos, intentos: st.intentos, vidasUsadas: st.vidasUsadas, mejorNota: st.mejorNota, reintentoActivo: st.reintentoActivo, xp: st.xp, monedas: v35Monedas(), monedasPosibles: v35Posibles(), premio: CONFIG_CLASE.premio || null, tema: CONFIG_CLASE.tema || null, cofres: v35Cofres().map(c => c.umbral), total: TOT, tipo: SL[st.slide].type, acts: st.acts })),
   notaHud: () => $('nota-hud').textContent, notaOficial, calcTotal, razonBloqueo: () => razonBloqueo(SL[st.slide]), rescate: () => usarRescate(SL[st.slide].id), puedeAvanzar: () => puedeAvanzar(SL[st.slide]),
@@ -2963,6 +3534,8 @@ if (TEST && TEST.sinIntro) $('fx-intro').hidden = true;
 <script src="../../recursos/js/aula-cuadernos-datos.js?v=20261206a"></script>
 <script src="../../recursos/js/aula-cuadernos.js?v=20261206a"></script>
 <script src="../../recursos/js/aula-jefe.js?v=20261207a"></script>
+<script src="../../recursos/js/aula-visual.js?v=20261210a"></script>
+<script src="../../recursos/js/aula-heroes.js?v=20261212a"></script>
 <script src="../../recursos/js/aula-guias.js?v=20261212b"></script>
 </body>
 </html>

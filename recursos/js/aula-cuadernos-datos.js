@@ -618,20 +618,20 @@ window.AULA_CUADERNOS = {
   ]
  },
  "tec4_p1_s1": {
-  "tema": "Partes del computador",
+  "tema": "Normas y cuidado de la sala",
   "teoria": [
-   "El **computador** es una máquina que recibe, procesa y muestra información.",
-   "**Teclado:** sirve para escribir.   **Mouse:** mueve el puntero y hace clic.",
-   "**Pantalla:** muestra lo que hace el computador.   **Cable de poder:** le da energía."
+   "Las **normas** son acuerdos que nos ayudan a convivir y a cuidar los computadores de todos.",
+   "**Reglas de oro:** manos limpias, nada de comida ni bebidas, y tocar el equipo con suavidad.",
+   "**Para apagar:** guardo mi trabajo, cierro los programas y uso Inicio → Apagar (nunca halo el cable)."
   ],
   "formulas": [],
-  "ejemplo": "Escribo con el teclado y veo el resultado en la pantalla.",
+  "ejemplo": "Si mi mouse no responde, no lo golpeo: levanto la mano y aviso a mi docente.",
   "taller": [
-   "Dibuja un computador y escribe el nombre de cada parte.",
-   "Escribe para qué sirve el teclado.",
-   "Escribe para qué sirve el mouse.",
-   "Escribe qué parte muestra lo que hace el computador.",
-   "Escribe qué pasa si el computador no tiene energía."
+   "Escribe tres normas de la sala de informática.",
+   "Explica por qué no se puede comer ni beber en la sala.",
+   "Escribe en orden los pasos para apagar bien el computador.",
+   "Dibuja una postura sana frente al computador y escribe dos cuidados del cuerpo.",
+   "Escribe qué harías si ves a un compañero borrando el trabajo de otro."
   ]
  }
 };

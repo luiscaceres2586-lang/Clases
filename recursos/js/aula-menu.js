@@ -175,6 +175,36 @@
       var retr = el('button', 'am-retraer', '▲'); retr.type = 'button'; retr.title = 'Retraer la barra (más espacio para la clase)'; retr.setAttribute('aria-label', 'Retraer la barra');
       strip.appendChild(orb); strip.appendChild(ctx); strip.appendChild(titulo); strip.appendChild(stats); strip.appendChild(nota); strip.appendChild(retr);
 
+      /* Nombre del estudiante y nota bien visibles: si otra persona abre el equipo, sabe de quién es la clase */
+      (function () {
+        var st = el('style'); st.textContent =
+          '.am-quien{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;margin-left:auto;padding:2px 16px 3px 6px;border-radius:999px;border:3px solid #fff;background:linear-gradient(100deg,#ff2e88,#8b3dff,#0ea5e9,#8b3dff,#ff2e88);background-size:300% 100%;color:#fff;box-shadow:0 0 14px #ff6bd5,0 0 26px #7c5cff}' +
+          '.am-quien i{font-style:normal;font-size:1.35rem}.am-quien span{display:flex;flex-direction:column;line-height:1.05;min-width:0;text-align:left}' +
+          '.am-quien small{font-size:.58rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff3a6}' +
+          '.am-quien b{font-size:1.15rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;text-shadow:0 2px 3px #0009}' +
+          '.am-quien.sin{background:#d81b45}' +
+          '.am-nota.am-viva{margin:0 6px;padding:0 14px 0 8px!important;border:3px solid #fff!important;background:linear-gradient(180deg,#ffe45c,#ff9d00)!important;color:#3a2200!important;box-shadow:0 0 14px #ffd400,0 0 26px #ff9d00}' +
+          '.am-nota.am-viva .v{font-size:1.3rem;font-weight:900}.am-nota.am-viva img{height:24px}' +
+          '@media(prefers-reduced-motion:no-preference){.am-quien{animation:amQ 4s linear infinite}.am-quien i{animation:amS 1.6s ease-in-out infinite}.am-nota.am-viva{animation:amL 1.8s ease-in-out infinite}.am-nota.am-viva img{animation:amG 3s ease-in-out infinite}.am-nota.am-sube{animation:amP .5s ease 3}}' +
+          '@keyframes amQ{to{background-position:300% 0}}@keyframes amS{50%{transform:translateY(-3px) rotate(10deg)}}@keyframes amL{50%{transform:scale(1.04)}}@keyframes amG{50%{transform:rotate(180deg) scale(1.15)}}@keyframes amP{50%{transform:scale(1.3)}}' +
+          '@media(max-width:700px){.am-quien{padding:1px 8px 2px 4px;border-width:2px;gap:4px}.am-quien i{font-size:1rem}.am-quien b{font-size:.9rem;max-width:40vw}div:has(>.am-quien) .am-chip.per,div:has(>.am-quien) .am-chip.ar{display:none}.am-quien small{display:none}.am-nota.am-viva{padding:1px 7px 1px 4px!important}.am-nota.am-viva .v{font-size:1.1rem}.am-nota.am-viva img{height:20px}}';
+        doc.head.appendChild(st);
+        var quien = el('div', 'am-quien', '<i>👑</i><span><small>Clase de</small><b></b></span>');
+        strip.insertBefore(quien, stats); nota.classList.add('am-viva');
+        var antes = null;
+        function ver() {
+          var n = tx($('#hud-nombre-texto')), ins = $('#hud-nombre-badge');
+          var sin = !n || n === '…' || /SIN NOMBRE/i.test(n) || !!(ins && ins.classList.contains('invalido'));
+          var texto = sin ? 'Sin nombre' : n;
+          if (quien.querySelector('b').textContent !== texto) { quien.querySelector('b').textContent = texto; quien.title = 'Clase de ' + texto; }
+          quien.classList.toggle('sin', sin);
+          var v = parseFloat(tx($('#nota-hud')) || tx($('#hud-nota'))) || 0;
+          if (antes !== null && v > antes) { nota.classList.add('am-sube'); setTimeout(function () { nota.classList.remove('am-sube'); }, 1600); }
+          antes = v;
+        }
+        ver(); setInterval(ver, 700);
+      })();
+
       /* orbe flotante (barra retraída) */
       var mini = el('button', 'am-mini' + (fuera ? ' alerta' : ''), img('orbe-sakura', 'Sakura', 'o') + '<span class="nn">0.0</span><span class="am-dot"></span>');
       mini.type = 'button'; mini.setAttribute('aria-label', 'Abrir el menú de la clase'); mini.title = 'Menú de la clase';

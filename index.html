@@ -1347,5 +1347,31 @@ var D=document,c=D.querySelector('.sl[data-s="0"] .pt-cielo');if(!c)return;
 var v=s.querySelector(':scope>.pt-cielo');if(v)v.remove();s.insertBefore(k,s.firstChild)});
 new MutationObserver(function(){var on=D.documentElement.classList.contains('vivo');[].forEach.call(D.querySelectorAll('.pt-cielo .vv'),function(e){var a=on?e.dataset.a:'none';if(e.dataset.p!==a){e.dataset.p=a;e.style.animation=a}})}).observe(D.documentElement,{attributes:true,attributeFilter:['class']});
 })();</script>
+<style id="portada-placas">
+.pt-card img.isla{height:110px!important}.sl[data-s="0"] .pt-mundos{margin-top:4px!important;margin-bottom:0!important}.sl[data-s="0"] .pt-card{padding-top:4px!important;padding-bottom:2px!important;min-height:0!important;gap:0!important}.sl[data-s="0"] .pt-logo{margin-bottom:0!important}
+.pt-card .placa{display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;z-index:2;width:min(100%,230px);aspect-ratio:2/1;margin:0 auto;padding:6px 8% 2px 34%;box-sizing:border-box;background:center/100% 100% no-repeat;container-type:inline-size;line-height:1.1}
+.pt-card .placa b{font-size:12cqw!important;margin:0;text-shadow:none!important;color:#4a2606!important}
+.pt-card .placa small{font-size:9cqw!important;text-shadow:none!important;color:#6b3d10!important;font-weight:800}
+.pt-card .placa .pt-gr{position:absolute!important;left:9%;top:34%;right:auto;width:18%;height:34%;display:flex;align-items:center;justify-content:center;background:none!important;border:0!important;box-shadow:none!important;padding:0;font-size:10cqw!important;color:#17225c!important;transform:none!important;animation:none!important}
+.pt-card:nth-child(n+3) .placa b,.pt-card:nth-child(n+3) .placa small{color:#fff!important}
+.pt-card:nth-child(1) .placa{background-image:url(recursos/imagenes/interfaz/placa_aritmetica4.webp)}
+.pt-card:nth-child(2) .placa{background-image:url(recursos/imagenes/interfaz/placa_aritmetica5.webp)}
+.pt-card:nth-child(3) .placa{background-image:url(recursos/imagenes/interfaz/placa_tecnologia4.webp)}
+.pt-card:nth-child(4) .placa{background-image:url(recursos/imagenes/interfaz/placa_tecnologia5.webp)}
+.pt-card.on .placa{filter:drop-shadow(0 0 6px #ffd83d) drop-shadow(0 0 12px #ffb300)}
+.pt-card .pt-tu{z-index:3;width:104px;aspect-ratio:2.4/1;top:-8px;right:-4px;display:flex;align-items:center;justify-content:center;padding:0 0 0 22px;box-sizing:border-box;border:0;box-shadow:none;border-radius:0;font-size:.68rem;white-space:nowrap;background:url(recursos/imagenes/interfaz/insignia_tu_grado.webp) center/100% 100% no-repeat}
+#ptJugar.pt-jugar{width:min(500px,94vw);height:88px;margin-top:4px!important;white-space:nowrap;min-height:0;padding:0 8px;background:transparent!important;box-shadow:none!important;border-style:solid!important;border-color:transparent;border-radius:0;border-width:0 32px 0 81px!important;border-image:url(recursos/imagenes/interfaz/boton_aritmetica.webp) 0 90 0 224 fill stretch!important;font-size:clamp(.82rem,3.6vw,1.2rem);line-height:1.15;color:#4a2606!important;text-shadow:0 1px 0 #fff8;filter:drop-shadow(0 8px 8px rgba(10,40,110,.35))}
+#ptJugar.pt-jugar:active{border-image-source:url(recursos/imagenes/interfaz/boton_aritmetica_presionado.webp)!important;translate:0 3px}
+#ptJugar.pt-jugar.tec{border-image:url(recursos/imagenes/interfaz/boton_tecnologia.webp) 0 80 0 200 fill stretch!important;color:#fff!important;text-shadow:0 2px 2px #04215c}
+#ptJugar.pt-jugar.tec:active{border-image-source:url(recursos/imagenes/interfaz/boton_tecnologia_presionado.webp)!important}
+@media(max-width:700px){#ptJugar.pt-jugar{height:72px;border-width:0 24px 0 66px!important}.pt-card .pt-tu{width:88px;font-size:.6rem}}
+@media(max-width:700px){.pt-card img.isla{height:72px!important}}
+</style>
+<script id="portada-placas-js">(function(){
+var D=document,j=D.getElementById('ptJugar');
+[].forEach.call(D.querySelectorAll('#ptMundos .pt-card'),function(c){var p=D.createElement('span');p.className='placa';['.pt-gr','b','small'].forEach(function(s){var e=c.querySelector(s);if(e)p.appendChild(e)});c.appendChild(p)});
+function texto(){var t=j.textContent,l=t.replace('▶','').trim();if(l!==t)j.textContent=l;j.classList.toggle('tec',/Tecnolog/i.test(l))}
+new MutationObserver(texto).observe(j,{childList:true});texto();
+})();</script>
 </body>
 </html>

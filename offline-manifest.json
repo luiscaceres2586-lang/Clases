@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 118018
+"s": 121855
 },
 {
 "u": "listas/lista.js",
@@ -485,6 +485,38 @@
 "s": 47124
 },
 {
+"u": "recursos/imagenes/hojas-originales/boli.webp",
+"s": 348988
+},
+{
+"u": "recursos/imagenes/hojas-originales/cielo.webp",
+"s": 408176
+},
+{
+"u": "recursos/imagenes/hojas-originales/efectos.webp",
+"s": 571364
+},
+{
+"u": "recursos/imagenes/hojas-originales/interfaz.webp",
+"s": 443586
+},
+{
+"u": "recursos/imagenes/hojas-originales/islas_aritmetica.webp",
+"s": 443998
+},
+{
+"u": "recursos/imagenes/hojas-originales/islas_tecnologia.webp",
+"s": 583108
+},
+{
+"u": "recursos/imagenes/hojas-originales/placas_botones.webp",
+"s": 390984
+},
+{
+"u": "recursos/imagenes/hojas-originales/recompensas.webp",
+"s": 533832
+},
+{
 "u": "recursos/imagenes/iconos/iconos_bandera-meta.png",
 "s": 96869
 },
@@ -531,6 +563,46 @@
 {
 "u": "recursos/imagenes/iconos/iconos_trofeo-dorado.png",
 "s": 144332
+},
+{
+"u": "recursos/imagenes/interfaz/aura_seleccion.webp",
+"s": 43684
+},
+{
+"u": "recursos/imagenes/interfaz/boton_aritmetica.webp",
+"s": 30446
+},
+{
+"u": "recursos/imagenes/interfaz/boton_aritmetica_presionado.webp",
+"s": 28446
+},
+{
+"u": "recursos/imagenes/interfaz/boton_tecnologia.webp",
+"s": 26286
+},
+{
+"u": "recursos/imagenes/interfaz/boton_tecnologia_presionado.webp",
+"s": 26264
+},
+{
+"u": "recursos/imagenes/interfaz/insignia_tu_grado.webp",
+"s": 26438
+},
+{
+"u": "recursos/imagenes/interfaz/placa_aritmetica4.webp",
+"s": 33888
+},
+{
+"u": "recursos/imagenes/interfaz/placa_aritmetica5.webp",
+"s": 37236
+},
+{
+"u": "recursos/imagenes/interfaz/placa_tecnologia4.webp",
+"s": 29386
+},
+{
+"u": "recursos/imagenes/interfaz/placa_tecnologia5.webp",
+"s": 29466
 },
 {
 "u": "recursos/imagenes/jefe/antarez_atk.webp",

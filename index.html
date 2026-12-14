@@ -1373,5 +1373,17 @@ var D=document,j=D.getElementById('ptJugar');
 function texto(){var t=j.textContent,l=t.replace('▶','').trim();if(l!==t)j.textContent=l;j.classList.toggle('tec',/Tecnolog/i.test(l))}
 new MutationObserver(texto).observe(j,{childList:true});texto();
 })();</script>
+<style id="portada-textos">
+.pt-card .placa{width:min(100%,208px)!important;padding:4px 7% 2px 36%!important}
+.pt-card .placa b{font-size:clamp(10px,15.5cqw,19px)!important;font-weight:900!important;white-space:nowrap}
+.pt-card .placa small{font-size:clamp(9px,13cqw,16px)!important;font-weight:900!important;white-space:nowrap;margin-top:2px}
+.pt-card .placa .pt-gr{left:8%!important;width:24%!important;top:27%!important;height:48%!important;font-size:clamp(20px,29cqw,38px)!important;font-weight:900!important;font-family:"Arial Black",system-ui,sans-serif;letter-spacing:-1px;line-height:1;color:var(--n)!important;text-shadow:-1.5px -1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px 1.5px 0 #fff,1.5px 1.5px 0 #fff,0 3px 0 var(--s),0 5px 6px #0005!important}
+.pt-card:nth-child(1){--n:#e8590c;--s:#7a2e06}.pt-card:nth-child(2){--n:#d6246e;--s:#7a0f3d}.pt-card:nth-child(3){--n:#0b6fe0;--s:#062e66}.pt-card:nth-child(4){--n:#7a22d6;--s:#35096b}
+html.vivo .pt-card.on .placa .pt-gr{animation:numLate 1.2s ease-in-out infinite!important}
+@keyframes numLate{50%{scale:1.14}}
+.pt-card .pt-tu{width:118px!important;font-size:.8rem!important;top:-14px!important}
+#ptJugar.pt-jugar{font-size:clamp(.9rem,4vw,1.4rem)!important;font-weight:900}
+@media(max-width:700px){.pt-card .pt-tu{width:94px!important;font-size:.66rem!important}#ptJugar.pt-jugar{font-size:clamp(.8rem,3.7vw,1.1rem)!important}}
+</style>
 </body>
 </html>

@@ -1381,6 +1381,174 @@
 "s": 103967
 },
 {
+"u": "recursos/imagenes/tec4-p1/w3-extensiones.svg",
+"s": 3809
+},
+{
+"u": "recursos/imagenes/tec4-p1/w3-palanca.svg",
+"s": 2594
+},
+{
+"u": "recursos/imagenes/tec4-p1/w3-reto.svg",
+"s": 3659
+},
+{
+"u": "recursos/imagenes/tec4-p1/w3-seguro.svg",
+"s": 3159
+},
+{
+"u": "recursos/imagenes/tec4-p1/w3-sin.svg",
+"s": 2421
+},
+{
+"u": "recursos/imagenes/tec4-p1/w3-tarea.svg",
+"s": 3796
+},
+{
+"u": "recursos/imagenes/tec4-p1/w4-abuelos.svg",
+"s": 4196
+},
+{
+"u": "recursos/imagenes/tec4-p1/w4-artesanos.svg",
+"s": 4515
+},
+{
+"u": "recursos/imagenes/tec4-p1/w4-museo.svg",
+"s": 3143
+},
+{
+"u": "recursos/imagenes/tec4-p1/w4-pasos.svg",
+"s": 3581
+},
+{
+"u": "recursos/imagenes/tec4-p1/w4-tejido.svg",
+"s": 4508
+},
+{
+"u": "recursos/imagenes/tec4-p1/w4-unico.svg",
+"s": 2874
+},
+{
+"u": "recursos/imagenes/tec4-p1/w5-comparar.svg",
+"s": 4698
+},
+{
+"u": "recursos/imagenes/tec4-p1/w5-fabrica.svg",
+"s": 4796
+},
+{
+"u": "recursos/imagenes/tec4-p1/w5-maquinas.svg",
+"s": 4529
+},
+{
+"u": "recursos/imagenes/tec4-p1/w5-serie.svg",
+"s": 4946
+},
+{
+"u": "recursos/imagenes/tec4-p1/w5-tiempo.svg",
+"s": 3479
+},
+{
+"u": "recursos/imagenes/tec4-p1/w5-ventajas.svg",
+"s": 4108
+},
+{
+"u": "recursos/imagenes/tec4-p1/w6-cae.svg",
+"s": 4033
+},
+{
+"u": "recursos/imagenes/tec4-p1/w6-dibujo.svg",
+"s": 2961
+},
+{
+"u": "recursos/imagenes/tec4-p1/w6-mensaje.svg",
+"s": 3540
+},
+{
+"u": "recursos/imagenes/tec4-p1/w6-mundo.svg",
+"s": 3583
+},
+{
+"u": "recursos/imagenes/tec4-p1/w6-telarana.svg",
+"s": 4344
+},
+{
+"u": "recursos/imagenes/tec4-p1/w6-usos.svg",
+"s": 3811
+},
+{
+"u": "recursos/imagenes/tec4-p1/w7-buscador.svg",
+"s": 3246
+},
+{
+"u": "recursos/imagenes/tec4-p1/w7-carro.svg",
+"s": 2704
+},
+{
+"u": "recursos/imagenes/tec4-p1/w7-iconos.svg",
+"s": 3355
+},
+{
+"u": "recursos/imagenes/tec4-p1/w7-pasos.svg",
+"s": 3873
+},
+{
+"u": "recursos/imagenes/tec4-p1/w7-roles.svg",
+"s": 3115
+},
+{
+"u": "recursos/imagenes/tec4-p1/w7-ventana.svg",
+"s": 2408
+},
+{
+"u": "recursos/imagenes/tec4-p1/w8-antes.svg",
+"s": 4544
+},
+{
+"u": "recursos/imagenes/tec4-p1/w8-canales.svg",
+"s": 3600
+},
+{
+"u": "recursos/imagenes/tec4-p1/w8-carta.svg",
+"s": 2798
+},
+{
+"u": "recursos/imagenes/tec4-p1/w8-cercanos.svg",
+"s": 3113
+},
+{
+"u": "recursos/imagenes/tec4-p1/w8-red.svg",
+"s": 3491
+},
+{
+"u": "recursos/imagenes/tec4-p1/w8-respeto.svg",
+"s": 2826
+},
+{
+"u": "recursos/imagenes/tec4-p1/w9-ayuda.svg",
+"s": 3035
+},
+{
+"u": "recursos/imagenes/tec4-p1/w9-clave.svg",
+"s": 3522
+},
+{
+"u": "recursos/imagenes/tec4-p1/w9-datos.svg",
+"s": 3792
+},
+{
+"u": "recursos/imagenes/tec4-p1/w9-lobo.svg",
+"s": 3037
+},
+{
+"u": "recursos/imagenes/tec4-p1/w9-normas.svg",
+"s": 2310
+},
+{
+"u": "recursos/imagenes/tec4-p1/w9-semaforo.svg",
+"s": 2388
+},
+{
 "u": "recursos/js/aula-acceso.js",
 "s": 4758
 },
@@ -1394,7 +1562,7 @@
 },
 {
 "u": "recursos/js/aula-cuadernos-datos.js",
-"s": 31848
+"s": 36522
 },
 {
 "u": "recursos/js/aula-cuadernos.js",
@@ -1426,7 +1594,7 @@
 },
 {
 "u": "recursos/js/aula-minijuego-datos.js",
-"s": 19889
+"s": 22610
 },
 {
 "u": "recursos/js/aula-minijuego.js",
@@ -2503,7 +2671,7 @@
 "1-tecnologia-4": [
 {
 "u": "periodo-1/tecnologia-4/index_tecnologia4_p1.html",
-"s": 12220
+"s": 12586
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
@@ -2512,6 +2680,34 @@
 {
 "u": "periodo-1/tecnologia-4/semana2_tec4_p1.html",
 "s": 249899
+},
+{
+"u": "periodo-1/tecnologia-4/semana3_tec4_p1.html",
+"s": 251406
+},
+{
+"u": "periodo-1/tecnologia-4/semana4_tec4_p1.html",
+"s": 252101
+},
+{
+"u": "periodo-1/tecnologia-4/semana5_tec4_p1.html",
+"s": 252233
+},
+{
+"u": "periodo-1/tecnologia-4/semana6_tec4_p1.html",
+"s": 251270
+},
+{
+"u": "periodo-1/tecnologia-4/semana7_tec4_p1.html",
+"s": 250917
+},
+{
+"u": "periodo-1/tecnologia-4/semana8_tec4_p1.html",
+"s": 250990
+},
+{
+"u": "periodo-1/tecnologia-4/semana9_tec4_p1.html",
+"s": 251018
 },
 {
 "u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",

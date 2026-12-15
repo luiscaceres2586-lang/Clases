@@ -1,0 +1,1361 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
+ "tituloPagina": "Semana 1 · Natural o artificial: exploradores del colegio · Tecnología 4° · Período 1",
+ "h1": "Misión: exploradores del entorno",
+ "sub": "Tecnología 4° · Semana 1",
+ "meta": {
+  "claseId": "semana1_tec4_p1",
+  "semana": 1,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "Natural o artificial: exploradores del colegio",
+  "dba": "DBA: Diferencio productos tecnológicos de productos naturales, teniendo en cuenta los recursos y los procesos involucrados",
+  "cofres": [
+   {
+    "icono": "🍎",
+    "nombre": "Manzana de explorador"
+   },
+   {
+    "icono": "🔭",
+    "nombre": "Lupa de explorador"
+   },
+   {
+    "icono": "🧭",
+    "nombre": "Brújula del bosque"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona de la naturaleza"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo explorador"
+   }
+  ],
+  "tema": "bosque"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: exploradores del entorno!",
+   "mision": [
+    "🎯 Aprenderás: a distinguir lo natural de lo artificial en tu entorno.",
+    "👆 Harás: clasificar, unir, ordenar, jugar contra el reloj y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres de explorador y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "Un árbol es algo natural.",
+     "v": true,
+     "porQue": "Nadie lo fabrica: crece solo en la naturaleza."
+    },
+    {
+     "t": "Una silla de plástico existe en la naturaleza sin ayuda de nadie.",
+     "v": false,
+     "porQue": "La silla la hacen las personas en una fábrica."
+    },
+    {
+     "t": "Predicción: un río es natural porque lo construyó un ingeniero.",
+     "v": false,
+     "porQue": "Un río es natural. Los ingenieros construyen puentes, no ríos."
+    },
+    {
+     "t": "Predicción: una casa es artificial.",
+     "v": true,
+     "porQue": "Las personas la construyen con materiales que transformaron."
+    }
+   ],
+   "etapa": "calienta"
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · ¿Qué es lo natural?",
+   "texto": "Lo natural existe sin que las personas lo fabriquen. Son las montañas, los ríos, las plantas, los animales y el sol.",
+   "ejemplo": "Una piedra del camino, una flor y un río son naturales: ya estaban ahí antes de que alguien los tocara.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-natural.svg",
+   "alt": "Paisaje natural con montaña, río, árboles, flores y sol",
+   "previa": {
+    "q": "¿Cuál de estas cosas es natural?",
+    "ops": [
+     "Un río",
+     "Una bicicleta",
+     "Un celular"
+    ],
+    "ok": 0,
+    "porQue": "El río se forma solo, sin que nadie lo fabrique."
+   },
+   "pasos": [
+    {
+     "t": "Existe solo",
+     "d": "No necesita que alguien lo haga.",
+     "ej": "Árbol, nube, agua"
+    },
+    {
+     "t": "Tiene vida o viene de la tierra",
+     "d": "Plantas, animales, rocas y agua.",
+     "ej": "Flor, oveja, piedra"
+    },
+    {
+     "t": "Lo observamos",
+     "d": "Podemos mirarlo, cuidarlo y aprender de él.",
+     "ej": "Un paseo por el patio"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · ¿Qué es lo artificial?",
+   "texto": "Lo artificial lo hacen las personas. Se inventa, se diseña y se fabrica para resolver una necesidad.",
+   "ejemplo": "Un carro sirve para viajar, una casa para vivir y un cuaderno para escribir. Todo fue hecho por personas.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-artificial.svg",
+   "alt": "Ciudad con edificios, una casa y un carro hechos por las personas",
+   "previa": {
+    "q": "¿Qué cosa es artificial?",
+    "ops": [
+     "Una nube",
+     "Un carro",
+     "Una montaña"
+    ],
+    "ok": 1,
+    "porQue": "El carro lo diseñan y lo arman las personas."
+   },
+   "pasos": [
+    {
+     "t": "Lo hace una persona",
+     "d": "Alguien lo pensó y lo construyó.",
+     "ej": "Casa, carro, lápiz"
+    },
+    {
+     "t": "Tiene un uso",
+     "d": "Se hace para ayudarnos con una tarea.",
+     "ej": "La silla sirve para sentarse"
+    },
+    {
+     "t": "Puede mejorar",
+     "d": "Las personas lo cambian y lo mejoran con el tiempo.",
+     "ej": "De la carreta al carro"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "Un río es",
+     "ans": [
+      "natural"
+     ],
+     "despues": ".",
+     "porQue": "El río existe sin que las personas lo fabriquen."
+    },
+    {
+     "antes": "Un carro es",
+     "ans": [
+      "artificial"
+     ],
+     "despues": ".",
+     "porQue": "Las personas lo fabrican."
+    },
+    {
+     "antes": "Lo natural existe sin que lo haga una",
+     "ans": [
+      "persona",
+      "personas"
+     ],
+     "despues": ".",
+     "porQue": "Nadie lo fabrica: lo crea la naturaleza."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une el objeto con su tipo",
+   "intro": "Cada objeto es natural o artificial.",
+   "ejemplo": "La montaña se une con «Natural».",
+   "pares": [
+    {
+     "izq": "Montaña",
+     "der": "Natural",
+     "porQue": "Se formó sola con el paso de los años."
+    },
+    {
+     "izq": "Lápiz",
+     "der": "Artificial",
+     "porQue": "Lo fabrican en una fábrica."
+    },
+    {
+     "izq": "Flor",
+     "der": "Natural",
+     "porQue": "Nace de una planta."
+    },
+    {
+     "izq": "Computador",
+     "der": "Artificial",
+     "porQue": "Las personas lo diseñan y lo arman."
+    },
+    {
+     "izq": "Nube",
+     "der": "Natural",
+     "porQue": "Se forma en el cielo sin ayuda."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada objeto con el grupo al que pertenece.",
+   "pares": [
+    {
+     "a": "Árbol",
+     "b": "Natural",
+     "porQue": "Crece solo en la tierra."
+    },
+    {
+     "a": "Bicicleta",
+     "b": "Artificial",
+     "porQue": "Se arma con piezas hechas por personas."
+    },
+    {
+     "a": "Sol",
+     "b": "Natural",
+     "porQue": "Es una estrella que nadie fabricó."
+    },
+    {
+     "a": "Tablero",
+     "b": "Artificial",
+     "porQue": "Lo construyen para escribir en el salón."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«Lo natural existe solo, como un árbol. Lo artificial lo hacen las personas, como una silla».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo la diferencia entre algo natural y algo artificial?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · Natural o artificial",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "recordar",
+     "enunciado": "¿Cuál de estos elementos es natural?",
+     "calc": null,
+     "retroalimentacion": "La montaña se formó sola en la naturaleza.",
+     "errorComun": "Pensar que todo lo grande es hecho por personas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una montaña",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Un edificio",
+       "correcta": false,
+       "porQue": "Lo construyen personas."
+      },
+      {
+       "id": "c",
+       "texto": "Un televisor",
+       "correcta": false,
+       "porQue": "Lo fabrican en una fábrica."
+      },
+      {
+       "id": "d",
+       "texto": "Una moto",
+       "correcta": false,
+       "porQue": "La arman en una fábrica."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "comprender",
+     "enunciado": "¿Qué significa que algo sea artificial?",
+     "calc": null,
+     "retroalimentacion": "Lo artificial lo fabrican las personas.",
+     "errorComun": "Mezclar el color o el tamaño con el origen.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Que nació de una semilla",
+       "correcta": false,
+       "porQue": "Eso describe lo natural."
+      },
+      {
+       "id": "b",
+       "texto": "Que lo hicieron las personas",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Que es muy viejo",
+       "correcta": false,
+       "porQue": "La edad no cambia su origen."
+      },
+      {
+       "id": "d",
+       "texto": "Que es de color verde",
+       "correcta": false,
+       "porQue": "El color no dice si es natural o artificial."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "aplicar",
+     "enunciado": "En el patio ves un árbol, una banca y una flor. ¿Cuál es artificial?",
+     "calc": null,
+     "retroalimentacion": "La banca la hicieron las personas.",
+     "errorComun": "Creer que todo lo del patio es natural.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El árbol",
+       "correcta": false,
+       "porQue": "Nace y crece solo."
+      },
+      {
+       "id": "b",
+       "texto": "La flor",
+       "correcta": false,
+       "porQue": "Nace de una planta."
+      },
+      {
+       "id": "c",
+       "texto": "La banca",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Ninguno",
+       "correcta": false,
+       "porQue": "La banca la construyeron personas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · La mano humana",
+   "texto": "Muchas cosas artificiales salen de algo natural. Las personas lo cambian con su trabajo y con herramientas.",
+   "ejemplo": "La piedra es natural. Si las personas la mezclan, la moldean y la cocinan, se vuelve un ladrillo artificial.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-piedra-ladrillo.svg",
+   "alt": "Una piedra natural y un ladrillo artificial hecho por las personas",
+   "previa": {
+    "q": "¿Qué cambia a la piedra para volverla ladrillo?",
+    "ops": [
+     "El trabajo humano",
+     "La lluvia sola",
+     "El viento"
+    ],
+    "ok": 0,
+    "porQue": "Las personas la transforman con procesos y herramientas."
+   },
+   "pasos": [
+    {
+     "t": "Se toma algo natural",
+     "d": "Piedra, arcilla, madera o frutas.",
+     "ej": "Arcilla del río"
+    },
+    {
+     "t": "Las personas lo transforman",
+     "d": "Lo cortan, lo mezclan o lo cocinan.",
+     "ej": "Se hornea"
+    },
+    {
+     "t": "Aparece algo artificial",
+     "d": "Ya no es como lo da la naturaleza.",
+     "ej": "Un ladrillo"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · Natural, procesado o artificial",
+   "texto": "Algunas cosas están en el medio: vienen de la naturaleza pero las personas las procesan. Siguen la regla: si hubo intervención humana, ya no es solo natural.",
+   "ejemplo": "La manzana es natural. El jugo de manzana en botella es procesado: las personas lo exprimieron, lo mezclaron y lo envasaron.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-manzana-jugo.svg",
+   "alt": "Una manzana natural junto a una botella de jugo procesado en fábrica",
+   "previa": {
+    "q": "¿Qué es el jugo de manzana en botella?",
+    "ops": [
+     "Procesado por las personas",
+     "Natural sin cambios",
+     "Un animal"
+    ],
+    "ok": 0,
+    "porQue": "Viene de una fruta natural, pero lo prepararon personas."
+   },
+   "pasos": [
+    {
+     "t": "Mira de dónde viene",
+     "d": "Pregunta si empezó en la naturaleza.",
+     "ej": "Manzana en un árbol"
+    },
+    {
+     "t": "Busca la intervención",
+     "d": "Pregunta si lo cortaron, mezclaron o empacaron.",
+     "ej": "Exprimir y envasar"
+    },
+    {
+     "t": "Decide el grupo",
+     "d": "Sin intervención es natural. Con mucha intervención es artificial.",
+     "ej": "Jugo: procesado"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Completa la regla",
+   "items": [
+    {
+     "antes": "La manzana en el árbol es",
+     "ans": [
+      "natural"
+     ],
+     "despues": ".",
+     "porQue": "Nadie la fabricó."
+    },
+    {
+     "antes": "El jugo en botella lo preparan las",
+     "ans": [
+      "personas",
+      "persona"
+     ],
+     "despues": ".",
+     "porQue": "Las personas lo exprimen y lo envasan."
+    },
+    {
+     "antes": "Si hay intervención humana, no es solo",
+     "ans": [
+      "natural"
+     ],
+     "despues": ".",
+     "porQue": "Ya hubo cambios hechos por las personas."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Del árbol al jugo",
+   "instruccion": "Ordena los pasos para que una manzana se vuelva jugo en botella.",
+   "ejemplo": "Primero se recoge la fruta y al final se vende el jugo.",
+   "items": [
+    "Se recoge la manzana del árbol",
+    "Se lava y se exprime",
+    "Se pasa el jugo a la botella",
+    "Se vende en la tienda"
+   ],
+   "porQue": "El orden sigue el camino de la fruta desde la naturaleza hasta la tienda."
+  },
+  {
+   "id": "t14",
+   "type": "drag",
+   "titulo": "Misión 2 · Clasifica en tu diagrama de Venn",
+   "zonas": [
+    {
+     "id": "n",
+     "nombre": "Natural"
+    },
+    {
+     "id": "a",
+     "nombre": "Artificial"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Río",
+     "z": "n",
+     "porQue": "Existe sin ayuda humana."
+    },
+    {
+     "t": "Montaña",
+     "z": "n",
+     "porQue": "Se formó sola."
+    },
+    {
+     "t": "Lápiz",
+     "z": "a",
+     "porQue": "Lo fabrican en una fábrica."
+    },
+    {
+     "t": "Tablero",
+     "z": "a",
+     "porQue": "Lo construyen personas."
+    },
+    {
+     "t": "Flor",
+     "z": "n",
+     "porQue": "Nace de una planta."
+    },
+    {
+     "t": "Computador",
+     "z": "a",
+     "porQue": "Lo diseñan y lo arman personas."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "Una nube es natural",
+     "correcta": 0,
+     "porQue": "Se forma en el cielo sola."
+    },
+    {
+     "texto": "Un cuaderno es natural",
+     "correcta": 1,
+     "porQue": "Lo hacen personas."
+    },
+    {
+     "texto": "El ladrillo es artificial",
+     "correcta": 0,
+     "porQue": "Se hace transformando arcilla."
+    },
+    {
+     "texto": "La lluvia la fabrican en una fábrica",
+     "correcta": 1,
+     "porQue": "La lluvia es natural."
+    },
+    {
+     "texto": "Un jugo en botella es procesado",
+     "correcta": 0,
+     "porQue": "Las personas lo preparan."
+    },
+    {
+     "texto": "Una piedra del río es natural",
+     "correcta": 0,
+     "porQue": "Está tal como la dejó la naturaleza."
+    },
+    {
+     "texto": "Una casa es natural",
+     "correcta": 1,
+     "porQue": "La construyen personas."
+    },
+    {
+     "texto": "Un árbol es artificial",
+     "correcta": 1,
+     "porQue": "Es natural."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Sara dice: «La silla del salón es natural porque es de madera».",
+     "v": false,
+     "porQue": "La madera viene de un árbol, pero las personas fabricaron la silla. La silla es artificial."
+    },
+    {
+     "t": "Tomás dice: «El agua del río es natural».",
+     "v": true,
+     "porQue": "Tomás acierta: el agua del río existe sin que nadie la fabrique."
+    },
+    {
+     "t": "Luz dice: «Si algo es muy bonito, es natural».",
+     "v": false,
+     "porQue": "La belleza no define el origen. Un cuadro es bonito y es artificial."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2 · La mano humana",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "comprender",
+     "enunciado": "¿Por qué un ladrillo es artificial?",
+     "calc": null,
+     "retroalimentacion": "El trabajo humano lo convierte en artificial.",
+     "errorComun": "Pensar que lo duro es natural.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque las personas transforman la arcilla para hacerlo",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Porque es rojo",
+       "correcta": false,
+       "porQue": "El color no define el origen."
+      },
+      {
+       "id": "c",
+       "texto": "Porque es duro",
+       "correcta": false,
+       "porQue": "Una piedra también es dura y es natural."
+      },
+      {
+       "id": "d",
+       "texto": "Porque está en la calle",
+       "correcta": false,
+       "porQue": "El lugar no cambia su origen."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "aplicar",
+     "enunciado": "¿Qué diferencia principal hay entre una manzana y un jugo en botella?",
+     "calc": null,
+     "retroalimentacion": "La manzana crece sola. El jugo lo preparan personas.",
+     "errorComun": "Creer que lo que sale de una fruta siempre es natural.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Las dos son ricas",
+       "correcta": false,
+       "porQue": "Eso no dice nada del origen."
+      },
+      {
+       "id": "b",
+       "texto": "La manzana es natural y el jugo es procesado",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "El jugo es natural",
+       "correcta": false,
+       "porQue": "Tiene intervención humana."
+      },
+      {
+       "id": "d",
+       "texto": "Ninguna",
+       "correcta": false,
+       "porQue": "Sí hay una diferencia clara."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "analizar",
+     "enunciado": "Una persona usa madera de un árbol para fabricar una mesa. ¿Qué es la mesa?",
+     "calc": null,
+     "retroalimentacion": "La mesa es artificial porque la fabricaron personas.",
+     "errorComun": "Confundir el material con el objeto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Natural",
+       "correcta": false,
+       "porQue": "La madera es natural, pero la mesa la hizo una persona."
+      },
+      {
+       "id": "b",
+       "texto": "Un animal",
+       "correcta": false,
+       "porQue": "No es un ser vivo."
+      },
+      {
+       "id": "c",
+       "texto": "Artificial",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Una nube",
+       "correcta": false,
+       "porQue": "No se forma en el cielo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 3 · Exploradores en el colegio",
+   "texto": "En el colegio hay cosas naturales y artificiales. Un buen explorador mira, pregunta de dónde viene cada cosa y la ubica en su ficha.",
+   "ejemplo": "En el patio: el árbol y la piedra son naturales. El tablero, la silla y el cuaderno son artificiales.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-colegio.svg",
+   "alt": "Patio del colegio con un árbol, una piedra y una flor junto a un edificio, una silla y un cuaderno",
+   "previa": {
+    "q": "¿Cuál de estas cosas del colegio es natural?",
+    "ops": [
+     "El árbol del patio",
+     "El tablero",
+     "La puerta"
+    ],
+    "ok": 0,
+    "porQue": "El árbol crece solo."
+   },
+   "pasos": [
+    {
+     "t": "Camina y observa",
+     "d": "Mira el patio y el salón con calma.",
+     "ej": "Árbol, banca, ventana"
+    },
+    {
+     "t": "Pregúntate el origen",
+     "d": "¿Lo hizo la naturaleza o una persona?",
+     "ej": "La banca la hicieron personas"
+    },
+    {
+     "t": "Anota en tu ficha",
+     "d": "Escribe cada cosa en la columna que le toca.",
+     "ej": "Árbol: natural"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · Cuidar lo que es de todos",
+   "texto": "Lo natural y lo artificial dependen uno del otro. Con lo natural hacemos lo artificial, por eso hay que cuidarlo y no desperdiciarlo.",
+   "ejemplo": "Para hacer un cuaderno se usan árboles. Si cuidamos los árboles y reciclamos papel, ayudamos al planeta.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-cuidar.svg",
+   "alt": "Una niña riega un árbol pequeño para cuidar la naturaleza",
+   "previa": {
+    "q": "¿Qué podemos hacer para cuidar lo natural?",
+    "ops": [
+     "Reciclar y cuidar los árboles",
+     "Tirar basura al río",
+     "Cortar todas las plantas"
+    ],
+    "ok": 0,
+    "porQue": "Cuidar la naturaleza ayuda a que no se acabe."
+   },
+   "pasos": [
+    {
+     "t": "Usa solo lo necesario",
+     "d": "No gastes más de lo que necesitas.",
+     "ej": "Apagar la luz"
+    },
+    {
+     "t": "Recicla",
+     "d": "Papel, plástico y vidrio pueden usarse otra vez.",
+     "ej": "Caneca de reciclaje"
+    },
+    {
+     "t": "Cuida los seres vivos",
+     "d": "Riega plantas y respeta a los animales.",
+     "ej": "Regar un árbol"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "fill",
+   "titulo": "Misión 3 · Completa la ficha",
+   "items": [
+    {
+     "antes": "El árbol del patio es",
+     "ans": [
+      "natural"
+     ],
+     "despues": ".",
+     "porQue": "Nadie lo fabricó."
+    },
+    {
+     "antes": "La silla del salón es",
+     "ans": [
+      "artificial"
+     ],
+     "despues": ".",
+     "porQue": "La fabricaron personas."
+    },
+    {
+     "antes": "Para hacer un cuaderno se usan",
+     "ans": [
+      "árboles",
+      "arboles"
+     ],
+     "despues": ".",
+     "porQue": "El papel viene de la madera de los árboles."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera del explorador",
+   "rondas": [
+    {
+     "q": "¿Cuál es natural?",
+     "ops": [
+      "Un lápiz",
+      "Una flor",
+      "Un celular"
+     ],
+     "ok": 1,
+     "porQue": "La flor nace de una planta."
+    },
+    {
+     "q": "¿Cuál es artificial?",
+     "ops": [
+      "Una piedra",
+      "Un río",
+      "Un tablero"
+     ],
+     "ok": 2,
+     "porQue": "El tablero lo construyen personas."
+    },
+    {
+     "q": "¿Qué es el jugo de caja?",
+     "ops": [
+      "Procesado",
+      "Una montaña",
+      "Un animal"
+     ],
+     "ok": 0,
+     "porQue": "Las personas lo preparan."
+    },
+    {
+     "q": "¿Quién fabrica lo artificial?",
+     "ops": [
+      "Las personas",
+      "El viento",
+      "La lluvia"
+     ],
+     "ok": 0,
+     "porQue": "Lo diseñan y lo construyen las personas."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa del explorador",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 12,
+   "palabras": [
+    {
+     "palabra": "NATURAL",
+     "pista": "Existe sin que nadie lo fabrique"
+    },
+    {
+     "palabra": "ARTIFICIAL",
+     "pista": "Lo hacen las personas"
+    },
+    {
+     "palabra": "RIO",
+     "pista": "Agua que corre por la tierra"
+    },
+    {
+     "palabra": "ARBOL",
+     "pista": "Planta grande con tronco"
+    },
+    {
+     "palabra": "FABRICA",
+     "pista": "Lugar donde se hacen objetos"
+    },
+    {
+     "palabra": "PIEDRA",
+     "pista": "Roca pequeña del camino"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Misión 3 · ¿De dónde viene?",
+   "intro": "Une cada objeto con su origen.",
+   "ejemplo": "La silla se une con «La hacen personas».",
+   "pares": [
+    {
+     "izq": "Árbol",
+     "der": "Crece solo",
+     "porQue": "Es natural."
+    },
+    {
+     "izq": "Silla",
+     "der": "La hacen personas",
+     "porQue": "Es artificial."
+    },
+    {
+     "izq": "Río",
+     "der": "Lo forma la naturaleza",
+     "porQue": "Es natural."
+    },
+    {
+     "izq": "Celular",
+     "der": "Se fabrica y se programa",
+     "porQue": "Es artificial."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "quiz",
+   "titulo": "Quiz 3 · Exploradores del colegio",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "recordar",
+     "enunciado": "¿Cuál es un objeto artificial del salón?",
+     "calc": null,
+     "retroalimentacion": "El tablero lo fabrican personas.",
+     "errorComun": "Pensar que lo que está dentro del salón es natural.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El tablero",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "La luz del sol",
+       "correcta": false,
+       "porQue": "Es natural."
+      },
+      {
+       "id": "c",
+       "texto": "El aire",
+       "correcta": false,
+       "porQue": "Es natural."
+      },
+      {
+       "id": "d",
+       "texto": "Una piedra del patio",
+       "correcta": false,
+       "porQue": "Es natural."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "aplicar",
+     "enunciado": "Encuentras una hoja seca en el patio. ¿Cómo la clasificas?",
+     "calc": null,
+     "retroalimentacion": "La hoja cayó del árbol sola.",
+     "errorComun": "Creer que lo que está en el colegio es artificial.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Artificial",
+       "correcta": false,
+       "porQue": "Nadie la fabricó."
+      },
+      {
+       "id": "b",
+       "texto": "Natural",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Procesada",
+       "correcta": false,
+       "porQue": "No tuvo ninguna intervención humana."
+      },
+      {
+       "id": "d",
+       "texto": "Tecnológica",
+       "correcta": false,
+       "porQue": "No es un invento."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "analizar",
+     "enunciado": "¿Por qué debemos cuidar los árboles aunque usemos cuadernos?",
+     "calc": null,
+     "retroalimentacion": "Lo artificial depende de recursos naturales.",
+     "errorComun": "No ver la relación entre lo natural y lo artificial.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque el papel es natural",
+       "correcta": false,
+       "porQue": "El papel es artificial."
+      },
+      {
+       "id": "b",
+       "texto": "Porque los cuadernos nacen solos",
+       "correcta": false,
+       "porQue": "Los fabrican personas."
+      },
+      {
+       "id": "c",
+       "texto": "Porque el papel se hace con madera de árboles",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "No hay razón",
+       "correcta": false,
+       "porQue": "Sí la hay: los árboles son materia prima."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Primero pregunto de dónde viene. Si lo hicieron personas, es artificial».",
+   "prompts": [
+    "Escoge un objeto de tu salón y explica cómo sabes si es natural o artificial."
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "La montaña es",
+     "ans": [
+      "natural"
+     ],
+     "despues": ".",
+     "porQue": "Se formó sola."
+    },
+    {
+     "antes": "El computador es",
+     "ans": [
+      "artificial"
+     ],
+     "despues": ".",
+     "porQue": "Lo fabrican personas."
+    },
+    {
+     "antes": "El jugo en botella es",
+     "ans": [
+      "procesado"
+     ],
+     "despues": ".",
+     "porQue": "Viene de una fruta, pero lo prepararon personas."
+    },
+    {
+     "antes": "El ladrillo viene de la",
+     "ans": [
+      "arcilla"
+     ],
+     "despues": ".",
+     "porQue": "La arcilla natural se moldea y se cocina."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "recordar",
+     "enunciado": "¿Cuál de estas cosas es natural?",
+     "calc": null,
+     "retroalimentacion": "El río existe sin que nadie lo fabrique.",
+     "errorComun": "Confundir lo grande con lo artificial.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un río",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Una bicicleta",
+       "correcta": false,
+       "porQue": "La fabrican personas."
+      },
+      {
+       "id": "c",
+       "texto": "Un celular",
+       "correcta": false,
+       "porQue": "Es un invento."
+      },
+      {
+       "id": "d",
+       "texto": "Una escuela",
+       "correcta": false,
+       "porQue": "La construyen personas."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "comprender",
+     "enunciado": "Una cosa artificial es aquella que:",
+     "calc": null,
+     "retroalimentacion": "Lo artificial lo hacen las personas.",
+     "errorComun": "Confundir origen con tamaño o color.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Nace en el bosque",
+       "correcta": false,
+       "porQue": "Eso es natural."
+      },
+      {
+       "id": "b",
+       "texto": "La hacen las personas",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Tiene mucho color",
+       "correcta": false,
+       "porQue": "El color no define el origen."
+      },
+      {
+       "id": "d",
+       "texto": "Es muy pequeña",
+       "correcta": false,
+       "porQue": "El tamaño no define el origen."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "aplicar",
+     "enunciado": "Juan encuentra una manzana y una botella de jugo. ¿Cuál es la diferencia principal?",
+     "calc": null,
+     "retroalimentacion": "La manzana crece sola y el jugo lo prepara una fábrica.",
+     "errorComun": "Creer que el jugo no cambió.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Las dos son ricas",
+       "correcta": false,
+       "porQue": "No habla del origen."
+      },
+      {
+       "id": "b",
+       "texto": "El jugo es natural",
+       "correcta": false,
+       "porQue": "Tiene intervención humana."
+      },
+      {
+       "id": "c",
+       "texto": "La manzana es natural y el jugo es procesado",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Ninguna",
+       "correcta": false,
+       "porQue": "Sí hay diferencia."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "aplicar",
+     "enunciado": "¿Qué convierte a una piedra en un ladrillo?",
+     "calc": null,
+     "retroalimentacion": "Las personas la transforman.",
+     "errorComun": "No ver la intervención humana.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "La lluvia",
+       "correcta": false,
+       "porQue": "La lluvia no moldea ladrillos."
+      },
+      {
+       "id": "b",
+       "texto": "El sol",
+       "correcta": false,
+       "porQue": "No lo transforma en ladrillo."
+      },
+      {
+       "id": "c",
+       "texto": "Nada",
+       "correcta": false,
+       "porQue": "Sí hay un proceso."
+      },
+      {
+       "id": "d",
+       "texto": "El trabajo de las personas",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "analizar",
+     "enunciado": "Una mesa de madera es artificial porque:",
+     "calc": null,
+     "retroalimentacion": "La madera es natural, la mesa es artificial.",
+     "errorComun": "Confundir material con objeto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Las personas transformaron un material natural",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "La madera es artificial",
+       "correcta": false,
+       "porQue": "La madera viene del árbol, que es natural."
+      },
+      {
+       "id": "c",
+       "texto": "Es de color café",
+       "correcta": false,
+       "porQue": "El color no cuenta."
+      },
+      {
+       "id": "d",
+       "texto": "Es pesada",
+       "correcta": false,
+       "porQue": "El peso no define el origen."
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Diferenciar elementos naturales de elementos artificiales según su origen",
+     "nivel": "analizar",
+     "enunciado": "¿Cuál acción cuida lo natural?",
+     "calc": null,
+     "retroalimentacion": "Reciclar ahorra recursos naturales.",
+     "errorComun": "No reconocer las buenas acciones.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Botar basura al río",
+       "correcta": false,
+       "porQue": "Contamina el agua."
+      },
+      {
+       "id": "b",
+       "texto": "Reciclar el papel",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Cortar los árboles sin pensar",
+       "correcta": false,
+       "porQue": "Los árboles se acaban."
+      },
+      {
+       "id": "d",
+       "texto": "Dejar la luz prendida",
+       "correcta": false,
+       "porQue": "Gasta energía sin necesidad."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "candado",
+   "titulo": "El candado del explorador",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro del explorador.",
+   "acertijos": [
+    {
+     "q": "¿Cuál es natural?",
+     "ops": [
+      "Un lápiz",
+      "Un árbol",
+      "Una silla"
+     ],
+     "ok": 1,
+     "digito": 3,
+     "porQue": "El árbol crece solo."
+    },
+    {
+     "q": "¿Cuál es artificial?",
+     "ops": [
+      "Una nube",
+      "Una flor",
+      "Un carro"
+     ],
+     "ok": 2,
+     "digito": 5,
+     "porQue": "El carro lo fabrican personas."
+    },
+    {
+     "q": "El jugo de caja es...",
+     "ops": [
+      "Natural",
+      "Procesado",
+      "Un animal"
+     ],
+     "ok": 1,
+     "digito": 7,
+     "porQue": "Las personas lo preparan."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las dos frases. Tu docente las leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Hoy aprendí que un árbol es natural. Todavía no entiendo cuándo algo es procesado».",
+   "prompts": [
+    "Escribe: «Hoy aprendí que…» y «Todavía no entiendo…»."
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Distingues lo natural de lo artificial.",
+    "Explicas cómo las personas transforman lo natural.",
+    "Clasificas objetos de tu colegio y los cuidas."
+   ],
+   "siguiente": "Seguiremos con las materias primas: de dónde viene cada cosa."
+  }
+ ]
+}

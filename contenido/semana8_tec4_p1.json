@@ -1,0 +1,1356 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana8_tec4_p1.html",
+ "tituloPagina": "Semana 8 · Comunicación y redes sociales · Tecnología 4° · Período 1",
+ "h1": "Misión: mensajeros del mundo",
+ "sub": "Tecnología 4° · Semana 8",
+ "meta": {
+  "claseId": "semana8_tec4_p1",
+  "semana": 8,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "Comunicación y redes sociales",
+  "dba": "DBA: Diferencio productos tecnológicos de productos naturales, teniendo en cuenta los recursos y los procesos involucrados",
+  "cofres": [
+   {
+    "icono": "✉️",
+    "nombre": "Carta dorada"
+   },
+   {
+    "icono": "💬",
+    "nombre": "Burbuja amable"
+   },
+   {
+    "icono": "📱",
+    "nombre": "Celular brillante"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona del mensajero"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo mensajero"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: mensajeros del mundo!",
+   "mision": [
+    "🎯 Aprenderás: cómo cambió la comunicación y cómo usar las redes con respeto.",
+    "👆 Harás: comparar, clasificar mensajes, ordenar, jugar y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres del mensajero y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "Chrome es un navegador.",
+     "v": true,
+     "porQue": "Sirve para entrar a Internet."
+    },
+    {
+     "t": "Google es un navegador.",
+     "v": false,
+     "porQue": "Google es un buscador."
+    },
+    {
+     "t": "Predicción: antes los mensajes tardaban más en llegar.",
+     "v": true,
+     "porQue": "Las cartas viajaban días o semanas."
+    },
+    {
+     "t": "Predicción: hoy un mensaje puede llegar en segundos.",
+     "v": true,
+     "porQue": "Internet lo permite."
+    }
+   ],
+   "etapa": "calienta"
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · Comunicarse es compartir",
+   "texto": "Comunicarse es compartir mensajes con otras personas. Hay muchas formas: hablar, escribir, hacer señales o usar tecnología.",
+   "ejemplo": "Antes se usaba humo y cartas. Hoy usamos correo, chat y videollamadas.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w8-antes.svg",
+   "alt": "Señales de humo, carta, correo y celular",
+   "previa": {
+    "q": "¿Qué es comunicarse?",
+    "ops": [
+     "Compartir mensajes",
+     "Guardar secretos",
+     "Quedarse callado"
+    ],
+    "ok": 0,
+    "porQue": "Es un intercambio de mensajes."
+   },
+   "pasos": [
+    {
+     "t": "Alguien envía",
+     "d": "Tiene algo que decir.",
+     "ej": "Un saludo"
+    },
+    {
+     "t": "Hay un medio",
+     "d": "Por dónde viaja el mensaje.",
+     "ej": "Carta o celular"
+    },
+    {
+     "t": "Alguien recibe",
+     "d": "Entiende el mensaje.",
+     "ej": "Un amigo"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · Antes y ahora",
+   "texto": "Una carta tardaba días en llegar. Un mensaje digital llega en segundos. La tecnología hizo la comunicación más rápida.",
+   "ejemplo": "Mi abuela enviaba cartas. Yo mando mensajes por el celular y llegan al instante.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w8-carta.svg",
+   "alt": "Una carta tarda días y un mensaje digital llega en segundos",
+   "previa": {
+    "q": "¿Qué es más rápido?",
+    "ops": [
+     "El mensaje digital",
+     "La carta",
+     "Los dos igual"
+    ],
+    "ok": 0,
+    "porQue": "Llega casi al instante."
+   },
+   "pasos": [
+    {
+     "t": "Antes",
+     "d": "Cartas y señales.",
+     "ej": "Una carta"
+    },
+    {
+     "t": "Hoy",
+     "d": "Mensajes digitales.",
+     "ej": "Un chat"
+    },
+    {
+     "t": "Lo mismo",
+     "d": "Se comparte un mensaje.",
+     "ej": "Mensaje"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "Comunicarse es compartir",
+     "ans": [
+      "mensajes"
+     ],
+     "despues": ".",
+     "porQue": "Se envía y se recibe información."
+    },
+    {
+     "antes": "Antes los mensajes viajaban en",
+     "ans": [
+      "cartas",
+      "carta"
+     ],
+     "despues": ".",
+     "porQue": "Tardaban días."
+    },
+    {
+     "antes": "Hoy un mensaje digital llega en",
+     "ans": [
+      "segundos"
+     ],
+     "despues": ".",
+     "porQue": "Viaja por Internet."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une el medio con su época",
+   "intro": "Cada medio de comunicación es de una época.",
+   "ejemplo": "Carta se une con «Antes».",
+   "pares": [
+    {
+     "izq": "Señal de humo",
+     "der": "Antes",
+     "porQue": "Se usaba hace mucho."
+    },
+    {
+     "izq": "Carta",
+     "der": "Antes",
+     "porQue": "Tardaba días."
+    },
+    {
+     "izq": "Correo electrónico",
+     "der": "Hoy",
+     "porQue": "Llega en segundos."
+    },
+    {
+     "izq": "Videollamada",
+     "der": "Hoy",
+     "porQue": "Permite verse y hablar."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada medio con su descripción.",
+   "pares": [
+    {
+     "a": "Carta",
+     "b": "Papel y días",
+     "porQue": "Viaja por correo postal."
+    },
+    {
+     "a": "Chat",
+     "b": "Mensaje rápido",
+     "porQue": "Llega en segundos."
+    },
+    {
+     "a": "Correo",
+     "b": "Mensaje largo",
+     "porQue": "Se envía por Internet."
+    },
+    {
+     "a": "Videollamada",
+     "b": "Ver y hablar",
+     "porQue": "Permite compartir en vivo."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«Antes se mandaban cartas y tardaban días. Hoy un mensaje llega en segundos».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo cómo cambió la comunicación?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · Comunicación",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "recordar",
+     "enunciado": "Comunicarse es:",
+     "calc": null,
+     "retroalimentacion": "Se envía y se recibe un mensaje.",
+     "errorComun": "No saber qué es comunicar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Compartir mensajes",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Guardar secretos",
+       "correcta": false,
+       "porQue": "No es compartir."
+      },
+      {
+       "id": "c",
+       "texto": "Dormir",
+       "correcta": false,
+       "porQue": "No es comunicar."
+      },
+      {
+       "id": "d",
+       "texto": "Cortar papel",
+       "correcta": false,
+       "porQue": "No es comunicar."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "comprender",
+     "enunciado": "Una carta, frente a un mensaje digital, es:",
+     "calc": null,
+     "retroalimentacion": "Tarda días en llegar.",
+     "errorComun": "No comparar la velocidad.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Más rápida",
+       "correcta": false,
+       "porQue": "Tarda más."
+      },
+      {
+       "id": "b",
+       "texto": "Más lenta",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Igual de rápida",
+       "correcta": false,
+       "porQue": "Tarda más."
+      },
+      {
+       "id": "d",
+       "texto": "Instantánea",
+       "correcta": false,
+       "porQue": "Tarda días."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "aplicar",
+     "enunciado": "Para hablar y ver a tu abuela lejana usas:",
+     "calc": null,
+     "retroalimentacion": "Permite verse en vivo.",
+     "errorComun": "No conocer el medio.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una carta",
+       "correcta": false,
+       "porQue": "No se ven."
+      },
+      {
+       "id": "b",
+       "texto": "Un cuaderno",
+       "correcta": false,
+       "porQue": "No sirve."
+      },
+      {
+       "id": "c",
+       "texto": "Una videollamada",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Una regla",
+       "correcta": false,
+       "porQue": "No sirve."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · Formas de comunicarnos hoy",
+   "texto": "Hoy usamos correo, chat, llamadas y videollamadas. Cada una sirve para algo distinto.",
+   "ejemplo": "Para una tarea escribo un correo. Para hablar con un amigo uso un chat.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w8-canales.svg",
+   "alt": "Correo, chat y videollamada",
+   "previa": {
+    "q": "¿Cuál sirve para verse y hablar?",
+    "ops": [
+     "Videollamada",
+     "Correo",
+     "Carta"
+    ],
+    "ok": 0,
+    "porQue": "Permite ver a la otra persona."
+   },
+   "pasos": [
+    {
+     "t": "Correo",
+     "d": "Mensajes más largos.",
+     "ej": "Una tarea"
+    },
+    {
+     "t": "Chat",
+     "d": "Mensajes cortos y rápidos.",
+     "ej": "Un saludo"
+    },
+    {
+     "t": "Videollamada",
+     "d": "Se ve y se escucha.",
+     "ej": "Hablar con un familiar"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · Comunicarse acerca",
+   "texto": "La comunicación digital nos acerca a personas que están lejos. Pero también debemos cuidar el tiempo y no descuidar a quienes están cerca.",
+   "ejemplo": "Una videollamada acerca a un niño y su abuela, pero a la hora de comer dejamos el celular.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w8-cercanos.svg",
+   "alt": "Una familia lejana se acerca por una videollamada",
+   "previa": {
+    "q": "¿Qué hace la comunicación digital?",
+    "ops": [
+     "Acerca a las personas",
+     "Aleja a todos",
+     "No cambia nada"
+    ],
+    "ok": 0,
+    "porQue": "Permite estar en contacto."
+   },
+   "pasos": [
+    {
+     "t": "Nos acerca",
+     "d": "Hablamos con quienes están lejos.",
+     "ej": "Abuela en otra ciudad"
+    },
+    {
+     "t": "Nos distrae",
+     "d": "Puede quitarnos tiempo.",
+     "ej": "Mucho celular"
+    },
+    {
+     "t": "Buscamos equilibrio",
+     "d": "Usamos la tecnología con medida.",
+     "ej": "Un rato al día"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Completa",
+   "items": [
+    {
+     "antes": "Para ver y hablar con un familiar lejano uso una",
+     "ans": [
+      "videollamada"
+     ],
+     "despues": ".",
+     "porQue": "Se ve y se escucha."
+    },
+    {
+     "antes": "El correo sirve para mensajes más",
+     "ans": [
+      "largos"
+     ],
+     "despues": ".",
+     "porQue": "Se puede escribir con calma."
+    },
+    {
+     "antes": "La comunicación digital nos",
+     "ans": [
+      "acerca"
+     ],
+     "despues": "a quienes están lejos.",
+     "porQue": "Permite hablar en cualquier momento."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Ordena el envío de un mensaje",
+   "instruccion": "Ordena los pasos para enviar un mensaje amable.",
+   "ejemplo": "Primero se piensa y al final se envía.",
+   "items": [
+    "Pienso lo que quiero decir",
+    "Escribo el mensaje con respeto",
+    "Lo reviso",
+    "Lo envío"
+   ],
+   "porQue": "Pensar antes de enviar es parte del respeto."
+  },
+  {
+   "id": "t14",
+   "type": "drag",
+   "titulo": "Misión 2 · ¿Antes u hoy?",
+   "zonas": [
+    {
+     "id": "a",
+     "nombre": "Antes"
+    },
+    {
+     "id": "h",
+     "nombre": "Hoy"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Señal de humo",
+     "z": "a",
+     "porQue": "Se usaba hace mucho."
+    },
+    {
+     "t": "Carta en papel",
+     "z": "a",
+     "porQue": "Tardaba días."
+    },
+    {
+     "t": "Chat",
+     "z": "h",
+     "porQue": "Llega en segundos."
+    },
+    {
+     "t": "Videollamada",
+     "z": "h",
+     "porQue": "Permite verse en vivo."
+    },
+    {
+     "t": "Correo electrónico",
+     "z": "h",
+     "porQue": "Se envía por Internet."
+    },
+    {
+     "t": "Telegrama",
+     "z": "a",
+     "porQue": "Era de otra época."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "Una carta llega más rápido que un chat",
+     "correcta": 1,
+     "porQue": "El chat es más rápido."
+    },
+    {
+     "texto": "Una videollamada permite verse",
+     "correcta": 0,
+     "porQue": "Se ve y se escucha."
+    },
+    {
+     "texto": "Comunicarse es compartir mensajes",
+     "correcta": 0,
+     "porQue": "Se envía y se recibe."
+    },
+    {
+     "texto": "El correo es un medio digital",
+     "correcta": 0,
+     "porQue": "Se envía por Internet."
+    },
+    {
+     "texto": "Los mensajes ofensivos son buenos",
+     "correcta": 1,
+     "porQue": "Hay que ser respetuosos."
+    },
+    {
+     "texto": "Antes se usaban señales de humo",
+     "correcta": 0,
+     "porQue": "Era una forma antigua."
+    },
+    {
+     "texto": "Debo leer antes de enviar",
+     "correcta": 0,
+     "porQue": "Es una buena costumbre."
+    },
+    {
+     "texto": "Las redes acercan a las personas",
+     "correcta": 0,
+     "porQue": "Pueden acercar."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Nico dice: «Un mensaje digital tarda días en llegar».",
+     "v": false,
+     "porQue": "Llega en segundos."
+    },
+    {
+     "t": "Mía dice: «Debo pensar antes de enviar un mensaje».",
+     "v": true,
+     "porQue": "Mía acierta: así evitamos herir a otros."
+    },
+    {
+     "t": "Tomás dice: «Si es por chat, puedo decir lo que quiera».",
+     "v": false,
+     "porQue": "En línea también se debe respetar."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2 · Medios de comunicación",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "comprender",
+     "enunciado": "¿Cuál medio permite hablar y ver a otra persona?",
+     "calc": null,
+     "retroalimentacion": "Permite compartir en vivo.",
+     "errorComun": "No conocer los medios.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Videollamada",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Carta",
+       "correcta": false,
+       "porQue": "No se ve a la persona."
+      },
+      {
+       "id": "c",
+       "texto": "Telegrama",
+       "correcta": false,
+       "porQue": "Es solo texto."
+      },
+      {
+       "id": "d",
+       "texto": "Señal de humo",
+       "correcta": false,
+       "porQue": "No permite ver ni hablar."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "aplicar",
+     "enunciado": "Vas a mandar un mensaje. Antes de enviarlo debes:",
+     "calc": null,
+     "retroalimentacion": "Pensar evita problemas.",
+     "errorComun": "Actuar sin pensar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Enviarlo sin leer",
+       "correcta": false,
+       "porQue": "Puedes equivocarte."
+      },
+      {
+       "id": "b",
+       "texto": "Pensar y revisar",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Escribir con rabia",
+       "correcta": false,
+       "porQue": "Puedes herir."
+      },
+      {
+       "id": "d",
+       "texto": "Reenviarlo a todos",
+       "correcta": false,
+       "porQue": "No es lo mejor."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "analizar",
+     "enunciado": "¿Por qué debemos usar la comunicación digital con medida?",
+     "calc": null,
+     "retroalimentacion": "El equilibrio cuida las relaciones.",
+     "errorComun": "No ver el equilibrio.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque no sirve",
+       "correcta": false,
+       "porQue": "Sí sirve."
+      },
+      {
+       "id": "b",
+       "texto": "Porque se gasta",
+       "correcta": false,
+       "porQue": "No se gasta."
+      },
+      {
+       "id": "c",
+       "texto": "Para no descuidar a las personas cercanas",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Porque es peligrosa siempre",
+       "correcta": false,
+       "porQue": "Con cuidado es útil."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 3 · Mensajes con respeto",
+   "texto": "En línea también hay que ser amables. Un mensaje puede alegrar o lastimar. Antes de enviar, pienso si lo diría de frente.",
+   "ejemplo": "Un mensaje amable dice «gracias» o «buen trabajo». Un mensaje que ofende no se envía.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w8-respeto.svg",
+   "alt": "Mensajes amables y mensajes que no se deben enviar",
+   "previa": {
+    "q": "¿Qué mensaje es respetuoso?",
+    "ops": [
+     "Gracias por ayudarme",
+     "Eres tonto",
+     "No te hablo más"
+    ],
+    "ok": 0,
+    "porQue": "Es amable."
+   },
+   "pasos": [
+    {
+     "t": "Piensa",
+     "d": "¿Lo diría de frente?",
+     "ej": "Un saludo"
+    },
+    {
+     "t": "Escribe con amabilidad",
+     "d": "Usa palabras cálidas.",
+     "ej": "Gracias"
+    },
+    {
+     "t": "No ofendas",
+     "d": "Si no es amable, no lo envíes.",
+     "ej": "Evitar insultos"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · Las redes sociales y sus normas",
+   "texto": "Una red social es un lugar en línea donde las personas comparten mensajes y fotos. Es como un parque: hay que respetar las normas y cuidar a los demás.",
+   "ejemplo": "Hay edades mínimas y reglas de la familia: se usa con permiso y con un adulto.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w8-red.svg",
+   "alt": "Una red social como un parque virtual con normas",
+   "previa": {
+    "q": "Para usar una red social necesito:",
+    "ops": [
+     "Permiso de un adulto",
+     "Ninguna norma",
+     "Mentir sobre mi edad"
+    ],
+    "ok": 0,
+    "porQue": "La familia acompaña y cuida."
+   },
+   "pasos": [
+    {
+     "t": "Pide permiso",
+     "d": "Habla con tus padres.",
+     "ej": "¿Puedo ver este video?"
+    },
+    {
+     "t": "Cuida tus datos",
+     "d": "No compartas lo privado.",
+     "ej": "No dar dirección"
+    },
+    {
+     "t": "Respeta a todos",
+     "d": "Trata bien a los demás.",
+     "ej": "Sin insultos"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "fill",
+   "titulo": "Misión 3 · Completa",
+   "items": [
+    {
+     "antes": "Antes de enviar un mensaje debo",
+     "ans": [
+      "pensar"
+     ],
+     "despues": ".",
+     "porQue": "Así evito herir a otros."
+    },
+    {
+     "antes": "Para usar una red social necesito permiso de un",
+     "ans": [
+      "adulto"
+     ],
+     "despues": ".",
+     "porQue": "Me acompaña y me cuida."
+    },
+    {
+     "antes": "Si un mensaje ofende, no lo",
+     "ans": [
+      "envío",
+      "envio",
+      "envío."
+     ],
+     "despues": ".",
+     "porQue": "Debo ser respetuoso."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera del mensajero",
+   "rondas": [
+    {
+     "q": "¿Qué llega más rápido?",
+     "ops": [
+      "Un chat",
+      "Una carta",
+      "Una señal de humo"
+     ],
+     "ok": 0,
+     "porQue": "Llega en segundos."
+    },
+    {
+     "q": "¿Qué sirve para verse?",
+     "ops": [
+      "Videollamada",
+      "Carta",
+      "Correo"
+     ],
+     "ok": 0,
+     "porQue": "Se ve y se escucha."
+    },
+    {
+     "q": "¿Qué mensaje es amable?",
+     "ops": [
+      "Gracias",
+      "Tonto",
+      "Cállate"
+     ],
+     "ok": 0,
+     "porQue": "Es respetuoso."
+    },
+    {
+     "q": "Para usar una red social necesito...",
+     "ops": [
+      "Permiso de un adulto",
+      "Mentir",
+      "Nada"
+     ],
+     "ok": 0,
+     "porQue": "La familia acompaña."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa del mensajero",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 14,
+   "palabras": [
+    {
+     "palabra": "MENSAJE",
+     "pista": "Lo que se envía"
+    },
+    {
+     "palabra": "CARTA",
+     "pista": "Tarda días en llegar"
+    },
+    {
+     "palabra": "CORREO",
+     "pista": "Mensaje por Internet"
+    },
+    {
+     "palabra": "CHAT",
+     "pista": "Mensajes rápidos"
+    },
+    {
+     "palabra": "RESPETO",
+     "pista": "Trato amable"
+    },
+    {
+     "palabra": "VIDEOLLAMADA",
+     "pista": "Ver y hablar en vivo"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Misión 3 · Mensaje amable o no",
+   "intro": "Une cada mensaje con su tipo.",
+   "ejemplo": "«Gracias por ayudarme» se une con «Amable».",
+   "pares": [
+    {
+     "izq": "Gracias por ayudarme",
+     "der": "Amable",
+     "porQue": "Es respetuoso."
+    },
+    {
+     "izq": "Eres un tonto",
+     "der": "No se envía",
+     "porQue": "Ofende."
+    },
+    {
+     "izq": "Buen trabajo",
+     "der": "Amable",
+     "porQue": "Reconoce al otro."
+    },
+    {
+     "izq": "Cállate",
+     "der": "No se envía",
+     "porQue": "Es grosero."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "quiz",
+   "titulo": "Quiz 3 · Mensajeros",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "recordar",
+     "enunciado": "Un mensaje respetuoso es:",
+     "calc": null,
+     "retroalimentacion": "Es amable.",
+     "errorComun": "No distinguir el tono.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Gracias por ayudarme",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Eres tonto",
+       "correcta": false,
+       "porQue": "Ofende."
+      },
+      {
+       "id": "c",
+       "texto": "Cállate",
+       "correcta": false,
+       "porQue": "Es grosero."
+      },
+      {
+       "id": "d",
+       "texto": "No me hables",
+       "correcta": false,
+       "porQue": "Es poco amable."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "aplicar",
+     "enunciado": "Un compañero te escribe algo ofensivo. ¿Qué haces?",
+     "calc": null,
+     "retroalimentacion": "Pedir ayuda es lo seguro.",
+     "errorComun": "Reaccionar sin ayuda.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Respondo con insultos",
+       "correcta": false,
+       "porQue": "Empeora todo."
+      },
+      {
+       "id": "b",
+       "texto": "Se lo cuento a un adulto",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Lo reenvío a todos",
+       "correcta": false,
+       "porQue": "Puede lastimar."
+      },
+      {
+       "id": "d",
+       "texto": "Lo ignoro y me callo",
+       "correcta": false,
+       "porQue": "Es mejor contarle a un adulto."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "analizar",
+     "enunciado": "¿Por qué las redes sociales son como un parque?",
+     "calc": null,
+     "retroalimentacion": "Se comparte y se respeta.",
+     "errorComun": "No entender la analogía.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque tienen columpios",
+       "correcta": false,
+       "porQue": "No es literal."
+      },
+      {
+       "id": "b",
+       "texto": "Porque no hay normas",
+       "correcta": false,
+       "porQue": "Hay normas."
+      },
+      {
+       "id": "c",
+       "texto": "Porque hay personas y normas de convivencia",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Porque están vacías",
+       "correcta": false,
+       "porQue": "Hay personas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Pienso lo que voy a decir, lo escribo con respeto y lo reviso antes de enviarlo».",
+   "prompts": [
+    "Explica cómo escribirías un mensaje amable a un compañero que te ayudó."
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "Comunicarse es compartir",
+     "ans": [
+      "mensajes"
+     ],
+     "despues": ".",
+     "porQue": "Se envía y se recibe."
+    },
+    {
+     "antes": "Una carta es más",
+     "ans": [
+      "lenta"
+     ],
+     "despues": "que un chat.",
+     "porQue": "Tarda días."
+    },
+    {
+     "antes": "Un mensaje respetuoso es",
+     "ans": [
+      "amable"
+     ],
+     "despues": ".",
+     "porQue": "No ofende."
+    },
+    {
+     "antes": "Para usar una red social necesito permiso de un",
+     "ans": [
+      "adulto"
+     ],
+     "despues": ".",
+     "porQue": "Me cuida."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "recordar",
+     "enunciado": "Comunicarse es:",
+     "calc": null,
+     "retroalimentacion": "Es un intercambio.",
+     "errorComun": "No saber qué es.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Compartir mensajes",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Guardar secretos",
+       "correcta": false,
+       "porQue": "No es compartir."
+      },
+      {
+       "id": "c",
+       "texto": "Dormir",
+       "correcta": false,
+       "porQue": "No es comunicar."
+      },
+      {
+       "id": "d",
+       "texto": "Cortar papel",
+       "correcta": false,
+       "porQue": "No es comunicar."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "comprender",
+     "enunciado": "Una carta, frente a un chat, es:",
+     "calc": null,
+     "retroalimentacion": "Tarda más.",
+     "errorComun": "No comparar velocidades.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Más rápida",
+       "correcta": false,
+       "porQue": "Tarda días."
+      },
+      {
+       "id": "b",
+       "texto": "Más lenta",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Igual",
+       "correcta": false,
+       "porQue": "Tarda más."
+      },
+      {
+       "id": "d",
+       "texto": "Instantánea",
+       "correcta": false,
+       "porQue": "No lo es."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "aplicar",
+     "enunciado": "Para ver y hablar con tu tía lejana usas:",
+     "calc": null,
+     "retroalimentacion": "Permite verse.",
+     "errorComun": "No conocer el medio.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Carta",
+       "correcta": false,
+       "porQue": "No se ve."
+      },
+      {
+       "id": "b",
+       "texto": "Telegrama",
+       "correcta": false,
+       "porQue": "Es solo texto."
+      },
+      {
+       "id": "c",
+       "texto": "Videollamada",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Humo",
+       "correcta": false,
+       "porQue": "No sirve hoy."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "aplicar",
+     "enunciado": "Antes de enviar un mensaje:",
+     "calc": null,
+     "retroalimentacion": "Pensar evita problemas.",
+     "errorComun": "Actuar sin pensar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Lo envías sin leer",
+       "correcta": false,
+       "porQue": "Puedes equivocarte."
+      },
+      {
+       "id": "b",
+       "texto": "Lo escribes con rabia",
+       "correcta": false,
+       "porQue": "Puedes herir."
+      },
+      {
+       "id": "c",
+       "texto": "Lo reenvías a todos",
+       "correcta": false,
+       "porQue": "No conviene."
+      },
+      {
+       "id": "d",
+       "texto": "Piensas y revisas",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "analizar",
+     "enunciado": "Las redes sociales deben usarse:",
+     "calc": null,
+     "retroalimentacion": "Se usan con cuidado.",
+     "errorComun": "No ver las normas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Con respeto y con permiso de un adulto",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Sin normas",
+       "correcta": false,
+       "porQue": "Hay normas."
+      },
+      {
+       "id": "c",
+       "texto": "Mintiendo la edad",
+       "correcta": false,
+       "porQue": "No se debe."
+      },
+      {
+       "id": "d",
+       "texto": "A toda hora",
+       "correcta": false,
+       "porQue": "Hay que equilibrar."
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Comparar formas de comunicación antiguas y actuales y usar los medios digitales con respeto",
+     "nivel": "analizar",
+     "enunciado": "Si te escriben algo que te hace sentir mal:",
+     "calc": null,
+     "retroalimentacion": "Pedir ayuda es lo seguro.",
+     "errorComun": "Reaccionar solo.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Respondes igual",
+       "correcta": false,
+       "porQue": "Empeora."
+      },
+      {
+       "id": "b",
+       "texto": "Lo cuentas a un adulto",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Lo reenvías",
+       "correcta": false,
+       "porQue": "Puede lastimar."
+      },
+      {
+       "id": "d",
+       "texto": "Te callas siempre",
+       "correcta": false,
+       "porQue": "Mejor pedir ayuda."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "candado",
+   "titulo": "El candado del mensajero",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro del mensajero.",
+   "acertijos": [
+    {
+     "q": "¿Qué llega más rápido?",
+     "ops": [
+      "Carta",
+      "Chat",
+      "Humo"
+     ],
+     "ok": 1,
+     "digito": 3,
+     "porQue": "El chat llega en segundos."
+    },
+    {
+     "q": "Un mensaje respetuoso es...",
+     "ops": [
+      "Amable",
+      "Ofensivo",
+      "Grosero"
+     ],
+     "ok": 0,
+     "digito": 7,
+     "porQue": "Se cuida al otro."
+    },
+    {
+     "q": "Para usar una red social necesito...",
+     "ops": [
+      "Nada",
+      "Permiso de un adulto",
+      "Mentir"
+     ],
+     "ok": 1,
+     "digito": 2,
+     "porQue": "La familia acompaña."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las dos frases. Tu docente las leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Hoy aprendí que hay que ser amables en línea. Todavía no entiendo cómo se bloquea a alguien».",
+   "prompts": [
+    "Escribe: «Hoy aprendí que…» y «Todavía no entiendo…»."
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Comparas la comunicación de antes con la de hoy.",
+    "Escribes mensajes amables.",
+    "Conoces normas básicas de las redes sociales."
+   ],
+   "siguiente": "Seguiremos con la seguridad en la red y la netiqueta."
+  }
+ ]
+}

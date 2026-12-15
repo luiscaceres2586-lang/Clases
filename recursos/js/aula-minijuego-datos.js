@@ -79,14 +79,23 @@ window.AULA_MINIJUEGOS = {
     ] },
 
   /* ================= TECNOLOGÍA 4° · PERÍODO 1 ================= */
-  'tec4_p1_s1': { juego: 'canon', titulo: 'Cañón del computador', despues: 't08',
-    instr: 'Arma tu computador disparando a la parte correcta. Apunta arrastrando y suelta para lanzar.',
-    rondas: [
-      { q: '¿Qué parte sirve para ESCRIBIR letras y números?', ops: ['Mouse', 'Teclado', 'Pantalla'], ok: 1 },
-      { q: '¿Qué parte MUESTRA lo que hace el computador?', ops: ['Pantalla', 'Teclado', 'Cable de poder'], ok: 0 },
-      { q: '¿Con qué mueves el puntero y haces clic?', ops: ['Teclado', 'Parlante', 'Mouse'], ok: 2 },
-      { q: '¿Qué le da ENERGÍA al computador?', ops: ['Cable de poder', 'Mouse', 'Pantalla'], ok: 0 }
-    ] },
+  'tec4_p1_s1': {"juego": "atrapa", "titulo": "Atrapa lo natural", "instr": "Caen objetos del entorno. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!", "rondas": [{"q": "Atrapa SOLO lo NATURAL", "buenas": ["Río", "Árbol", "Nube", "Montaña"], "malas": ["Lápiz", "Carro", "Tablero", "Celular"]}, {"q": "Atrapa SOLO lo ARTIFICIAL", "buenas": ["Silla", "Computador", "Casa", "Bicicleta"], "malas": ["Flor", "Piedra", "Sol", "Lluvia"]}, {"q": "Atrapa lo que sale de ÁRBOLES", "buenas": ["Madera", "Papel", "Manzana", "Hojas"], "malas": ["Plástico", "Metal", "Vidrio", "Lana"]}], "despues": "t09"},
+
+  'tec4_p1_s2': {"juego": "clasifica", "titulo": "Clasifica el origen", "instr": "Arrastra cada materia prima a la caja correcta.", "cajas": ["Vegetal", "Animal"], "items": [["Madera", 0], ["Algodón", 0], ["Lana", 1], ["Cuero", 1], ["Papel", 0], ["Leche", 1]], "despues": "t09"},
+
+  'tec4_p1_s3': {"juego": "canon", "titulo": "Cañón del taller", "instr": "Dispara a la herramienta correcta.", "rondas": [{"q": "¿Qué herramienta sirve para CORTAR?", "ops": ["Tijeras", "Regla", "Lápiz"], "ok": 0}, {"q": "¿Qué herramienta sirve para CLAVAR?", "ops": ["Pegante", "Martillo", "Borrador"], "ok": 1}, {"q": "¿Qué herramienta sirve para MEDIR?", "ops": ["Regla", "Tijeras", "Grapadora"], "ok": 0}, {"q": "¿Qué herramienta sirve para UNIR hojas?", "ops": ["Martillo", "Destornillador", "Grapadora"], "ok": 2}], "despues": "t09"},
+
+  'tec4_p1_s4': {"juego": "ordena", "titulo": "Ordena el proceso", "instr": "Ordena los pasos del proceso artesanal.", "rondas": [{"q": "Ordena: hacer una vasija", "orden": ["Amasar la arcilla", "Moldear con las manos", "Dejar secar", "Cocer en el horno"]}, {"q": "Ordena: tejer una mochila", "orden": ["Escoger los hilos", "Montar el telar", "Tejer", "Coser los bordes"]}], "despues": "t09"},
+
+  'tec4_p1_s5': {"juego": "clasifica", "titulo": "Artesanal o industrial", "instr": "Arrastra cada producto a su caja.", "cajas": ["Artesanal", "Industrial"], "items": [["Vasija a mano", 0], ["Mochila wayúu", 0], ["Botella de plástico", 1], ["Galletas de paquete", 1], ["Sombrero tejido", 0], ["Juguete de fábrica", 1]], "despues": "t09"},
+
+  'tec4_p1_s6': {"juego": "atrapa", "titulo": "Atrapa la conexión", "instr": "Caen palabras. Atrapa con la cesta SOLO las que cumplen la regla.", "rondas": [{"q": "Atrapa lo que se CONECTA a Internet", "buenas": ["Computador", "Celular", "Tablet", "Televisor inteligente"], "malas": ["Lápiz", "Piedra", "Cuaderno", "Cuchara"]}, {"q": "Atrapa usos de Internet", "buenas": ["Aprender", "Comunicarse", "Informarse", "Investigar"], "malas": ["Cortar", "Clavar", "Medir telas", "Hornear"]}], "despues": "t09"},
+
+  'tec4_p1_s7': {"juego": "clasifica", "titulo": "Navegador o buscador", "instr": "Arrastra cada nombre a su caja.", "cajas": ["Navegador", "Buscador"], "items": [["Chrome", 0], ["Google", 1], ["Edge", 0], ["Bing", 1], ["Firefox", 0], ["DuckDuckGo", 1]], "despues": "t09"},
+
+  'tec4_p1_s8': {"juego": "clasifica", "titulo": "Mensaje amable o no", "instr": "Arrastra cada mensaje a su caja.", "cajas": ["Amable", "No se envía"], "items": [["Gracias por ayudarme", 0], ["Eres tonto", 1], ["Buen trabajo", 0], ["Cállate", 1], ["Feliz cumpleaños", 0], ["No te quiero", 1]], "despues": "t09"},
+
+  'tec4_p1_s9': {"juego": "clasifica", "titulo": "Se comparte o no", "instr": "Arrastra cada dato a su caja.", "cajas": ["Puedo compartir", "No se comparte"], "items": [["Mi dibujo", 0], ["Mi contraseña", 1], ["Un chiste amable", 0], ["Mi dirección", 1], ["Mi comida favorita", 0], ["Mi teléfono", 1]], "despues": "t09"},
 
   /* ================= ARITMÉTICA 4° · PERÍODO 4 ================= */
   'mat4_p4_s1': { juego: 'atrapa', titulo: 'Atrapa el decimal',

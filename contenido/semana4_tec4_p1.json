@@ -1,0 +1,1357 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana4_tec4_p1.html",
+ "tituloPagina": "Semana 4 · El proceso artesanal: hecho a mano · Tecnología 4° · Período 1",
+ "h1": "Misión: el taller de los artesanos",
+ "sub": "Tecnología 4° · Semana 4",
+ "meta": {
+  "claseId": "semana4_tec4_p1",
+  "semana": 4,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "El proceso artesanal: hecho a mano",
+  "dba": "DBA: Diferencio productos tecnológicos de productos naturales, teniendo en cuenta los recursos y los procesos involucrados",
+  "cofres": [
+   {
+    "icono": "🏺",
+    "nombre": "Vasija de arcilla"
+   },
+   {
+    "icono": "🧶",
+    "nombre": "Ovillo mágico"
+   },
+   {
+    "icono": "🎒",
+    "nombre": "Mochila wayúu"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona del artesano"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo artesano"
+   }
+  ],
+  "tema": "bosque"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: el taller de los artesanos!",
+   "mision": [
+    "🎯 Aprenderás: cómo se hacen las artesanías y por qué cada pieza es única.",
+    "👆 Harás: seguir pasos, clasificar, unir, ordenar, jugar y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres del artesano y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "Unas tijeras son una herramienta.",
+     "v": true,
+     "porQue": "Ayudan a cortar con menos esfuerzo."
+    },
+    {
+     "t": "Un martillo sirve para cortar papel.",
+     "v": false,
+     "porQue": "El martillo golpea y clava."
+    },
+    {
+     "t": "Predicción: una vasija hecha a mano es idéntica a otra.",
+     "v": false,
+     "porQue": "Al hacerla a mano, cada una queda un poco distinta."
+    },
+    {
+     "t": "Predicción: una mochila wayúu se teje con las manos.",
+     "v": true,
+     "porQue": "Las tejedoras wayúu la hacen con hilo, aguja y mucha paciencia."
+    }
+   ],
+   "etapa": "calienta"
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · ¿Qué es lo artesanal?",
+   "texto": "Un producto artesanal se hace a mano, con herramientas simples y mucha habilidad. La persona que lo hace es un artesano.",
+   "ejemplo": "En Ráquira, Boyacá, hacen vasijas de arcilla. En La Guajira, las mujeres wayúu tejen mochilas.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w4-artesanos.svg",
+   "alt": "Tres artesanías de Colombia: vasija de Ráquira, tejido y mochila wayúu",
+   "previa": {
+    "q": "¿Cómo se hace un producto artesanal?",
+    "ops": [
+     "A mano",
+     "Solo con máquinas",
+     "Sin personas"
+    ],
+    "ok": 0,
+    "porQue": "El trabajo de las manos es lo principal."
+   },
+   "pasos": [
+    {
+     "t": "Se hace a mano",
+     "d": "Una persona lo moldea o lo teje.",
+     "ej": "Tejer una mochila"
+    },
+    {
+     "t": "Usa herramientas simples",
+     "d": "Agujas, telar, torno o cuchillo.",
+     "ej": "Un telar"
+    },
+    {
+     "t": "Cada pieza es única",
+     "d": "Nunca queda idéntica a otra.",
+     "ej": "Dos vasijas distintas"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · Cada pieza es única",
+   "texto": "Cuando algo se hace a mano, siempre hay pequeñas diferencias. Por eso el trabajo artesanal es especial y se valora mucho.",
+   "ejemplo": "Dos vasijas del mismo artesano pueden tener tamaño, color o forma distinta.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w4-unico.svg",
+   "alt": "Tres vasijas hechas a mano, cada una distinta en tamaño y color",
+   "previa": {
+    "q": "¿Por qué una pieza artesanal es única?",
+    "ops": [
+     "Porque se hace a mano",
+     "Porque es de plástico",
+     "Porque se hace en serie"
+    ],
+    "ok": 0,
+    "porQue": "El trabajo manual deja diferencias."
+   },
+   "pasos": [
+    {
+     "t": "Observa",
+     "d": "Mira dos piezas del mismo artesano.",
+     "ej": "Dos vasijas"
+    },
+    {
+     "t": "Compara",
+     "d": "Busca diferencias de forma y color.",
+     "ej": "Más alta, más ancha"
+    },
+    {
+     "t": "Valora",
+     "d": "Cada una tomó tiempo y cuidado.",
+     "ej": "Horas de trabajo"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "Lo artesanal se hace a",
+     "ans": [
+      "mano"
+     ],
+     "despues": ".",
+     "porQue": "Las manos son lo principal."
+    },
+    {
+     "antes": "Cada pieza artesanal es",
+     "ans": [
+      "única",
+      "unica"
+     ],
+     "despues": ".",
+     "porQue": "Nunca queda idéntica a otra."
+    },
+    {
+     "antes": "La persona que hace artesanías es un",
+     "ans": [
+      "artesano"
+     ],
+     "despues": ".",
+     "porQue": "Usa su habilidad con las manos."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une la artesanía con su lugar",
+   "intro": "Cada artesanía es típica de un lugar de Colombia.",
+   "ejemplo": "La mochila se une con «La Guajira».",
+   "pares": [
+    {
+     "izq": "Mochila wayúu",
+     "der": "La Guajira",
+     "porQue": "La tejen las mujeres wayúu."
+    },
+    {
+     "izq": "Vasija de arcilla",
+     "der": "Ráquira",
+     "porQue": "Allí hay muchos alfareros."
+    },
+    {
+     "izq": "Sombrero vueltiao",
+     "der": "Córdoba",
+     "porQue": "Se trenza con caña flecha."
+    },
+    {
+     "izq": "Hamaca",
+     "der": "Costa Caribe",
+     "porQue": "Se teje con hilos de colores."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada artesano con su producto.",
+   "pares": [
+    {
+     "a": "Alfarero",
+     "b": "Vasija",
+     "porQue": "Moldea la arcilla."
+    },
+    {
+     "a": "Tejedora",
+     "b": "Mochila",
+     "porQue": "Teje con hilos."
+    },
+    {
+     "a": "Carpintero",
+     "b": "Mueble",
+     "porQue": "Trabaja la madera."
+    },
+    {
+     "a": "Sombrerero",
+     "b": "Sombrero",
+     "porQue": "Trenza fibras."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«Lo artesanal se hace a mano y cada pieza es única, como una vasija de arcilla».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo qué es un producto artesanal?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · Lo artesanal",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "recordar",
+     "enunciado": "Un producto artesanal se hace:",
+     "calc": null,
+     "retroalimentacion": "La mano de la persona es lo principal.",
+     "errorComun": "Confundirlo con lo industrial.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "A mano",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Con robots",
+       "correcta": false,
+       "porQue": "Eso es industrial."
+      },
+      {
+       "id": "c",
+       "texto": "En una gran fábrica",
+       "correcta": false,
+       "porQue": "Eso es industrial."
+      },
+      {
+       "id": "d",
+       "texto": "Sin personas",
+       "correcta": false,
+       "porQue": "Siempre hay un artesano."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "comprender",
+     "enunciado": "Una pieza artesanal es única porque:",
+     "calc": null,
+     "retroalimentacion": "El trabajo manual deja diferencias.",
+     "errorComun": "No ver la diferencia de lo manual.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Se imprime igual",
+       "correcta": false,
+       "porQue": "No se imprime."
+      },
+      {
+       "id": "b",
+       "texto": "Cada una se hace distinta a mano",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Se hace rápido",
+       "correcta": false,
+       "porQue": "Toma tiempo."
+      },
+      {
+       "id": "d",
+       "texto": "Es de plástico",
+       "correcta": false,
+       "porQue": "No depende del material."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "aplicar",
+     "enunciado": "La mochila wayúu es de:",
+     "calc": null,
+     "retroalimentacion": "La tejen las mujeres wayúu.",
+     "errorComun": "No conocer la artesanía colombiana.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Santander",
+       "correcta": false,
+       "porQue": "Allí hay otras artesanías."
+      },
+      {
+       "id": "b",
+       "texto": "Bogotá",
+       "correcta": false,
+       "porQue": "No es típica de allí."
+      },
+      {
+       "id": "c",
+       "texto": "La Guajira",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Amazonas",
+       "correcta": false,
+       "porQue": "Allí hay otras artesanías."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · Hacer una vasija paso a paso",
+   "texto": "Para hacer una vasija se sigue un proceso: se amasa la arcilla, se moldea con las manos, se deja secar y se cuece en un horno.",
+   "ejemplo": "El artesano no usa moldes industriales: da forma a la arcilla con sus dedos.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w4-pasos.svg",
+   "alt": "Del montón de arcilla se moldea con las manos hasta formar una vasija",
+   "previa": {
+    "q": "¿Qué se hace primero?",
+    "ops": [
+     "Amasar la arcilla",
+     "Cocer la vasija",
+     "Venderla"
+    ],
+    "ok": 0,
+    "porQue": "Primero se prepara el material."
+   },
+   "pasos": [
+    {
+     "t": "Se amasa",
+     "d": "Se quita el aire y se ablanda la arcilla.",
+     "ej": "Bola de arcilla"
+    },
+    {
+     "t": "Se moldea",
+     "d": "Con las manos se levanta la forma.",
+     "ej": "Paredes de la vasija"
+    },
+    {
+     "t": "Se seca y se cuece",
+     "d": "Se hornea para que quede dura.",
+     "ej": "Horno"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · De la lana al tejido",
+   "texto": "Tejer también es un proceso artesanal. Con hilos y un telar se cruzan fibras hasta formar una tela o una mochila.",
+   "ejemplo": "Una mochila wayúu puede tardar semanas porque cada puntada se hace a mano.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w4-tejido.svg",
+   "alt": "Del hilo de lana tejido en un telar se hace una mochila",
+   "previa": {
+    "q": "¿Qué usa una tejedora?",
+    "ops": [
+     "Hilo y telar",
+     "Solo una máquina",
+     "Un molde"
+    ],
+    "ok": 0,
+    "porQue": "Teje con sus manos y un telar."
+   },
+   "pasos": [
+    {
+     "t": "Prepara el hilo",
+     "d": "Escoge los colores.",
+     "ej": "Ovillo rojo"
+    },
+    {
+     "t": "Teje",
+     "d": "Cruza los hilos en el telar.",
+     "ej": "Telar"
+    },
+    {
+     "t": "Termina",
+     "d": "Cose los bordes y pone la correa.",
+     "ej": "Mochila terminada"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Completa el proceso",
+   "items": [
+    {
+     "antes": "Primero se amasa la",
+     "ans": [
+      "arcilla"
+     ],
+     "despues": ".",
+     "porQue": "Es la materia prima de la vasija."
+    },
+    {
+     "antes": "La vasija se moldea con las",
+     "ans": [
+      "manos"
+     ],
+     "despues": ".",
+     "porQue": "No usa moldes industriales."
+    },
+    {
+     "antes": "Después se deja secar y se cuece en el",
+     "ans": [
+      "horno"
+     ],
+     "despues": ".",
+     "porQue": "El calor la endurece."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Ordena el proceso de la vasija",
+   "instruccion": "Ordena los pasos para hacer una vasija de arcilla.",
+   "ejemplo": "Primero la arcilla y al final la vasija terminada.",
+   "items": [
+    "Se amasa la arcilla",
+    "Se moldea con las manos",
+    "Se deja secar",
+    "Se cuece en el horno"
+   ],
+   "porQue": "Cada paso prepara el siguiente."
+  },
+  {
+   "id": "t14",
+   "type": "drag",
+   "titulo": "Misión 2 · ¿Artesanal o industrial?",
+   "zonas": [
+    {
+     "id": "a",
+     "nombre": "Artesanal"
+    },
+    {
+     "id": "i",
+     "nombre": "Industrial"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Mochila tejida a mano",
+     "z": "a",
+     "porQue": "La teje una persona."
+    },
+    {
+     "t": "Vasija de Ráquira",
+     "z": "a",
+     "porQue": "La moldea un alfarero."
+    },
+    {
+     "t": "Botella de plástico",
+     "z": "i",
+     "porQue": "Una máquina la fabrica."
+    },
+    {
+     "t": "Lata de atún",
+     "z": "i",
+     "porQue": "Una fábrica la produce."
+    },
+    {
+     "t": "Sombrero vueltiao",
+     "z": "a",
+     "porQue": "Se trenza a mano."
+    },
+    {
+     "t": "Tenis de fábrica",
+     "z": "i",
+     "porQue": "Se arman en serie."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "Lo artesanal se hace a mano",
+     "correcta": 0,
+     "porQue": "La mano del artesano es lo principal."
+    },
+    {
+     "texto": "Cada pieza artesanal es idéntica",
+     "correcta": 1,
+     "porQue": "Siempre hay pequeñas diferencias."
+    },
+    {
+     "texto": "Ráquira es famosa por la alfarería",
+     "correcta": 0,
+     "porQue": "Allí hacen vasijas de arcilla."
+    },
+    {
+     "texto": "La arcilla es una materia prima mineral",
+     "correcta": 0,
+     "porQue": "Se saca del suelo."
+    },
+    {
+     "texto": "Una mochila wayúu se hace en serie",
+     "correcta": 1,
+     "porQue": "Se teje una por una."
+    },
+    {
+     "texto": "La vasija se cuece en un horno",
+     "correcta": 0,
+     "porQue": "El calor la endurece."
+    },
+    {
+     "texto": "Los artesanos usan solo máquinas",
+     "correcta": 1,
+     "porQue": "Usan sus manos."
+    },
+    {
+     "texto": "El tejido es un proceso artesanal",
+     "correcta": 0,
+     "porQue": "Se hace con las manos."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Marta dice: «Dos vasijas hechas a mano quedan exactamente iguales».",
+     "v": false,
+     "porQue": "Siempre hay pequeñas diferencias."
+    },
+    {
+     "t": "Julián dice: «Una mochila wayúu toma tiempo porque se teje a mano».",
+     "v": true,
+     "porQue": "Julián acierta: cada puntada es manual."
+    },
+    {
+     "t": "Paula dice: «Lo artesanal no vale porque no es rápido».",
+     "v": false,
+     "porQue": "Su valor está en el tiempo, la habilidad y que es único."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2 · El proceso artesanal",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "comprender",
+     "enunciado": "¿Qué se necesita para hacer una vasija?",
+     "calc": null,
+     "retroalimentacion": "El proceso combina material, trabajo manual y calor.",
+     "errorComun": "Olvidar el horno.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Arcilla, manos y un horno",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Solo un molde",
+       "correcta": false,
+       "porQue": "No usa moldes industriales."
+      },
+      {
+       "id": "c",
+       "texto": "Solo pintura",
+       "correcta": false,
+       "porQue": "La pintura no la forma."
+      },
+      {
+       "id": "d",
+       "texto": "Solo agua",
+       "correcta": false,
+       "porQue": "El agua no basta."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál es el orden correcto?",
+     "calc": null,
+     "retroalimentacion": "Cada paso prepara el siguiente.",
+     "errorComun": "No seguir la secuencia.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Cocer, amasar, secar, moldear",
+       "correcta": false,
+       "porQue": "Está al revés."
+      },
+      {
+       "id": "b",
+       "texto": "Amasar, moldear, secar, cocer",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Secar, moldear, cocer, amasar",
+       "correcta": false,
+       "porQue": "No tiene sentido."
+      },
+      {
+       "id": "d",
+       "texto": "Moldear, cocer, amasar, secar",
+       "correcta": false,
+       "porQue": "Está desordenado."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "analizar",
+     "enunciado": "La mochila wayúu es valiosa porque:",
+     "calc": null,
+     "retroalimentacion": "Su valor está en el tiempo y la habilidad.",
+     "errorComun": "No valorar lo manual.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Se hace rápido",
+       "correcta": false,
+       "porQue": "Toma semanas."
+      },
+      {
+       "id": "b",
+       "texto": "Se hace en serie",
+       "correcta": false,
+       "porQue": "Se teje una por una."
+      },
+      {
+       "id": "c",
+       "texto": "Es única y tarda mucho en hacerse",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Es de plástico",
+       "correcta": false,
+       "porQue": "Se teje con hilos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 3 · El museo artesanal del aula",
+   "texto": "Un museo es un lugar donde se muestran objetos valiosos. En nuestro museo mostramos con orgullo lo que hicimos con las manos.",
+   "ejemplo": "Cada pieza lleva el nombre de quien la hizo y una frase que cuenta cómo la creó.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w4-museo.svg",
+   "alt": "Museo del aula con tres vasijas sobre pedestales",
+   "previa": {
+    "q": "¿Qué se muestra en un museo artesanal?",
+    "ops": [
+     "Piezas hechas a mano",
+     "Solo fotos de fábricas",
+     "Basura"
+    ],
+    "ok": 0,
+    "porQue": "Se exhibe el trabajo manual."
+   },
+   "pasos": [
+    {
+     "t": "Crea tu pieza",
+     "d": "Hazla con calma y con tus manos.",
+     "ej": "Una vasija de plastilina"
+    },
+    {
+     "t": "Ponle nombre",
+     "d": "Escribe quién la hizo.",
+     "ej": "Hecha por Ana"
+    },
+    {
+     "t": "Cuéntala",
+     "d": "Explica cómo la creaste.",
+     "ej": "Primero amasé"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · Los saberes de la familia",
+   "texto": "Muchos abuelos saben tejer, tallar madera o cocinar con recetas antiguas. Esos saberes se heredan y hacen parte de nuestra cultura.",
+   "ejemplo": "Si preguntas a tu abuela, quizá te enseñe a tejer una pulsera.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w4-abuelos.svg",
+   "alt": "Dos niños preguntan a una abuela qué sabe hacer a mano",
+   "previa": {
+    "q": "¿Qué podemos aprender de los abuelos?",
+    "ops": [
+     "Oficios y saberes manuales",
+     "Nada",
+     "Solo juegos de video"
+    ],
+    "ok": 0,
+    "porQue": "Los abuelos guardan saberes valiosos."
+   },
+   "pasos": [
+    {
+     "t": "Pregunta",
+     "d": "¿Qué sabes hacer con las manos?",
+     "ej": "Tejer, tallar"
+    },
+    {
+     "t": "Escucha",
+     "d": "Pon atención a la historia.",
+     "ej": "Cómo aprendió"
+    },
+    {
+     "t": "Agradece",
+     "d": "Valora su saber.",
+     "ej": "Gracias, abuela"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "fill",
+   "titulo": "Misión 3 · Completa",
+   "items": [
+    {
+     "antes": "El museo muestra piezas hechas a",
+     "ans": [
+      "mano"
+     ],
+     "despues": ".",
+     "porQue": "Es trabajo artesanal."
+    },
+    {
+     "antes": "Muchos abuelos saben oficios",
+     "ans": [
+      "manuales",
+      "artesanales"
+     ],
+     "despues": ".",
+     "porQue": "Son saberes que se heredan."
+    },
+    {
+     "antes": "Cada pieza lleva el nombre de quien la",
+     "ans": [
+      "hizo"
+     ],
+     "despues": ".",
+     "porQue": "Reconocemos al autor."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera del artesano",
+   "rondas": [
+    {
+     "q": "¿Qué usa un alfarero?",
+     "ops": [
+      "Arcilla",
+      "Robot",
+      "Plástico"
+     ],
+     "ok": 0,
+     "porQue": "Moldea arcilla con sus manos."
+    },
+    {
+     "q": "¿Qué usa una tejedora?",
+     "ops": [
+      "Telar e hilos",
+      "Horno",
+      "Tijeras gigantes"
+     ],
+     "ok": 0,
+     "porQue": "Teje con hilos."
+    },
+    {
+     "q": "Una pieza artesanal es...",
+     "ops": [
+      "Única",
+      "Idéntica a otra",
+      "Hecha por robots"
+     ],
+     "ok": 0,
+     "porQue": "Siempre queda diferente."
+    },
+    {
+     "q": "¿Dónde hacen vasijas de arcilla?",
+     "ops": [
+      "Ráquira",
+      "La Luna",
+      "El mar"
+     ],
+     "ok": 0,
+     "porQue": "Es un pueblo de alfareros."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa del artesano",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 12,
+   "palabras": [
+    {
+     "palabra": "ARCILLA",
+     "pista": "Material de las vasijas"
+    },
+    {
+     "palabra": "TEJER",
+     "pista": "Cruzar hilos"
+    },
+    {
+     "palabra": "ARTESANO",
+     "pista": "Quien trabaja con las manos"
+    },
+    {
+     "palabra": "HORNO",
+     "pista": "Endurece la vasija"
+    },
+    {
+     "palabra": "TELAR",
+     "pista": "Armazón para tejer"
+    },
+    {
+     "palabra": "UNICA",
+     "pista": "Ninguna pieza es igual a otra"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Misión 3 · ¿Con qué trabaja?",
+   "intro": "Une cada artesano con su material.",
+   "ejemplo": "El alfarero se une con «Arcilla».",
+   "pares": [
+    {
+     "izq": "Alfarero",
+     "der": "Arcilla",
+     "porQue": "Moldea vasijas."
+    },
+    {
+     "izq": "Tejedora",
+     "der": "Hilos",
+     "porQue": "Teje telas y mochilas."
+    },
+    {
+     "izq": "Carpintero",
+     "der": "Madera",
+     "porQue": "Hace muebles."
+    },
+    {
+     "izq": "Sombrerero",
+     "der": "Fibras",
+     "porQue": "Trenza sombreros."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "quiz",
+   "titulo": "Quiz 3 · Artesanos de Colombia",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "recordar",
+     "enunciado": "Un alfarero trabaja con:",
+     "calc": null,
+     "retroalimentacion": "El alfarero moldea arcilla.",
+     "errorComun": "Confundir oficios.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Arcilla",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Lana",
+       "correcta": false,
+       "porQue": "Eso es del tejedor."
+      },
+      {
+       "id": "c",
+       "texto": "Madera",
+       "correcta": false,
+       "porQue": "Eso es del carpintero."
+      },
+      {
+       "id": "d",
+       "texto": "Hierro",
+       "correcta": false,
+       "porQue": "No es su material principal."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "aplicar",
+     "enunciado": "Quieres un objeto único hecho por una persona. Eliges:",
+     "calc": null,
+     "retroalimentacion": "Lo hecho a mano es único.",
+     "errorComun": "No distinguir lo manual de lo industrial.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una botella de fábrica",
+       "correcta": false,
+       "porQue": "Se hace en serie."
+      },
+      {
+       "id": "b",
+       "texto": "Una vasija artesanal",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Una lata",
+       "correcta": false,
+       "porQue": "Se hace en serie."
+      },
+      {
+       "id": "d",
+       "texto": "Un vaso desechable",
+       "correcta": false,
+       "porQue": "Se hace en serie."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "analizar",
+     "enunciado": "Preguntar a los abuelos por sus oficios sirve para:",
+     "calc": null,
+     "retroalimentacion": "Los saberes se heredan.",
+     "errorComun": "No valorar la cultura.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Perder el tiempo",
+       "correcta": false,
+       "porQue": "Aprendemos mucho."
+      },
+      {
+       "id": "b",
+       "texto": "Olvidar tradiciones",
+       "correcta": false,
+       "porQue": "Las conserva."
+      },
+      {
+       "id": "c",
+       "texto": "Valorar y conservar los saberes de la familia",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Evitar trabajar",
+       "correcta": false,
+       "porQue": "No tiene relación."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Primero amasé la arcilla, luego la moldeé con mis manos y la dejé secar».",
+   "prompts": [
+    "Explica los pasos para hacer un objeto con tus manos, por ejemplo una vasija de plastilina."
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "Lo artesanal se hace a",
+     "ans": [
+      "mano"
+     ],
+     "despues": ".",
+     "porQue": "Es el trabajo de una persona."
+    },
+    {
+     "antes": "Cada pieza artesanal es",
+     "ans": [
+      "única",
+      "unica"
+     ],
+     "despues": ".",
+     "porQue": "Nunca queda igual."
+    },
+    {
+     "antes": "La vasija se moldea con arcilla y se cuece en el",
+     "ans": [
+      "horno"
+     ],
+     "despues": ".",
+     "porQue": "El calor la endurece."
+    },
+    {
+     "antes": "Las mochilas wayúu son de",
+     "ans": [
+      "La Guajira",
+      "Guajira"
+     ],
+     "despues": ".",
+     "porQue": "Las tejen mujeres wayúu."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "recordar",
+     "enunciado": "Un producto artesanal se hace:",
+     "calc": null,
+     "retroalimentacion": "Lo principal es el trabajo manual.",
+     "errorComun": "Confundir con lo industrial.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "A mano",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Con robots",
+       "correcta": false,
+       "porQue": "Eso es industrial."
+      },
+      {
+       "id": "c",
+       "texto": "Con una máquina grande",
+       "correcta": false,
+       "porQue": "Eso es industrial."
+      },
+      {
+       "id": "d",
+       "texto": "Sin personas",
+       "correcta": false,
+       "porQue": "Siempre hay un artesano."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "comprender",
+     "enunciado": "Un producto artesanal se diferencia de uno industrial porque:",
+     "calc": null,
+     "retroalimentacion": "La mano del artesano lo hace único.",
+     "errorComun": "Confundir precio con proceso.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Es más barato",
+       "correcta": false,
+       "porQue": "No siempre."
+      },
+      {
+       "id": "b",
+       "texto": "Se hace a mano y es único",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Se hace con máquinas rápidas",
+       "correcta": false,
+       "porQue": "Eso es industrial."
+      },
+      {
+       "id": "d",
+       "texto": "Es de plástico",
+       "correcta": false,
+       "porQue": "Depende del producto."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "aplicar",
+     "enunciado": "Para hacer una vasija se usa:",
+     "calc": null,
+     "retroalimentacion": "La arcilla se moldea.",
+     "errorComun": "No conocer el material.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Solo agua",
+       "correcta": false,
+       "porQue": "No basta."
+      },
+      {
+       "id": "b",
+       "texto": "Solo madera",
+       "correcta": false,
+       "porQue": "No es el material."
+      },
+      {
+       "id": "c",
+       "texto": "Arcilla y las manos",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Solo papel",
+       "correcta": false,
+       "porQue": "No es el material."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál es el orden del proceso de la vasija?",
+     "calc": null,
+     "retroalimentacion": "Se prepara, se forma y se endurece.",
+     "errorComun": "No seguir la secuencia.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Cocer, secar, moldear, amasar",
+       "correcta": false,
+       "porQue": "Está al revés."
+      },
+      {
+       "id": "b",
+       "texto": "Secar, cocer, amasar, moldear",
+       "correcta": false,
+       "porQue": "Está desordenado."
+      },
+      {
+       "id": "c",
+       "texto": "Moldear, amasar, cocer, secar",
+       "correcta": false,
+       "porQue": "No tiene sentido."
+      },
+      {
+       "id": "d",
+       "texto": "Amasar, moldear, secar y cocer",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "analizar",
+     "enunciado": "Dos vasijas del mismo artesano son diferentes porque:",
+     "calc": null,
+     "retroalimentacion": "El trabajo manual deja diferencias.",
+     "errorComun": "No entender lo artesanal.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Se hicieron a mano",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Se hicieron con molde",
+       "correcta": false,
+       "porQue": "No usa moldes."
+      },
+      {
+       "id": "c",
+       "texto": "Las hizo una máquina",
+       "correcta": false,
+       "porQue": "Eso es industrial."
+      },
+      {
+       "id": "d",
+       "texto": "Son de plástico",
+       "correcta": false,
+       "porQue": "Son de arcilla."
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Valorar el proceso artesanal y explicar por qué cada pieza hecha a mano es única",
+     "nivel": "analizar",
+     "enunciado": "¿Por qué es valiosa una mochila wayúu?",
+     "calc": null,
+     "retroalimentacion": "El tiempo y la habilidad la hacen valiosa.",
+     "errorComun": "No valorar lo manual.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Se hace en un minuto",
+       "correcta": false,
+       "porQue": "Toma semanas."
+      },
+      {
+       "id": "b",
+       "texto": "Es única y se teje con paciencia",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Se hace en serie",
+       "correcta": false,
+       "porQue": "Se teje una por una."
+      },
+      {
+       "id": "d",
+       "texto": "Es de metal",
+       "correcta": false,
+       "porQue": "Se teje con hilos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "candado",
+   "titulo": "El candado del artesano",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro del artesano.",
+   "acertijos": [
+    {
+     "q": "Lo artesanal se hace...",
+     "ops": [
+      "Con robots",
+      "A mano",
+      "Sin personas"
+     ],
+     "ok": 1,
+     "digito": 2,
+     "porQue": "La mano es lo principal."
+    },
+    {
+     "q": "Una vasija se cuece en...",
+     "ops": [
+      "Un horno",
+      "Una nevera",
+      "Una piscina"
+     ],
+     "ok": 0,
+     "digito": 9,
+     "porQue": "El calor la endurece."
+    },
+    {
+     "q": "Cada pieza artesanal es...",
+     "ops": [
+      "Idéntica",
+      "Única",
+      "De plástico"
+     ],
+     "ok": 1,
+     "digito": 6,
+     "porQue": "Siempre hay diferencias."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las dos frases. Tu docente las leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Hoy aprendí que lo artesanal es único. Todavía no entiendo cómo se teje una mochila».",
+   "prompts": [
+    "Escribe: «Hoy aprendí que…» y «Todavía no entiendo…»."
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Explicas qué es un producto artesanal.",
+    "Ordenas los pasos para crear una vasija.",
+    "Valoras el trabajo hecho a mano."
+   ],
+   "siguiente": "Seguiremos con el proceso industrial: las fábricas."
+  }
+ ]
+}

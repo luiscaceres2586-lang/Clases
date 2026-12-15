@@ -1,0 +1,1367 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana2_tec4_p1.html",
+ "tituloPagina": "Semana 2 · Materias primas: el origen de las cosas · Tecnología 4° · Período 1",
+ "h1": "Misión: detectives del origen",
+ "sub": "Tecnología 4° · Semana 2",
+ "meta": {
+  "claseId": "semana2_tec4_p1",
+  "semana": 2,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "Materias primas: el origen de las cosas",
+  "dba": "DBA: Diferencio productos tecnológicos de productos naturales, teniendo en cuenta los recursos y los procesos involucrados",
+  "cofres": [
+   {
+    "icono": "🌿",
+    "nombre": "Semilla detective"
+   },
+   {
+    "icono": "🐑",
+    "nombre": "Lana mágica"
+   },
+   {
+    "icono": "⛏️",
+    "nombre": "Pica de oro"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona del origen"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo detective"
+   }
+  ],
+  "tema": "bosque"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: detectives del origen!",
+   "mision": [
+    "🎯 Aprenderás: de qué materias primas están hechas las cosas que usas.",
+    "👆 Harás: seguir pistas, unir, ordenar secuencias, jugar y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres de detective y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "La silla de madera es natural.",
+     "v": false,
+     "porQue": "La silla la fabrican personas. La madera sí es natural."
+    },
+    {
+     "t": "El jugo de caja es procesado.",
+     "v": true,
+     "porQue": "Viene de una fruta, pero lo prepararon personas."
+    },
+    {
+     "t": "Predicción: la lana viene de las ovejas.",
+     "v": true,
+     "porQue": "La oveja produce lana que se esquila."
+    },
+    {
+     "t": "Predicción: el papel se hace con piedras.",
+     "v": false,
+     "porQue": "El papel se hace con la fibra de los árboles."
+    }
+   ],
+   "etapa": "calienta"
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · ¿Qué es una materia prima?",
+   "texto": "La materia prima es el material natural con el que se fabrica un producto. Es el primer paso del camino de un objeto.",
+   "ejemplo": "La silla de tu salón se hizo con madera. La madera es la materia prima y el árbol es su origen.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-origen.svg",
+   "alt": "Del árbol al tronco y de ahí a una silla de madera",
+   "previa": {
+    "q": "¿Cuál es la materia prima de una silla de madera?",
+    "ops": [
+     "La madera",
+     "El clavo",
+     "La pintura"
+    ],
+    "ok": 0,
+    "porQue": "La madera es el material con el que se hace la silla."
+   },
+   "pasos": [
+    {
+     "t": "Mira el producto",
+     "d": "Elige un objeto terminado.",
+     "ej": "Una silla"
+    },
+    {
+     "t": "Pregunta de qué está hecho",
+     "d": "Busca el material principal.",
+     "ej": "Madera"
+    },
+    {
+     "t": "Busca su origen",
+     "d": "Piensa de dónde sale ese material.",
+     "ej": "El árbol"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · Vegetal, animal o mineral",
+   "texto": "Las materias primas vienen de tres lugares. Vegetal: de las plantas. Animal: de los animales. Mineral: del suelo y las rocas.",
+   "ejemplo": "El algodón es vegetal, la lana es animal y el hierro es mineral.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-tipos.svg",
+   "alt": "Tres tipos de materia prima: vegetal con algodón, animal con oveja y mineral con roca",
+   "previa": {
+    "q": "¿De dónde viene la lana?",
+    "ops": [
+     "De una oveja",
+     "De una roca",
+     "De una flor"
+    ],
+    "ok": 0,
+    "porQue": "La lana se esquila de las ovejas."
+   },
+   "pasos": [
+    {
+     "t": "Vegetal",
+     "d": "Sale de las plantas.",
+     "ej": "Madera, algodón, caucho"
+    },
+    {
+     "t": "Animal",
+     "d": "Sale de los animales.",
+     "ej": "Lana, cuero, leche"
+    },
+    {
+     "t": "Mineral",
+     "d": "Sale de la tierra.",
+     "ej": "Hierro, arcilla, sal"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "La madera es una materia prima",
+     "ans": [
+      "vegetal"
+     ],
+     "despues": ".",
+     "porQue": "Viene de los árboles, que son plantas."
+    },
+    {
+     "antes": "La lana es una materia prima",
+     "ans": [
+      "animal"
+     ],
+     "despues": ".",
+     "porQue": "Viene de las ovejas."
+    },
+    {
+     "antes": "El hierro es una materia prima",
+     "ans": [
+      "mineral"
+     ],
+     "despues": ".",
+     "porQue": "Se saca de las rocas bajo la tierra."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une la materia prima con su origen",
+   "intro": "Cada materia prima sale de un lugar.",
+   "ejemplo": "La lana se une con «Oveja».",
+   "pares": [
+    {
+     "izq": "Lana",
+     "der": "Oveja",
+     "porQue": "La lana es animal."
+    },
+    {
+     "izq": "Madera",
+     "der": "Árbol",
+     "porQue": "La madera es vegetal."
+    },
+    {
+     "izq": "Algodón",
+     "der": "Planta",
+     "porQue": "El algodón es vegetal."
+    },
+    {
+     "izq": "Hierro",
+     "der": "Roca",
+     "porQue": "El hierro es mineral."
+    },
+    {
+     "izq": "Leche",
+     "der": "Vaca",
+     "porQue": "La leche es animal."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada producto con su materia prima.",
+   "pares": [
+    {
+     "a": "Cuaderno",
+     "b": "Árbol",
+     "porQue": "El papel sale de los árboles."
+    },
+    {
+     "a": "Saco",
+     "b": "Lana",
+     "porQue": "El saco se teje con lana."
+    },
+    {
+     "a": "Camiseta",
+     "b": "Algodón",
+     "porQue": "La tela sale del algodón."
+    },
+    {
+     "a": "Olla",
+     "b": "Metal",
+     "porQue": "La olla se hace con metal."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«La materia prima es de donde sale un producto. Por ejemplo, el papel sale de los árboles».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo qué es una materia prima?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · Materias primas",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "recordar",
+     "enunciado": "¿Qué es una materia prima?",
+     "calc": null,
+     "retroalimentacion": "La materia prima es el punto de partida de un producto.",
+     "errorComun": "Confundirla con el producto terminado.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El material natural con el que se fabrica algo",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "El producto ya terminado",
+       "correcta": false,
+       "porQue": "Eso es el producto final."
+      },
+      {
+       "id": "c",
+       "texto": "La máquina de la fábrica",
+       "correcta": false,
+       "porQue": "Eso es una herramienta."
+      },
+      {
+       "id": "d",
+       "texto": "El empaque",
+       "correcta": false,
+       "porQue": "Eso protege el producto."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "comprender",
+     "enunciado": "La lana de un saco viene de:",
+     "calc": null,
+     "retroalimentacion": "La lana es una materia prima animal.",
+     "errorComun": "No saber el origen de la lana.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una roca",
+       "correcta": false,
+       "porQue": "La roca es mineral."
+      },
+      {
+       "id": "b",
+       "texto": "Una oveja",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Un árbol",
+       "correcta": false,
+       "porQue": "El árbol da madera."
+      },
+      {
+       "id": "d",
+       "texto": "Una flor",
+       "correcta": false,
+       "porQue": "Una flor no produce lana."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "aplicar",
+     "enunciado": "El hierro de una olla viene de:",
+     "calc": null,
+     "retroalimentacion": "El hierro es mineral.",
+     "errorComun": "Confundir mineral con vegetal.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Las plantas",
+       "correcta": false,
+       "porQue": "Las plantas no dan hierro."
+      },
+      {
+       "id": "b",
+       "texto": "Los animales",
+       "correcta": false,
+       "porQue": "Los animales no dan hierro."
+      },
+      {
+       "id": "c",
+       "texto": "El suelo y las rocas",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Las nubes",
+       "correcta": false,
+       "porQue": "Las nubes no tienen metales."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · De la oveja al saco",
+   "texto": "Muchas materias primas pasan por pasos antes de ser un producto. Con la lana se hace hilo, y con el hilo se teje la prenda.",
+   "ejemplo": "Oveja, lana, hilo y saco: cada paso la transforma un poco más.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-lana.svg",
+   "alt": "De la oveja a la lana y de la lana a un saco",
+   "previa": {
+    "q": "¿Qué sale primero?",
+    "ops": [
+     "La lana",
+     "El saco",
+     "El hilo"
+    ],
+    "ok": 0,
+    "porQue": "Primero se esquila la lana de la oveja."
+   },
+   "pasos": [
+    {
+     "t": "Se obtiene",
+     "d": "Se esquila la lana de la oveja.",
+     "ej": "Oveja"
+    },
+    {
+     "t": "Se hila",
+     "d": "La lana se vuelve hilo.",
+     "ej": "Ovillo"
+    },
+    {
+     "t": "Se teje",
+     "d": "El hilo se une para hacer una prenda.",
+     "ej": "Saco"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · De la planta a tu camiseta",
+   "texto": "El algodón es una materia prima vegetal. Se cosecha, se hila y se teje para hacer telas.",
+   "ejemplo": "Cuando usas una camiseta de algodón, usas la fibra de una planta.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-algodon.svg",
+   "alt": "Del algodón de la planta a la camiseta",
+   "previa": {
+    "q": "¿Qué tipo de materia prima es el algodón?",
+    "ops": [
+     "Vegetal",
+     "Animal",
+     "Mineral"
+    ],
+    "ok": 0,
+    "porQue": "El algodón crece en una planta."
+   },
+   "pasos": [
+    {
+     "t": "Se cultiva",
+     "d": "La planta de algodón crece en el campo.",
+     "ej": "Campo de algodón"
+    },
+    {
+     "t": "Se cosecha",
+     "d": "Se recogen las motas blancas.",
+     "ej": "Mota de algodón"
+    },
+    {
+     "t": "Se teje",
+     "d": "Las fibras se hacen tela.",
+     "ej": "Tela de camiseta"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Completa la secuencia",
+   "items": [
+    {
+     "antes": "Oveja → lana → hilo →",
+     "ans": [
+      "saco",
+      "prenda"
+     ],
+     "despues": ".",
+     "porQue": "Con el hilo de lana se teje un saco."
+    },
+    {
+     "antes": "Planta → algodón → tela →",
+     "ans": [
+      "camiseta"
+     ],
+     "despues": ".",
+     "porQue": "La tela de algodón se corta y se cose."
+    },
+    {
+     "antes": "Árbol → madera → papel →",
+     "ans": [
+      "cuaderno"
+     ],
+     "despues": ".",
+     "porQue": "El papel se corta y se une como cuaderno."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Ordena la secuencia de la lana",
+   "instruccion": "Ordena los pasos para fabricar un saco de lana.",
+   "ejemplo": "Primero la oveja y al final el saco.",
+   "items": [
+    "Se esquila la oveja",
+    "Se hace el hilo de lana",
+    "Se teje la tela",
+    "Se hace el saco"
+   ],
+   "porQue": "El orden va de la materia prima al producto."
+  },
+  {
+   "id": "t14",
+   "type": "drag",
+   "titulo": "Misión 2 · Clasifica las materias primas",
+   "zonas": [
+    {
+     "id": "v",
+     "nombre": "Vegetal"
+    },
+    {
+     "id": "a",
+     "nombre": "Animal"
+    },
+    {
+     "id": "m",
+     "nombre": "Mineral"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Madera",
+     "z": "v",
+     "porQue": "Viene de los árboles."
+    },
+    {
+     "t": "Algodón",
+     "z": "v",
+     "porQue": "Viene de una planta."
+    },
+    {
+     "t": "Lana",
+     "z": "a",
+     "porQue": "Viene de la oveja."
+    },
+    {
+     "t": "Cuero",
+     "z": "a",
+     "porQue": "Viene de la piel de los animales."
+    },
+    {
+     "t": "Hierro",
+     "z": "m",
+     "porQue": "Viene de las rocas."
+    },
+    {
+     "t": "Sal",
+     "z": "m",
+     "porQue": "Se saca del suelo o del mar."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "La lana es de origen animal",
+     "correcta": 0,
+     "porQue": "Viene de las ovejas."
+    },
+    {
+     "texto": "El papel se hace con piedras",
+     "correcta": 1,
+     "porQue": "Se hace con fibras de los árboles."
+    },
+    {
+     "texto": "El algodón es vegetal",
+     "correcta": 0,
+     "porQue": "Crece en una planta."
+    },
+    {
+     "texto": "El hierro es vegetal",
+     "correcta": 1,
+     "porQue": "Es mineral."
+    },
+    {
+     "texto": "La madera viene de los árboles",
+     "correcta": 0,
+     "porQue": "Es una materia prima vegetal."
+    },
+    {
+     "texto": "El cuero es mineral",
+     "correcta": 1,
+     "porQue": "Es animal."
+    },
+    {
+     "texto": "La sal es mineral",
+     "correcta": 0,
+     "porQue": "Se saca del suelo o del mar."
+    },
+    {
+     "texto": "La leche es vegetal",
+     "correcta": 1,
+     "porQue": "Es animal."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Ana dice: «El saco de lana viene de un árbol».",
+     "v": false,
+     "porQue": "La lana viene de la oveja, que es un animal."
+    },
+    {
+     "t": "Pedro dice: «El papel viene de los árboles».",
+     "v": true,
+     "porQue": "Pedro acierta: el papel se hace con la fibra de la madera."
+    },
+    {
+     "t": "Lucía dice: «La camiseta es la materia prima del algodón».",
+     "v": false,
+     "porQue": "El algodón es la materia prima. La camiseta es el producto final."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2 · De la materia prima al producto",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "comprender",
+     "enunciado": "¿Cuál es el orden correcto?",
+     "calc": null,
+     "retroalimentacion": "Se parte de la materia prima y se llega al producto.",
+     "errorComun": "Empezar por el producto final.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Oveja, lana, hilo, saco",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Saco, hilo, lana, oveja",
+       "correcta": false,
+       "porQue": "Va al revés."
+      },
+      {
+       "id": "c",
+       "texto": "Lana, saco, oveja, hilo",
+       "correcta": false,
+       "porQue": "No sigue los pasos."
+      },
+      {
+       "id": "d",
+       "texto": "Hilo, oveja, saco, lana",
+       "correcta": false,
+       "porQue": "Está desordenado."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "aplicar",
+     "enunciado": "Para fabricar un cuaderno, la materia prima principal viene de:",
+     "calc": null,
+     "retroalimentacion": "El papel se hace con la fibra de los árboles.",
+     "errorComun": "Pensar que todo papel es de minerales.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Los minerales",
+       "correcta": false,
+       "porQue": "Los minerales dan metal."
+      },
+      {
+       "id": "b",
+       "texto": "Los árboles",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "El petróleo",
+       "correcta": false,
+       "porQue": "El petróleo da plástico."
+      },
+      {
+       "id": "d",
+       "texto": "El algodón",
+       "correcta": false,
+       "porQue": "El algodón es para tela."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "analizar",
+     "enunciado": "Una camiseta de algodón tiene materia prima:",
+     "calc": null,
+     "retroalimentacion": "El algodón crece en una planta.",
+     "errorComun": "Creer que la ropa es siempre animal.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Animal",
+       "correcta": false,
+       "porQue": "El algodón no viene de un animal."
+      },
+      {
+       "id": "b",
+       "texto": "Mineral",
+       "correcta": false,
+       "porQue": "No sale de las rocas."
+      },
+      {
+       "id": "c",
+       "texto": "Vegetal",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Artificial",
+       "correcta": false,
+       "porQue": "El algodón es natural."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 3 · Mural del origen",
+   "texto": "Cada objeto de tu mochila tiene una materia prima. Cuando identificas su origen, entiendes cómo cuidar los recursos.",
+   "ejemplo": "El cuaderno viene del árbol. La lata de atún viene del mineral. El saco viene de la oveja.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-cuaderno.svg",
+   "alt": "Del árbol al papel y del papel al cuaderno",
+   "previa": {
+    "q": "¿De qué árbol sale la materia prima del cuaderno?",
+    "ops": [
+     "Del tronco de un árbol",
+     "De una roca",
+     "De una oveja"
+    ],
+    "ok": 0,
+    "porQue": "El papel se hace con la fibra de los árboles."
+   },
+   "pasos": [
+    {
+     "t": "Elige un objeto",
+     "d": "Escoge algo de tu mochila.",
+     "ej": "Cuaderno"
+    },
+    {
+     "t": "Busca su materia prima",
+     "d": "Piensa de qué está hecho.",
+     "ej": "Papel"
+    },
+    {
+     "t": "Rastrea su origen",
+     "d": "Piensa de dónde sale el material.",
+     "ej": "Árbol"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · Minerales que usamos",
+   "texto": "Los minerales se sacan del suelo en minas. Con ellos se fabrican latas, ollas, cables y herramientas.",
+   "ejemplo": "La lata de conservas se hace con acero, un metal que sale del hierro de la tierra.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-mineral.svg",
+   "alt": "De la roca con metal a una lata de conservas",
+   "previa": {
+    "q": "¿De dónde sale el metal de una lata?",
+    "ops": [
+     "De la tierra",
+     "De un árbol",
+     "De una oveja"
+    ],
+    "ok": 0,
+    "porQue": "Los metales se sacan de las minas."
+   },
+   "pasos": [
+    {
+     "t": "Se extrae",
+     "d": "Se saca la roca de la mina.",
+     "ej": "Mina"
+    },
+    {
+     "t": "Se funde",
+     "d": "La roca se calienta para sacar el metal.",
+     "ej": "Horno"
+    },
+    {
+     "t": "Se moldea",
+     "d": "El metal se convierte en lata.",
+     "ej": "Lata de atún"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "fill",
+   "titulo": "Misión 3 · Completa el mural",
+   "items": [
+    {
+     "antes": "El cuaderno viene de los",
+     "ans": [
+      "árboles",
+      "arboles"
+     ],
+     "despues": ".",
+     "porQue": "Su papel sale de la madera."
+    },
+    {
+     "antes": "La lata viene de un",
+     "ans": [
+      "mineral",
+      "metal"
+     ],
+     "despues": ".",
+     "porQue": "Se hace con metal de la tierra."
+    },
+    {
+     "antes": "El saco viene de la",
+     "ans": [
+      "oveja",
+      "lana"
+     ],
+     "despues": ".",
+     "porQue": "Se hace con lana."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera del detective",
+   "rondas": [
+    {
+     "q": "¿Cuál es vegetal?",
+     "ops": [
+      "Madera",
+      "Lana",
+      "Hierro"
+     ],
+     "ok": 0,
+     "porQue": "La madera sale de los árboles."
+    },
+    {
+     "q": "¿Cuál es animal?",
+     "ops": [
+      "Algodón",
+      "Lana",
+      "Sal"
+     ],
+     "ok": 1,
+     "porQue": "La lana sale de la oveja."
+    },
+    {
+     "q": "¿Cuál es mineral?",
+     "ops": [
+      "Cuero",
+      "Papel",
+      "Hierro"
+     ],
+     "ok": 2,
+     "porQue": "El hierro sale de la tierra."
+    },
+    {
+     "q": "¿De qué materia prima es una camiseta?",
+     "ops": [
+      "Algodón",
+      "Hierro",
+      "Piedra"
+     ],
+     "ok": 0,
+     "porQue": "La camiseta se hace con algodón."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa de materias primas",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 12,
+   "palabras": [
+    {
+     "palabra": "LANA",
+     "pista": "La da la oveja"
+    },
+    {
+     "palabra": "MADERA",
+     "pista": "Sale de los árboles"
+    },
+    {
+     "palabra": "ALGODON",
+     "pista": "Planta con motas blancas"
+    },
+    {
+     "palabra": "HIERRO",
+     "pista": "Metal que sale de las rocas"
+    },
+    {
+     "palabra": "CUERO",
+     "pista": "Piel de los animales"
+    },
+    {
+     "palabra": "MINERAL",
+     "pista": "Sale del suelo"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Misión 3 · De la materia prima al producto",
+   "intro": "Une cada producto con su materia prima.",
+   "ejemplo": "El cuaderno se une con «Madera».",
+   "pares": [
+    {
+     "izq": "Cuaderno",
+     "der": "Madera",
+     "porQue": "El papel sale de los árboles."
+    },
+    {
+     "izq": "Saco",
+     "der": "Lana",
+     "porQue": "Se teje con lana."
+    },
+    {
+     "izq": "Camiseta",
+     "der": "Algodón",
+     "porQue": "La tela sale del algodón."
+    },
+    {
+     "izq": "Olla",
+     "der": "Metal",
+     "porQue": "Se hace con metal."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "quiz",
+   "titulo": "Quiz 3 · Detectives del origen",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "recordar",
+     "enunciado": "La madera es una materia prima:",
+     "calc": null,
+     "retroalimentacion": "La madera sale de los árboles.",
+     "errorComun": "Confundir vegetal con mineral.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Vegetal",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Animal",
+       "correcta": false,
+       "porQue": "No viene de un animal."
+      },
+      {
+       "id": "c",
+       "texto": "Mineral",
+       "correcta": false,
+       "porQue": "No viene de las rocas."
+      },
+      {
+       "id": "d",
+       "texto": "Artificial",
+       "correcta": false,
+       "porQue": "Es natural."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "aplicar",
+     "enunciado": "¿De qué está hecha una lata de conservas?",
+     "calc": null,
+     "retroalimentacion": "El metal es una materia prima mineral.",
+     "errorComun": "Pensar que todo viene de plantas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "De lana",
+       "correcta": false,
+       "porQue": "La lana es para tela."
+      },
+      {
+       "id": "b",
+       "texto": "De un metal que viene de la tierra",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "De madera",
+       "correcta": false,
+       "porQue": "La madera es para papel o muebles."
+      },
+      {
+       "id": "d",
+       "texto": "De algodón",
+       "correcta": false,
+       "porQue": "El algodón es para telas."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "analizar",
+     "enunciado": "Un cuaderno, un saco y una olla vienen de materias primas:",
+     "calc": null,
+     "retroalimentacion": "Cada objeto sale de un origen distinto.",
+     "errorComun": "Creer que todo sale del mismo lugar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Solo vegetales",
+       "correcta": false,
+       "porQue": "Hay de tres tipos."
+      },
+      {
+       "id": "b",
+       "texto": "Solo animales",
+       "correcta": false,
+       "porQue": "Hay de tres tipos."
+      },
+      {
+       "id": "c",
+       "texto": "Vegetal, animal y mineral",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Solo minerales",
+       "correcta": false,
+       "porQue": "Hay de tres tipos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Mi cuaderno viene de un árbol. Primero se corta la madera, luego se hace papel».",
+   "prompts": [
+    "Escoge un objeto de tu mochila y explica de qué materia prima viene."
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "La lana es",
+     "ans": [
+      "animal"
+     ],
+     "despues": ".",
+     "porQue": "Viene de la oveja."
+    },
+    {
+     "antes": "El algodón es",
+     "ans": [
+      "vegetal"
+     ],
+     "despues": ".",
+     "porQue": "Viene de una planta."
+    },
+    {
+     "antes": "El hierro es",
+     "ans": [
+      "mineral"
+     ],
+     "despues": ".",
+     "porQue": "Se saca de las rocas."
+    },
+    {
+     "antes": "Oveja → lana → hilo →",
+     "ans": [
+      "saco",
+      "prenda"
+     ],
+     "despues": ".",
+     "porQue": "Con el hilo se teje un saco."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "recordar",
+     "enunciado": "Una materia prima es:",
+     "calc": null,
+     "retroalimentacion": "Es el punto de partida.",
+     "errorComun": "Confundirla con el producto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El material natural con el que se fabrica un producto",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "El producto terminado",
+       "correcta": false,
+       "porQue": "Eso es el producto."
+      },
+      {
+       "id": "c",
+       "texto": "Una máquina",
+       "correcta": false,
+       "porQue": "Eso es una herramienta."
+      },
+      {
+       "id": "d",
+       "texto": "Un empaque",
+       "correcta": false,
+       "porQue": "Eso protege el producto."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "comprender",
+     "enunciado": "La lana es una materia prima:",
+     "calc": null,
+     "retroalimentacion": "La lana sale de la oveja.",
+     "errorComun": "Confundir el origen.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Vegetal",
+       "correcta": false,
+       "porQue": "No sale de una planta."
+      },
+      {
+       "id": "b",
+       "texto": "Animal",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Mineral",
+       "correcta": false,
+       "porQue": "No sale de las rocas."
+      },
+      {
+       "id": "d",
+       "texto": "Artificial",
+       "correcta": false,
+       "porQue": "Es natural."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "aplicar",
+     "enunciado": "Para fabricar un cuaderno, la materia prima principal viene de:",
+     "calc": null,
+     "retroalimentacion": "El papel sale de la madera.",
+     "errorComun": "Confundir papel con tela.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Los minerales",
+       "correcta": false,
+       "porQue": "Dan metal."
+      },
+      {
+       "id": "b",
+       "texto": "El petróleo",
+       "correcta": false,
+       "porQue": "Da plástico."
+      },
+      {
+       "id": "c",
+       "texto": "Los árboles",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "El algodón",
+       "correcta": false,
+       "porQue": "Da tela."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "aplicar",
+     "enunciado": "Una camiseta de algodón viene de:",
+     "calc": null,
+     "retroalimentacion": "El algodón es vegetal.",
+     "errorComun": "Creer que la ropa es animal.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un animal",
+       "correcta": false,
+       "porQue": "El algodón no es animal."
+      },
+      {
+       "id": "b",
+       "texto": "Una roca",
+       "correcta": false,
+       "porQue": "No es mineral."
+      },
+      {
+       "id": "c",
+       "texto": "Una nube",
+       "correcta": false,
+       "porQue": "No viene de las nubes."
+      },
+      {
+       "id": "d",
+       "texto": "Una planta",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "analizar",
+     "enunciado": "¿Cuál es el orden correcto?",
+     "calc": null,
+     "retroalimentacion": "Se va de la materia prima al producto.",
+     "errorComun": "Empezar por el producto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Árbol, madera, papel, cuaderno",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Cuaderno, papel, madera, árbol",
+       "correcta": false,
+       "porQue": "Va al revés."
+      },
+      {
+       "id": "c",
+       "texto": "Papel, árbol, cuaderno, madera",
+       "correcta": false,
+       "porQue": "No tiene sentido."
+      },
+      {
+       "id": "d",
+       "texto": "Madera, cuaderno, árbol, papel",
+       "correcta": false,
+       "porQue": "Está desordenado."
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Identificar la materia prima de un producto y su origen vegetal, animal o mineral",
+     "nivel": "analizar",
+     "enunciado": "Una olla de metal usa una materia prima:",
+     "calc": null,
+     "retroalimentacion": "El metal sale de minas.",
+     "errorComun": "No saber de dónde sale el metal.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Vegetal",
+       "correcta": false,
+       "porQue": "No es de plantas."
+      },
+      {
+       "id": "b",
+       "texto": "Mineral",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Animal",
+       "correcta": false,
+       "porQue": "No es de animales."
+      },
+      {
+       "id": "d",
+       "texto": "Procesada",
+       "correcta": false,
+       "porQue": "Es una materia prima antes de procesarse."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "candado",
+   "titulo": "El candado del detective",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro del origen.",
+   "acertijos": [
+    {
+     "q": "La lana sale de...",
+     "ops": [
+      "Una oveja",
+      "Un árbol",
+      "Una roca"
+     ],
+     "ok": 0,
+     "digito": 4,
+     "porQue": "La lana es animal."
+    },
+    {
+     "q": "El papel sale de...",
+     "ops": [
+      "Una roca",
+      "Un árbol",
+      "Una vaca"
+     ],
+     "ok": 1,
+     "digito": 6,
+     "porQue": "El papel sale de la madera."
+    },
+    {
+     "q": "El hierro es...",
+     "ops": [
+      "Vegetal",
+      "Animal",
+      "Mineral"
+     ],
+     "ok": 2,
+     "digito": 2,
+     "porQue": "El hierro sale de las rocas."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las dos frases. Tu docente las leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Hoy aprendí que la lana viene de la oveja. Todavía no entiendo cómo se saca el hierro».",
+   "prompts": [
+    "Escribe: «Hoy aprendí que…» y «Todavía no entiendo…»."
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Dices qué es una materia prima.",
+    "Clasificas materias primas en vegetales, animales y minerales.",
+    "Ordenas el camino de un producto desde su origen."
+   ],
+   "siguiente": "Seguiremos con las herramientas simples que nos ayudan a trabajar."
+  }
+ ]
+}

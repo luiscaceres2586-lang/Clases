@@ -677,6 +677,14 @@
 "s": 9042
 },
 {
+"u": "recursos/imagenes/interfaz/nav_cohete.webp",
+"s": 4228
+},
+{
+"u": "recursos/imagenes/interfaz/nav_shuriken.webp",
+"s": 4114
+},
+{
 "u": "recursos/imagenes/interfaz/placa_aritmetica4.webp",
 "s": 33888
 },
@@ -1590,7 +1598,7 @@
 },
 {
 "u": "recursos/js/aula-menu.js",
-"s": 32471
+"s": 37968
 },
 {
 "u": "recursos/js/aula-minijuego-datos.js",

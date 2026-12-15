@@ -62,7 +62,7 @@
   /* Menú de juego (aula-menu.js): en las clases (semanaN_...) reemplaza estas franjas por una sola barra retráctil.
      Se carga aquí, en el <head>, para que la barra vieja no llegue a verse. Si no carga, queda la barra de siempre. */
   if (sem && document.readyState === 'loading' && me && me.src) {
-    try { document.write('<script src="' + new URL('aula-menu.js?v=20261214c', me.src).href + '"><\/script>'); } catch (e) { /* queda la barra de siempre */ }
+    try { document.write('<script src="' + new URL('aula-menu.js?v=20261214d', me.src).href + '"><\/script>'); } catch (e) { /* queda la barra de siempre */ }
   }
 
   var css = '#aula-ctx{position:fixed;top:0;left:0;right:0;z-index:2147483000;font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;color:#fff;background:#0d1b3d;border-bottom:4px solid ' + A.c + ';box-shadow:0 4px 22px ' + A.c + '88}' +

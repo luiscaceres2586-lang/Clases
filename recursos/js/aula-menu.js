@@ -379,3 +379,49 @@
     retraer: function (v) { if (montado) retraer(v); }, estado: function () { return { montado: montado, abierto: !!M.abierto, retraido: retraidoAhora() }; }
   };
 })();
+
+/* ═══ barra inferior compacta (Anterior · avance · cronómetro · Siguiente) ═══ */
+(function () {
+  var D = document;
+  function montar() {
+    var nav = D.getElementById('nav-bot'); if (!nav || D.getElementById('nb-juego-css')) return;
+    var I = '../../recursos/imagenes/interfaz/';
+    var st = D.createElement('style'); st.id = 'nb-juego-css';
+    st.textContent =
+      'body #nav-bot{display:flex!important;align-items:center;justify-content:space-between;gap:10px;min-height:0!important;height:auto!important;padding:5px 12px calc(5px + env(safe-area-inset-bottom,0px))!important;background:linear-gradient(90deg,#1b1760,#2b2390 50%,#1b1760)!important;border-top:3px solid #ffd54a!important}' +
+      'body #nav-bot .nav-img-btn{display:flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;height:42px!important;min-height:0!important;padding:0 14px!important;border:2px solid #fff!important;border-radius:14px!important;cursor:pointer;color:#fff;font:900 .95rem Nunito,system-ui,sans-serif;text-shadow:0 2px 2px rgba(0,0,0,.45);background:linear-gradient(180deg,#a78bfa,#6d28d9)!important;box-shadow:0 4px 0 #3b0f7a!important;transition:scale .15s,filter .15s}' +
+      'body #nav-bot #btn-next{background:linear-gradient(180deg,#4ade80,#0f9d58)!important;box-shadow:0 4px 0 #05603c!important}' +
+      'body #nav-bot .nav-img-btn>*{display:none!important}' +
+      'body #nav-bot #btn-prev::before,body #nav-bot #btn-next::after{content:""!important;width:28px;height:28px;flex:none;background:url(' + I + 'nav_shuriken.webp) center/contain no-repeat}' +
+      'body #nav-bot #btn-next::after{width:32px;height:32px;background-image:url(' + I + 'nav_cohete.webp)}' +
+      'body #nav-bot #btn-prev::after{content:"❮ Anterior"!important}body #nav-bot #btn-next::before{content:"Siguiente ❯"!important}' +
+      'body #nav-bot .nav-img-btn:hover:not(:disabled){filter:brightness(1.12);scale:1.05}body #nav-bot .nav-img-btn:active:not(:disabled){translate:0 3px}' +
+      'body #nav-bot .nav-img-btn:disabled{filter:grayscale(.9) brightness(.8);cursor:not-allowed;opacity:.75}' +
+      'body #nav-bot #slide-counter{position:relative;margin:0 auto;padding:3px 16px 9px;border-radius:99px;background:#0b0840;border:2px solid #7c6cff;color:#fff!important;font:900 .85rem Nunito,system-ui,sans-serif;white-space:nowrap}' +
+      'body #nav-bot #slide-counter::after{content:"";position:absolute;left:10px;bottom:4px;height:4px;border-radius:9px;width:calc((100% - 20px) * var(--pr,0));background:linear-gradient(90deg,#22d3ee,#a3e635,#ffd54a);transition:width .4s}' +
+      /* cronómetro: aro que se vacía con los segundos */
+      'body #nav-bot #cronometro-lect{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:0!important;width:auto!important;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important}' +
+      'body #nav-bot #cronometro-lect>*{display:none!important}' +
+      'body #nav-bot #cronometro-lect::before{content:attr(data-s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;font:900 1.05rem Nunito,system-ui,sans-serif;background:radial-gradient(closest-side,#0b0840 72%,transparent 74% 100%),conic-gradient(var(--c,#22d3ee) calc(var(--p,1)*360deg),rgba(255,255,255,.2) 0);box-shadow:0 0 12px var(--c,#22d3ee)}' +
+      'body #nav-bot #cronometro-lect::after{content:"⏳ Lee con atención";color:#fff3a6;font:900 .72rem Nunito,system-ui,sans-serif;white-space:nowrap}' +
+      '@media(prefers-reduced-motion:no-preference){body #nav-bot #btn-prev:not(:disabled)::before{animation:nbG 6s linear infinite}body #nav-bot #btn-next:not(:disabled)::after{animation:nbV 1.4s ease-in-out infinite}body #nav-bot #cronometro-lect.urge::before{animation:nbL .5s ease-in-out infinite}}' +
+      '@keyframes nbG{to{rotate:360deg}}@keyframes nbV{50%{translate:5px -2px}}@keyframes nbL{50%{scale:1.14}}' +
+      '@media(max-width:700px){body #nav-bot{gap:5px;padding-left:6px!important;padding-right:6px!important}body #nav-bot .nav-img-btn{padding:0 9px!important;height:40px!important}body #nav-bot #btn-prev::after{content:"❮"!important}body #nav-bot #btn-next::before{content:"❯"!important}body #nav-bot #cronometro-lect::after{display:none}body #nav-bot #cronometro-lect::before{width:40px;height:40px;font-size:.95rem}body #nav-bot #slide-counter{padding:3px 9px 9px;font-size:.72rem}}';
+    D.head.appendChild(st);
+    function ver() {
+      var c = D.getElementById('slide-counter'), m = c && c.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m) c.style.setProperty('--pr', (m[1] / m[2]).toFixed(3));
+      var cr = D.getElementById('cronometro-lect'); if (!cr) return;
+      var t = cr.textContent.replace(/\s+/g, ' '), x = t.match(/(\d+)\s*s\b/) || t.match(/(\d+)/); if (!x) return;
+      var seg = +x[1]; if (!cr._total || seg > cr._total) cr._total = seg || 1;
+      if (cr.dataset.s !== String(seg)) {
+        cr.dataset.s = seg; cr.title = 'Continúa en ' + seg + ' segundos';
+        cr.style.setProperty('--p', (seg / cr._total).toFixed(3));
+        cr.style.setProperty('--c', seg <= 5 ? '#ff5d7a' : seg <= 10 ? '#ffd54a' : '#22d3ee');
+        cr.classList.toggle('urge', seg <= 5);
+      }
+    }
+    new MutationObserver(ver).observe(nav, { childList: true, subtree: true, characterData: true }); ver();
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', montar); else montar();
+})();

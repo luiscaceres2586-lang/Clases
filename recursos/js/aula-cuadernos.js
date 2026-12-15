@@ -126,10 +126,22 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('ver')) cerrar(); });
 
   /* ───────────── botones siempre visibles ───────────── */
+  /* botones compactos con arte del juego */
+  var ARTE = '../../recursos/imagenes/interfaz/';
+  try { ARTE = new URL('../imagenes/interfaz/', document.querySelector('script[src*="aula-cuadernos.js"]').src).href; } catch (e) {}
+  var arte = document.createElement('style'); arte.textContent =
+    '#cq-dock .cq-tab,body.v38 #cq-dock .cq-tab{width:76px;height:76px;flex-direction:column;justify-content:flex-end;gap:2px;padding:0 0 5px;border:3px solid #ffd54a;border-radius:20px;background:radial-gradient(circle at 50% 18%,#b388ff,#5b2fd6 60%,#2b1180);box-shadow:0 6px 0 #1b0a57,0 0 16px #9b6bff,inset 0 3px 0 rgba(255,255,255,.35);transition:scale .15s,filter .15s}' +
+    '#cq-dock .cq-tab.k,body.v38 #cq-dock .cq-tab.k{background:radial-gradient(circle at 50% 18%,#6dffc1,#0fae6b 60%,#05603c);box-shadow:0 6px 0 #03422a,0 0 16px #35e59b,inset 0 3px 0 rgba(255,255,255,.35)}' +
+    '#cq-dock .cq-tab img{width:46px;height:44px;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}' +
+    '#cq-dock .cq-tab strong{font-size:.68rem;line-height:1.5;padding:0 7px;border-radius:99px;background:rgba(0,0,0,.42);text-shadow:0 1px 2px #000}' +
+    '#cq-dock .cq-tab:hover{filter:brightness(1.12);scale:1.08}' +
+    '@media(prefers-reduced-motion:no-preference){#cq-dock .cq-tab img{animation:cqFlota 2.4s ease-in-out infinite}#cq-dock .cq-tab.k img{animation-delay:-1.2s}}@keyframes cqFlota{50%{transform:translateY(-3px) rotate(-6deg)}}' +
+    '@media(max-width:1100px){#cq-dock .cq-tab,body.v38 #cq-dock .cq-tab{width:62px;height:60px;border-radius:16px;padding-bottom:3px}#cq-dock .cq-tab img{width:34px;height:32px}#cq-dock .cq-tab strong{font-size:.56rem;padding:0 4px}}';
+  document.head.appendChild(arte);
   var dock = el('div'); dock.id = 'cq-dock'; dock.setAttribute('aria-label', 'Cuadernos');
   function tab(tipo, ic, peq, gr, cls) {
     var b = el('button', 'cq-tab ' + cls); b.type = 'button'; b.dataset.cq = tipo; b.setAttribute('aria-label', 'Abrir ' + peq + ' ' + gr);
-    b.appendChild(el('b', '', ic)); b.appendChild(el('span', '', peq)); b.appendChild(el('strong', '', gr)); b.appendChild(el('i', 'ok', '✓'));
+    var im = el('img'); im.alt = ''; im.src = ARTE + 'btn_' + tipo + '.webp'; b.appendChild(im); b.appendChild(el('strong', '', gr)); b.appendChild(el('i', 'ok', '✓'));
     b.onclick = function () { abrir(tipo); }; return b;
   }
   dock.appendChild(tab('teoria', '📒', 'CUADERNO DE', 'TEORÍA', 't')); dock.appendChild(tab('taller', '📝', 'CUADERNO DE', 'TALLER', 'k'));

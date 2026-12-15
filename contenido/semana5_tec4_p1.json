@@ -1,0 +1,1358 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana5_tec4_p1.html",
+ "tituloPagina": "Semana 5 · El proceso industrial: producción en serie · Tecnología 4° · Período 1",
+ "h1": "Misión: la gran fábrica",
+ "sub": "Tecnología 4° · Semana 5",
+ "meta": {
+  "claseId": "semana5_tec4_p1",
+  "semana": 5,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "El proceso industrial: producción en serie",
+  "dba": "DBA: Diferencio productos tecnológicos de productos naturales, teniendo en cuenta los recursos y los procesos involucrados",
+  "cofres": [
+   {
+    "icono": "⚙️",
+    "nombre": "Engranaje brillante"
+   },
+   {
+    "icono": "🏭",
+    "nombre": "Fábrica mágica"
+   },
+   {
+    "icono": "🤖",
+    "nombre": "Brazo robot"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona industrial"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo de la fábrica"
+   }
+  ],
+  "tema": "bosque"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: la gran fábrica!",
+   "mision": [
+    "🎯 Aprenderás: cómo las fábricas producen muchos objetos iguales con máquinas.",
+    "👆 Harás: armar líneas de producción, comparar, ordenar, jugar y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres de la fábrica y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "Lo artesanal se hace a mano.",
+     "v": true,
+     "porQue": "La mano del artesano es lo principal."
+    },
+    {
+     "t": "Cada pieza artesanal es idéntica a otra.",
+     "v": false,
+     "porQue": "Cada una queda única."
+    },
+    {
+     "t": "Predicción: una fábrica produce muchos objetos iguales.",
+     "v": true,
+     "porQue": "Usa máquinas y pasos repetidos."
+    },
+    {
+     "t": "Predicción: en una fábrica todo se hace sin máquinas.",
+     "v": false,
+     "porQue": "Las máquinas son clave en la industria."
+    }
+   ],
+   "etapa": "calienta"
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · ¿Qué es lo industrial?",
+   "texto": "Lo industrial se hace en fábricas, con máquinas y muchos trabajadores. Se produce una gran cantidad de objetos iguales en poco tiempo.",
+   "ejemplo": "Una fábrica de lápices produce miles de lápices iguales en un día.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w5-fabrica.svg",
+   "alt": "Una fábrica con chimeneas y una cinta que transporta cajas",
+   "previa": {
+    "q": "¿Qué produce una fábrica?",
+    "ops": [
+     "Muchos objetos iguales",
+     "Una sola pieza única",
+     "Nada"
+    ],
+    "ok": 0,
+    "porQue": "Produce en grandes cantidades."
+   },
+   "pasos": [
+    {
+     "t": "Se usan máquinas",
+     "d": "Hacen el trabajo repetitivo.",
+     "ej": "Una cinta"
+    },
+    {
+     "t": "Se produce en cantidad",
+     "d": "Miles de piezas iguales.",
+     "ej": "Mil lápices"
+    },
+    {
+     "t": "Hay muchos trabajadores",
+     "d": "Cada uno hace una tarea.",
+     "ej": "Un operario"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · Producción en serie",
+   "texto": "En la producción en serie, cada trabajador hace una sola parte, una y otra vez. El producto avanza por una línea hasta quedar terminado.",
+   "ejemplo": "Uno dibuja los ojos, otro la boca y otro recorta. Así salen muchas figuras iguales rápido.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w5-serie.svg",
+   "alt": "Una línea de producción: cada trabajador hace una parte y el producto avanza",
+   "previa": {
+    "q": "¿Qué hace cada trabajador en la línea?",
+    "ops": [
+     "Una sola parte",
+     "Todo el producto",
+     "Nada"
+    ],
+    "ok": 0,
+    "porQue": "Cada quien se encarga de una tarea."
+   },
+   "pasos": [
+    {
+     "t": "Se divide el trabajo",
+     "d": "Cada persona hace una parte.",
+     "ej": "Ojos, boca, recorte"
+    },
+    {
+     "t": "El producto avanza",
+     "d": "Pasa de puesto en puesto.",
+     "ej": "Cinta transportadora"
+    },
+    {
+     "t": "Sale terminado",
+     "d": "Al final queda listo.",
+     "ej": "Una figura completa"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "Una fábrica produce muchos objetos",
+     "ans": [
+      "iguales"
+     ],
+     "despues": ".",
+     "porQue": "Se fabrican en serie."
+    },
+    {
+     "antes": "En la línea de producción cada trabajador hace una",
+     "ans": [
+      "parte",
+      "tarea"
+     ],
+     "despues": ".",
+     "porQue": "Así se avanza más rápido."
+    },
+    {
+     "antes": "Las fábricas usan",
+     "ans": [
+      "máquinas",
+      "maquinas"
+     ],
+     "despues": ".",
+     "porQue": "Ayudan a producir más rápido."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une la palabra con su significado",
+   "intro": "Cada palabra de la industria tiene un significado.",
+   "ejemplo": "Fábrica se une con «Lugar con máquinas».",
+   "pares": [
+    {
+     "izq": "Fábrica",
+     "der": "Lugar con máquinas",
+     "porQue": "Allí se produce en cantidad."
+    },
+    {
+     "izq": "Operario",
+     "der": "Trabajador de la fábrica",
+     "porQue": "Hace una tarea de la línea."
+    },
+    {
+     "izq": "Serie",
+     "der": "Muchos objetos iguales",
+     "porQue": "Se repite el mismo proceso."
+    },
+    {
+     "izq": "Cinta",
+     "der": "Transporta las piezas",
+     "porQue": "Las lleva de un puesto a otro."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada término con su idea.",
+   "pares": [
+    {
+     "a": "Máquina",
+     "b": "Ayuda al trabajo",
+     "porQue": "Reduce el esfuerzo."
+    },
+    {
+     "a": "Serie",
+     "b": "Muchos iguales",
+     "porQue": "Se repite el mismo proceso."
+    },
+    {
+     "a": "Línea",
+     "b": "Puestos de trabajo",
+     "porQue": "El producto avanza."
+    },
+    {
+     "a": "Fábrica",
+     "b": "Producción en cantidad",
+     "porQue": "Ahí trabajan máquinas."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«En una fábrica cada trabajador hace una parte y así se producen muchos objetos iguales».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo qué es la producción en serie?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · La fábrica",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "recordar",
+     "enunciado": "Las fábricas usan máquinas para:",
+     "calc": null,
+     "retroalimentacion": "Las máquinas aumentan la producción.",
+     "errorComun": "No relacionar máquina con rapidez.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Producir muchos objetos iguales rápidamente",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Gastar más dinero",
+       "correcta": false,
+       "porQue": "No es su objetivo."
+      },
+      {
+       "id": "c",
+       "texto": "Trabajar más lento",
+       "correcta": false,
+       "porQue": "Buscan rapidez."
+      },
+      {
+       "id": "d",
+       "texto": "Descansar todo el día",
+       "correcta": false,
+       "porQue": "No es su objetivo."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "comprender",
+     "enunciado": "En una producción en serie:",
+     "calc": null,
+     "retroalimentacion": "Se divide el trabajo.",
+     "errorComun": "Confundir serie con artesanal.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Uno hace todo",
+       "correcta": false,
+       "porQue": "Eso es artesanal."
+      },
+      {
+       "id": "b",
+       "texto": "Cada trabajador hace una parte",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Nadie trabaja",
+       "correcta": false,
+       "porQue": "Siempre hay trabajadores."
+      },
+      {
+       "id": "d",
+       "texto": "Se hace una sola pieza",
+       "correcta": false,
+       "porQue": "Se hacen muchas."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "aplicar",
+     "enunciado": "Una cinta transportadora sirve para:",
+     "calc": null,
+     "retroalimentacion": "Mueve el producto por la línea.",
+     "errorComun": "No conocer las máquinas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Cortar papel",
+       "correcta": false,
+       "porQue": "No corta."
+      },
+      {
+       "id": "b",
+       "texto": "Medir",
+       "correcta": false,
+       "porQue": "No mide."
+      },
+      {
+       "id": "c",
+       "texto": "Llevar piezas de un puesto a otro",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Dibujar",
+       "correcta": false,
+       "porQue": "No dibuja."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · Máquinas y robots",
+   "texto": "Las máquinas hacen trabajos repetitivos con fuerza y precisión. Algunas son brazos robot que sueldan, pintan o levantan piezas pesadas.",
+   "ejemplo": "Un brazo robot puede levantar un motor que una persona no podría cargar.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w5-maquinas.svg",
+   "alt": "Máquinas de la fábrica: engranaje, brazo robot y cinta transportadora",
+   "previa": {
+    "q": "¿Qué puede hacer un brazo robot?",
+    "ops": [
+     "Levantar piezas pesadas",
+     "Dormir",
+     "Comer"
+    ],
+    "ok": 0,
+    "porQue": "Tiene fuerza y precisión."
+   },
+   "pasos": [
+    {
+     "t": "Repite una tarea",
+     "d": "Hace lo mismo muchas veces.",
+     "ej": "Pintar carros"
+    },
+    {
+     "t": "Tiene fuerza",
+     "d": "Carga lo que una persona no puede.",
+     "ej": "Un motor"
+    },
+    {
+     "t": "Se programa",
+     "d": "Una persona le da las órdenes.",
+     "ej": "Un técnico"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · Comparamos: a mano o en fábrica",
+   "texto": "El proceso artesanal es lento y cada pieza es única. El proceso industrial es rápido y las piezas son iguales. Cada uno tiene su valor.",
+   "ejemplo": "Una vasija artesanal tarda horas. Una fábrica saca cien botellas iguales en el mismo tiempo.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w5-comparar.svg",
+   "alt": "Comparación entre una vasija artesanal y cajas iguales de una fábrica",
+   "previa": {
+    "q": "¿Cuál proceso es más rápido?",
+    "ops": [
+     "El industrial",
+     "El artesanal",
+     "Los dos igual"
+    ],
+    "ok": 0,
+    "porQue": "Las máquinas producen más rápido."
+   },
+   "pasos": [
+    {
+     "t": "Artesanal",
+     "d": "A mano, único, lento.",
+     "ej": "Vasija de Ráquira"
+    },
+    {
+     "t": "Industrial",
+     "d": "Con máquinas, igual, rápido.",
+     "ej": "Botella de fábrica"
+    },
+    {
+     "t": "Los dos valen",
+     "d": "Cada uno sirve para algo distinto.",
+     "ej": "Regalo hecho a mano y comida enlatada"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Completa la comparación",
+   "items": [
+    {
+     "antes": "Lo artesanal es único y lento; lo industrial es",
+     "ans": [
+      "rápido",
+      "rapido"
+     ],
+     "despues": ".",
+     "porQue": "Se hace con máquinas."
+    },
+    {
+     "antes": "En la fábrica las piezas salen",
+     "ans": [
+      "iguales"
+     ],
+     "despues": ".",
+     "porQue": "Se repite el mismo proceso."
+    },
+    {
+     "antes": "El brazo robot se programa con órdenes de una",
+     "ans": [
+      "persona"
+     ],
+     "despues": ".",
+     "porQue": "Las personas controlan las máquinas."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Ordena la línea de producción",
+   "instruccion": "Ordena los pasos para fabricar una figura en serie.",
+   "ejemplo": "Primero llega el material y al final se empaca.",
+   "items": [
+    "Llega el papel a la línea",
+    "Un trabajador dibuja los ojos",
+    "Otro dibuja la boca",
+    "Se recorta y se empaca"
+   ],
+   "porQue": "El producto avanza por puestos."
+  },
+  {
+   "id": "t14",
+   "type": "drag",
+   "titulo": "Misión 2 · ¿Artesanal o industrial?",
+   "zonas": [
+    {
+     "id": "a",
+     "nombre": "Artesanal"
+    },
+    {
+     "id": "i",
+     "nombre": "Industrial"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Vasija hecha a mano",
+     "z": "a",
+     "porQue": "La moldea una persona."
+    },
+    {
+     "t": "Botella de plástico",
+     "z": "i",
+     "porQue": "La produce una máquina."
+    },
+    {
+     "t": "Mochila wayúu",
+     "z": "a",
+     "porQue": "Se teje a mano."
+    },
+    {
+     "t": "Galletas de paquete",
+     "z": "i",
+     "porQue": "Se hacen en una fábrica."
+    },
+    {
+     "t": "Cuchara de madera tallada",
+     "z": "a",
+     "porQue": "La talla un artesano."
+    },
+    {
+     "t": "Juguete de plástico",
+     "z": "i",
+     "porQue": "Se produce en serie."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "Una fábrica produce en serie",
+     "correcta": 0,
+     "porQue": "Hace muchas piezas iguales."
+    },
+    {
+     "texto": "Lo industrial es siempre único",
+     "correcta": 1,
+     "porQue": "Sale igual una y otra vez."
+    },
+    {
+     "texto": "Las máquinas ayudan en la fábrica",
+     "correcta": 0,
+     "porQue": "Hacen el trabajo repetitivo."
+    },
+    {
+     "texto": "Un robot nunca se programa",
+     "correcta": 1,
+     "porQue": "Lo programan personas."
+    },
+    {
+     "texto": "Una cinta mueve piezas",
+     "correcta": 0,
+     "porQue": "Las transporta."
+    },
+    {
+     "texto": "La fábrica produce una pieza al día",
+     "correcta": 1,
+     "porQue": "Produce muchas."
+    },
+    {
+     "texto": "Un operario hace una tarea de la línea",
+     "correcta": 0,
+     "porQue": "Se divide el trabajo."
+    },
+    {
+     "texto": "La industria no usa materias primas",
+     "correcta": 1,
+     "porQue": "Parte de ellas."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Laura dice: «En una fábrica cada trabajador hace todo el producto».",
+     "v": false,
+     "porQue": "Cada trabajador hace una parte."
+    },
+    {
+     "t": "Mateo dice: «Las máquinas hacen más rápido el trabajo repetitivo».",
+     "v": true,
+     "porQue": "Mateo acierta."
+    },
+    {
+     "t": "Valeria dice: «Lo industrial es siempre mejor que lo artesanal».",
+     "v": false,
+     "porQue": "Cada uno tiene ventajas."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2 · Máquinas y producción",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "comprender",
+     "enunciado": "¿Cuál es una ventaja de la fábrica?",
+     "calc": null,
+     "retroalimentacion": "La industria produce en cantidad.",
+     "errorComun": "Confundir con lo artesanal.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Produce muchos objetos rápido",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Cada pieza es única",
+       "correcta": false,
+       "porQue": "Eso es artesanal."
+      },
+      {
+       "id": "c",
+       "texto": "No usa máquinas",
+       "correcta": false,
+       "porQue": "Sí las usa."
+      },
+      {
+       "id": "d",
+       "texto": "Tarda más",
+       "correcta": false,
+       "porQue": "Es más rápida."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál es el orden de la línea de producción?",
+     "calc": null,
+     "retroalimentacion": "El producto avanza hasta quedar listo.",
+     "errorComun": "No seguir la secuencia.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Se empaca, llega el material, se arma una parte",
+       "correcta": false,
+       "porQue": "Está desordenado."
+      },
+      {
+       "id": "b",
+       "texto": "Llega el material, se arma una parte, se arma otra, se empaca",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Se arma una parte, se empaca, llega el material",
+       "correcta": false,
+       "porQue": "No tiene sentido."
+      },
+      {
+       "id": "d",
+       "texto": "Llega el material y nada más",
+       "correcta": false,
+       "porQue": "Falta el proceso."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "analizar",
+     "enunciado": "Una desventaja posible de las fábricas es:",
+     "calc": null,
+     "retroalimentacion": "Hay que cuidar el ambiente.",
+     "errorComun": "No ver los impactos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Producen poco",
+       "correcta": false,
+       "porQue": "Producen mucho."
+      },
+      {
+       "id": "b",
+       "texto": "No usan energía",
+       "correcta": false,
+       "porQue": "Sí la usan."
+      },
+      {
+       "id": "c",
+       "texto": "Pueden contaminar si no se cuidan",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Son silenciosas siempre",
+       "correcta": false,
+       "porQue": "Suelen hacer ruido."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 3 · Medimos tiempo y cantidad",
+   "texto": "Podemos comparar el trabajo artesanal y el industrial midiendo cuánto tiempo toma y cuántas piezas se hacen.",
+   "ejemplo": "A mano hacemos una figura en cinco minutos. En línea, un equipo hace veinte en el mismo tiempo.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w5-tiempo.svg",
+   "alt": "Un reloj compara el tiempo de una pieza a mano con muchas piezas en fábrica",
+   "previa": {
+    "q": "Si medimos las piezas por minuto, ¿qué gana?",
+    "ops": [
+     "La línea de producción",
+     "El trabajo a mano",
+     "Nadie"
+    ],
+    "ok": 0,
+    "porQue": "La línea hace más piezas."
+   },
+   "pasos": [
+    {
+     "t": "Mide el tiempo",
+     "d": "Usa un cronómetro.",
+     "ej": "Cinco minutos"
+    },
+    {
+     "t": "Cuenta las piezas",
+     "d": "Anota cuántas salieron.",
+     "ej": "20 figuras"
+    },
+    {
+     "t": "Compara",
+     "d": "Mira cuál método rindió más.",
+     "ej": "Línea gana en cantidad"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · Ventajas y cuidados",
+   "texto": "La industria da empleo y productos para todos, pero necesita cuidar el aire, el agua y la seguridad de los trabajadores.",
+   "ejemplo": "Un filtro en la chimenea evita que el humo contamine el aire.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w5-ventajas.svg",
+   "alt": "Ventajas y desventajas de la fábrica",
+   "previa": {
+    "q": "¿Qué deben hacer las fábricas por el ambiente?",
+    "ops": [
+     "Cuidar el aire y el agua",
+     "Botar basura al río",
+     "Nada"
+    ],
+    "ok": 0,
+    "porQue": "Deben evitar la contaminación."
+   },
+   "pasos": [
+    {
+     "t": "Ventaja",
+     "d": "Producen mucho y dan empleo.",
+     "ej": "Miles de productos"
+    },
+    {
+     "t": "Desventaja",
+     "d": "Pueden contaminar si no se cuidan.",
+     "ej": "Humo"
+    },
+    {
+     "t": "Solución",
+     "d": "Usar filtros y reciclar.",
+     "ej": "Filtro en chimenea"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "fill",
+   "titulo": "Misión 3 · Completa",
+   "items": [
+    {
+     "antes": "Una ventaja de la fábrica es que produce en",
+     "ans": [
+      "cantidad",
+      "serie"
+     ],
+     "despues": ".",
+     "porQue": "Hace muchos productos rápido."
+    },
+    {
+     "antes": "Una desventaja es que puede",
+     "ans": [
+      "contaminar"
+     ],
+     "despues": ".",
+     "porQue": "Si no cuida el ambiente."
+    },
+    {
+     "antes": "Un filtro en la chimenea cuida el",
+     "ans": [
+      "aire"
+     ],
+     "despues": ".",
+     "porQue": "Reduce el humo."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera de la fábrica",
+   "rondas": [
+    {
+     "q": "¿Qué hace una fábrica?",
+     "ops": [
+      "Produce en serie",
+      "Hace una pieza única",
+      "Nada"
+     ],
+     "ok": 0,
+     "porQue": "Se hacen muchos objetos."
+    },
+    {
+     "q": "¿Qué mueve las piezas?",
+     "ops": [
+      "Cinta transportadora",
+      "Lápiz",
+      "Nube"
+     ],
+     "ok": 0,
+     "porQue": "La cinta las lleva de puesto en puesto."
+    },
+    {
+     "q": "¿Quién programa un robot?",
+     "ops": [
+      "Una persona",
+      "La lluvia",
+      "Un árbol"
+     ],
+     "ok": 0,
+     "porQue": "Las personas lo controlan."
+    },
+    {
+     "q": "¿Qué cuida el ambiente?",
+     "ops": [
+      "Filtros",
+      "Basura",
+      "Humo"
+     ],
+     "ok": 0,
+     "porQue": "Reducen la contaminación."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa de la fábrica",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 12,
+   "palabras": [
+    {
+     "palabra": "FABRICA",
+     "pista": "Lugar con máquinas"
+    },
+    {
+     "palabra": "SERIE",
+     "pista": "Muchos objetos iguales"
+    },
+    {
+     "palabra": "MAQUINA",
+     "pista": "Ayuda al trabajo"
+    },
+    {
+     "palabra": "ROBOT",
+     "pista": "Brazo que se programa"
+    },
+    {
+     "palabra": "CINTA",
+     "pista": "Transporta piezas"
+    },
+    {
+     "palabra": "OPERARIO",
+     "pista": "Trabajador de la línea"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Misión 3 · Ventaja o cuidado",
+   "intro": "Une cada idea con su grupo.",
+   "ejemplo": "Empleo se une con «Ventaja».",
+   "pares": [
+    {
+     "izq": "Empleo",
+     "der": "Ventaja",
+     "porQue": "La fábrica da trabajo."
+    },
+    {
+     "izq": "Humo",
+     "der": "Cuidado",
+     "porQue": "Hay que filtrarlo."
+    },
+    {
+     "izq": "Rapidez",
+     "der": "Ventaja",
+     "porQue": "Produce más en menos tiempo."
+    },
+    {
+     "izq": "Basura",
+     "der": "Cuidado",
+     "porQue": "Hay que reciclar."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "quiz",
+   "titulo": "Quiz 3 · Industria",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "recordar",
+     "enunciado": "Un operario es:",
+     "calc": null,
+     "retroalimentacion": "Trabaja en la línea de producción.",
+     "errorComun": "No conocer el término.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un trabajador de la fábrica",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Un animal",
+       "correcta": false,
+       "porQue": "Es una persona."
+      },
+      {
+       "id": "c",
+       "texto": "Una máquina",
+       "correcta": false,
+       "porQue": "Es una persona."
+      },
+      {
+       "id": "d",
+       "texto": "Un producto",
+       "correcta": false,
+       "porQue": "Es una persona."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "aplicar",
+     "enunciado": "Si necesitas 100 figuras iguales muy rápido, conviene:",
+     "calc": null,
+     "retroalimentacion": "La serie es rápida.",
+     "errorComun": "No comparar métodos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Hacerlas una por una",
+       "correcta": false,
+       "porQue": "Es más lento."
+      },
+      {
+       "id": "b",
+       "texto": "Una línea de producción",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Pedirlas únicas",
+       "correcta": false,
+       "porQue": "Son lentas."
+      },
+      {
+       "id": "d",
+       "texto": "No hacer ninguna",
+       "correcta": false,
+       "porQue": "No resuelve."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "analizar",
+     "enunciado": "Una buena fábrica debe:",
+     "calc": null,
+     "retroalimentacion": "La industria responsable cuida todo.",
+     "errorComun": "No ver la responsabilidad.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Contaminar el río",
+       "correcta": false,
+       "porQue": "Daña el ambiente."
+      },
+      {
+       "id": "b",
+       "texto": "Ignorar a los trabajadores",
+       "correcta": false,
+       "porQue": "Deben cuidarse."
+      },
+      {
+       "id": "c",
+       "texto": "Producir cuidando el ambiente y a las personas",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Gastar de más",
+       "correcta": false,
+       "porQue": "Debe ser eficiente."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«En mi línea, uno dibujaba, otro recortaba y otro pegaba. Salieron más figuras que a mano».",
+   "prompts": [
+    "Explica en qué se parecen y en qué se diferencian el proceso artesanal y el industrial."
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "Lo industrial es rápido y las piezas son",
+     "ans": [
+      "iguales"
+     ],
+     "despues": ".",
+     "porQue": "Se produce en serie."
+    },
+    {
+     "antes": "Lo artesanal es único y se hace a",
+     "ans": [
+      "mano"
+     ],
+     "despues": ".",
+     "porQue": "Es trabajo manual."
+    },
+    {
+     "antes": "La cinta transportadora lleva las",
+     "ans": [
+      "piezas"
+     ],
+     "despues": ".",
+     "porQue": "Mueve el producto."
+    },
+    {
+     "antes": "Las fábricas deben cuidar el",
+     "ans": [
+      "ambiente",
+      "aire"
+     ],
+     "despues": ".",
+     "porQue": "Evitan la contaminación."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "recordar",
+     "enunciado": "Las fábricas usan máquinas para:",
+     "calc": null,
+     "retroalimentacion": "La máquina aumenta la producción.",
+     "errorComun": "No ver el propósito.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Producir muchos objetos iguales rápidamente",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Gastar más dinero",
+       "correcta": false,
+       "porQue": "No es su objetivo."
+      },
+      {
+       "id": "c",
+       "texto": "Trabajar más lento",
+       "correcta": false,
+       "porQue": "Buscan rapidez."
+      },
+      {
+       "id": "d",
+       "texto": "Descansar todo el día",
+       "correcta": false,
+       "porQue": "No es su objetivo."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "comprender",
+     "enunciado": "Producción en serie significa:",
+     "calc": null,
+     "retroalimentacion": "El trabajo se divide.",
+     "errorComun": "Confundir con lo artesanal.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Uno hace todo",
+       "correcta": false,
+       "porQue": "Eso es artesanal."
+      },
+      {
+       "id": "b",
+       "texto": "Cada trabajador hace una parte del producto",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Se hace una sola pieza",
+       "correcta": false,
+       "porQue": "Se hacen muchas."
+      },
+      {
+       "id": "d",
+       "texto": "Sin máquinas",
+       "correcta": false,
+       "porQue": "Usa máquinas."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "aplicar",
+     "enunciado": "Un producto hecho a mano y único es:",
+     "calc": null,
+     "retroalimentacion": "Es un producto artesanal.",
+     "errorComun": "Mezclar categorías.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Industrial",
+       "correcta": false,
+       "porQue": "Eso se hace en serie."
+      },
+      {
+       "id": "b",
+       "texto": "Procesado",
+       "correcta": false,
+       "porQue": "No define lo manual."
+      },
+      {
+       "id": "c",
+       "texto": "Artesanal",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Natural",
+       "correcta": false,
+       "porQue": "Lo hizo una persona."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "aplicar",
+     "enunciado": "Una cinta transportadora sirve para:",
+     "calc": null,
+     "retroalimentacion": "Mueve el producto.",
+     "errorComun": "No conocer la máquina.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Cortar papel",
+       "correcta": false,
+       "porQue": "No corta."
+      },
+      {
+       "id": "b",
+       "texto": "Medir",
+       "correcta": false,
+       "porQue": "No mide."
+      },
+      {
+       "id": "c",
+       "texto": "Pegar",
+       "correcta": false,
+       "porQue": "No pega."
+      },
+      {
+       "id": "d",
+       "texto": "Llevar piezas de un puesto a otro",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "analizar",
+     "enunciado": "Una ventaja de la industria es:",
+     "calc": null,
+     "retroalimentacion": "Su fuerza es la cantidad.",
+     "errorComun": "Confundir con lo artesanal.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Produce muchos objetos en poco tiempo",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Cada pieza es única",
+       "correcta": false,
+       "porQue": "Eso es artesanal."
+      },
+      {
+       "id": "c",
+       "texto": "No usa máquinas",
+       "correcta": false,
+       "porQue": "Sí las usa."
+      },
+      {
+       "id": "d",
+       "texto": "Es más lenta",
+       "correcta": false,
+       "porQue": "Es más rápida."
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Comparar el proceso artesanal con el industrial y entender la producción en serie",
+     "nivel": "analizar",
+     "enunciado": "Para cuidar el ambiente, una fábrica puede:",
+     "calc": null,
+     "retroalimentacion": "Hay medidas de cuidado.",
+     "errorComun": "No conocer soluciones.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Botar basura al río",
+       "correcta": false,
+       "porQue": "Contamina."
+      },
+      {
+       "id": "b",
+       "texto": "Usar filtros y reciclar",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Aumentar el humo",
+       "correcta": false,
+       "porQue": "Contamina el aire."
+      },
+      {
+       "id": "d",
+       "texto": "Ignorar las normas",
+       "correcta": false,
+       "porQue": "Debe cumplirlas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "candado",
+   "titulo": "El candado de la fábrica",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro de la fábrica.",
+   "acertijos": [
+    {
+     "q": "Una fábrica produce...",
+     "ops": [
+      "Una pieza única",
+      "Muchas iguales",
+      "Ninguna"
+     ],
+     "ok": 1,
+     "digito": 7,
+     "porQue": "Produce en serie."
+    },
+    {
+     "q": "¿Qué lleva las piezas?",
+     "ops": [
+      "Cinta",
+      "Lápiz",
+      "Regla"
+     ],
+     "ok": 0,
+     "digito": 3,
+     "porQue": "La cinta las transporta."
+    },
+    {
+     "q": "Un robot lo programa...",
+     "ops": [
+      "La lluvia",
+      "Una persona",
+      "Un árbol"
+     ],
+     "ok": 1,
+     "digito": 9,
+     "porQue": "Las personas lo controlan."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las dos frases. Tu docente las leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Hoy aprendí que la fábrica produce en serie. Todavía no entiendo cómo funciona un robot».",
+   "prompts": [
+    "Escribe: «Hoy aprendí que…» y «Todavía no entiendo…»."
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Explicas la producción en serie.",
+    "Comparas lo artesanal con lo industrial.",
+    "Reconoces ventajas y cuidados de la industria."
+   ],
+   "siguiente": "Seguiremos con Internet: la gran red del mundo."
+  }
+ ]
+}

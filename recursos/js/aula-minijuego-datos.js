@@ -97,6 +97,20 @@ window.AULA_MINIJUEGOS = {
       { q: '¿Cuál es un buen uso de la tecnología?', ops: ['Golpear el teclado', 'Hacer la tarea', 'Mojar el equipo'], ok: 1 }
     ] },
 
+  'tec4_p1_s3': {"juego": "canon", "titulo": "Cañón del taller", "instr": "Dispara a la herramienta correcta.", "rondas": [{"q": "¿Qué herramienta sirve para CORTAR?", "ops": ["Tijeras", "Regla", "Lápiz"], "ok": 0}, {"q": "¿Qué herramienta sirve para CLAVAR?", "ops": ["Pegante", "Martillo", "Borrador"], "ok": 1}, {"q": "¿Qué herramienta sirve para MEDIR?", "ops": ["Regla", "Tijeras", "Grapadora"], "ok": 0}, {"q": "¿Qué herramienta sirve para UNIR hojas?", "ops": ["Martillo", "Destornillador", "Grapadora"], "ok": 2}], "despues": "t09"},
+
+  'tec4_p1_s4': {"juego": "ordena", "titulo": "Ordena el proceso", "instr": "Ordena los pasos del proceso artesanal.", "rondas": [{"q": "Ordena: hacer una vasija", "orden": ["Amasar la arcilla", "Moldear con las manos", "Dejar secar", "Cocer en el horno"]}, {"q": "Ordena: tejer una mochila", "orden": ["Escoger los hilos", "Montar el telar", "Tejer", "Coser los bordes"]}], "despues": "t09"},
+
+  'tec4_p1_s5': {"juego": "clasifica", "titulo": "Artesanal o industrial", "instr": "Arrastra cada producto a su caja.", "cajas": ["Artesanal", "Industrial"], "items": [["Vasija a mano", 0], ["Mochila wayúu", 0], ["Botella de plástico", 1], ["Galletas de paquete", 1], ["Sombrero tejido", 0], ["Juguete de fábrica", 1]], "despues": "t09"},
+
+  'tec4_p1_s6': {"juego": "atrapa", "titulo": "Atrapa la conexión", "instr": "Caen palabras. Atrapa con la cesta SOLO las que cumplen la regla.", "rondas": [{"q": "Atrapa lo que se CONECTA a Internet", "buenas": ["Computador", "Celular", "Tablet", "Televisor inteligente"], "malas": ["Lápiz", "Piedra", "Cuaderno", "Cuchara"]}, {"q": "Atrapa usos de Internet", "buenas": ["Aprender", "Comunicarse", "Informarse", "Investigar"], "malas": ["Cortar", "Clavar", "Medir telas", "Hornear"]}], "despues": "t09"},
+
+  'tec4_p1_s7': {"juego": "clasifica", "titulo": "Navegador o buscador", "instr": "Arrastra cada nombre a su caja.", "cajas": ["Navegador", "Buscador"], "items": [["Chrome", 0], ["Google", 1], ["Edge", 0], ["Bing", 1], ["Firefox", 0], ["DuckDuckGo", 1]], "despues": "t09"},
+
+  'tec4_p1_s8': {"juego": "clasifica", "titulo": "Mensaje amable o no", "instr": "Arrastra cada mensaje a su caja.", "cajas": ["Amable", "No se envía"], "items": [["Gracias por ayudarme", 0], ["Eres tonto", 1], ["Buen trabajo", 0], ["Cállate", 1], ["Feliz cumpleaños", 0], ["No te quiero", 1]], "despues": "t09"},
+
+  'tec4_p1_s9': {"juego": "clasifica", "titulo": "Se comparte o no", "instr": "Arrastra cada dato a su caja.", "cajas": ["Puedo compartir", "No se comparte"], "items": [["Mi dibujo", 0], ["Mi contraseña", 1], ["Un chiste amable", 0], ["Mi dirección", 1], ["Mi comida favorita", 0], ["Mi teléfono", 1]], "despues": "t09"},
+
   /* ================= ARITMÉTICA 4° · PERÍODO 4 ================= */
   'mat4_p4_s1': { juego: 'atrapa', titulo: 'Atrapa el decimal',
     instr: 'Caen números decimales. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!',

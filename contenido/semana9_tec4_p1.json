@@ -1,0 +1,1357 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana9_tec4_p1.html",
+ "tituloPagina": "Semana 9 · Seguridad en la red y netiqueta · Tecnología 4° · Período 1",
+ "h1": "Misión: guardianes de la red",
+ "sub": "Tecnología 4° · Semana 9",
+ "meta": {
+  "claseId": "semana9_tec4_p1",
+  "semana": 9,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "Seguridad en la red y netiqueta",
+  "dba": "DBA: Diferencio productos tecnológicos de productos naturales, teniendo en cuenta los recursos y los procesos involucrados",
+  "cofres": [
+   {
+    "icono": "🛡️",
+    "nombre": "Escudo digital"
+   },
+   {
+    "icono": "🔒",
+    "nombre": "Candado fuerte"
+   },
+   {
+    "icono": "🚦",
+    "nombre": "Semáforo sabio"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona del guardián"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo guardián"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: guardianes de la red!",
+   "mision": [
+    "🎯 Aprenderás: a cuidarte en Internet y a tratar bien a los demás.",
+    "👆 Harás: usar el semáforo de seguridad, clasificar casos, ordenar, jugar y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres del guardián y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "Un mensaje amable alegra a quien lo recibe.",
+     "v": true,
+     "porQue": "Las palabras cálidas hacen bien."
+    },
+    {
+     "t": "Puedo decir lo que quiera en un chat.",
+     "v": false,
+     "porQue": "En línea también se respeta."
+    },
+    {
+     "t": "Predicción: debo dar mi dirección a cualquier persona en Internet.",
+     "v": false,
+     "porQue": "Los datos privados no se comparten."
+    },
+    {
+     "t": "Predicción: si algo me asusta en línea, se lo cuento a un adulto.",
+     "v": true,
+     "porQue": "Pedir ayuda es lo más seguro."
+    }
+   ],
+   "etapa": "calienta"
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · No todo el que habla es quien dice ser",
+   "texto": "En Internet cualquiera puede decir que es otra persona. Por eso desconfiamos de los desconocidos, aunque parezcan amables.",
+   "ejemplo": "En el cuento, el lobo se disfrazó de abuelita. En línea alguien puede fingir ser un niño.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w9-lobo.svg",
+   "alt": "Un lobo se disfraza de abuelita y una niña desconfía",
+   "previa": {
+    "q": "Un desconocido te escribe y quiere ser tu amigo. ¿Qué haces?",
+    "ops": [
+     "Se lo cuento a un adulto",
+     "Le doy mis datos",
+     "Le contesto todo"
+    ],
+    "ok": 0,
+    "porQue": "Un adulto me ayuda a decidir."
+   },
+   "pasos": [
+    {
+     "t": "Observa",
+     "d": "Mira quién escribe.",
+     "ej": "Un perfil nuevo"
+    },
+    {
+     "t": "Desconfía",
+     "d": "No sabes quién es de verdad.",
+     "ej": "Puede fingir"
+    },
+    {
+     "t": "Avisa",
+     "d": "Cuéntalo a un adulto.",
+     "ej": "Mamá o papá"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · El semáforo de la seguridad",
+   "texto": "Un semáforo nos ayuda a decidir. Rojo: paro y aviso a un adulto. Amarillo: pienso y pregunto. Verde: es seguro y puedo seguir.",
+   "ejemplo": "Si un desconocido pide mi dirección, es rojo. Si es una página del colegio, es verde.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w9-semaforo.svg",
+   "alt": "Un semáforo: rojo para parar, amarillo para pensar y verde para seguir",
+   "previa": {
+    "q": "Alguien te pide tu dirección en un chat. ¿Qué color es?",
+    "ops": [
+     "Rojo",
+     "Verde",
+     "Amarillo"
+    ],
+    "ok": 0,
+    "porQue": "No debes dar tus datos."
+   },
+   "pasos": [
+    {
+     "t": "Rojo",
+     "d": "Paro y aviso a un adulto.",
+     "ej": "Piden mis datos"
+    },
+    {
+     "t": "Amarillo",
+     "d": "Pienso y pregunto.",
+     "ej": "Un anuncio raro"
+    },
+    {
+     "t": "Verde",
+     "d": "Es seguro y sigo.",
+     "ej": "Una página del colegio"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "A los desconocidos en línea les debo",
+     "ans": [
+      "desconfiar"
+     ],
+     "despues": ".",
+     "porQue": "No sé quiénes son."
+    },
+    {
+     "antes": "En el semáforo, rojo significa",
+     "ans": [
+      "parar",
+      "paro"
+     ],
+     "despues": ".",
+     "porQue": "Debo avisar a un adulto."
+    },
+    {
+     "antes": "Si algo me asusta se lo cuento a un",
+     "ans": [
+      "adulto"
+     ],
+     "despues": ".",
+     "porQue": "Pedir ayuda es seguro."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une la situación con el color",
+   "intro": "Cada situación tiene un color de semáforo.",
+   "ejemplo": "Piden tu dirección se une con «Rojo».",
+   "pares": [
+    {
+     "izq": "Piden tu dirección",
+     "der": "Rojo",
+     "porQue": "Es un dato privado."
+    },
+    {
+     "izq": "Un anuncio raro con premios",
+     "der": "Amarillo",
+     "porQue": "Pienso y pregunto."
+    },
+    {
+     "izq": "Página del colegio",
+     "der": "Verde",
+     "porQue": "Es un sitio seguro."
+    },
+    {
+     "izq": "Un desconocido quiere verte",
+     "der": "Rojo",
+     "porQue": "Debo avisar."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada idea con su ejemplo.",
+   "pares": [
+    {
+     "a": "Dato privado",
+     "b": "Dirección",
+     "porQue": "No se comparte."
+    },
+    {
+     "a": "Desconocido",
+     "b": "No sé quién es",
+     "porQue": "Debo desconfiar."
+    },
+    {
+     "a": "Semáforo rojo",
+     "b": "Paro y aviso",
+     "porQue": "Hay peligro."
+    },
+    {
+     "a": "Adulto de confianza",
+     "b": "Mamá o papá",
+     "porQue": "Me ayuda."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«En Internet no doy mis datos a desconocidos. Si algo me asusta, se lo cuento a un adulto».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo cómo cuidarse en Internet?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · Cuidarme en la red",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "recordar",
+     "enunciado": "Si alguien que no conoces te pide tu dirección, es semáforo:",
+     "calc": null,
+     "retroalimentacion": "No comparto datos privados.",
+     "errorComun": "Confiar en desconocidos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Rojo",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Verde",
+       "correcta": false,
+       "porQue": "No es seguro."
+      },
+      {
+       "id": "c",
+       "texto": "Amarillo",
+       "correcta": false,
+       "porQue": "Debo parar."
+      },
+      {
+       "id": "d",
+       "texto": "Azul",
+       "correcta": false,
+       "porQue": "No existe."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "comprender",
+     "enunciado": "Un dato privado es:",
+     "calc": null,
+     "retroalimentacion": "No se comparte con desconocidos.",
+     "errorComun": "No saber qué es privado.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El color del cielo",
+       "correcta": false,
+       "porQue": "No es un dato de la persona."
+      },
+      {
+       "id": "b",
+       "texto": "Tu dirección",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "El nombre de un árbol",
+       "correcta": false,
+       "porQue": "No es privado."
+      },
+      {
+       "id": "d",
+       "texto": "La fecha de hoy",
+       "correcta": false,
+       "porQue": "No es privado."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "aplicar",
+     "enunciado": "Un desconocido te pide una foto. ¿Qué haces?",
+     "calc": null,
+     "retroalimentacion": "Pido ayuda.",
+     "errorComun": "Actuar sin pensar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Se la envío",
+       "correcta": false,
+       "porQue": "No es seguro."
+      },
+      {
+       "id": "b",
+       "texto": "Le doy mi nombre",
+       "correcta": false,
+       "porQue": "No es seguro."
+      },
+      {
+       "id": "c",
+       "texto": "Aviso a un adulto",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Le contesto",
+       "correcta": false,
+       "porQue": "No es seguro."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · Datos que se guardan como un tesoro",
+   "texto": "Tu contraseña, tu dirección y tu teléfono son datos privados. Se cuidan como un tesoro y solo se comparten con tu familia.",
+   "ejemplo": "Una contraseña fuerte combina letras y números y no se presta a nadie.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w9-datos.svg",
+   "alt": "Datos privados: contraseña, dirección y teléfono",
+   "previa": {
+    "q": "¿Qué dato debes guardar como un tesoro?",
+    "ops": [
+     "Tu contraseña",
+     "Tu color favorito",
+     "Tu comida favorita"
+    ],
+    "ok": 0,
+    "porQue": "Es una llave para tus cuentas."
+   },
+   "pasos": [
+    {
+     "t": "Contraseña",
+     "d": "No se presta ni se comparte.",
+     "ej": "Solo la sabes tú y tu familia"
+    },
+    {
+     "t": "Dirección",
+     "d": "No se da a desconocidos.",
+     "ej": "Casa"
+    },
+    {
+     "t": "Teléfono",
+     "d": "No se da en línea.",
+     "ej": "Número del celular"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · Contraseñas fuertes",
+   "texto": "Una contraseña fuerte es larga, mezcla letras y números y no usa tu nombre. Y nunca se comparte, ni con tu mejor amigo.",
+   "ejemplo": "Una buena clave puede ser una frase corta que solo tú entiendes, con un número.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w9-clave.svg",
+   "alt": "Una contraseña fuerte: se guarda y no se comparte",
+   "previa": {
+    "q": "¿Cuál contraseña es más fuerte?",
+    "ops": [
+     "gato2026luna",
+     "1234",
+     "mi nombre"
+    ],
+    "ok": 0,
+    "porQue": "Combina letras y números."
+   },
+   "pasos": [
+    {
+     "t": "Es larga",
+     "d": "Más de ocho caracteres.",
+     "ej": "luna_roja_82"
+    },
+    {
+     "t": "Mezcla",
+     "d": "Letras y números.",
+     "ej": "gato26"
+    },
+    {
+     "t": "No se comparte",
+     "d": "Es privada.",
+     "ej": "Ni con amigos"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Completa",
+   "items": [
+    {
+     "antes": "Mi contraseña no se",
+     "ans": [
+      "comparte",
+      "presta"
+     ],
+     "despues": ".",
+     "porQue": "Es una llave privada."
+    },
+    {
+     "antes": "Una contraseña fuerte combina letras y",
+     "ans": [
+      "números",
+      "numeros"
+     ],
+     "despues": ".",
+     "porQue": "Es más difícil de adivinar."
+    },
+    {
+     "antes": "Mi dirección es un dato",
+     "ans": [
+      "privado"
+     ],
+     "despues": ".",
+     "porQue": "No se da a desconocidos."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Ordena qué hacer si algo te asusta",
+   "instruccion": "Ordena los pasos para pedir ayuda.",
+   "ejemplo": "Primero te detienes y al final hablas con un adulto.",
+   "items": [
+    "Dejo de mirar la pantalla",
+    "No respondo",
+    "Busco a un adulto de confianza",
+    "Le cuento lo que pasó"
+   ],
+   "porQue": "Pedir ayuda protege."
+  },
+  {
+   "id": "t14",
+   "type": "drag",
+   "titulo": "Misión 2 · ¿Se comparte o no?",
+   "zonas": [
+    {
+     "id": "s",
+     "nombre": "Puedo compartir"
+    },
+    {
+     "id": "n",
+     "nombre": "No se comparte"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Mi dibujo favorito",
+     "z": "s",
+     "porQue": "No es un dato privado."
+    },
+    {
+     "t": "Mi contraseña",
+     "z": "n",
+     "porQue": "Es privada."
+    },
+    {
+     "t": "Mi dirección",
+     "z": "n",
+     "porQue": "Es un dato privado."
+    },
+    {
+     "t": "Un chiste amable",
+     "z": "s",
+     "porQue": "No hace daño."
+    },
+    {
+     "t": "Mi número de teléfono",
+     "z": "n",
+     "porQue": "Es privado."
+    },
+    {
+     "t": "Mi comida favorita",
+     "z": "s",
+     "porQue": "No es peligrosa."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "Comparto mi contraseña con amigos",
+     "correcta": 1,
+     "porQue": "Nunca se comparte."
+    },
+    {
+     "texto": "Desconfío de los desconocidos en línea",
+     "correcta": 0,
+     "porQue": "No sé quiénes son."
+    },
+    {
+     "texto": "Si algo me asusta, aviso a un adulto",
+     "correcta": 0,
+     "porQue": "Pedir ayuda protege."
+    },
+    {
+     "texto": "Doy mi dirección a quien me la pida",
+     "correcta": 1,
+     "porQue": "Es un dato privado."
+    },
+    {
+     "texto": "Una clave fuerte mezcla letras y números",
+     "correcta": 0,
+     "porQue": "Es difícil de adivinar."
+    },
+    {
+     "texto": "Respeto a los demás en línea",
+     "correcta": 0,
+     "porQue": "Es netiqueta."
+    },
+    {
+     "texto": "Respondo a quien me insulta con insultos",
+     "correcta": 1,
+     "porQue": "Aviso a un adulto."
+    },
+    {
+     "texto": "El semáforo rojo significa parar",
+     "correcta": 0,
+     "porQue": "Hay peligro."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Rita dice: «Le presto mi contraseña a mi mejor amiga».",
+     "v": false,
+     "porQue": "No se comparte con nadie."
+    },
+    {
+     "t": "Iván dice: «Si un desconocido me pide mi dirección, aviso a un adulto».",
+     "v": true,
+     "porQue": "Iván acierta."
+    },
+    {
+     "t": "Elisa dice: «En línea puedo insultar porque nadie me ve».",
+     "v": false,
+     "porQue": "También hay respeto en línea."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2 · Datos y contraseñas",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "comprender",
+     "enunciado": "¿Qué hace fuerte a una contraseña?",
+     "calc": null,
+     "retroalimentacion": "Es difícil de adivinar.",
+     "errorComun": "Elegir claves fáciles.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Mezclar letras y números",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Usar solo mi nombre",
+       "correcta": false,
+       "porQue": "Es fácil de adivinar."
+      },
+      {
+       "id": "c",
+       "texto": "Usar 1234",
+       "correcta": false,
+       "porQue": "Es fácil de adivinar."
+      },
+      {
+       "id": "d",
+       "texto": "Compartirla",
+       "correcta": false,
+       "porQue": "Debe ser privada."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "aplicar",
+     "enunciado": "Alguien te pide tu contraseña. Es semáforo:",
+     "calc": null,
+     "retroalimentacion": "No se comparte.",
+     "errorComun": "Confiar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Verde",
+       "correcta": false,
+       "porQue": "No es seguro."
+      },
+      {
+       "id": "b",
+       "texto": "Rojo",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Amarillo",
+       "correcta": false,
+       "porQue": "Debo parar."
+      },
+      {
+       "id": "d",
+       "texto": "Azul",
+       "correcta": false,
+       "porQue": "No existe."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "analizar",
+     "enunciado": "¿Por qué un adulto de confianza ayuda?",
+     "calc": null,
+     "retroalimentacion": "Pedir ayuda es lo seguro.",
+     "errorComun": "Temer pedir ayuda.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque me regaña siempre",
+       "correcta": false,
+       "porQue": "Me protege."
+      },
+      {
+       "id": "b",
+       "texto": "Porque no sabe nada",
+       "correcta": false,
+       "porQue": "Sí sabe."
+      },
+      {
+       "id": "c",
+       "texto": "Porque me protege y me orienta",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Porque quita el Internet para siempre",
+       "correcta": false,
+       "porQue": "Me ayuda a resolver."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 3 · Netiqueta: buenos modales",
+   "texto": "La netiqueta son las buenas maneras en Internet: saludar, agradecer, respetar y cuidar lo que escribimos.",
+   "ejemplo": "Si no lo diría en persona, no lo escribo en línea.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w9-normas.svg",
+   "alt": "Un escudo con normas de netiqueta",
+   "previa": {
+    "q": "¿Qué es la netiqueta?",
+    "ops": [
+     "Buenos modales en Internet",
+     "Un juego",
+     "Un programa"
+    ],
+    "ok": 0,
+    "porQue": "Son normas de respeto."
+   },
+   "pasos": [
+    {
+     "t": "Saluda",
+     "d": "Un buen trato empieza con hola.",
+     "ej": "Hola, buenos días"
+    },
+    {
+     "t": "Respeta",
+     "d": "No insultes ni burles.",
+     "ej": "Sin groserías"
+    },
+    {
+     "t": "Cuida",
+     "d": "Piensa antes de publicar.",
+     "ej": "Revisar el mensaje"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · Si algo te asusta",
+   "texto": "Si ves algo que te asusta o recibes un mensaje que te incomoda, dejas de mirar, no respondes y se lo cuentas a un adulto.",
+   "ejemplo": "No tienes la culpa. Contarlo es valiente y te protege.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w9-ayuda.svg",
+   "alt": "Una niña le cuenta a un adulto lo que vio en la pantalla",
+   "previa": {
+    "q": "¿Qué haces si algo te asusta en línea?",
+    "ops": [
+     "Se lo cuento a un adulto",
+     "Lo guardo en secreto",
+     "Reenvío el mensaje"
+    ],
+    "ok": 0,
+    "porQue": "Contarlo te protege."
+   },
+   "pasos": [
+    {
+     "t": "Detente",
+     "d": "Deja de mirar la pantalla.",
+     "ej": "Cierro la pestaña"
+    },
+    {
+     "t": "No respondas",
+     "d": "No contestes ni envíes nada.",
+     "ej": "Silencio"
+    },
+    {
+     "t": "Cuéntalo",
+     "d": "Busca a un adulto de confianza.",
+     "ej": "Mamá, papá o docente"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "fill",
+   "titulo": "Misión 3 · Completa",
+   "items": [
+    {
+     "antes": "La netiqueta son los buenos",
+     "ans": [
+      "modales"
+     ],
+     "despues": "en Internet.",
+     "porQue": "Respeto y cuidado."
+    },
+    {
+     "antes": "Si algo me asusta, dejo de mirar y",
+     "ans": [
+      "cuento",
+      "aviso"
+     ],
+     "despues": "a un adulto.",
+     "porQue": "Me protege."
+    },
+    {
+     "antes": "Si no lo diría en persona, no lo",
+     "ans": [
+      "escribo"
+     ],
+     "despues": "en línea.",
+     "porQue": "Respeto a los demás."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera del guardián",
+   "rondas": [
+    {
+     "q": "¿Qué NO se comparte?",
+     "ops": [
+      "Contraseña",
+      "Un dibujo",
+      "Un chiste"
+     ],
+     "ok": 0,
+     "porQue": "Es privada."
+    },
+    {
+     "q": "¿Qué es netiqueta?",
+     "ops": [
+      "Buenos modales en línea",
+      "Un juego",
+      "Un cable"
+     ],
+     "ok": 0,
+     "porQue": "Son normas de respeto."
+    },
+    {
+     "q": "Semáforo rojo significa...",
+     "ops": [
+      "Parar y avisar",
+      "Seguir",
+      "Dormir"
+     ],
+     "ok": 0,
+     "porQue": "Hay peligro."
+    },
+    {
+     "q": "Si algo te asusta...",
+     "ops": [
+      "Cuento a un adulto",
+      "Reenvío",
+      "Respondo con rabia"
+     ],
+     "ok": 0,
+     "porQue": "Pedir ayuda protege."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa del guardián",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 14,
+   "palabras": [
+    {
+     "palabra": "NETIQUETA",
+     "pista": "Buenos modales en Internet"
+    },
+    {
+     "palabra": "CONTRASENA",
+     "pista": "Llave privada"
+    },
+    {
+     "palabra": "PRIVADO",
+     "pista": "Dato que no se comparte"
+    },
+    {
+     "palabra": "RESPETO",
+     "pista": "Trato amable"
+    },
+    {
+     "palabra": "ADULTO",
+     "pista": "Persona que ayuda"
+    },
+    {
+     "palabra": "SEGURO",
+     "pista": "Sin peligro"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Misión 3 · Acción y resultado",
+   "intro": "Une cada acción con lo que logra.",
+   "ejemplo": "Cuidar mi contraseña se une con «Protegerme».",
+   "pares": [
+    {
+     "izq": "Cuidar mi contraseña",
+     "der": "Protegerme",
+     "porQue": "Nadie entra a mis cuentas."
+    },
+    {
+     "izq": "Saludar y agradecer",
+     "der": "Ser respetuoso",
+     "porQue": "Es netiqueta."
+    },
+    {
+     "izq": "Contar a un adulto",
+     "der": "Pedir ayuda",
+     "porQue": "Me cuidan."
+    },
+    {
+     "izq": "Pensar antes de enviar",
+     "der": "Evitar daños",
+     "porQue": "No hiero a otros."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "quiz",
+   "titulo": "Quiz 3 · Guardianes",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "recordar",
+     "enunciado": "La netiqueta es:",
+     "calc": null,
+     "retroalimentacion": "Son normas de respeto.",
+     "errorComun": "No conocer el término.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Buenos modales en Internet",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Un tipo de juego",
+       "correcta": false,
+       "porQue": "Son normas."
+      },
+      {
+       "id": "c",
+       "texto": "Un computador",
+       "correcta": false,
+       "porQue": "No es un objeto."
+      },
+      {
+       "id": "d",
+       "texto": "Un buscador",
+       "correcta": false,
+       "porQue": "Son normas."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "aplicar",
+     "enunciado": "Un chat te muestra un mensaje que te incomoda. ¿Qué haces?",
+     "calc": null,
+     "retroalimentacion": "Es lo seguro.",
+     "errorComun": "Actuar solo.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Respondo igual",
+       "correcta": false,
+       "porQue": "Empeora."
+      },
+      {
+       "id": "b",
+       "texto": "Dejo de mirar y aviso a un adulto",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Reenvío el mensaje",
+       "correcta": false,
+       "porQue": "Puede lastimar."
+      },
+      {
+       "id": "d",
+       "texto": "Guardo el secreto",
+       "correcta": false,
+       "porQue": "Pedir ayuda protege."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "analizar",
+     "enunciado": "¿Por qué decimos «piensa antes de enviar»?",
+     "calc": null,
+     "retroalimentacion": "Lo enviado puede lastimar.",
+     "errorComun": "No medir consecuencias.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque es divertido",
+       "correcta": false,
+       "porQue": "Tiene un propósito."
+      },
+      {
+       "id": "b",
+       "texto": "Porque no importa",
+       "correcta": false,
+       "porQue": "Sí importa."
+      },
+      {
+       "id": "c",
+       "texto": "Porque un mensaje enviado no se puede devolver",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Porque tarda mucho",
+       "correcta": false,
+       "porQue": "No es por eso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Si alguien me pide mi dirección, el semáforo está en rojo y le aviso a un adulto».",
+   "prompts": [
+    "Explica qué harías si un desconocido te pide tu contraseña en un chat."
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "Mi contraseña no se",
+     "ans": [
+      "comparte"
+     ],
+     "despues": ".",
+     "porQue": "Es privada."
+    },
+    {
+     "antes": "A los desconocidos en línea debo",
+     "ans": [
+      "desconfiar"
+     ],
+     "despues": ".",
+     "porQue": "No sé quiénes son."
+    },
+    {
+     "antes": "La netiqueta son los buenos",
+     "ans": [
+      "modales"
+     ],
+     "despues": ".",
+     "porQue": "Respeto en línea."
+    },
+    {
+     "antes": "Si algo me asusta, se lo cuento a un",
+     "ans": [
+      "adulto"
+     ],
+     "despues": ".",
+     "porQue": "Me protege."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "recordar",
+     "enunciado": "La netiqueta es:",
+     "calc": null,
+     "retroalimentacion": "Son normas de respeto.",
+     "errorComun": "No conocer el término.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Buenos modales en Internet",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Un buscador",
+       "correcta": false,
+       "porQue": "Son normas."
+      },
+      {
+       "id": "c",
+       "texto": "Un cable",
+       "correcta": false,
+       "porQue": "No es un objeto."
+      },
+      {
+       "id": "d",
+       "texto": "Un juego",
+       "correcta": false,
+       "porQue": "Son normas."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "comprender",
+     "enunciado": "Una contraseña fuerte:",
+     "calc": null,
+     "retroalimentacion": "Es difícil de adivinar.",
+     "errorComun": "Elegir claves débiles.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Es 1234",
+       "correcta": false,
+       "porQue": "Es muy fácil."
+      },
+      {
+       "id": "b",
+       "texto": "Mezcla letras y números y no se comparte",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Es mi nombre",
+       "correcta": false,
+       "porQue": "Es fácil de adivinar."
+      },
+      {
+       "id": "d",
+       "texto": "Se presta a amigos",
+       "correcta": false,
+       "porQue": "Debe ser privada."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "aplicar",
+     "enunciado": "Un desconocido te pide tu dirección:",
+     "calc": null,
+     "retroalimentacion": "Es semáforo rojo.",
+     "errorComun": "Confiar en desconocidos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Se la doy",
+       "correcta": false,
+       "porQue": "Es privada."
+      },
+      {
+       "id": "b",
+       "texto": "Le doy mi teléfono",
+       "correcta": false,
+       "porQue": "Es privado."
+      },
+      {
+       "id": "c",
+       "texto": "Aviso a un adulto",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Le contesto todo",
+       "correcta": false,
+       "porQue": "No es seguro."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "aplicar",
+     "enunciado": "Algo en línea te asusta. ¿Qué haces?",
+     "calc": null,
+     "retroalimentacion": "Contarlo protege.",
+     "errorComun": "Callar por miedo.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Lo guardo en secreto",
+       "correcta": false,
+       "porQue": "Debo pedir ayuda."
+      },
+      {
+       "id": "b",
+       "texto": "Lo reenvío",
+       "correcta": false,
+       "porQue": "Puede lastimar."
+      },
+      {
+       "id": "c",
+       "texto": "Respondo con rabia",
+       "correcta": false,
+       "porQue": "Empeora."
+      },
+      {
+       "id": "d",
+       "texto": "Dejo de mirar y se lo cuento a un adulto",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "analizar",
+     "enunciado": "¿Por qué desconfiamos de los desconocidos en línea?",
+     "calc": null,
+     "retroalimentacion": "No sé quién es de verdad.",
+     "errorComun": "No ver el riesgo.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque pueden fingir ser otras personas",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Porque son feos",
+       "correcta": false,
+       "porQue": "No es por eso."
+      },
+      {
+       "id": "c",
+       "texto": "Porque son muchos",
+       "correcta": false,
+       "porQue": "No es por eso."
+      },
+      {
+       "id": "d",
+       "texto": "Porque no hablan",
+       "correcta": false,
+       "porQue": "Sí hablan."
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Reconocer riesgos en Internet y aplicar normas de netiqueta y autocuidado",
+     "nivel": "analizar",
+     "enunciado": "Si no lo dirías en persona:",
+     "calc": null,
+     "retroalimentacion": "Respeto también en línea.",
+     "errorComun": "Creer que en línea no importa.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Lo escribes más fuerte",
+       "correcta": false,
+       "porQue": "No se hace."
+      },
+      {
+       "id": "b",
+       "texto": "No lo escribes en línea",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Lo publicas",
+       "correcta": false,
+       "porQue": "Puede herir."
+      },
+      {
+       "id": "d",
+       "texto": "Lo reenvías",
+       "correcta": false,
+       "porQue": "Puede herir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "candado",
+   "titulo": "El candado del guardián",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro del guardián.",
+   "acertijos": [
+    {
+     "q": "La contraseña se...",
+     "ops": [
+      "Presta",
+      "Cuida",
+      "Grita"
+     ],
+     "ok": 1,
+     "digito": 6,
+     "porQue": "Es privada."
+    },
+    {
+     "q": "El semáforo rojo significa...",
+     "ops": [
+      "Seguir",
+      "Parar y avisar",
+      "Jugar"
+     ],
+     "ok": 1,
+     "digito": 1,
+     "porQue": "Hay peligro."
+    },
+    {
+     "q": "La netiqueta son buenos...",
+     "ops": [
+      "Modales",
+      "Juegos",
+      "Cables"
+     ],
+     "ok": 0,
+     "digito": 4,
+     "porQue": "Respeto en línea."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las dos frases. Tu docente las leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Hoy aprendí que mi contraseña es privada. Todavía no entiendo cómo reconocer un sitio falso».",
+   "prompts": [
+    "Escribe: «Hoy aprendí que…» y «Todavía no entiendo…»."
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Reconoces riesgos en Internet.",
+    "Cuidas tus datos y tus contraseñas.",
+    "Usas la netiqueta y pides ayuda cuando algo te asusta."
+   ],
+   "siguiente": "Excelente cierre del período: ¡ahora sí, a la prueba!"
+  }
+ ]
+}

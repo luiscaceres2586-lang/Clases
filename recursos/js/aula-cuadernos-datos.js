@@ -650,5 +650,124 @@ window.AULA_CUADERNOS = {
    "Escribe qué necesidad resuelve el teléfono.",
    "Escribe dos formas de usar la tecnología con responsabilidad."
   ]
+ },
+ "tec4_p1_s3": {
+  "tema": "Herramientas simples",
+  "teoria": [
+   "Una **herramienta** es un objeto que ayuda a hacer una tarea con menos esfuerzo.",
+   "Son **extensiones del cuerpo**: tijeras (cortar), martillo (clavar), destornillador (atornillar).",
+   "Se usan con **seguridad**: sentado, con calma y guardadas en su lugar."
+  ],
+  "formulas": [],
+  "ejemplo": "Para unir hojas uso una grapadora.",
+  "taller": [
+   "Dibuja 3 herramientas de tu casa.",
+   "Escribe para qué sirve cada una.",
+   "Une: tijeras, martillo, regla con su tarea.",
+   "Explica una norma para usar tijeras.",
+   "Escribe qué pasaría sin herramientas."
+  ]
+ },
+ "tec4_p1_s4": {
+  "tema": "Proceso artesanal",
+  "teoria": [
+   "Lo **artesanal** se hace a mano con herramientas simples.",
+   "Cada pieza es **única**: nunca queda idéntica a otra.",
+   "Ejemplos: vasijas de Ráquira y mochilas wayúu de La Guajira."
+  ],
+  "formulas": [],
+  "ejemplo": "Para una vasija: amasar, moldear, secar y cocer.",
+  "taller": [
+   "Dibuja una artesanía de Colombia.",
+   "Escribe los pasos para hacer una vasija.",
+   "Explica por qué una pieza artesanal es única.",
+   "Pregunta a un abuelo qué sabe hacer con las manos y escríbelo.",
+   "Inventa el nombre de tu pieza para el museo."
+  ]
+ },
+ "tec4_p1_s5": {
+  "tema": "Proceso industrial",
+  "teoria": [
+   "La **industria** produce muchos objetos iguales con máquinas.",
+   "**Producción en serie:** cada trabajador hace una parte del producto.",
+   "Artesanal: a mano, único, lento. Industrial: con máquinas, igual, rápido."
+  ],
+  "formulas": [],
+  "ejemplo": "Una fábrica de lápices hace miles iguales en un día.",
+  "taller": [
+   "Dibuja una línea de producción de tres puestos.",
+   "Escribe 2 ventajas de la fábrica.",
+   "Escribe 2 cuidados que debe tener una fábrica.",
+   "Compara en un cuadro lo artesanal y lo industrial.",
+   "Pega 3 recortes de productos hechos en fábricas."
+  ]
+ },
+ "tec4_p1_s6": {
+  "tema": "Internet",
+  "teoria": [
+   "**Internet** es una red mundial que conecta computadores y otros aparatos.",
+   "Una **red** es un grupo de puntos conectados, como una telaraña.",
+   "Un mensaje viaja de un computador a otro por la red."
+  ],
+  "formulas": [],
+  "ejemplo": "Mi mensaje sale de mi computador y llega al de mi amigo.",
+  "taller": [
+   "Dibuja cómo te imaginas Internet.",
+   "Escribe qué es una red.",
+   "Escribe 3 usos de Internet.",
+   "Explica qué pasa si se corta una conexión.",
+   "Pregunta a tus padres para qué usan Internet y anótalo."
+  ]
+ },
+ "tec4_p1_s7": {
+  "tema": "Navegadores y buscadores",
+  "teoria": [
+   "El **navegador** es el programa para entrar a Internet: Chrome, Edge, Firefox.",
+   "El **buscador** encuentra información: Google, Bing.",
+   "Para buscar: abro el navegador, escribo en el buscador y elijo un resultado."
+  ],
+  "formulas": [],
+  "ejemplo": "Abro Chrome y escribo «fotos de gatos» en Google.",
+  "taller": [
+   "Dibuja el logo del navegador que usas en casa.",
+   "Escribe 3 navegadores y 2 buscadores.",
+   "Explica la diferencia entre navegador y buscador.",
+   "Escribe los pasos para buscar «fotos de gatos».",
+   "Dibuja la barra de direcciones y una pestaña."
+  ]
+ },
+ "tec4_p1_s8": {
+  "tema": "Comunicación y redes",
+  "teoria": [
+   "**Comunicarse** es compartir mensajes. Antes: señales de humo y cartas. Hoy: correo, chat y videollamada.",
+   "Los mensajes digitales llegan en **segundos**.",
+   "En línea también hay **respeto**: pienso antes de enviar y pido permiso a un adulto."
+  ],
+  "formulas": [],
+  "ejemplo": "Mensaje amable: «Gracias por ayudarme».",
+  "taller": [
+   "Escribe 2 formas de comunicación de antes y 2 de hoy.",
+   "Escribe un mensaje amable para un compañero.",
+   "Dibuja un parque con normas para una red social.",
+   "Pregunta a tus padres cómo se comunicaban cuando eran niños y anótalo.",
+   "Escribe 2 normas para usar redes con respeto."
+  ]
+ },
+ "tec4_p1_s9": {
+  "tema": "Seguridad y netiqueta",
+  "teoria": [
+   "**Datos privados:** contraseña, dirección y teléfono. No se comparten con desconocidos.",
+   "**Semáforo:** rojo (paro y aviso), amarillo (pienso y pregunto), verde (es seguro).",
+   "**Netiqueta:** buenos modales en Internet. Si algo me asusta, se lo cuento a un adulto."
+  ],
+  "formulas": [],
+  "ejemplo": "Si un desconocido pide mi dirección, el semáforo está en rojo.",
+  "taller": [
+   "Dibuja un semáforo y escribe un ejemplo para cada color.",
+   "Escribe 3 datos privados.",
+   "Escribe una contraseña fuerte de ejemplo (sin usar la tuya).",
+   "Escribe 3 normas de netiqueta.",
+   "Explica qué harías si algo en línea te asusta."
+  ]
  }
 };

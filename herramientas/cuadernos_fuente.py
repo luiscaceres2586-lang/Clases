@@ -401,3 +401,38 @@ c('tec4_p1_s2', '¿Qué es la tecnología?',
    'Escribe tres elementos naturales y tres artefactos.',
    'Escribe qué necesidad resuelve el teléfono.',
    'Escribe dos formas de usar la tecnología con responsabilidad.'])
+c('tec4_p1_s3', 'Herramientas simples',
+  ['Una **herramienta** es un objeto que ayuda a hacer una tarea con menos esfuerzo.', 'Son **extensiones del cuerpo**: tijeras (cortar), martillo (clavar), destornillador (atornillar).', 'Se usan con **seguridad**: sentado, con calma y guardadas en su lugar.'],
+  'Para unir hojas uso una grapadora.',
+  ['Dibuja 3 herramientas de tu casa.', 'Escribe para qué sirve cada una.', 'Une: tijeras, martillo, regla con su tarea.', 'Explica una norma para usar tijeras.', 'Escribe qué pasaría sin herramientas.'],
+  [])
+c('tec4_p1_s4', 'Proceso artesanal',
+  ['Lo **artesanal** se hace a mano con herramientas simples.', 'Cada pieza es **única**: nunca queda idéntica a otra.', 'Ejemplos: vasijas de Ráquira y mochilas wayúu de La Guajira.'],
+  'Para una vasija: amasar, moldear, secar y cocer.',
+  ['Dibuja una artesanía de Colombia.', 'Escribe los pasos para hacer una vasija.', 'Explica por qué una pieza artesanal es única.', 'Pregunta a un abuelo qué sabe hacer con las manos y escríbelo.', 'Inventa el nombre de tu pieza para el museo.'],
+  [])
+c('tec4_p1_s5', 'Proceso industrial',
+  ['La **industria** produce muchos objetos iguales con máquinas.', '**Producción en serie:** cada trabajador hace una parte del producto.', 'Artesanal: a mano, único, lento. Industrial: con máquinas, igual, rápido.'],
+  'Una fábrica de lápices hace miles iguales en un día.',
+  ['Dibuja una línea de producción de tres puestos.', 'Escribe 2 ventajas de la fábrica.', 'Escribe 2 cuidados que debe tener una fábrica.', 'Compara en un cuadro lo artesanal y lo industrial.', 'Pega 3 recortes de productos hechos en fábricas.'],
+  [])
+c('tec4_p1_s6', 'Internet',
+  ['**Internet** es una red mundial que conecta computadores y otros aparatos.', 'Una **red** es un grupo de puntos conectados, como una telaraña.', 'Un mensaje viaja de un computador a otro por la red.'],
+  'Mi mensaje sale de mi computador y llega al de mi amigo.',
+  ['Dibuja cómo te imaginas Internet.', 'Escribe qué es una red.', 'Escribe 3 usos de Internet.', 'Explica qué pasa si se corta una conexión.', 'Pregunta a tus padres para qué usan Internet y anótalo.'],
+  [])
+c('tec4_p1_s7', 'Navegadores y buscadores',
+  ['El **navegador** es el programa para entrar a Internet: Chrome, Edge, Firefox.', 'El **buscador** encuentra información: Google, Bing.', 'Para buscar: abro el navegador, escribo en el buscador y elijo un resultado.'],
+  'Abro Chrome y escribo «fotos de gatos» en Google.',
+  ['Dibuja el logo del navegador que usas en casa.', 'Escribe 3 navegadores y 2 buscadores.', 'Explica la diferencia entre navegador y buscador.', 'Escribe los pasos para buscar «fotos de gatos».', 'Dibuja la barra de direcciones y una pestaña.'],
+  [])
+c('tec4_p1_s8', 'Comunicación y redes',
+  ['**Comunicarse** es compartir mensajes. Antes: señales de humo y cartas. Hoy: correo, chat y videollamada.', 'Los mensajes digitales llegan en **segundos**.', 'En línea también hay **respeto**: pienso antes de enviar y pido permiso a un adulto.'],
+  'Mensaje amable: «Gracias por ayudarme».',
+  ['Escribe 2 formas de comunicación de antes y 2 de hoy.', 'Escribe un mensaje amable para un compañero.', 'Dibuja un parque con normas para una red social.', 'Pregunta a tus padres cómo se comunicaban cuando eran niños y anótalo.', 'Escribe 2 normas para usar redes con respeto.'],
+  [])
+c('tec4_p1_s9', 'Seguridad y netiqueta',
+  ['**Datos privados:** contraseña, dirección y teléfono. No se comparten con desconocidos.', '**Semáforo:** rojo (paro y aviso), amarillo (pienso y pregunto), verde (es seguro).', '**Netiqueta:** buenos modales en Internet. Si algo me asusta, se lo cuento a un adulto.'],
+  'Si un desconocido pide mi dirección, el semáforo está en rojo.',
+  ['Dibuja un semáforo y escribe un ejemplo para cada color.', 'Escribe 3 datos privados.', 'Escribe una contraseña fuerte de ejemplo (sin usar la tuya).', 'Escribe 3 normas de netiqueta.', 'Explica qué harías si algo en línea te asusta.'],
+  [])

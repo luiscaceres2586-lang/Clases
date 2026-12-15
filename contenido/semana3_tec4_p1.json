@@ -1,0 +1,1364 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana3_tec4_p1.html",
+ "tituloPagina": "Semana 3 · Herramientas simples y su uso · Tecnología 4° · Período 1",
+ "h1": "Misión: el taller de inventores",
+ "sub": "Tecnología 4° · Semana 3",
+ "meta": {
+  "claseId": "semana3_tec4_p1",
+  "semana": 3,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "Herramientas simples y su uso",
+  "dba": "DBA: Diferencio productos tecnológicos de productos naturales, teniendo en cuenta los recursos y los procesos involucrados",
+  "cofres": [
+   {
+    "icono": "✂️",
+    "nombre": "Tijeras de oro"
+   },
+   {
+    "icono": "🔨",
+    "nombre": "Martillo del inventor"
+   },
+   {
+    "icono": "🔧",
+    "nombre": "Llave maestra"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona del taller"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo inventor"
+   }
+  ],
+  "tema": "bosque"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: el taller de inventores!",
+   "mision": [
+    "🎯 Aprenderás: qué son las herramientas y cómo ayudan a nuestro cuerpo.",
+    "👆 Harás: elegir la herramienta justa, unir, ordenar, jugar y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres del taller y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "El algodón es una materia prima vegetal.",
+     "v": true,
+     "porQue": "Viene de una planta."
+    },
+    {
+     "t": "La lana viene de un árbol.",
+     "v": false,
+     "porQue": "La lana viene de las ovejas."
+    },
+    {
+     "t": "Predicción: unas tijeras pueden cortar papel grueso mejor que las manos.",
+     "v": true,
+     "porQue": "La herramienta multiplica la fuerza de la mano."
+    },
+    {
+     "t": "Predicción: un lápiz sirve para clavar un clavo.",
+     "v": false,
+     "porQue": "Para clavar se usa un martillo."
+    }
+   ],
+   "etapa": "calienta"
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · ¿Qué es una herramienta?",
+   "texto": "Una herramienta es un objeto que usamos para hacer una tarea con menos esfuerzo. Son como extensiones de nuestro cuerpo.",
+   "ejemplo": "Con la mano es difícil cortar un cartón. Con unas tijeras es fácil porque la herramienta ayuda a la mano.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w3-reto.svg",
+   "alt": "Dos escenas: sin herramienta es difícil y con tijeras es fácil",
+   "previa": {
+    "q": "¿Qué hace una herramienta?",
+    "ops": [
+     "Ayuda a hacer una tarea con menos esfuerzo",
+     "Hace que todo sea más difícil",
+     "Se come"
+    ],
+    "ok": 0,
+    "porQue": "Las herramientas nos ayudan a trabajar."
+   },
+   "pasos": [
+    {
+     "t": "Hay una tarea",
+     "d": "Necesitas cortar, clavar o unir.",
+     "ej": "Cortar papel"
+    },
+    {
+     "t": "Eliges la herramienta",
+     "d": "Buscas la que sirve para esa tarea.",
+     "ej": "Tijeras"
+    },
+    {
+     "t": "Haces la tarea mejor",
+     "d": "Con menos esfuerzo y más precisión.",
+     "ej": "Un corte limpio"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · Extensiones del cuerpo",
+   "texto": "Cada herramienta potencia una parte de nuestro cuerpo. Las tijeras son dedos con filo, el martillo es un puño fuerte y el destornillador es una mano que gira.",
+   "ejemplo": "El martillo hace lo que haría tu puño, pero con mucha más fuerza.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w3-extensiones.svg",
+   "alt": "Tres herramientas: tijeras, martillo y destornillador",
+   "previa": {
+    "q": "¿Qué herramienta sirve para atornillar?",
+    "ops": [
+     "Destornillador",
+     "Tijeras",
+     "Regla"
+    ],
+    "ok": 0,
+    "porQue": "El destornillador hace girar los tornillos."
+   },
+   "pasos": [
+    {
+     "t": "Tijeras",
+     "d": "Cortan papel, tela o cartón.",
+     "ej": "Cortar una hoja"
+    },
+    {
+     "t": "Martillo",
+     "d": "Golpea para clavar o romper.",
+     "ej": "Clavar un clavo"
+    },
+    {
+     "t": "Destornillador",
+     "d": "Gira para apretar tornillos.",
+     "ej": "Armar un mueble"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "Las tijeras sirven para",
+     "ans": [
+      "cortar"
+     ],
+     "despues": ".",
+     "porQue": "Su filo corta papel y tela."
+    },
+    {
+     "antes": "El martillo sirve para",
+     "ans": [
+      "clavar",
+      "golpear"
+     ],
+     "despues": ".",
+     "porQue": "Golpea para meter clavos."
+    },
+    {
+     "antes": "Las herramientas son extensiones de nuestro",
+     "ans": [
+      "cuerpo"
+     ],
+     "despues": ".",
+     "porQue": "Ayudan a las manos y los brazos."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une la herramienta con su tarea",
+   "intro": "Cada herramienta tiene una tarea.",
+   "ejemplo": "Las tijeras se unen con «Cortar».",
+   "pares": [
+    {
+     "izq": "Tijeras",
+     "der": "Cortar",
+     "porQue": "Tienen filo para cortar."
+    },
+    {
+     "izq": "Martillo",
+     "der": "Clavar",
+     "porQue": "Golpea los clavos."
+    },
+    {
+     "izq": "Destornillador",
+     "der": "Atornillar",
+     "porQue": "Gira los tornillos."
+    },
+    {
+     "izq": "Grapadora",
+     "der": "Unir papeles",
+     "porQue": "Pone grapas."
+    },
+    {
+     "izq": "Regla",
+     "der": "Medir",
+     "porQue": "Tiene números para medir."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada herramienta con su tarea.",
+   "pares": [
+    {
+     "a": "Tijeras",
+     "b": "Cortar",
+     "porQue": "Tienen dos filos."
+    },
+    {
+     "a": "Martillo",
+     "b": "Clavar",
+     "porQue": "Golpea clavos."
+    },
+    {
+     "a": "Grapadora",
+     "b": "Unir papel",
+     "porQue": "Une hojas."
+    },
+    {
+     "a": "Regla",
+     "b": "Medir",
+     "porQue": "Tiene números."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«Una herramienta me ayuda a hacer una tarea con menos fuerza. Las tijeras cortan por mí».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo para qué sirve una herramienta?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · Herramientas",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "recordar",
+     "enunciado": "¿Qué es una herramienta?",
+     "calc": null,
+     "retroalimentacion": "La herramienta facilita el trabajo.",
+     "errorComun": "Confundirla con cualquier objeto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un objeto que ayuda a hacer una tarea",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Un juguete",
+       "correcta": false,
+       "porQue": "No siempre sirve para trabajar."
+      },
+      {
+       "id": "c",
+       "texto": "Un animal",
+       "correcta": false,
+       "porQue": "No es un objeto fabricado."
+      },
+      {
+       "id": "d",
+       "texto": "Una comida",
+       "correcta": false,
+       "porQue": "Eso no sirve para trabajar."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "comprender",
+     "enunciado": "Las herramientas son como:",
+     "calc": null,
+     "retroalimentacion": "Potencian lo que hacen manos y brazos.",
+     "errorComun": "No ver la relación con el cuerpo.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Mascotas",
+       "correcta": false,
+       "porQue": "No son seres vivos."
+      },
+      {
+       "id": "b",
+       "texto": "Extensiones de nuestro cuerpo",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Casas",
+       "correcta": false,
+       "porQue": "No sirven para vivir."
+      },
+      {
+       "id": "d",
+       "texto": "Nubes",
+       "correcta": false,
+       "porQue": "Son naturales."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "aplicar",
+     "enunciado": "Para unir dos hojas de papel usas:",
+     "calc": null,
+     "retroalimentacion": "La grapadora une las hojas.",
+     "errorComun": "Pensar que cualquier útil sirve.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un lápiz",
+       "correcta": false,
+       "porQue": "Sirve para escribir."
+      },
+      {
+       "id": "b",
+       "texto": "Un borrador",
+       "correcta": false,
+       "porQue": "Sirve para borrar."
+      },
+      {
+       "id": "c",
+       "texto": "Una grapadora",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Una regla",
+       "correcta": false,
+       "porQue": "Sirve para medir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · La palanca de las tijeras",
+   "texto": "Las tijeras funcionan como una palanca. El tornillo del centro es el punto de apoyo y tu mano multiplica la fuerza en los filos.",
+   "ejemplo": "Mientras más cerca del tornillo cortas, más fuerza haces con menos esfuerzo.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w3-palanca.svg",
+   "alt": "Unas tijeras con el punto de apoyo marcado",
+   "previa": {
+    "q": "¿Dónde está el punto de apoyo de las tijeras?",
+    "ops": [
+     "En el tornillo del centro",
+     "En la punta",
+     "En el mango"
+    ],
+    "ok": 0,
+    "porQue": "El tornillo une las dos hojas y permite el giro."
+   },
+   "pasos": [
+    {
+     "t": "Empujas el mango",
+     "d": "Haces una fuerza pequeña.",
+     "ej": "Mano en el mango"
+    },
+    {
+     "t": "El tornillo gira",
+     "d": "Es el punto de apoyo.",
+     "ej": "Centro de las tijeras"
+    },
+    {
+     "t": "El filo corta",
+     "d": "La fuerza se multiplica.",
+     "ej": "Corte limpio"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · Cada tarea, su herramienta",
+   "texto": "Elegir la herramienta correcta es parte de resolver un problema. Una herramienta mal elegida puede dañar el trabajo o lastimarte.",
+   "ejemplo": "Para unir hojas uso grapadora. Para cortar uso tijeras. Para clavar uso martillo.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w3-tarea.svg",
+   "alt": "Cada tarea tiene su herramienta: tijeras, grapadora y martillo",
+   "previa": {
+    "q": "¿Cuál herramienta sirve para clavar?",
+    "ops": [
+     "Martillo",
+     "Tijeras",
+     "Lápiz"
+    ],
+    "ok": 0,
+    "porQue": "El martillo golpea los clavos."
+   },
+   "pasos": [
+    {
+     "t": "Identifica la tarea",
+     "d": "¿Qué necesitas hacer?",
+     "ej": "Unir papeles"
+    },
+    {
+     "t": "Busca la herramienta",
+     "d": "Piensa cuál sirve.",
+     "ej": "Grapadora"
+    },
+    {
+     "t": "Úsala con cuidado",
+     "d": "Sigue las normas de seguridad.",
+     "ej": "Sentado y atento"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Completa",
+   "items": [
+    {
+     "antes": "Para cortar papel uso",
+     "ans": [
+      "tijeras"
+     ],
+     "despues": ".",
+     "porQue": "Las tijeras tienen filo."
+    },
+    {
+     "antes": "Para unir hojas uso",
+     "ans": [
+      "grapadora",
+      "una grapadora"
+     ],
+     "despues": ".",
+     "porQue": "La grapadora pone grapas."
+    },
+    {
+     "antes": "El punto de apoyo de las tijeras es el",
+     "ans": [
+      "tornillo"
+     ],
+     "despues": ".",
+     "porQue": "Une las dos hojas y permite el giro."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Ordena el uso de tijeras",
+   "instruccion": "Ordena los pasos para cortar con seguridad.",
+   "ejemplo": "Primero te sientas y al final guardas las tijeras.",
+   "items": [
+    "Me siento bien",
+    "Tomo las tijeras con la punta hacia abajo",
+    "Corto despacio",
+    "Guardo las tijeras"
+   ],
+   "porQue": "El orden cuida tu seguridad."
+  },
+  {
+   "id": "t14",
+   "type": "drag",
+   "titulo": "Misión 2 · ¿Para qué sirve?",
+   "zonas": [
+    {
+     "id": "c",
+     "nombre": "Cortar"
+    },
+    {
+     "id": "u",
+     "nombre": "Unir"
+    },
+    {
+     "id": "m",
+     "nombre": "Medir"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Tijeras",
+     "z": "c",
+     "porQue": "Tienen filo."
+    },
+    {
+     "t": "Cuchilla del sacapuntas",
+     "z": "c",
+     "porQue": "Corta la madera del lápiz."
+    },
+    {
+     "t": "Grapadora",
+     "z": "u",
+     "porQue": "Une hojas."
+    },
+    {
+     "t": "Pegante",
+     "z": "u",
+     "porQue": "Pega dos superficies."
+    },
+    {
+     "t": "Regla",
+     "z": "m",
+     "porQue": "Mide longitudes."
+    },
+    {
+     "t": "Metro",
+     "z": "m",
+     "porQue": "Mide distancias."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "Las tijeras cortan",
+     "correcta": 0,
+     "porQue": "Tienen filo."
+    },
+    {
+     "texto": "El martillo sirve para escribir",
+     "correcta": 1,
+     "porQue": "Sirve para clavar."
+    },
+    {
+     "texto": "Una regla mide",
+     "correcta": 0,
+     "porQue": "Tiene números."
+    },
+    {
+     "texto": "El destornillador corta papel",
+     "correcta": 1,
+     "porQue": "Gira tornillos."
+    },
+    {
+     "texto": "La grapadora une hojas",
+     "correcta": 0,
+     "porQue": "Pone grapas."
+    },
+    {
+     "texto": "Las tijeras son una palanca",
+     "correcta": 0,
+     "porQue": "Giran sobre el tornillo."
+    },
+    {
+     "texto": "Un lápiz sirve para clavar",
+     "correcta": 1,
+     "porQue": "Sirve para escribir."
+    },
+    {
+     "texto": "Las herramientas ayudan al cuerpo",
+     "correcta": 0,
+     "porQue": "Potencian manos y brazos."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Camilo dice: «Para clavar un clavo uso el lápiz».",
+     "v": false,
+     "porQue": "Para clavar se usa un martillo."
+    },
+    {
+     "t": "Sofía dice: «Las tijeras se usan sentado y con la punta hacia abajo».",
+     "v": true,
+     "porQue": "Sofía acierta: es una norma de seguridad."
+    },
+    {
+     "t": "Diego dice: «Las herramientas no ayudan en nada».",
+     "v": false,
+     "porQue": "Ayudan a hacer tareas con menos esfuerzo."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2 · Uso de herramientas",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "comprender",
+     "enunciado": "Las tijeras funcionan como:",
+     "calc": null,
+     "retroalimentacion": "El tornillo es el punto de apoyo.",
+     "errorComun": "No conocer las máquinas simples.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una palanca",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Una rueda",
+       "correcta": false,
+       "porQue": "No gira como una rueda."
+      },
+      {
+       "id": "c",
+       "texto": "Un resorte",
+       "correcta": false,
+       "porQue": "No rebota."
+      },
+      {
+       "id": "d",
+       "texto": "Un imán",
+       "correcta": false,
+       "porQue": "No atrae metales."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "aplicar",
+     "enunciado": "Si necesitas unir dos hojas de papel, la herramienta adecuada es:",
+     "calc": null,
+     "retroalimentacion": "La grapadora une papeles.",
+     "errorComun": "Elegir sin pensar en la tarea.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un lápiz",
+       "correcta": false,
+       "porQue": "Sirve para escribir."
+      },
+      {
+       "id": "b",
+       "texto": "Una grapadora",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Un borrador",
+       "correcta": false,
+       "porQue": "Sirve para borrar."
+      },
+      {
+       "id": "d",
+       "texto": "Una regla",
+       "correcta": false,
+       "porQue": "Sirve para medir."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "analizar",
+     "enunciado": "¿Qué norma ayuda a usar las tijeras con seguridad?",
+     "calc": null,
+     "retroalimentacion": "Se usan con calma y cuidado.",
+     "errorComun": "Descuidar la seguridad.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Correr con ellas",
+       "correcta": false,
+       "porQue": "Es peligroso."
+      },
+      {
+       "id": "b",
+       "texto": "Pasarlas por la punta",
+       "correcta": false,
+       "porQue": "Puede lastimar."
+      },
+      {
+       "id": "c",
+       "texto": "Sentarse y llevarlas con la punta hacia abajo",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Usarlas jugando",
+       "correcta": false,
+       "porQue": "Pueden herir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 3 · Herramientas de tu casa y colegio",
+   "texto": "En casa y en el colegio usamos muchas herramientas sin darnos cuenta: cucharas, peines, lápices y reglas. Todas ayudan a una tarea.",
+   "ejemplo": "El lápiz ayuda a escribir, la cuchara a comer y el peine a arreglar el cabello.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w3-sin.svg",
+   "alt": "Un niño con las manos vacías piensa en un mundo sin herramientas",
+   "previa": {
+    "q": "¿Qué pasaría si no existieran herramientas?",
+    "ops": [
+     "Todo sería más difícil",
+     "Todo sería más fácil",
+     "No cambiaría nada"
+    ],
+    "ok": 0,
+    "porQue": "Sin herramientas trabajaríamos con más esfuerzo."
+   },
+   "pasos": [
+    {
+     "t": "Observa",
+     "d": "Mira lo que usas en el día.",
+     "ej": "Lápiz, cuchara"
+    },
+    {
+     "t": "Pregunta para qué sirve",
+     "d": "Cada una resuelve una tarea.",
+     "ej": "Escribir, comer"
+    },
+    {
+     "t": "Valora su ayuda",
+     "d": "Cuídalas para que duren.",
+     "ej": "Guardar el lápiz"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · Uso seguro y cuidado",
+   "texto": "Las herramientas se usan con respeto. Se mantienen limpias, se guardan en su lugar y se piden prestadas con permiso.",
+   "ejemplo": "Antes de usar unas tijeras, me siento, las tomo bien y las guardo al terminar.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w3-seguro.svg",
+   "alt": "Una niña usa las tijeras con cuidado",
+   "previa": {
+    "q": "¿Qué haces al terminar de usar unas tijeras?",
+    "ops": [
+     "Las guardo en su lugar",
+     "Las dejo en el piso",
+     "Corro con ellas"
+    ],
+    "ok": 0,
+    "porQue": "Guardarlas evita accidentes."
+   },
+   "pasos": [
+    {
+     "t": "Pide permiso",
+     "d": "Pregunta antes de usar.",
+     "ej": "¿Puedo usar las tijeras?"
+    },
+    {
+     "t": "Úsalas bien",
+     "d": "Con calma y atención.",
+     "ej": "Sentado"
+    },
+    {
+     "t": "Guárdalas",
+     "d": "Déjalas en su lugar.",
+     "ej": "En el estuche"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "fill",
+   "titulo": "Misión 3 · Completa",
+   "items": [
+    {
+     "antes": "Las herramientas se guardan en su",
+     "ans": [
+      "lugar"
+     ],
+     "despues": ".",
+     "porQue": "Así no se pierden ni lastiman."
+    },
+    {
+     "antes": "Las tijeras se llevan con la punta hacia",
+     "ans": [
+      "abajo"
+     ],
+     "despues": ".",
+     "porQue": "Evita lastimar a otros."
+    },
+    {
+     "antes": "Antes de usar una herramienta pido",
+     "ans": [
+      "permiso"
+     ],
+     "despues": ".",
+     "porQue": "Es una norma de seguridad."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera del inventor",
+   "rondas": [
+    {
+     "q": "¿Qué sirve para cortar?",
+     "ops": [
+      "Tijeras",
+      "Lápiz",
+      "Borrador"
+     ],
+     "ok": 0,
+     "porQue": "Tienen filo."
+    },
+    {
+     "q": "¿Qué sirve para clavar?",
+     "ops": [
+      "Regla",
+      "Martillo",
+      "Colores"
+     ],
+     "ok": 1,
+     "porQue": "Golpea los clavos."
+    },
+    {
+     "q": "¿Qué sirve para medir?",
+     "ops": [
+      "Regla",
+      "Pegante",
+      "Grapadora"
+     ],
+     "ok": 0,
+     "porQue": "Tiene números."
+    },
+    {
+     "q": "¿Qué sirve para unir hojas?",
+     "ops": [
+      "Grapadora",
+      "Martillo",
+      "Tijeras"
+     ],
+     "ok": 0,
+     "porQue": "Pone grapas."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa de herramientas",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 12,
+   "palabras": [
+    {
+     "palabra": "TIJERAS",
+     "pista": "Cortan papel"
+    },
+    {
+     "palabra": "MARTILLO",
+     "pista": "Clava clavos"
+    },
+    {
+     "palabra": "REGLA",
+     "pista": "Mide longitudes"
+    },
+    {
+     "palabra": "GRAPADORA",
+     "pista": "Une hojas con grapas"
+    },
+    {
+     "palabra": "PALANCA",
+     "pista": "Máquina simple de las tijeras"
+    },
+    {
+     "palabra": "TORNILLO",
+     "pista": "Se aprieta con destornillador"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Misión 3 · ¿Qué parte del cuerpo ayuda?",
+   "intro": "Une cada herramienta con lo que ayuda.",
+   "ejemplo": "El martillo se une con «Puño».",
+   "pares": [
+    {
+     "izq": "Martillo",
+     "der": "Puño",
+     "porQue": "Golpea con más fuerza."
+    },
+    {
+     "izq": "Tijeras",
+     "der": "Dedos",
+     "porQue": "Cortan como dedos con filo."
+    },
+    {
+     "izq": "Destornillador",
+     "der": "Mano que gira",
+     "porQue": "Gira los tornillos."
+    },
+    {
+     "izq": "Gafas",
+     "der": "Ojos",
+     "porQue": "Ayudan a ver mejor."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "quiz",
+   "titulo": "Quiz 3 · El taller",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "recordar",
+     "enunciado": "¿Para qué sirve un martillo?",
+     "calc": null,
+     "retroalimentacion": "El martillo golpea clavos.",
+     "errorComun": "Confundir herramientas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Para clavar",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Para cortar",
+       "correcta": false,
+       "porQue": "Eso lo hacen las tijeras."
+      },
+      {
+       "id": "c",
+       "texto": "Para medir",
+       "correcta": false,
+       "porQue": "Eso lo hace la regla."
+      },
+      {
+       "id": "d",
+       "texto": "Para escribir",
+       "correcta": false,
+       "porQue": "Eso lo hace el lápiz."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "aplicar",
+     "enunciado": "Usas tijeras. ¿Cuál es la norma segura?",
+     "calc": null,
+     "retroalimentacion": "La seguridad es parte del uso.",
+     "errorComun": "No considerar riesgos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Correr con ellas",
+       "correcta": false,
+       "porQue": "Es peligroso."
+      },
+      {
+       "id": "b",
+       "texto": "Usarlas sentado y con calma",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Jugar con ellas",
+       "correcta": false,
+       "porQue": "Pueden lastimar."
+      },
+      {
+       "id": "d",
+       "texto": "Dejarlas en el piso",
+       "correcta": false,
+       "porQue": "Alguien puede caerse."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "analizar",
+     "enunciado": "¿Por qué decimos que las herramientas son extensiones del cuerpo?",
+     "calc": null,
+     "retroalimentacion": "Nos ayudan a hacer más con menos esfuerzo.",
+     "errorComun": "No relacionarlas con el cuerpo.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque son vivas",
+       "correcta": false,
+       "porQue": "No son seres vivos."
+      },
+      {
+       "id": "b",
+       "texto": "Porque se mueven solas",
+       "correcta": false,
+       "porQue": "No se mueven solas."
+      },
+      {
+       "id": "c",
+       "texto": "Porque potencian lo que hacen las manos",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Porque son naturales",
+       "correcta": false,
+       "porQue": "Son artificiales."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Para cortar uso unas tijeras. Me siento y las llevo con la punta hacia abajo».",
+   "prompts": [
+    "Escoge una herramienta y explica para qué sirve y cómo usarla con seguridad."
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "Para cortar uso",
+     "ans": [
+      "tijeras"
+     ],
+     "despues": ".",
+     "porQue": "Tienen filo."
+    },
+    {
+     "antes": "Para clavar uso un",
+     "ans": [
+      "martillo"
+     ],
+     "despues": ".",
+     "porQue": "Golpea clavos."
+    },
+    {
+     "antes": "Para medir uso una",
+     "ans": [
+      "regla"
+     ],
+     "despues": ".",
+     "porQue": "Tiene números."
+    },
+    {
+     "antes": "Las herramientas son extensiones de nuestro",
+     "ans": [
+      "cuerpo"
+     ],
+     "despues": ".",
+     "porQue": "Ayudan a manos y brazos."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "recordar",
+     "enunciado": "¿Qué es una herramienta?",
+     "calc": null,
+     "retroalimentacion": "Facilita el trabajo.",
+     "errorComun": "Confundir objetos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un objeto que ayuda a hacer una tarea",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Un animal",
+       "correcta": false,
+       "porQue": "No es un objeto fabricado."
+      },
+      {
+       "id": "c",
+       "texto": "Una nube",
+       "correcta": false,
+       "porQue": "Es natural."
+      },
+      {
+       "id": "d",
+       "texto": "Un sueño",
+       "correcta": false,
+       "porQue": "No es un objeto."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "comprender",
+     "enunciado": "Las tijeras funcionan como una:",
+     "calc": null,
+     "retroalimentacion": "El tornillo es el punto de apoyo.",
+     "errorComun": "Desconocer las máquinas simples.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Rueda",
+       "correcta": false,
+       "porQue": "No gira como una rueda."
+      },
+      {
+       "id": "b",
+       "texto": "Palanca",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Cuerda",
+       "correcta": false,
+       "porQue": "No es una cuerda."
+      },
+      {
+       "id": "d",
+       "texto": "Pelota",
+       "correcta": false,
+       "porQue": "No rueda."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "aplicar",
+     "enunciado": "Si necesitas unir dos hojas de papel, usas:",
+     "calc": null,
+     "retroalimentacion": "La grapadora une hojas.",
+     "errorComun": "Elegir mal la herramienta.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un lápiz",
+       "correcta": false,
+       "porQue": "Sirve para escribir."
+      },
+      {
+       "id": "b",
+       "texto": "Un borrador",
+       "correcta": false,
+       "porQue": "Sirve para borrar."
+      },
+      {
+       "id": "c",
+       "texto": "Una grapadora",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Una regla",
+       "correcta": false,
+       "porQue": "Sirve para medir."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "aplicar",
+     "enunciado": "Para clavar un clavo debes usar:",
+     "calc": null,
+     "retroalimentacion": "El martillo golpea.",
+     "errorComun": "No conocer la tarea.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Tijeras",
+       "correcta": false,
+       "porQue": "Cortan, no clavan."
+      },
+      {
+       "id": "b",
+       "texto": "Una regla",
+       "correcta": false,
+       "porQue": "Mide, no clava."
+      },
+      {
+       "id": "c",
+       "texto": "Un lápiz",
+       "correcta": false,
+       "porQue": "Escribe, no clava."
+      },
+      {
+       "id": "d",
+       "texto": "Un martillo",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "analizar",
+     "enunciado": "¿Cuál es una norma de seguridad?",
+     "calc": null,
+     "retroalimentacion": "Ordenar evita accidentes.",
+     "errorComun": "No reconocer la seguridad.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Guardar las herramientas en su lugar",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Lanzarlas",
+       "correcta": false,
+       "porQue": "Es peligroso."
+      },
+      {
+       "id": "c",
+       "texto": "Usarlas sin permiso",
+       "correcta": false,
+       "porQue": "No se debe hacer."
+      },
+      {
+       "id": "d",
+       "texto": "Dejarlas en el piso",
+       "correcta": false,
+       "porQue": "Alguien puede lastimarse."
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Reconocer herramientas simples y elegir la adecuada para cada tarea",
+     "nivel": "analizar",
+     "enunciado": "Si no existieran las herramientas:",
+     "calc": null,
+     "retroalimentacion": "Las herramientas ahorran esfuerzo.",
+     "errorComun": "Subestimar su importancia.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Todo sería más fácil",
+       "correcta": false,
+       "porQue": "Las herramientas ayudan."
+      },
+      {
+       "id": "b",
+       "texto": "Todo sería más difícil",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Nada cambiaría",
+       "correcta": false,
+       "porQue": "Cambiaría mucho."
+      },
+      {
+       "id": "d",
+       "texto": "Habría más tiempo libre",
+       "correcta": false,
+       "porQue": "Trabajaríamos más."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "candado",
+   "titulo": "El candado del taller",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro del taller.",
+   "acertijos": [
+    {
+     "q": "¿Qué corta papel?",
+     "ops": [
+      "Martillo",
+      "Tijeras",
+      "Regla"
+     ],
+     "ok": 1,
+     "digito": 8,
+     "porQue": "Las tijeras tienen filo."
+    },
+    {
+     "q": "¿Qué clava clavos?",
+     "ops": [
+      "Martillo",
+      "Lápiz",
+      "Cuaderno"
+     ],
+     "ok": 0,
+     "digito": 1,
+     "porQue": "El martillo golpea."
+    },
+    {
+     "q": "¿Qué mide?",
+     "ops": [
+      "Pegante",
+      "Regla",
+      "Borrador"
+     ],
+     "ok": 1,
+     "digito": 5,
+     "porQue": "La regla tiene números."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las dos frases. Tu docente las leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Hoy aprendí que las tijeras son una palanca. Todavía no entiendo qué otras herramientas son palancas».",
+   "prompts": [
+    "Escribe: «Hoy aprendí que…» y «Todavía no entiendo…»."
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Explicas qué es una herramienta.",
+    "Eliges la herramienta adecuada para cada tarea.",
+    "Usas las herramientas con seguridad y cuidado."
+   ],
+   "siguiente": "Seguiremos con el proceso artesanal: crear con las manos."
+  }
+ ]
+}

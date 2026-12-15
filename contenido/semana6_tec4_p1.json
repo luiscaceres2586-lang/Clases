@@ -1,0 +1,1360 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana6_tec4_p1.html",
+ "tituloPagina": "Semana 6 · Introducción a Internet: la red del mundo · Tecnología 4° · Período 1",
+ "h1": "Misión: la telaraña digital",
+ "sub": "Tecnología 4° · Semana 6",
+ "meta": {
+  "claseId": "semana6_tec4_p1",
+  "semana": 6,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "Introducción a Internet: la red del mundo",
+  "dba": "DBA: Diferencio productos tecnológicos de productos naturales, teniendo en cuenta los recursos y los procesos involucrados",
+  "cofres": [
+   {
+    "icono": "🕸️",
+    "nombre": "Hilo de la red"
+   },
+   {
+    "icono": "🌐",
+    "nombre": "Globo conectado"
+   },
+   {
+    "icono": "💻",
+    "nombre": "Compu brillante"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona de la red"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo conectado"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: la telaraña digital!",
+   "mision": [
+    "🎯 Aprenderás: qué es Internet y cómo conecta computadores de todo el mundo.",
+    "👆 Harás: armar redes, unir, ordenar, jugar y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres de la red y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "Una fábrica produce muchos objetos iguales.",
+     "v": true,
+     "porQue": "Produce en serie con máquinas."
+    },
+    {
+     "t": "Lo artesanal se hace con máquinas rápidas.",
+     "v": false,
+     "porQue": "Se hace a mano."
+    },
+    {
+     "t": "Predicción: Internet es una red que conecta computadores.",
+     "v": true,
+     "porQue": "Une computadores y teléfonos de todo el mundo."
+    },
+    {
+     "t": "Predicción: Internet es un solo computador gigante.",
+     "v": false,
+     "porQue": "Son muchos computadores conectados entre sí."
+    }
+   ],
+   "etapa": "calienta"
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · ¿Qué es una red?",
+   "texto": "Una red es un grupo de cosas conectadas entre sí. En la telaraña, cada hilo une un punto con otro. Si lo piensas, eso se parece a Internet.",
+   "ejemplo": "Imagina que cada compañero sostiene un hilo de lana. Todos quedan conectados con todos.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w6-telarana.svg",
+   "alt": "Seis computadores conectados formando una red como una telaraña",
+   "previa": {
+    "q": "¿Qué es una red?",
+    "ops": [
+     "Cosas conectadas entre sí",
+     "Una sola cosa aislada",
+     "Un animal"
+    ],
+    "ok": 0,
+    "porQue": "Una red une varios puntos."
+   },
+   "pasos": [
+    {
+     "t": "Hay puntos",
+     "d": "Cada punto es un computador.",
+     "ej": "Un computador"
+    },
+    {
+     "t": "Hay conexiones",
+     "d": "Los hilos los unen.",
+     "ej": "Cables y ondas"
+    },
+    {
+     "t": "Todo se comparte",
+     "d": "La información viaja entre ellos.",
+     "ej": "Un mensaje"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · Internet es una red mundial",
+   "texto": "Internet es una red que conecta millones de computadores, teléfonos y otros aparatos de todo el mundo. Así comparten información.",
+   "ejemplo": "Cuando ves un video de otro país, la información viajó por Internet hasta tu pantalla.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w6-mundo.svg",
+   "alt": "El planeta Tierra rodeado de computadores conectados",
+   "previa": {
+    "q": "¿Qué conecta Internet?",
+    "ops": [
+     "Computadores de todo el mundo",
+     "Solo los de tu casa",
+     "Ninguno"
+    ],
+    "ok": 0,
+    "porQue": "Es una red mundial."
+   },
+   "pasos": [
+    {
+     "t": "Computadores conectados",
+     "d": "Hay millones en el mundo.",
+     "ej": "Casa, colegio, empresa"
+    },
+    {
+     "t": "Comparten información",
+     "d": "Textos, imágenes y videos.",
+     "ej": "Un video"
+    },
+    {
+     "t": "Se usa desde cualquier lugar",
+     "d": "Con celular, tablet o computador.",
+     "ej": "Una tablet"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "Internet es una",
+     "ans": [
+      "red",
+      "telaraña"
+     ],
+     "despues": "de computadores.",
+     "porQue": "Une muchos aparatos entre sí."
+    },
+    {
+     "antes": "Internet conecta el mundo",
+     "ans": [
+      "entero",
+      "completo"
+     ],
+     "despues": ".",
+     "porQue": "Está en casi todos los países."
+    },
+    {
+     "antes": "Cada computador es un punto de la",
+     "ans": [
+      "red"
+     ],
+     "despues": ".",
+     "porQue": "Todos están conectados."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une cada palabra con su idea",
+   "intro": "Las palabras de la red tienen un significado.",
+   "ejemplo": "Red se une con «Cosas conectadas».",
+   "pares": [
+    {
+     "izq": "Red",
+     "der": "Cosas conectadas",
+     "porQue": "Une varios puntos."
+    },
+    {
+     "izq": "Internet",
+     "der": "Red mundial",
+     "porQue": "Conecta todo el planeta."
+    },
+    {
+     "izq": "Nodo",
+     "der": "Un punto de la red",
+     "porQue": "Puede ser un computador."
+    },
+    {
+     "izq": "Conexión",
+     "der": "Unión entre dos puntos",
+     "porQue": "Permite compartir."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada idea con su ejemplo.",
+   "pares": [
+    {
+     "a": "Telaraña",
+     "b": "Red de hilos",
+     "porQue": "Los hilos conectan puntos."
+    },
+    {
+     "a": "Internet",
+     "b": "Red de computadores",
+     "porQue": "Une millones de aparatos."
+    },
+    {
+     "a": "Mensaje",
+     "b": "Información",
+     "porQue": "Viaja por la red."
+    },
+    {
+     "a": "Mapa",
+     "b": "Conexiones del mundo",
+     "porQue": "Muestra los enlaces."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«Internet es una gran red que conecta computadores de todo el mundo, como una telaraña».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo qué es Internet?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · La red",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "recordar",
+     "enunciado": "Internet es parecido a:",
+     "calc": null,
+     "retroalimentacion": "Su forma de red se parece a una telaraña.",
+     "errorComun": "Confundirla con un aparato.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una gran telaraña que conecta computadores",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Una biblioteca vacía",
+       "correcta": false,
+       "porQue": "No está vacía."
+      },
+      {
+       "id": "c",
+       "texto": "Un juego de video",
+       "correcta": false,
+       "porQue": "Es más grande que un juego."
+      },
+      {
+       "id": "d",
+       "texto": "Un televisor",
+       "correcta": false,
+       "porQue": "Es una red, no un aparato."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "comprender",
+     "enunciado": "¿Qué es una red?",
+     "calc": null,
+     "retroalimentacion": "Une varios puntos.",
+     "errorComun": "No ver las conexiones.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un solo punto",
+       "correcta": false,
+       "porQue": "Tiene varios."
+      },
+      {
+       "id": "b",
+       "texto": "Un grupo de puntos conectados",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Una piedra",
+       "correcta": false,
+       "porQue": "No conecta."
+      },
+      {
+       "id": "d",
+       "texto": "Un lápiz",
+       "correcta": false,
+       "porQue": "No es una red."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "aplicar",
+     "enunciado": "Internet permite:",
+     "calc": null,
+     "retroalimentacion": "Su función es conectar.",
+     "errorComun": "Pensar que Internet es un objeto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Cortar papel",
+       "correcta": false,
+       "porQue": "No corta."
+      },
+      {
+       "id": "b",
+       "texto": "Medir una mesa",
+       "correcta": false,
+       "porQue": "No mide."
+      },
+      {
+       "id": "c",
+       "texto": "Compartir información entre computadores lejanos",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Coser una camiseta",
+       "correcta": false,
+       "porQue": "No cose."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · Si uno suelta la lana",
+   "texto": "Si en la telaraña de lana alguien suelta su hilo, la red se debilita. Con Internet pasa igual: si una conexión falla, esa parte se queda sin servicio.",
+   "ejemplo": "Cuando se va el Internet de tu casa, tu computador queda sin conexión aunque los demás sigan conectados.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w6-cae.svg",
+   "alt": "Si una conexión se corta, la red se debilita",
+   "previa": {
+    "q": "¿Qué pasa si una conexión se corta?",
+    "ops": [
+     "Ese punto queda aislado",
+     "Todo funciona igual",
+     "Se crea otra Tierra"
+    ],
+    "ok": 0,
+    "porQue": "Sin conexión, no hay comunicación."
+   },
+   "pasos": [
+    {
+     "t": "Alguien suelta",
+     "d": "Se rompe una conexión.",
+     "ej": "Un hilo suelto"
+    },
+    {
+     "t": "La red se debilita",
+     "d": "Esa parte pierde contacto.",
+     "ej": "Computador aislado"
+    },
+    {
+     "t": "Se repara",
+     "d": "Se vuelve a conectar.",
+     "ej": "Reiniciar el módem"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · El viaje de un mensaje",
+   "texto": "Cuando envías un mensaje, viaja por cables, antenas y satélites hasta llegar a otro computador. Todo ocurre en segundos.",
+   "ejemplo": "Escribes «hola», el mensaje viaja por la red y tu amigo lo lee en su pantalla.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w6-mensaje.svg",
+   "alt": "Un mensaje viaja de un computador a otro por la red",
+   "previa": {
+    "q": "¿Qué hace un mensaje en Internet?",
+    "ops": [
+     "Viaja de un computador a otro",
+     "Se queda quieto",
+     "Se rompe"
+    ],
+    "ok": 0,
+    "porQue": "Viaja por la red."
+   },
+   "pasos": [
+    {
+     "t": "Escribes",
+     "d": "Preparas tu mensaje.",
+     "ej": "Hola"
+    },
+    {
+     "t": "Viaja",
+     "d": "Pasa por cables y antenas.",
+     "ej": "Wifi"
+    },
+    {
+     "t": "Llega",
+     "d": "Aparece en otra pantalla.",
+     "ej": "Mensaje recibido"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Completa",
+   "items": [
+    {
+     "antes": "Si se corta una conexión, ese punto queda",
+     "ans": [
+      "aislado",
+      "desconectado"
+     ],
+     "despues": ".",
+     "porQue": "No puede comunicarse."
+    },
+    {
+     "antes": "El mensaje viaja por la",
+     "ans": [
+      "red"
+     ],
+     "despues": ".",
+     "porQue": "Pasa de un computador a otro."
+    },
+    {
+     "antes": "Para conectarnos usamos cables o",
+     "ans": [
+      "wifi",
+      "WiFi",
+      "ondas"
+     ],
+     "despues": ".",
+     "porQue": "Permiten la comunicación."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Ordena el viaje de un mensaje",
+   "instruccion": "Ordena los pasos del viaje de un mensaje.",
+   "ejemplo": "Primero se escribe y al final se lee.",
+   "items": [
+    "Escribo el mensaje",
+    "El mensaje sale por Internet",
+    "Llega al otro computador",
+    "Mi amigo lo lee"
+   ],
+   "porQue": "El mensaje sigue un camino."
+  },
+  {
+   "id": "t14",
+   "type": "drag",
+   "titulo": "Misión 2 · ¿Conectado o no?",
+   "zonas": [
+    {
+     "id": "c",
+     "nombre": "Conectado a Internet"
+    },
+    {
+     "id": "n",
+     "nombre": "No necesita Internet"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Ver un video en línea",
+     "z": "c",
+     "porQue": "Necesita Internet."
+    },
+    {
+     "t": "Escribir en un cuaderno",
+     "z": "n",
+     "porQue": "Es papel."
+    },
+    {
+     "t": "Enviar un mensaje",
+     "z": "c",
+     "porQue": "Viaja por la red."
+    },
+    {
+     "t": "Dibujar con colores",
+     "z": "n",
+     "porQue": "No requiere red."
+    },
+    {
+     "t": "Buscar información en línea",
+     "z": "c",
+     "porQue": "Usa la red."
+    },
+    {
+     "t": "Jugar con bloques",
+     "z": "n",
+     "porQue": "No requiere red."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "Internet es una red",
+     "correcta": 0,
+     "porQue": "Conecta computadores."
+    },
+    {
+     "texto": "Internet es un solo computador",
+     "correcta": 1,
+     "porQue": "Son muchos."
+    },
+    {
+     "texto": "Un mensaje puede viajar por Internet",
+     "correcta": 0,
+     "porQue": "Va de un punto a otro."
+    },
+    {
+     "texto": "Internet no llega a otros países",
+     "correcta": 1,
+     "porQue": "Es mundial."
+    },
+    {
+     "texto": "Si se corta una conexión, el punto queda aislado",
+     "correcta": 0,
+     "porQue": "No hay comunicación."
+    },
+    {
+     "texto": "La telaraña es como Internet",
+     "correcta": 0,
+     "porQue": "Une puntos con hilos."
+    },
+    {
+     "texto": "Internet es una biblioteca vacía",
+     "correcta": 1,
+     "porQue": "Tiene mucha información."
+    },
+    {
+     "texto": "Con Internet puedo aprender",
+     "correcta": 0,
+     "porQue": "Hay muchos recursos."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Andrés dice: «Internet es un televisor muy grande».",
+     "v": false,
+     "porQue": "Es una red de computadores conectados."
+    },
+    {
+     "t": "Karen dice: «Un mensaje viaja por la red hasta otro computador».",
+     "v": true,
+     "porQue": "Karen acierta."
+    },
+    {
+     "t": "Pablo dice: «Si un computador se desconecta, se cae todo Internet».",
+     "v": false,
+     "porQue": "Solo ese punto queda sin conexión."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2 · Cómo funciona la red",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "comprender",
+     "enunciado": "Si sueltas el hilo en la telaraña de lana:",
+     "calc": null,
+     "retroalimentacion": "Sin conexión no hay red.",
+     "errorComun": "No ver la conexión.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Esa parte se desconecta",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Todo se rompe",
+       "correcta": false,
+       "porQue": "Solo se afecta esa parte."
+      },
+      {
+       "id": "c",
+       "texto": "No pasa nada",
+       "correcta": false,
+       "porQue": "La red cambia."
+      },
+      {
+       "id": "d",
+       "texto": "Se crea otra red",
+       "correcta": false,
+       "porQue": "No se crea."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál es el orden del viaje de un mensaje?",
+     "calc": null,
+     "retroalimentacion": "El mensaje viaja en orden.",
+     "errorComun": "No seguir el camino.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Llega, escribo, lo leen, sale",
+       "correcta": false,
+       "porQue": "Está desordenado."
+      },
+      {
+       "id": "b",
+       "texto": "Escribo, sale por Internet, llega, lo leen",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Lo leen, llega, sale, escribo",
+       "correcta": false,
+       "porQue": "Va al revés."
+      },
+      {
+       "id": "d",
+       "texto": "Sale, lo leen, escribo, llega",
+       "correcta": false,
+       "porQue": "No tiene sentido."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "analizar",
+     "enunciado": "¿Por qué es útil Internet?",
+     "calc": null,
+     "retroalimentacion": "Conecta y comparte.",
+     "errorComun": "No ver su utilidad.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Porque es un juguete",
+       "correcta": false,
+       "porQue": "Es una herramienta."
+      },
+      {
+       "id": "b",
+       "texto": "Porque no se usa",
+       "correcta": false,
+       "porQue": "Se usa mucho."
+      },
+      {
+       "id": "c",
+       "texto": "Porque conecta personas y comparte información",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Porque es un animal",
+       "correcta": false,
+       "porQue": "No es un animal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 3 · Para qué usamos Internet",
+   "texto": "Usamos Internet para aprender, comunicarnos, informarnos y jugar. Cada uso tiene normas para cuidarnos.",
+   "ejemplo": "Un estudiante puede buscar información de la tarea y hablar con su familia.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w6-usos.svg",
+   "alt": "Tres usos de Internet: aprender, comunicar y explorar",
+   "previa": {
+    "q": "¿Para qué sirve Internet?",
+    "ops": [
+     "Aprender y comunicarse",
+     "Cortar papel",
+     "Medir telas"
+    ],
+    "ok": 0,
+    "porQue": "Sirve para informarse y conectarse."
+   },
+   "pasos": [
+    {
+     "t": "Aprender",
+     "d": "Buscar información.",
+     "ej": "Videos educativos"
+    },
+    {
+     "t": "Comunicarse",
+     "d": "Hablar con otros.",
+     "ej": "Mensajes"
+    },
+    {
+     "t": "Divertirse",
+     "d": "Jugar de forma segura.",
+     "ej": "Juegos en línea"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · ¿Cómo imaginas Internet?",
+   "texto": "Cada persona imagina Internet a su manera: una telaraña, un mundo o un mar de datos. Lo importante es entender que conecta.",
+   "ejemplo": "Puedes dibujar un mundo con hilos que unen casas, escuelas y ciudades.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w6-dibujo.svg",
+   "alt": "Una niña dibuja cómo imagina Internet como un mundo conectado",
+   "previa": {
+    "q": "¿Qué muestra un buen dibujo de Internet?",
+    "ops": [
+     "Cosas conectadas",
+     "Cosas separadas",
+     "Solo un punto"
+    ],
+    "ok": 0,
+    "porQue": "Internet es conexión."
+   },
+   "pasos": [
+    {
+     "t": "Piensa",
+     "d": "¿Cómo es una red?",
+     "ej": "Hilos y puntos"
+    },
+    {
+     "t": "Dibuja",
+     "d": "Pon los puntos y las conexiones.",
+     "ej": "Una telaraña"
+    },
+    {
+     "t": "Explica",
+     "d": "Cuenta tu dibujo.",
+     "ej": "Es un mundo conectado"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "fill",
+   "titulo": "Misión 3 · Completa",
+   "items": [
+    {
+     "antes": "Internet sirve para aprender y para",
+     "ans": [
+      "comunicarse",
+      "comunicar"
+     ],
+     "despues": ".",
+     "porQue": "Conecta personas."
+    },
+    {
+     "antes": "Un buen dibujo de Internet muestra puntos",
+     "ans": [
+      "conectados"
+     ],
+     "despues": ".",
+     "porQue": "Es una red."
+    },
+    {
+     "antes": "Internet conecta computadores de todo el",
+     "ans": [
+      "mundo"
+     ],
+     "despues": ".",
+     "porQue": "Es mundial."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera de la red",
+   "rondas": [
+    {
+     "q": "Internet es una...",
+     "ops": [
+      "Red",
+      "Piedra",
+      "Silla"
+     ],
+     "ok": 0,
+     "porQue": "Conecta puntos."
+    },
+    {
+     "q": "Un mensaje viaja por...",
+     "ops": [
+      "La red",
+      "El lápiz",
+      "El cuaderno"
+     ],
+     "ok": 0,
+     "porQue": "Pasa por Internet."
+    },
+    {
+     "q": "Si se corta una conexión...",
+     "ops": [
+      "Ese punto queda aislado",
+      "Sale una flor",
+      "Llueve"
+     ],
+     "ok": 0,
+     "porQue": "Se pierde la comunicación."
+    },
+    {
+     "q": "Internet conecta...",
+     "ops": [
+      "El mundo",
+      "Solo mi casa",
+      "Nada"
+     ],
+     "ok": 0,
+     "porQue": "Es mundial."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa de Internet",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 12,
+   "palabras": [
+    {
+     "palabra": "INTERNET",
+     "pista": "Red mundial"
+    },
+    {
+     "palabra": "RED",
+     "pista": "Cosas conectadas"
+    },
+    {
+     "palabra": "MENSAJE",
+     "pista": "Viaja entre computadores"
+    },
+    {
+     "palabra": "WIFI",
+     "pista": "Conexión sin cables"
+    },
+    {
+     "palabra": "NODO",
+     "pista": "Un punto de la red"
+    },
+    {
+     "palabra": "MUNDO",
+     "pista": "Internet lo conecta"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Misión 3 · Uso de Internet",
+   "intro": "Une cada acción con su uso.",
+   "ejemplo": "Estudiar se une con «Aprender».",
+   "pares": [
+    {
+     "izq": "Estudiar un tema",
+     "der": "Aprender",
+     "porQue": "Se busca información."
+    },
+    {
+     "izq": "Escribir a la abuela",
+     "der": "Comunicarse",
+     "porQue": "Hay un mensaje."
+    },
+    {
+     "izq": "Ver las noticias",
+     "der": "Informarse",
+     "porQue": "Se conoce lo que pasa."
+    },
+    {
+     "izq": "Jugar con amigos",
+     "der": "Divertirse",
+     "porQue": "Es ocio."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "quiz",
+   "titulo": "Quiz 3 · Usos de Internet",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "recordar",
+     "enunciado": "Internet nos permite:",
+     "calc": null,
+     "retroalimentacion": "Su función es conectar.",
+     "errorComun": "Confundirlo con una herramienta física.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Compartir información",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Cortar papel",
+       "correcta": false,
+       "porQue": "No corta."
+      },
+      {
+       "id": "c",
+       "texto": "Medir",
+       "correcta": false,
+       "porQue": "No mide."
+      },
+      {
+       "id": "d",
+       "texto": "Coser",
+       "correcta": false,
+       "porQue": "No cose."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "aplicar",
+     "enunciado": "Si quieres saber más de los animales, usas Internet para:",
+     "calc": null,
+     "retroalimentacion": "Es una fuente de información.",
+     "errorComun": "No aprovecharla.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Cortar papel",
+       "correcta": false,
+       "porQue": "No sirve."
+      },
+      {
+       "id": "b",
+       "texto": "Buscar información",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Pintar la pared",
+       "correcta": false,
+       "porQue": "No sirve."
+      },
+      {
+       "id": "d",
+       "texto": "Hornear pan",
+       "correcta": false,
+       "porQue": "No sirve."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "analizar",
+     "enunciado": "Si el Internet de tu casa se cae, ¿qué pasa?",
+     "calc": null,
+     "retroalimentacion": "Solo ese punto pierde la conexión.",
+     "errorComun": "Pensar que todo se cae.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Todo el mundo queda sin Internet",
+       "correcta": false,
+       "porQue": "Solo tu conexión."
+      },
+      {
+       "id": "b",
+       "texto": "Se rompe el computador",
+       "correcta": false,
+       "porQue": "No se daña."
+      },
+      {
+       "id": "c",
+       "texto": "Tu computador queda sin conexión",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Se apaga la luz",
+       "correcta": false,
+       "porQue": "No tiene relación."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Mi mensaje sale de mi computador, viaja por la red y llega al de mi amigo».",
+   "prompts": [
+    "Explica con tus palabras cómo viaja un mensaje por Internet."
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "Internet es una",
+     "ans": [
+      "red"
+     ],
+     "despues": ".",
+     "porQue": "Conecta computadores."
+    },
+    {
+     "antes": "Un mensaje viaja de un computador a",
+     "ans": [
+      "otro"
+     ],
+     "despues": ".",
+     "porQue": "Por la red."
+    },
+    {
+     "antes": "Si se corta una conexión, ese punto queda",
+     "ans": [
+      "aislado",
+      "desconectado"
+     ],
+     "despues": ".",
+     "porQue": "No hay comunicación."
+    },
+    {
+     "antes": "Internet conecta el",
+     "ans": [
+      "mundo"
+     ],
+     "despues": "entero.",
+     "porQue": "Es mundial."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "recordar",
+     "enunciado": "Internet es parecido a:",
+     "calc": null,
+     "retroalimentacion": "Conecta puntos.",
+     "errorComun": "Confundirlo con un aparato.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una gran telaraña que conecta computadores",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Una biblioteca vacía",
+       "correcta": false,
+       "porQue": "No está vacía."
+      },
+      {
+       "id": "c",
+       "texto": "Un juego de video",
+       "correcta": false,
+       "porQue": "Es más grande."
+      },
+      {
+       "id": "d",
+       "texto": "Un televisor",
+       "correcta": false,
+       "porQue": "Es una red."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "comprender",
+     "enunciado": "Una red es:",
+     "calc": null,
+     "retroalimentacion": "Une varios puntos.",
+     "errorComun": "No ver las conexiones.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una sola piedra",
+       "correcta": false,
+       "porQue": "No conecta."
+      },
+      {
+       "id": "b",
+       "texto": "Un grupo de puntos conectados",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Un lápiz",
+       "correcta": false,
+       "porQue": "No es una red."
+      },
+      {
+       "id": "d",
+       "texto": "Una silla",
+       "correcta": false,
+       "porQue": "No es una red."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "aplicar",
+     "enunciado": "Un mensaje en Internet:",
+     "calc": null,
+     "retroalimentacion": "Viaja por la red.",
+     "errorComun": "No entender el viaje.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Se queda quieto",
+       "correcta": false,
+       "porQue": "Se mueve."
+      },
+      {
+       "id": "b",
+       "texto": "Se rompe",
+       "correcta": false,
+       "porQue": "No se rompe."
+      },
+      {
+       "id": "c",
+       "texto": "Viaja de un computador a otro",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Desaparece",
+       "correcta": false,
+       "porQue": "Llega."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "aplicar",
+     "enunciado": "Si sueltas un hilo de la telaraña:",
+     "calc": null,
+     "retroalimentacion": "Sin conexión no hay red.",
+     "errorComun": "No ver la analogía.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Nada cambia",
+       "correcta": false,
+       "porQue": "Se afecta."
+      },
+      {
+       "id": "b",
+       "texto": "Aparece otra",
+       "correcta": false,
+       "porQue": "No aparece."
+      },
+      {
+       "id": "c",
+       "texto": "Se hace más grande",
+       "correcta": false,
+       "porQue": "No crece."
+      },
+      {
+       "id": "d",
+       "texto": "Esa conexión se pierde",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "analizar",
+     "enunciado": "Internet es útil porque:",
+     "calc": null,
+     "retroalimentacion": "Conecta y comparte.",
+     "errorComun": "Subestimar su valor.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Conecta personas y comparte información",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Es un juguete",
+       "correcta": false,
+       "porQue": "Es una herramienta."
+      },
+      {
+       "id": "c",
+       "texto": "No sirve",
+       "correcta": false,
+       "porQue": "Sirve mucho."
+      },
+      {
+       "id": "d",
+       "texto": "Es un animal",
+       "correcta": false,
+       "porQue": "No lo es."
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Explicar con sus palabras qué es Internet como red de computadores conectados",
+     "nivel": "analizar",
+     "enunciado": "Si Internet se cae en tu casa, ¿qué ocurre con otras casas?",
+     "calc": null,
+     "retroalimentacion": "Cada conexión es independiente.",
+     "errorComun": "Generalizar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Todas quedan sin Internet",
+       "correcta": false,
+       "porQue": "No es así."
+      },
+      {
+       "id": "b",
+       "texto": "Siguen conectadas si su servicio funciona",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Se rompen sus computadores",
+       "correcta": false,
+       "porQue": "No se rompen."
+      },
+      {
+       "id": "d",
+       "texto": "Nada, porque Internet no existe",
+       "correcta": false,
+       "porQue": "Sí existe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "candado",
+   "titulo": "El candado de la red",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro de la red.",
+   "acertijos": [
+    {
+     "q": "Internet es una...",
+     "ops": [
+      "Piedra",
+      "Red",
+      "Silla"
+     ],
+     "ok": 1,
+     "digito": 4,
+     "porQue": "Es una red mundial."
+    },
+    {
+     "q": "Un mensaje viaja por...",
+     "ops": [
+      "Internet",
+      "El lápiz",
+      "El cuaderno"
+     ],
+     "ok": 0,
+     "digito": 8,
+     "porQue": "Pasa por la red."
+    },
+    {
+     "q": "Internet conecta...",
+     "ops": [
+      "Solo mi casa",
+      "Nada",
+      "El mundo"
+     ],
+     "ok": 2,
+     "digito": 1,
+     "porQue": "Es mundial."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las dos frases. Tu docente las leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Hoy aprendí que Internet es una red. Todavía no entiendo cómo viajan los mensajes por el aire».",
+   "prompts": [
+    "Escribe: «Hoy aprendí que…» y «Todavía no entiendo…»."
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Defines Internet con tus palabras.",
+    "Explicas cómo viaja un mensaje.",
+    "Reconoces para qué sirve la red."
+   ],
+   "siguiente": "Seguiremos con los navegadores y buscadores."
+  }
+ ]
+}

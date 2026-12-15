@@ -1,0 +1,1355 @@
+{
+ "ruta": "periodo-1/tecnologia-4/semana7_tec4_p1.html",
+ "tituloPagina": "Semana 7 · Navegadores y buscadores · Tecnología 4° · Período 1",
+ "h1": "Misión: capitán del navegador",
+ "sub": "Tecnología 4° · Semana 7",
+ "meta": {
+  "claseId": "semana7_tec4_p1",
+  "semana": 7,
+  "grado": 4,
+  "materia": "Tecnología e Informática",
+  "titulo": "Navegadores y buscadores",
+  "dba": "DBA: Diferencio productos tecnológicos de productos naturales, teniendo en cuenta los recursos y los procesos involucrados",
+  "cofres": [
+   {
+    "icono": "🧭",
+    "nombre": "Brújula digital"
+   },
+   {
+    "icono": "🔎",
+    "nombre": "Lupa del buscador"
+   },
+   {
+    "icono": "🚗",
+    "nombre": "Carro navegador"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona del capitán"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo capitán"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "id": "t01",
+   "type": "intro",
+   "titulo": "¡Misión: capitán del navegador!",
+   "mision": [
+    "🎯 Aprenderás: la diferencia entre un navegador y un buscador.",
+    "👆 Harás: reconocer iconos, practicar búsquedas, ordenar pasos, jugar y abrir un candado.",
+    "🏆 Ganarás: 🪙 monedas, 5 cofres del capitán y el premio de la clase."
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "tf",
+   "titulo": "Calentamiento: ¿cierto o falso?",
+   "items": [
+    {
+     "t": "Internet es una red de computadores conectados.",
+     "v": true,
+     "porQue": "Une computadores de todo el mundo."
+    },
+    {
+     "t": "Un mensaje no puede viajar por Internet.",
+     "v": false,
+     "porQue": "Sí viaja de un computador a otro."
+    },
+    {
+     "t": "Predicción: el navegador es el programa que nos lleva a Internet.",
+     "v": true,
+     "porQue": "Es la puerta de entrada."
+    },
+    {
+     "t": "Predicción: Google es un navegador.",
+     "v": false,
+     "porQue": "Google es un buscador. Chrome es un navegador."
+    }
+   ],
+   "etapa": "calienta"
+  },
+  {
+   "id": "t03",
+   "type": "info",
+   "titulo": "Misión 1 · El navegador, tu carro",
+   "texto": "El navegador es el programa que usamos para entrar a Internet y abrir páginas web. Es como el carro que nos lleva a los sitios.",
+   "ejemplo": "Chrome, Edge y Firefox son navegadores. Los abrimos para empezar a navegar.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w7-carro.svg",
+   "alt": "El navegador es como un carro y el buscador es como un mapa",
+   "previa": {
+    "q": "Si quieres entrar a Internet, primero abres:",
+    "ops": [
+     "El navegador",
+     "La calculadora",
+     "La impresora"
+    ],
+    "ok": 0,
+    "porQue": "El navegador es la puerta de entrada."
+   },
+   "pasos": [
+    {
+     "t": "Se abre el programa",
+     "d": "Haces clic en su icono.",
+     "ej": "Icono de Chrome"
+    },
+    {
+     "t": "Escribes una dirección",
+     "d": "Va en la barra de arriba.",
+     "ej": "www.colegio.edu"
+    },
+    {
+     "t": "Aparece la página",
+     "d": "Ya estás navegando.",
+     "ej": "Página del colegio"
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "info",
+   "titulo": "Misión 1 · Los iconos de los navegadores",
+   "texto": "Cada navegador tiene su icono. Reconocerlos te ayuda a abrir el programa correcto en cualquier computador.",
+   "ejemplo": "Chrome tiene un círculo con rojo, amarillo y verde. Edge es azul y verde. Firefox es naranja.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w7-iconos.svg",
+   "alt": "Los iconos de tres navegadores: Chrome, Edge y Firefox",
+   "previa": {
+    "q": "¿Cuál de estos es un navegador?",
+    "ops": [
+     "Chrome",
+     "Una calculadora",
+     "Un lápiz"
+    ],
+    "ok": 0,
+    "porQue": "Chrome sirve para navegar."
+   },
+   "pasos": [
+    {
+     "t": "Chrome",
+     "d": "Círculo de varios colores.",
+     "ej": "Rojo, amarillo, verde"
+    },
+    {
+     "t": "Edge",
+     "d": "Azul con verde.",
+     "ej": "Una ola"
+    },
+    {
+     "t": "Firefox",
+     "d": "Naranja con un zorro.",
+     "ej": "Una cola de fuego"
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "fill",
+   "titulo": "Misión 1 · Lo hacemos juntos",
+   "items": [
+    {
+     "antes": "Chrome es un",
+     "ans": [
+      "navegador"
+     ],
+     "despues": ".",
+     "porQue": "Sirve para entrar a Internet."
+    },
+    {
+     "antes": "Para entrar a Internet primero abro el",
+     "ans": [
+      "navegador"
+     ],
+     "despues": ".",
+     "porQue": "Es la puerta de entrada."
+    },
+    {
+     "antes": "El navegador es como el",
+     "ans": [
+      "carro"
+     ],
+     "despues": "que nos lleva.",
+     "porQue": "Nos transporta a las páginas."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "enlazar",
+   "titulo": "Misión 1 · Une el icono con su nombre",
+   "intro": "Cada navegador tiene su icono.",
+   "ejemplo": "El círculo rojo, amarillo y verde se une con «Chrome».",
+   "pares": [
+    {
+     "izq": "Círculo rojo, amarillo y verde",
+     "der": "Chrome",
+     "porQue": "Es el icono de Chrome."
+    },
+    {
+     "izq": "Ola azul y verde",
+     "der": "Edge",
+     "porQue": "Es el icono de Edge."
+    },
+    {
+     "izq": "Zorro naranja",
+     "der": "Firefox",
+     "porQue": "Es el icono de Firefox."
+    },
+    {
+     "izq": "Letra G de colores",
+     "der": "Google",
+     "porQue": "Es un buscador."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "memoria",
+   "titulo": "Misión 1 · Encuentra las parejas",
+   "intro": "Une cada herramienta con su tipo.",
+   "pares": [
+    {
+     "a": "Chrome",
+     "b": "Navegador",
+     "porQue": "Sirve para navegar."
+    },
+    {
+     "a": "Google",
+     "b": "Buscador",
+     "porQue": "Encuentra información."
+    },
+    {
+     "a": "Edge",
+     "b": "Navegador",
+     "porQue": "Sirve para navegar."
+    },
+    {
+     "a": "Bing",
+     "b": "Buscador",
+     "porQue": "Encuentra información."
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "abierta",
+   "titulo": "Explícaselo a un amigo",
+   "intro": "Antes del quiz, cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 6,
+   "ejemplo": "«El navegador es el programa que me lleva a Internet, como un carro».",
+   "prompts": [
+    "¿Cómo le explicarías a un amigo qué es un navegador?"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "quiz",
+   "titulo": "Quiz 1 · Navegadores",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "recordar",
+     "enunciado": "Si quiero entrar a Internet, primero debo abrir:",
+     "calc": null,
+     "retroalimentacion": "El navegador abre las páginas.",
+     "errorComun": "No conocer su función.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El navegador",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "La calculadora",
+       "correcta": false,
+       "porQue": "No lleva a Internet."
+      },
+      {
+       "id": "c",
+       "texto": "El cable",
+       "correcta": false,
+       "porQue": "Es un objeto."
+      },
+      {
+       "id": "d",
+       "texto": "La impresora",
+       "correcta": false,
+       "porQue": "Imprime documentos."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "comprender",
+     "enunciado": "¿Cuál de estos es un navegador?",
+     "calc": null,
+     "retroalimentacion": "Chrome es un navegador.",
+     "errorComun": "Confundir objetos con programas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Una regla",
+       "correcta": false,
+       "porQue": "No es un programa."
+      },
+      {
+       "id": "b",
+       "texto": "Chrome",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Un cuaderno",
+       "correcta": false,
+       "porQue": "No es un programa."
+      },
+      {
+       "id": "d",
+       "texto": "Una grapadora",
+       "correcta": false,
+       "porQue": "No es un programa."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "aplicar",
+     "enunciado": "El navegador es como:",
+     "calc": null,
+     "retroalimentacion": "Te lleva por Internet.",
+     "errorComun": "No usar la analogía.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un martillo",
+       "correcta": false,
+       "porQue": "No lleva a lugares."
+      },
+      {
+       "id": "b",
+       "texto": "Una nube",
+       "correcta": false,
+       "porQue": "No es un vehículo."
+      },
+      {
+       "id": "c",
+       "texto": "Un carro que te lleva a las páginas",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Una vasija",
+       "correcta": false,
+       "porQue": "No lleva a lugares."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "info",
+   "titulo": "Misión 2 · El buscador, tu mapa",
+   "texto": "El buscador es una herramienta que encuentra información en Internet. Tú escribes lo que buscas y él te muestra una lista de páginas.",
+   "ejemplo": "Google y Bing son buscadores. Se usan dentro del navegador.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w7-buscador.svg",
+   "alt": "Un buscador con una barra para escribir y resultados de fotos de gatos",
+   "previa": {
+    "q": "El buscador sirve para:",
+    "ops": [
+     "Encontrar información",
+     "Cortar papel",
+     "Medir telas"
+    ],
+    "ok": 0,
+    "porQue": "Muestra resultados de lo que escribes."
+   },
+   "pasos": [
+    {
+     "t": "Escribes",
+     "d": "Pones palabras clave.",
+     "ej": "fotos de gatos"
+    },
+    {
+     "t": "Presionas Enter",
+     "d": "El buscador trabaja.",
+     "ej": "Lupa"
+    },
+    {
+     "t": "Eliges",
+     "d": "Haces clic en un resultado.",
+     "ej": "Una foto"
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "info",
+   "titulo": "Misión 2 · Buscar paso a paso",
+   "texto": "Para buscar algo, sigues tres pasos: abres el navegador, escribes las palabras en el buscador y eliges un resultado seguro.",
+   "ejemplo": "Para ver fotos de gatos: abro Chrome, escribo «fotos de gatos» y elijo una imagen.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w7-pasos.svg",
+   "alt": "Tres pasos para buscar: abrir el navegador, escribir y elegir",
+   "previa": {
+    "q": "¿Qué haces después de abrir el navegador?",
+    "ops": [
+     "Escribo lo que busco",
+     "Apago el computador",
+     "Cierro todo"
+    ],
+    "ok": 0,
+    "porQue": "El segundo paso es escribir."
+   },
+   "pasos": [
+    {
+     "t": "Abro el navegador",
+     "d": "Hago clic en su icono.",
+     "ej": "Chrome"
+    },
+    {
+     "t": "Escribo en el buscador",
+     "d": "Uso palabras claras.",
+     "ej": "fotos de gatos"
+    },
+    {
+     "t": "Elijo un resultado",
+     "d": "Leo antes de hacer clic.",
+     "ej": "Un sitio seguro"
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "fill",
+   "titulo": "Misión 2 · Completa",
+   "items": [
+    {
+     "antes": "Google es un",
+     "ans": [
+      "buscador"
+     ],
+     "despues": ".",
+     "porQue": "Encuentra información."
+    },
+    {
+     "antes": "El buscador es como el",
+     "ans": [
+      "mapa"
+     ],
+     "despues": ".",
+     "porQue": "Te dice dónde está lo que buscas."
+    },
+    {
+     "antes": "Los resultados aparecen en una",
+     "ans": [
+      "lista"
+     ],
+     "despues": ".",
+     "porQue": "Puedes elegir uno."
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "type": "ordenar",
+   "titulo": "Misión 2 · Ordena los pasos de la búsqueda",
+   "instruccion": "Ordena los pasos para buscar fotos de gatos.",
+   "ejemplo": "Primero se abre el navegador y al final se elige un resultado.",
+   "items": [
+    "Abro el navegador",
+    "Escribo «fotos de gatos»",
+    "Presiono Enter",
+    "Elijo una foto"
+   ],
+   "porQue": "Cada paso lleva al siguiente."
+  },
+  {
+   "id": "t14",
+   "type": "drag",
+   "titulo": "Misión 2 · ¿Navegador o buscador?",
+   "zonas": [
+    {
+     "id": "n",
+     "nombre": "Navegador"
+    },
+    {
+     "id": "b",
+     "nombre": "Buscador"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Chrome",
+     "z": "n",
+     "porQue": "Es un programa para navegar."
+    },
+    {
+     "t": "Google",
+     "z": "b",
+     "porQue": "Encuentra información."
+    },
+    {
+     "t": "Edge",
+     "z": "n",
+     "porQue": "Es un navegador."
+    },
+    {
+     "t": "Bing",
+     "z": "b",
+     "porQue": "Es un buscador."
+    },
+    {
+     "t": "Firefox",
+     "z": "n",
+     "porQue": "Es un navegador."
+    },
+    {
+     "t": "DuckDuckGo",
+     "z": "b",
+     "porQue": "Es un buscador."
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "type": "relampago",
+   "titulo": "Misión 2 · Relámpago: ¿cierto o falso?",
+   "intro": "Decide rápido si la frase es cierta.",
+   "segundos": 8,
+   "vidas": 3,
+   "opciones": [
+    "Cierto",
+    "Falso"
+   ],
+   "items": [
+    {
+     "texto": "Chrome es un navegador",
+     "correcta": 0,
+     "porQue": "Sirve para entrar a Internet."
+    },
+    {
+     "texto": "Google es un navegador",
+     "correcta": 1,
+     "porQue": "Es un buscador."
+    },
+    {
+     "texto": "El buscador encuentra información",
+     "correcta": 0,
+     "porQue": "Muestra resultados."
+    },
+    {
+     "texto": "Edge es un buscador",
+     "correcta": 1,
+     "porQue": "Es un navegador."
+    },
+    {
+     "texto": "El navegador es como un carro",
+     "correcta": 0,
+     "porQue": "Te lleva a las páginas."
+    },
+    {
+     "texto": "Un buscador es como un mapa",
+     "correcta": 0,
+     "porQue": "Te guía a lo que buscas."
+    },
+    {
+     "texto": "Firefox es un buscador",
+     "correcta": 1,
+     "porQue": "Es un navegador."
+    },
+    {
+     "texto": "Se escribe en la barra de búsqueda",
+     "correcta": 0,
+     "porQue": "Ahí va lo que quieres encontrar."
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "type": "tf",
+   "titulo": "Caza-errores: ¿quién se equivocó?",
+   "items": [
+    {
+     "t": "Ana dice: «Google es el navegador que abro primero».",
+     "v": false,
+     "porQue": "Primero abro un navegador como Chrome. Google es un buscador."
+    },
+    {
+     "t": "Luis dice: «El navegador es como un carro».",
+     "v": true,
+     "porQue": "Luis acierta: te lleva a las páginas."
+    },
+    {
+     "t": "Sara dice: «Hago clic en cualquier resultado sin leer».",
+     "v": false,
+     "porQue": "Debo leer antes para elegir un sitio seguro."
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "type": "quiz",
+   "titulo": "Quiz 2 · Buscadores",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "comprender",
+     "enunciado": "¿Cuál es la diferencia entre navegador y buscador?",
+     "calc": null,
+     "retroalimentacion": "Uno te lleva y el otro te guía.",
+     "errorComun": "Confundirlos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El navegador abre páginas y el buscador encuentra información",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Son lo mismo",
+       "correcta": false,
+       "porQue": "Cumplen funciones distintas."
+      },
+      {
+       "id": "c",
+       "texto": "El buscador es un cable",
+       "correcta": false,
+       "porQue": "Es un servicio de Internet."
+      },
+      {
+       "id": "d",
+       "texto": "El navegador es un lápiz",
+       "correcta": false,
+       "porQue": "Es un programa."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál es un buscador?",
+     "calc": null,
+     "retroalimentacion": "Google encuentra información.",
+     "errorComun": "Confundir con navegadores.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Chrome",
+       "correcta": false,
+       "porQue": "Es un navegador."
+      },
+      {
+       "id": "b",
+       "texto": "Google",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Edge",
+       "correcta": false,
+       "porQue": "Es un navegador."
+      },
+      {
+       "id": "d",
+       "texto": "Firefox",
+       "correcta": false,
+       "porQue": "Es un navegador."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "analizar",
+     "enunciado": "¿Qué debes hacer antes de elegir un resultado?",
+     "calc": null,
+     "retroalimentacion": "Se elige un sitio seguro.",
+     "errorComun": "No considerar riesgos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Hacer clic en todos",
+       "correcta": false,
+       "porQue": "Puede ser inseguro."
+      },
+      {
+       "id": "b",
+       "texto": "Cerrar el navegador",
+       "correcta": false,
+       "porQue": "No resuelve."
+      },
+      {
+       "id": "c",
+       "texto": "Leer con cuidado",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Apagar el computador",
+       "correcta": false,
+       "porQue": "No resuelve."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "info",
+   "titulo": "Misión 3 · Juego de roles",
+   "texto": "Vamos a jugar: un compañero es el navegador y otro es la persona que quiere ir a un sitio. Practicamos pedir y escribir direcciones.",
+   "ejemplo": "«Soy el navegador, llévame al sitio del colegio». El otro escribe la dirección en la barra.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w7-roles.svg",
+   "alt": "Dos niños juegan: uno es el navegador y el otro pide que lo lleven a un sitio",
+   "previa": {
+    "q": "¿Dónde se escribe la dirección de una página?",
+    "ops": [
+     "En la barra de direcciones",
+     "En el teclado solamente",
+     "En el piso"
+    ],
+    "ok": 0,
+    "porQue": "Va en la barra de arriba."
+   },
+   "pasos": [
+    {
+     "t": "Uno pide",
+     "d": "Dice a dónde quiere ir.",
+     "ej": "Llévame al colegio"
+    },
+    {
+     "t": "El otro escribe",
+     "d": "Pone la dirección en la barra.",
+     "ej": "www.colegio.edu"
+    },
+    {
+     "t": "Cambian de rol",
+     "d": "Todos practican.",
+     "ej": "Ahora tú eres el navegador"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "info",
+   "titulo": "Misión 3 · Las partes de la ventana",
+   "texto": "La ventana del navegador tiene pestañas, una barra de direcciones y el espacio donde se ve la página.",
+   "ejemplo": "Las pestañas te permiten tener varias páginas abiertas a la vez.",
+   "imagen": "../../recursos/imagenes/tec4-p1/w7-ventana.svg",
+   "alt": "Una ventana de navegador con pestañas, barra de direcciones y la página",
+   "previa": {
+    "q": "¿Dónde se ven varias páginas abiertas?",
+    "ops": [
+     "En las pestañas",
+     "En el teclado",
+     "En el cable"
+    ],
+    "ok": 0,
+    "porQue": "Cada pestaña es una página."
+   },
+   "pasos": [
+    {
+     "t": "Pestañas",
+     "d": "Muestran las páginas abiertas.",
+     "ej": "Inicio, Mapa, Juegos"
+    },
+    {
+     "t": "Barra de direcciones",
+     "d": "Ahí va la dirección.",
+     "ej": "https://..."
+    },
+    {
+     "t": "Página",
+     "d": "Es lo que lees y ves.",
+     "ej": "Texto e imágenes"
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "fill",
+   "titulo": "Misión 3 · Completa",
+   "items": [
+    {
+     "antes": "La dirección de una página se escribe en la barra de",
+     "ans": [
+      "direcciones",
+      "direccion"
+     ],
+     "despues": ".",
+     "porQue": "Está arriba."
+    },
+    {
+     "antes": "Las",
+     "ans": [
+      "pestañas"
+     ],
+     "despues": "muestran las páginas abiertas.",
+     "porQue": "Puedes tener varias."
+    },
+    {
+     "antes": "El navegador nos lleva y el buscador nos",
+     "ans": [
+      "guía",
+      "guia"
+     ],
+     "despues": ".",
+     "porQue": "Te ayuda a encontrar."
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Misión 3 · Carrera del capitán",
+   "rondas": [
+    {
+     "q": "¿Cuál es un navegador?",
+     "ops": [
+      "Chrome",
+      "Lápiz",
+      "Regla"
+     ],
+     "ok": 0,
+     "porQue": "Sirve para navegar."
+    },
+    {
+     "q": "¿Cuál es un buscador?",
+     "ops": [
+      "Edge",
+      "Google",
+      "Firefox"
+     ],
+     "ok": 1,
+     "porQue": "Encuentra información."
+    },
+    {
+     "q": "La barra de direcciones está...",
+     "ops": [
+      "Arriba",
+      "En el cable",
+      "Bajo la mesa"
+     ],
+     "ok": 0,
+     "porQue": "Está en la parte superior."
+    },
+    {
+     "q": "¿Para qué sirven las pestañas?",
+     "ops": [
+      "Tener varias páginas",
+      "Cortar papel",
+      "Medir"
+     ],
+     "ok": 0,
+     "porQue": "Permiten abrir varias páginas."
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "type": "sopa",
+   "titulo": "Misión 3 · Sopa del capitán",
+   "intro": "Lee la pista y encuentra la palabra escondida.",
+   "tam": 12,
+   "palabras": [
+    {
+     "palabra": "NAVEGADOR",
+     "pista": "Programa para entrar a Internet"
+    },
+    {
+     "palabra": "BUSCADOR",
+     "pista": "Encuentra información"
+    },
+    {
+     "palabra": "CHROME",
+     "pista": "Navegador de círculo de colores"
+    },
+    {
+     "palabra": "GOOGLE",
+     "pista": "Buscador muy conocido"
+    },
+    {
+     "palabra": "PESTANA",
+     "pista": "Muestra una página abierta"
+    },
+    {
+     "palabra": "PAGINA",
+     "pista": "Lo que se ve en pantalla"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "type": "enlazar",
+   "titulo": "Misión 3 · Une el elemento con su función",
+   "intro": "Cada parte tiene una función.",
+   "ejemplo": "La pestaña se une con «Página abierta».",
+   "pares": [
+    {
+     "izq": "Pestaña",
+     "der": "Página abierta",
+     "porQue": "Muestra cada página."
+    },
+    {
+     "izq": "Barra de direcciones",
+     "der": "Escribir la dirección",
+     "porQue": "Ahí se escribe."
+    },
+    {
+     "izq": "Lupa",
+     "der": "Buscar",
+     "porQue": "Inicia la búsqueda."
+    },
+    {
+     "izq": "Navegador",
+     "der": "Entrar a Internet",
+     "porQue": "Abre las páginas."
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "type": "quiz",
+   "titulo": "Quiz 3 · El capitán",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "recordar",
+     "enunciado": "La barra de direcciones sirve para:",
+     "calc": null,
+     "retroalimentacion": "Ahí se escribe la dirección.",
+     "errorComun": "No conocer sus partes.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Escribir la dirección de una página",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Cortar papel",
+       "correcta": false,
+       "porQue": "No corta."
+      },
+      {
+       "id": "c",
+       "texto": "Medir",
+       "correcta": false,
+       "porQue": "No mide."
+      },
+      {
+       "id": "d",
+       "texto": "Dibujar",
+       "correcta": false,
+       "porQue": "No dibuja."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "aplicar",
+     "enunciado": "Para ver varias páginas a la vez usas:",
+     "calc": null,
+     "retroalimentacion": "Las pestañas guardan páginas abiertas.",
+     "errorComun": "No conocer la ventana.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un martillo",
+       "correcta": false,
+       "porQue": "No sirve."
+      },
+      {
+       "id": "b",
+       "texto": "Pestañas",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Una regla",
+       "correcta": false,
+       "porQue": "No sirve."
+      },
+      {
+       "id": "d",
+       "texto": "Un cable",
+       "correcta": false,
+       "porQue": "No sirve."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "analizar",
+     "enunciado": "¿Qué orden sigue una búsqueda?",
+     "calc": null,
+     "retroalimentacion": "Cada paso prepara el siguiente.",
+     "errorComun": "No seguir pasos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Elegir, abrir, escribir",
+       "correcta": false,
+       "porQue": "No tiene sentido."
+      },
+      {
+       "id": "b",
+       "texto": "Escribir, elegir, abrir",
+       "correcta": false,
+       "porQue": "Está desordenado."
+      },
+      {
+       "id": "c",
+       "texto": "Abrir, escribir, elegir",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Abrir, elegir, escribir",
+       "correcta": false,
+       "porQue": "Falta escribir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "type": "abierta",
+   "titulo": "Explica tus pasos",
+   "intro": "Cuéntalo con tus palabras. Tu docente lo leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Abro Chrome, escribo en Google \"fotos de gatos\" y elijo una imagen».",
+   "prompts": [
+    "Explica los pasos para buscar «fotos de gatos» en Internet."
+   ]
+  },
+  {
+   "id": "t26",
+   "type": "fill",
+   "titulo": "Repaso mezclado",
+   "items": [
+    {
+     "antes": "Chrome es un",
+     "ans": [
+      "navegador"
+     ],
+     "despues": ".",
+     "porQue": "Sirve para navegar."
+    },
+    {
+     "antes": "Google es un",
+     "ans": [
+      "buscador"
+     ],
+     "despues": ".",
+     "porQue": "Encuentra información."
+    },
+    {
+     "antes": "La dirección de una página va en la barra de",
+     "ans": [
+      "direcciones"
+     ],
+     "despues": ".",
+     "porQue": "Está arriba."
+    },
+    {
+     "antes": "Las",
+     "ans": [
+      "pestañas"
+     ],
+     "despues": "guardan varias páginas.",
+     "porQue": "Cada una es una página."
+    }
+   ]
+  },
+  {
+   "id": "t27",
+   "type": "evalFinal",
+   "titulo": "Reto final: derrota al Rey del Caos",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "recordar",
+     "enunciado": "Si quiero entrar a Internet, primero debo abrir:",
+     "calc": null,
+     "retroalimentacion": "Es la puerta de entrada.",
+     "errorComun": "No conocer su función.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El navegador",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "La calculadora",
+       "correcta": false,
+       "porQue": "No lleva a Internet."
+      },
+      {
+       "id": "c",
+       "texto": "El cable",
+       "correcta": false,
+       "porQue": "Es un objeto."
+      },
+      {
+       "id": "d",
+       "texto": "La impresora",
+       "correcta": false,
+       "porQue": "Imprime."
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "comprender",
+     "enunciado": "El navegador es como:",
+     "calc": null,
+     "retroalimentacion": "Nos lleva por Internet.",
+     "errorComun": "No usar la analogía.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Un lápiz",
+       "correcta": false,
+       "porQue": "No lleva a lugares."
+      },
+      {
+       "id": "b",
+       "texto": "El carro que nos lleva",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Una nube",
+       "correcta": false,
+       "porQue": "No es vehículo."
+      },
+      {
+       "id": "d",
+       "texto": "Una regla",
+       "correcta": false,
+       "porQue": "No lleva a lugares."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "aplicar",
+     "enunciado": "¿Cuál es un buscador?",
+     "calc": null,
+     "retroalimentacion": "Google encuentra información.",
+     "errorComun": "Confundir con navegadores.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Chrome",
+       "correcta": false,
+       "porQue": "Es navegador."
+      },
+      {
+       "id": "b",
+       "texto": "Edge",
+       "correcta": false,
+       "porQue": "Es navegador."
+      },
+      {
+       "id": "c",
+       "texto": "Google",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Firefox",
+       "correcta": false,
+       "porQue": "Es navegador."
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "aplicar",
+     "enunciado": "La dirección de una página se escribe en:",
+     "calc": null,
+     "retroalimentacion": "Está en la parte de arriba.",
+     "errorComun": "No conocer la ventana.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "La pestaña",
+       "correcta": false,
+       "porQue": "La pestaña muestra la página."
+      },
+      {
+       "id": "b",
+       "texto": "El cable",
+       "correcta": false,
+       "porQue": "No se escribe ahí."
+      },
+      {
+       "id": "c",
+       "texto": "El teclado solamente",
+       "correcta": false,
+       "porQue": "Se escribe en la barra."
+      },
+      {
+       "id": "d",
+       "texto": "La barra de direcciones",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "analizar",
+     "enunciado": "Quieres buscar fotos de animales. ¿Qué haces primero?",
+     "calc": null,
+     "retroalimentacion": "Primero se abre el navegador.",
+     "errorComun": "No seguir el orden.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Abro el navegador",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Escribo sin abrir nada",
+       "correcta": false,
+       "porQue": "Primero hay que abrir."
+      },
+      {
+       "id": "c",
+       "texto": "Apago el computador",
+       "correcta": false,
+       "porQue": "No sirve."
+      },
+      {
+       "id": "d",
+       "texto": "Elijo un resultado",
+       "correcta": false,
+       "porQue": "Falta buscar."
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "Diferenciar el navegador del buscador y reconocer sus iconos",
+     "nivel": "analizar",
+     "enunciado": "Antes de hacer clic en un resultado debes:",
+     "calc": null,
+     "retroalimentacion": "Se elige un sitio seguro.",
+     "errorComun": "No pensar en la seguridad.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Hacer clic en todo",
+       "correcta": false,
+       "porQue": "Puede ser inseguro."
+      },
+      {
+       "id": "b",
+       "texto": "Leer con cuidado",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Dar tus datos",
+       "correcta": false,
+       "porQue": "No se hace."
+      },
+      {
+       "id": "d",
+       "texto": "Descargar sin preguntar",
+       "correcta": false,
+       "porQue": "Puede ser peligroso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t28",
+   "type": "candado",
+   "titulo": "El candado del capitán",
+   "intro": "Resuelve los acertijos, junta los 3 dígitos y abre el candado.",
+   "tesoro": "¡Venciste al Rey del Caos! Te ganaste el tesoro del capitán.",
+   "acertijos": [
+    {
+     "q": "Chrome es un...",
+     "ops": [
+      "Buscador",
+      "Navegador",
+      "Lápiz"
+     ],
+     "ok": 1,
+     "digito": 5,
+     "porQue": "Sirve para navegar."
+    },
+    {
+     "q": "Google es un...",
+     "ops": [
+      "Buscador",
+      "Cable",
+      "Mouse"
+     ],
+     "ok": 0,
+     "digito": 2,
+     "porQue": "Encuentra información."
+    },
+    {
+     "q": "La dirección va en la barra de...",
+     "ops": [
+      "Colores",
+      "Direcciones",
+      "Cables"
+     ],
+     "ok": 1,
+     "digito": 9,
+     "porQue": "Está arriba."
+    }
+   ]
+  },
+  {
+   "id": "t29",
+   "type": "abierta",
+   "titulo": "Ticket de salida",
+   "intro": "Termina las dos frases. Tu docente las leerá.",
+   "minPalabras": 8,
+   "ejemplo": "«Hoy aprendí que Chrome es un navegador. Todavía no entiendo cuáles son todos los buscadores».",
+   "prompts": [
+    "Escribe: «Hoy aprendí que…» y «Todavía no entiendo…»."
+   ]
+  },
+  {
+   "id": "t30",
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "Distingues el navegador del buscador.",
+    "Reconoces los iconos de Chrome, Edge y Google.",
+    "Sigues los pasos para buscar información."
+   ],
+   "siguiente": "Seguiremos con la comunicación y las redes sociales."
+  }
+ ]
+}

@@ -617,6 +617,14 @@
 "s": 26264
 },
 {
+"u": "recursos/imagenes/interfaz/btn_taller.webp",
+"s": 5416
+},
+{
+"u": "recursos/imagenes/interfaz/btn_teoria.webp",
+"s": 7066
+},
+{
 "u": "recursos/imagenes/interfaz/cofre_abierto.webp",
 "s": 41496
 },
@@ -1390,7 +1398,7 @@
 },
 {
 "u": "recursos/js/aula-cuadernos.js",
-"s": 14837
+"s": 16583
 },
 {
 "u": "recursos/js/aula-fx.js",
@@ -1489,7 +1497,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_islas.html",
-"s": 1769119
+"s": 1769120
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",

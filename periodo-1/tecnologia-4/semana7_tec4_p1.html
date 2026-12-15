@@ -53,7 +53,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
 </style>
 <link rel="stylesheet" href="../../recursos/css/aula-juego-v38.css">
 <script src="../../recursos/js/aula-config.js?v=20261110a"></script>
-<script src="../../recursos/js/aula-contexto.js?v=20261212a"></script>
+<script src="../../recursos/js/aula-contexto.js?v=20261214c"></script>
 </head>
 <body>
 <div id="fx-intro" role="dialog" aria-label="Inicio de la misión">
@@ -63,6 +63,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
 </div>
 <div id="app">
   <header id="barra" data-test="barra">
+    <span id="hud-nombre-badge" class="invalido" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><span id="hud-nombre-texto">…</span><span id="hud-grupo-texto"></span></span>
     <div id="hud-nota" class="hud-nota" aria-live="polite">
       <span class="hud-nota-label">NOTA</span>
       <span id="nota-hud" class="hud-nota-valor" data-test="nota">0.0</span><span class="hud-nota-max">/5.0</span>
@@ -1462,6 +1463,8 @@ const memoria = {}; let usandoMemoria = false;
 const _SES = (() => { try { const x = JSON.parse(almacen().getItem('aula_sesion_v1') || 'null'); return x && x.token && (x.nombre || x.apodo) ? x : null; } catch (e) { return null; } })();
 const NOMBRE = ((_SES && (_SES.nombre || _SES.apodo)) || qs.get('est') || 'Invitado').trim(), GRUPO = ((_SES && _SES.grupo) || qs.get('grupo') || '000').trim();
 const NOMBRE_NORM = norm(NOMBRE), GRUPO_NORM = norm(GRUPO);
+/* El menú superior (aula-menu.js) lee el nombre de estos elementos: sin sesión del Aula ni ?est= la clase queda «SIN NOMBRE» (nota no válida), igual que en las demás clases. */
+(function () { const b = document.getElementById('hud-nombre-badge'), n = document.getElementById('hud-nombre-texto'), g = document.getElementById('hud-grupo-texto'); if (!b || !n) return; const ok = !!_SES || !!qs.get('est'); b.className = ok ? 'valido' : 'invalido'; n.textContent = ok ? NOMBRE : '⚠ SIN NOMBRE'; if (g) g.textContent = ok ? 'Grupo ' + GRUPO : 'NOTA NO VÁLIDA'; })();
 const SKEY = 'aula:' + CLASE_ID + ':' + GRUPO_NORM + ':' + NOMBRE_NORM, IKEY = 'aula_progreso_v2';
 const ERRORES = []; window.addEventListener('error', e => ERRORES.push(String(e.message)));
 const $ = id => document.getElementById(id);
@@ -3558,10 +3561,10 @@ const habiaSesion = load(); render(true);
 if (TEST && TEST.sinIntro) $('fx-intro').hidden = true;
 })();
 </script>
-<script src="../../recursos/js/aula-minijuego-datos.js?v=20261205a"></script>
+<script src="../../recursos/js/aula-minijuego-datos.js?v=20261214d"></script>
 <script src="../../recursos/js/aula-minijuego.js?v=20261205a"></script>
-<script src="../../recursos/js/aula-cuadernos-datos.js?v=20261206a"></script>
-<script src="../../recursos/js/aula-cuadernos.js?v=20261206a"></script>
+<script src="../../recursos/js/aula-cuadernos-datos.js?v=20261214d"></script>
+<script src="../../recursos/js/aula-cuadernos.js?v=20261214c"></script>
 <script src="../../recursos/js/aula-jefe.js?v=20261207a"></script>
 <script src="../../recursos/js/aula-visual.js?v=20261210a"></script>
 <script src="../../recursos/js/aula-heroes.js?v=20261212a"></script>

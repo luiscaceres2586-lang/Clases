@@ -788,7 +788,7 @@ function PREFIX() {
   // sesión huérfana en otro grupo, ver buscarSesionHuerfanaPorNombre), ese storagePrefix
   // quedó desactualizado y usarlo generaría una clave que no es la del estudiante.
   if (claseCtx && claseCtx.storagePrefix && normalizarGrupo(claseCtx.grupo) === normalizarGrupo(studentGrupo)
-      && String(claseCtx.storagePrefix).endsWith('_s3') && (claseCtx.semana == null || Number(claseCtx.semana) === 3)) {   // v15.0 (8-V): contexto de otra semana = descartado
+      && String(claseCtx.storagePrefix).endsWith('_s8') && (claseCtx.semana == null || Number(claseCtx.semana) === 8)) {   // v15.0 (8-V): contexto de otra semana = descartado
     return claseCtx.storagePrefix;
   }
   return prefijoRespaldo(studentGrupo);
@@ -914,7 +914,7 @@ function aciertosReal() {
 // Se engancha a las funciones existentes; no elimina ninguna funcionalidad (ajuste manual del docente incluido).
 // ═══════════════════════════════════════════════════════════════════════════════════════════
 (function () {
-  const CLASE_ID = 'mat_4_p1_s3', SEM = 3;
+  const CLASE_ID = 'mat_4_p1_s8', SEM = 8;
   // ── enganche tolerante: envuelve lo que YA existe; lo que se define en <script> posteriores se envuelve al terminar de cargar ──
   const __pend = [];
   function envolver(nombre, hacer) {
@@ -5798,7 +5798,7 @@ function guardarReflexion(key,valor){
 }
 
 function copiarCuaderno(){
-  const texto=`CUADERNO 1 — ARITMÉTICA 4° — PERÍODO 1 — SEMANA 3
+  const texto=`CUADERNO 1 — ARITMÉTICA 4° — PERÍODO 1 — SEMANA 8
 Tema: Multiplicación por 3 Cifras y Problemas — tres filas, escalones y proporcionalidad
 Fecha: ${new Date().toLocaleDateString('es-CO')}
 Estudiante: ${studentName} — Grupo ${studentGrupo}
@@ -6659,7 +6659,8 @@ window.AULA_RESUMEN = function () {
 <script src="../../recursos/js/aula-visual.js?v=20261210a"></script>
 <script src="../../recursos/js/aula-heroes.js?v=20261212a"></script>
 <script src="../../recursos/js/aula-guias.js?v=20261212b"></script>
-<style id="mejoras-visuales-v2">
+
+<style id="mejoras-visuales-v3">
 @keyframes mvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes mvPop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes mvBrillo{0%,100%{box-shadow:0 0 0 rgba(255,215,0,0)}50%{box-shadow:0 0 18px rgba(255,215,0,.65)}}
@@ -6676,9 +6677,10 @@ window.AULA_RESUMEN = function () {
 #mv-lightbox{position:fixed;inset:0;z-index:99999;background:rgba(5,8,30,.9);display:flex;align-items:center;justify-content:center;cursor:zoom-out;animation:mvIn .25s ease}
 #mv-lightbox img{max-width:94vw;max-height:90vh;border-radius:16px;border:4px solid #FFD700;box-shadow:0 0 40px rgba(255,215,0,.45)}
 #mv-lightbox span{position:absolute;top:14px;right:22px;color:#fff;font:700 1.6rem/1 sans-serif;background:rgba(0,0,0,.45);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+@media (max-width:640px){#aria-fab{scale:.6;transform-origin:100% 100%;opacity:.92}#slide-content img[data-mvzoom]{max-width:100%!important}#slide-content details summary{font-size:.8rem!important}}
 @media (prefers-reduced-motion:reduce){#slide-content>*,#slide-content details:not([open]),#slide-content details[open] summary img{animation:none!important}}
 </style>
-<script id="mejoras-visuales-js-v2">
+<script id="mejoras-visuales-js-v3">
 (function(){
   function marcar(){var c=document.getElementById('slide-content');if(!c)return;c.querySelectorAll('img').forEach(function(i){var s=i.getAttribute('src')||'';if(!i.hasAttribute('data-mvzoom')&&(s.indexOf('data:image')===0||s.indexOf('/incrustadas/')>-1)&&i.width>120){i.setAttribute('data-mvzoom','1');i.title='Toca para ver en grande';}});}
   function abrir(src,alt){var o=document.createElement('div');o.id='mv-lightbox';o.setAttribute('role','dialog');o.innerHTML='<img alt=""><span>✕</span>';o.firstChild.src=src;o.firstChild.alt=alt||'';function cerrar(){if(o.parentNode)o.parentNode.removeChild(o);document.removeEventListener('keydown',esc);}function esc(e){if(e.key==='Escape')cerrar();}o.addEventListener('click',cerrar);document.addEventListener('keydown',esc);document.body.appendChild(o);}

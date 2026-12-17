@@ -498,7 +498,7 @@ details p{font-size:.82rem;color:var(--text2);margin-top:7px;line-height:1.7;}
 .aviso-mejor-nota span{font-size:.78rem;}
 </style>
 <script src="../../recursos/js/aula-config.js?v=20261110a"></script>
-<script src="../../recursos/js/aula-contexto.js?v=20261214c"></script>
+<script src="../../recursos/js/aula-contexto.js?v=20261215c"></script>
 </head>
 <body>
 <div id="app">
@@ -681,6 +681,7 @@ try { claseCtx = JSON.parse(sessionStorage.getItem('clase_contexto') || 'null');
 let st_modoSinGuardar = false;
 function verificarAccesoDirecto() {
   if (claseCtx && claseCtx.studentName && claseCtx.grupo) { st_modoSinGuardar = false; return; }
+  try { const _as = JSON.parse(localStorage.getItem('aula_sesion_v1') || 'null'); if (_as && _as.token && (_as.nombre || _as.apodo)) { st_modoSinGuardar = false; return; } } catch(e) {}
   st_modoSinGuardar = true;
 }
 verificarAccesoDirecto();
@@ -701,6 +702,8 @@ try {
   const ses = JSON.parse(sessionStorage.getItem('sesion_activa') || 'null');
   if (!studentName && ses) { studentName = ses.nombre || ''; studentGrupo = ses.grupo || studentGrupo; }
 } catch(e) {}
+// Sesión del Aula (portal): si el estudiante inició sesión allí, la clase usa su nombre aunque se abra sin pasar por el índice
+try { const _as = JSON.parse(localStorage.getItem('aula_sesion_v1') || 'null'); if (!studentName && _as && _as.token && (_as.nombre || _as.apodo)) { studentName = _as.nombre || _as.apodo; studentGrupo = _as.grupo || studentGrupo; } } catch(e) {}
 const _nombreDeSesion = !!studentName && !_nombreDelIndex;
 const NOMBRE_VALIDO   = !!studentName;
 if (!studentName)  studentName  = localStorage.getItem('mat4p4_current_student') || '';

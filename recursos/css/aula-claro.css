@@ -1,0 +1,25 @@
+/* Tema claro de la plantilla v38: mismo aspecto que las clases de Aritmética (fondo claro, lista lateral, tarjeta blanca).
+   Cada materia pone su color: Tecnología = azul y cian · Aritmética = naranja. */
+body.v38{--ac:#0ea5e9;--ac2:#0369a1;--ac3:#e0f4ff;background:linear-gradient(180deg,#cfeaff,#eaf6ff 60%,#f7fbff) fixed!important;color:#14235c}
+body.v38[data-materia="mat"],body.v38.materia-mat{--ac:#f4631e;--ac2:#a73a0c;--ac3:#fff0e0}
+body.v38::before,body.v38::after{opacity:.18!important}
+/* panel lateral */
+body.v38 .v38-panel{background:#fff!important;color:#14235c!important;border:3px solid var(--ac)!important;box-shadow:0 5px 0 var(--ac2);backdrop-filter:none}
+body.v38 .v38-panel h3{color:var(--ac2)!important;text-shadow:none!important}
+body.v38 #mapa-v38 button{color:#14235c!important;background:#f3f8ff;border:2px solid #d6e7ff!important;font-weight:800}
+body.v38 #mapa-v38 button .ic{background:#e3edff!important;border-color:#b9cff5!important;color:#14235c!important}
+body.v38 #mapa-v38 li.hecho button{background:#e7fbee}
+body.v38 #mapa-v38 li.hecho button .ic{background:#16a34a!important;border-color:#86efac!important;color:#fff!important}
+body.v38 #mapa-v38 li.actual button{background:var(--ac3)!important;border-color:var(--ac)!important;color:#14235c!important;box-shadow:0 0 0 2px var(--ac)}
+body.v38 #mapa-v38 li.actual button .ic{background:var(--ac)!important;border-color:#fff!important;color:#fff!important}
+body.v38 #mapa-v38 li.bloq button{opacity:.55}
+body.v38 #mapa-v38 li.hito button{color:var(--ac2)!important}
+body.v38 #mapa-v38 ol{scrollbar-color:var(--ac) transparent}
+/* tarjeta de la clase y barra superior */
+body.v38 #stage{border-color:var(--ac)!important;box-shadow:0 6px 0 var(--ac2),0 0 0 2px #fff!important;scrollbar-color:var(--ac) #e3edff}
+body.v38 #barra{background:#fff!important;color:#14235c!important;border-color:var(--ac)!important}
+body.v38 #progreso{background:#dbe7f5!important;border-color:#fff!important}
+body.v38 #progreso i{background:linear-gradient(90deg,var(--ac),#22c55e)!important}
+/* columna izquierda más ancha, como en Aritmética */
+@media (min-width:1000px){body.v38 #app{grid-template-columns:clamp(176px,14vw,220px) minmax(0,1fr) clamp(118px,8.5vw,142px)!important}
+ body.v38 #mapa-v38 button{font-size:.8rem!important;padding:6px 8px!important}body.v38 #mapa-v38 button .ic{width:26px!important;height:26px!important;font-size:.85rem!important}}

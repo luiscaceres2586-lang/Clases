@@ -370,6 +370,23 @@ footer small{display:block;opacity:.8;margin-top:4px}
 .mp .row{margin-top:10px}
 .cfgbox{max-width:620px;margin:10px auto;padding:14px 16px;border-radius:18px;background:rgba(255,210,63,.18);border:3px dashed var(--gold);font-size:.9rem;text-align:left}
 .cfgbox code{background:rgba(0,0,0,.4);padding:1px 6px;border-radius:6px}
+
+/* ===== notas del estudiante (portada) ===== */
+.chip-nota{border:0;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}.chip-nota:hover{transform:scale(1.06)}
+.chip-nota b.ok{color:#16a34a}.chip-nota b.mal{color:#e8590c}
+.world .nm{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.92);color:#14235c;font-weight:900;font-size:.8rem;align-self:flex-start;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.world .nm.sin{opacity:.8;font-weight:700}
+.nmod{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(8,18,50,.72);padding:14px}
+.nmod[hidden]{display:none}
+.nbox{position:relative;width:min(560px,100%);max-height:86vh;overflow:auto;background:#fff;color:#14235c;border-radius:22px;padding:20px 18px 18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.nbox h2{margin:0 0 10px;font-size:1.25rem}.nx{position:absolute;right:10px;top:10px;border:0;background:#eef2ff;color:#14235c;border-radius:50%;width:34px;height:34px;font-weight:900;cursor:pointer}
+.ngr{margin:14px 0 6px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:8px}.ngr small{font-weight:800;color:#475569}
+.nfi{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:#f1f5f9;margin:5px 0}
+.nfi span{flex:1}.nfi i{display:block;height:6px;border-radius:9px;background:#dbe3f3;margin-top:4px;overflow:hidden}.nfi i b{display:block;height:100%;background:#3b82f6}
+.nfi em{font-style:normal;font-weight:900;min-width:44px;text-align:center;padding:2px 8px;border-radius:99px;color:#fff;background:#16a34a}.nfi em.p{background:#e8590c}.nfi em.s{background:#94a3b8}
+.nvacio{padding:18px;text-align:center;color:#475569}
+.pt-card{position:relative}.pt-nt{position:absolute;right:8px;top:8px;z-index:4;padding:2px 9px;border-radius:99px;background:#fff;color:#14235c;font-weight:900;font-size:.82rem;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pt-chips .pt-n{background:#fef08a!important;color:#713f12!important;font-weight:900}.pt-chips .pt-n.sin{background:#e2e8f0!important;color:#475569!important}
 </style>
 <style>
 /* ===== REDISEÑO · portada clara por pasos ===== */
@@ -514,6 +531,7 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
 
 <script src="recursos/js/aula-config.js?v=20261110a"></script>
 <script src="recursos/js/aula-contexto.js?v=20261212a"></script>
+<script src="recursos/js/aula-notas.js?v=1"></script>
 <script src="recursos/js/aula-fx.js?v=2"></script>
 </head>
 <body>
@@ -528,6 +546,7 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
   <div class="chips" aria-label="Tus recompensas">
     <span class="chip" title="Racha de días"><span aria-hidden="true">🔥</span><b id="racha">1</b></span>
     <span class="chip" title="Monedas"><img data-i="it_moneda" alt=""><b id="monedas">0</b></span>
+    <button class="chip chip-nota" id="chipNota" type="button" title="Mis notas" aria-label="Mis notas" hidden><span aria-hidden="true">⭐</span><b id="notaProm">—</b></button>
   </div>
   <button class="player" id="playerBtn" type="button" aria-label="Editar mi jugador">
     <span class="av" id="hAv" role="img" aria-label="Mi avatar"></span>
@@ -608,6 +627,9 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
   <button class="sk" id="aBtn" type="button" aria-label="Bolí, tu guía. Toca para oír otro consejo"><img id="aImg" alt="Bolí"></button>
 </aside>
 <div id="toast" role="status" aria-live="polite"></div>
+<div class="nmod" id="nMod" role="dialog" aria-modal="true" aria-labelledby="nTit" hidden>
+  <div class="nbox"><button class="nx" id="nX" type="button" aria-label="Cerrar">✕</button><h2 id="nTit">⭐ Mis notas</h2><div id="nCuerpo"></div></div>
+</div>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTit">
   <div class="gbox">
@@ -806,6 +828,55 @@ function cfLoop(){cx.clearRect(0,0,cfc.width,cfc.height);parts=parts.filter(func
   parts.forEach(function(p){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.vx*=.99;p.life-=.007;cx.save();cx.globalAlpha=Math.max(p.life,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore()});
   if(parts.length)requestAnimationFrame(cfLoop);else{cfOn=false;cx.clearRect(0,0,cfc.width,cfc.height)}}
 
+
+/* ============ NOTAS: chip del HUD, promedio por mundo y detalle por semana ============ */
+var AREA_DE={aritmetica:'mat',tecnologia:'tec'};
+function periodoVisible(){return +((window.AULA_CONFIG||{}).PERIODO_ACTUAL)||4}
+function fmtNota(n){return (Math.round(n*10)/10).toFixed(1)}
+function pintarNotas(){
+  var N=window.AulaNotas;if(!N)return;
+  var G=gradoDelEstudiante(),P=periodoVisible(),conSesion=!!(YO||SES);
+  var chip=$('chipNota');
+  if(chip){
+    var r=N.resumen({periodo:P,grado:G||undefined});
+    chip.hidden=!conSesion;
+    var b=$('notaProm');b.textContent=r.n?fmtNota(r.prom):'—';b.className=r.n?(r.prom>=3?'ok':'mal'):'';
+    chip.title=r.n?('Promedio del período '+P+': '+fmtNota(r.prom)+' en '+r.n+' semana(s)'):'Aún no tienes nota en el período '+P;
+  }
+  if(window.__ptNotas)window.__ptNotas();
+  document.querySelectorAll('.world[data-id]').forEach(function(a){
+    var m=MUNDOS.filter(function(x){return x.id===a.getAttribute('data-id')})[0];if(!m)return;
+    var viejo=a.querySelector('.nm');if(viejo)viejo.remove();
+    if(!conSesion)return;
+    var r=N.resumen({area:AREA_DE[m.slug],grado:m.g,periodo:P}),t=el('span','nm'+(r.n?'':' sin'));
+    t.textContent=r.n?('⭐ '+fmtNota(r.prom)+' · '+r.n+(r.n===1?' semana':' semanas')):'⭐ Sin nota aún';
+    var p=a.querySelector('p');if(p)p.insertAdjacentElement('afterend',t);else a.appendChild(t);
+  });
+}
+function abrirNotas(){
+  var N=window.AulaNotas;if(!N)return;
+  var c=$('nCuerpo');c.innerHTML='';
+  var G=gradoDelEstudiante(),L=N.resumen({grado:G||undefined}).semanas;
+  if(!L.length){c.appendChild(el('p','nvacio','Todavía no tienes notas. ¡Entra a una clase y empieza a sumar!'))}
+  var grupos={};L.forEach(function(x){var k=x.periodo+'|'+x.area+'|'+x.grado;(grupos[k]=grupos[k]||[]).push(x)});
+  Object.keys(grupos).forEach(function(k){
+    var g=grupos[k],x=g[0],suma=0,n=0;g.forEach(function(w){if(w.nota>0){suma+=w.nota;n++}});
+    var h=el('div','ngr');h.appendChild(el('span','',(x.area==='mat'?'🔢 Aritmética ':'💻 Tecnología ')+x.grado+'° · Período '+x.periodo));
+    h.appendChild(el('small','',n?('Promedio '+fmtNota(suma/n)):'sin notas'));c.appendChild(h);
+    g.forEach(function(w){
+      var f=el('div','nfi'),sp=el('span','','Semana '+w.semana+' · '+w.avance+'%'),ba=el('i'),bi=el('b');bi.style.width=w.avance+'%';ba.appendChild(bi);sp.appendChild(ba);f.appendChild(sp);
+      var e=el('em',w.nota>0?(w.final?'':'p'):'s',w.nota>0?fmtNota(w.nota):'—');e.title=w.nota>0?(w.final?'Nota final':'Nota parcial (la clase sigue en curso)'):'Sin nota';f.appendChild(e);c.appendChild(f)});
+  });
+  $('nMod').hidden=false;$('nX').focus();
+}
+(function(){
+  var b=$('chipNota'),x=$('nX'),m=$('nMod');if(!b)return;
+  b.addEventListener('click',abrirNotas);x.addEventListener('click',function(){m.hidden=true});
+  m.addEventListener('click',function(e){if(e.target===m)m.hidden=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=true});
+  if(window.AulaNotas)AulaNotas.escuchar(function(){pintarNotas();if(!m.hidden)abrirNotas()});
+})();
+
 /* ============ HUD, mundos, insignias ============ */
 function pintarHUD(){
   var xp=YO?YO.xpEnNivel:0,max=YO?YO.xpPorNivel:50;
@@ -815,6 +886,7 @@ function pintarHUD(){
   $('racha').textContent=YO?YO.racha:0;$('monedas').textContent=YO?YO.monedas:0;
   var av=IMG['av'+(YO?YO.avatar:1)]||IMG.av1;if(av)$('hAv').style.backgroundImage='url('+av+')';
   $('miJugador').textContent=YO?'🎮 Mi jugador':'🎮 Entrar';
+  pintarNotas();if(window.AulaNotas&&(YO||SES))AulaNotas.traer({min:45000});
   var h=$('insignias');h.innerHTML='';var total=YO?YO.xp:0;
   INSIG.forEach(function(g){var d=el('div','bd'+(total>=g.xp?' on':''));var im=el('img');im.alt='';im.src=IMG[g.img]||'';
     d.appendChild(im);d.appendChild(el('b','',g.n));d.appendChild(el('small','',total>=g.xp?'¡Desbloqueada!':g.xp+' XP'));h.appendChild(d)});
@@ -884,6 +956,7 @@ function pintarMundos(){
     var h3=el('h3','',m.titulo);h3.appendChild(el('small','','Grado '+m.grado));a.appendChild(h3);a.appendChild(el('p','',m.desc));
     var b=el('span','btn');b.appendChild(el('span','','▶ ¡Jugar!'));a.appendChild(b);
     a.addEventListener('click',function(ev){entrar(ev,a,m)});mapa.appendChild(a)});
+  pintarNotas();
 }
 var ocupado=false;
 function entrar(ev,a,m){
@@ -1243,8 +1316,20 @@ var PT=[{g:4,a:'aritmetica',ic:'🔢',im:'m-a4',cl:'ar',lema:'Números, operacio
  {g:4,a:'tecnologia',ic:'💻',im:'m-t4',cl:'te',lema:'Tecnología e Informática: crea y explora',ch:['🖥️ Partes del PC','📄 Documentos','🎮 Juegos','🛡️ Seguridad']},
  {g:5,a:'tecnologia',ic:'🌐',im:'m-t5',cl:'te',lema:'Programa, investiga y domina la red',ch:['🌐 Internet','🕵️ Detective digital','🔐 Seguridad','💻 Programar']}];
 var ptAct=0,ptGrado=0;
+function miNotaChip(m){
+  if(!window.AulaNotas||!(YO||SES))return '';
+  var r=AulaNotas.resumen({area:AREA_DE[m.a],grado:m.g,periodo:periodoVisible()});
+  return r.n?'<span class="pt-n">⭐ Tu promedio '+fmtNota(r.prom)+' · '+r.n+(r.n===1?' semana':' semanas')+'</span>':'<span class="pt-n sin">⭐ Aún sin nota</span>';
+}
+window.__ptNotas=function(){
+  var N=window.AulaNotas;if(!N)return;var conSesion=!!(YO||SES),P=periodoVisible();
+  [].forEach.call(document.querySelectorAll('#ptMundos .pt-card'),function(c,k){var v=c.querySelector('.pt-nt');if(v)v.remove();if(!conSesion)return;
+    var m=PT[k],r=N.resumen({area:AREA_DE[m.a],grado:m.g,periodo:P});if(!r.n)return;
+    var t=el('span','pt-nt','⭐ '+fmtNota(r.prom));t.title='Tu promedio en '+AREAS[m.a].n+' '+m.g+'°';c.appendChild(t)});
+  try{ptVer(ptAct)}catch(e){}
+};
 function ptVer(i){ptAct=i;[].forEach.call($('ptMundos').children,function(c,k){c.classList.toggle('on',k===i);c.setAttribute('aria-selected',String(k===i))});
-  var m=PT[i],n=AREAS[m.a].n;$('ptPrevia').innerHTML='<span class="ic" aria-hidden="true">'+m.ic+'</span><div><h3>'+n+' · Grado '+m.g+'°</h3><p>'+m.lema+'</p><div class="pt-chips">'+m.ch.map(function(c){return '<span>'+c+'</span>'}).join('')+'<span>📅 Período '+ACT+' en curso</span></div></div>';
+  var m=PT[i],n=AREAS[m.a].n;$('ptPrevia').innerHTML='<span class="ic" aria-hidden="true">'+m.ic+'</span><div><h3>'+n+' · Grado '+m.g+'°</h3><p>'+m.lema+'</p><div class="pt-chips">'+m.ch.map(function(c){return '<span>'+c+'</span>'}).join('')+'<span>📅 Período '+ACT+' en curso</span>'+miNotaChip(m)+'</div></div>';
   $('ptJugar').textContent='▶ ¡Entrar a '+n+' '+m.g+'°!'}
 function ptTuGrado(g){ptGrado=g;[].forEach.call($('ptMundos').children,function(c,k){var t=c.querySelector('.pt-tu');if(t)t.remove();if(PT[k].g===g){var s=el('span','pt-tu','⭐ Tu grado');c.appendChild(s)}});
   if(PT[ptAct].g!==g){for(var k=0;k<PT.length;k++)if(PT[k].g===g&&PT[k].a===PT[ptAct].a){ptVer(k);break}}}
@@ -1253,7 +1338,7 @@ function ptTuGrado(g){ptGrado=g;[].forEach.call($('ptMundos').children,function(
   b.addEventListener('click',function(){ptVer(i)});b.addEventListener('mouseenter',function(){ptVer(i)});box.appendChild(b)});
   var pref=0;try{pref=+localStorage.getItem('aula_grado_pref')||0}catch(e){}
   var ini=0;for(var k=0;k<PT.length;k++)if(pref&&PT[k].g===pref){ini=k;break}
-  ptVer(ini);if(pref)ptTuGrado(pref)})();
+  ptVer(ini);if(pref)ptTuGrado(pref);window.__ptNotas()})();
 $('ptJugar').addEventListener('click',function(){var m=PT[ptAct];S.g=m.g;S.a=m.a;try{localStorage.setItem('aula_grado_pref',String(S.g))}catch(e){}pintarMundos();ir(2)});
 $('verLiga').addEventListener('click',function(){var x=$('extra'),a=x.hidden;x.hidden=!a;this.setAttribute('aria-expanded',String(a));if(a)x.scrollIntoView({behavior:reduce?'auto':'smooth'})});
 try{new MutationObserver(sync).observe($('hNom'),{childList:true,characterData:true,subtree:true})}catch(e){}

@@ -551,10 +551,12 @@ function _guardarEstadoItem(j, it) {
   try { nuevo = JSON.parse(String(it.datos == null ? '' : it.datos)); } catch (e) { nuevo = null; }
   if (!nuevo || typeof nuevo !== 'object' || Array.isArray(nuevo)) throw new ErrorApi('Los datos de progreso no son válidos.', 'datos');
   var h = hoja(CFG.HOJA_ESTADOS), id = String(j.p[P.ID]);
-  var n = h.getLastRow(), filas = n < 2 ? [] : h.getRange(2, 1, n - 1, 3).getValues(), propias = 0, fila = 0, previo = null;
+  /* Rápido: se leen solo las columnas «id» y «clave» de todas las filas (antes se traía también el JSON de TODOS los estudiantes) */
+  var n = h.getLastRow(), filas = n < 2 ? [] : h.getRange(2, 1, n - 1, 2).getValues(), propias = 0, fila = 0, previo = null;
   for (var i = 0; i < filas.length; i++) {
-    if (String(filas[i][0]) === id) { propias++; if (String(filas[i][1]) === clave) { fila = i + 2; previo = String(filas[i][2]); } }
+    if (String(filas[i][0]) === id) { propias++; if (String(filas[i][1]) === clave) { fila = i + 2; } }
   }
+  if (fila) previo = String(h.getRange(fila, 3).getValue());
   var k = {}, viejo = {};
   if (it.merge && previo) { try { viejo = (JSON.parse(previo) || {}).k || {}; } catch (e2) { viejo = {}; } }
   var b = nuevo.k || {}, x;
@@ -573,8 +575,8 @@ function _guardarEstadoItem(j, it) {
 }
 
 // Hoja "Notas y avance": una fila por estudiante y clase. El Profe puede escribir en "Nota docente".
-function _upsertNota(j, clave, r) {
-  r = r || {};
+function _upsertNota(j, clave, r, salida) {
+  r = r || {}; salida = salida || {};
   var h = hoja(CFG.HOJA_NOTAS), id = String(j.p[P.ID]), n = h.getLastRow(), fila = 0;
   if (n >= 2) {
     var kk = h.getRange(2, N.ID + 1, n - 1, 2).getValues();
@@ -585,10 +587,17 @@ function _upsertNota(j, clave, r) {
   var nombre = String(j.p[P.NOMBRE] || ''), apodo = String(j.p[P.APODO] || ''), grupo = String(j.p[P.GRUPO]);
   var previoAvance = 0;
   if (fila) {
-    previoAvance = Number(h.getRange(fila, N.AVANCE + 1).getValue()) || 0;
+    var previa = h.getRange(fila, N.AVANCE + 1, 1, 5).getValues()[0];   // avance, aciertos, preguntas, nota
+    previoAvance = Number(previa[0]) || 0;
+    /* Un equipo atrasado (pestaña vieja, otro celular) no puede bajar la nota ni el avance ya guardados:
+       las reglas del Aula conservan siempre la mejor nota. El reinicio del docente borra la fila, así que no estorba. */
+    var pNota = Number(previa[3]) || 0;
+    if (avance < previoAvance || (avance === previoAvance && nota < pNota)) { avance = Math.max(avance, previoAvance); if (nota < pNota) { nota = pNota; aciertos = Number(previa[1]) || aciertos; preg = Number(previa[2]) || preg; } }
+    salida.nota = nota; salida.avance = avance;
     h.getRange(fila, 1, 1, 8).setValues([[grupo, nombre, materia, semana, avance, aciertos, preg, nota]]);
     h.getRange(fila, N.ULT + 1, 1, 2).setValues([[horaStr(), apodo]]);
   } else {
+    salida.nota = nota; salida.avance = avance;
     h.appendRow([grupo, nombre, materia, semana, avance, aciertos, preg, nota, '', '', horaStr(), apodo, id, clave]);
     var f = h.getLastRow();
     h.getRange(f, N.FINAL + 1).setFormula('=IF(I' + f + '<>"",I' + f + ',H' + f + ')');
@@ -607,15 +616,36 @@ function accionEstadoGuardarLote(req) {
   var items = req.items;
   if (!Array.isArray(items) || !items.length || items.length > 4) throw new ErrorApi('Solicitud inválida.', 'lote');
   return conLock(function () {
-    var j = autenticar(req.token), ts = [], xp = 0;
-    items.forEach(function (it) {
-      ts.push(_guardarEstadoItem(j, it));
-      if (it.resumen) xp += _upsertNota(j, _claveEstado(it.clave), it.resumen);
+    var j = autenticar(req.token), ts = [], xp = 0, avisos = [], notas = [];
+    items.forEach(function (it, idx) {
+      /* Si el avance no se puede guardar (muy grande, límite…), la NOTA se guarda igual y se avisa al cliente */
+      try { ts.push(_guardarEstadoItem(j, it)); }
+      catch (eItem) {
+        if (!(eItem && eItem.esApi) || !it.resumen) throw eItem;
+        ts.push(0); avisos.push({ i: idx, codigo: eItem.codigo, error: eItem.message });
+      }
+      if (it.resumen) { var rn = {}; xp += _upsertNota(j, _claveEstado(it.clave), it.resumen, rn); notas.push(rn); }
     });
     if (xp > 0) guardarJugador(j);
     marcarEnLinea(String(j.p[P.ID]));
-    return { ok: true, t: ts, xp: xp };
+    return { ok: true, t: ts, xp: xp, avisos: avisos, notas: notas };
   });
+}
+/* Notas oficiales del propio estudiante (incluye el ajuste del docente si lo hay): las usa la portada y el selector de semanas */
+function accionNotasPropias(req) {
+  var j = autenticar(req.token), h = hoja(CFG.HOJA_NOTAS), id = String(j.p[P.ID]), out = [];
+  var n = h.getLastRow();
+  if (n >= 2) {
+    var ids = h.getRange(2, N.ID + 1, n - 1, 1).getValues(), filas = [], i;
+    for (i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) filas.push(i + 2);
+    filas.forEach(function (f) {
+      var r = h.getRange(f, 1, 1, NC_N).getValues()[0], fin = r[N.FINAL] !== '' && r[N.FINAL] != null ? Number(r[N.FINAL]) : Number(r[N.NOTA]);
+      out.push({ clave: String(r[N.CLAVE]), materia: String(r[N.MATERIA]), semana: Number(r[N.SEMANA]) || 0, avance: Number(r[N.AVANCE]) || 0,
+                 aciertos: Number(r[N.ACIERTOS]) || 0, preguntas: Number(r[N.PREG]) || 0, nota: Number(r[N.NOTA]) || 0,
+                 docente: r[N.DOCENTE] === '' ? null : Number(r[N.DOCENTE]), final: isFinite(fin) ? fin : 0, ult: String(r[N.ULT]) });
+    });
+  }
+  return { ok: true, notas: out, hora: horaStr() };
 }
 function accionEstadoGuardar(req) {
   return accionEstadoGuardarLote({ token: req.token, items: [{ clave: req.clave, datos: req.datos, merge: req.merge, resumen: req.resumen }] });
@@ -623,9 +653,9 @@ function accionEstadoGuardar(req) {
 function accionEstadoCargar(req) {
   var clave = _claveEstado(req.clave);
   var j = autenticar(req.token), h = hoja(CFG.HOJA_ESTADOS), id = String(j.p[P.ID]);
-  var n = h.getLastRow(), filas = n < 2 ? [] : h.getRange(2, 1, n - 1, 4).getValues();
+  var n = h.getLastRow(), filas = n < 2 ? [] : h.getRange(2, 1, n - 1, 2).getValues();
   for (var i = 0; i < filas.length; i++) {
-    if (String(filas[i][0]) === id && String(filas[i][1]) === clave) return { ok: true, datos: String(filas[i][2]), actualizado: String(filas[i][3]) };
+    if (String(filas[i][0]) === id && String(filas[i][1]) === clave) { var r = h.getRange(i + 2, 3, 1, 2).getValues()[0]; return { ok: true, datos: String(r[0]), actualizado: String(r[1]) }; }
   }
   return { ok: true, datos: null };
 }
@@ -671,7 +701,7 @@ var RUTAS = {
   sincronizar: accionSincronizar, visitar: accionVisitar, actividad: accionActividad,
   perfilActualizar: accionPerfilActualizar, cambiarPin: accionCambiarPin,
   estadoGuardar: accionEstadoGuardar, estadoCargar: accionEstadoCargar,
-  estadoGuardarLote: accionEstadoGuardarLote, estadoCargarPrefijo: accionEstadoCargarPrefijo,
+  estadoGuardarLote: accionEstadoGuardarLote, estadoCargarPrefijo: accionEstadoCargarPrefijo, notasPropias: accionNotasPropias,
   activar: accionActivar, listaPrimerIngreso: accionListaPrimerIngreso,
   docLogin: accionDocLogin, docDatos: accionDocDatos, docPin: accionDocPin, docNota: accionDocNota,
   docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado

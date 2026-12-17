@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 133432
+"s": 140088
 },
 {
 "u": "listas/lista.js",
@@ -1601,6 +1601,10 @@
 "s": 26659
 },
 {
+"u": "recursos/js/aula-notas.js",
+"s": 7290
+},
+{
 "u": "recursos/js/aula-offline.js",
 "s": 4535
 },
@@ -1610,7 +1614,7 @@
 },
 {
 "u": "recursos/js/aula-sync.js",
-"s": 14490
+"s": 21407
 },
 {
 "u": "recursos/js/aula-visual.js",
@@ -1649,15 +1653,15 @@
 "1-aritmetica-4": [
 {
 "u": "periodo-1/aritmetica-4/index_aritmetica4_p1.html",
-"s": 120725
+"s": 120729
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 442900
+"s": 442904
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 442808
+"s": 442812
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_historia.html",
@@ -1665,31 +1669,31 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_islas.html",
-"s": 1769120
+"s": 1769124
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",
-"s": 440372
+"s": 440376
 },
 {
 "u": "periodo-1/aritmetica-4/semana4_mat4_p1.html",
-"s": 438732
+"s": 438736
 },
 {
 "u": "periodo-1/aritmetica-4/semana5_mat4_p1.html",
-"s": 437186
+"s": 437190
 },
 {
 "u": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
-"s": 436716
+"s": 436720
 },
 {
 "u": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
-"s": 437493
+"s": 437497
 },
 {
 "u": "periodo-1/aritmetica-4/semana8_mat4_p1.html",
-"s": 437936
+"s": 437940
 },
 {
 "u": "recursos/imagenes/incrustadas/01189c22eec7d0.webp",
@@ -2675,39 +2679,39 @@
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
-"s": 255141
+"s": 255145
 },
 {
 "u": "periodo-1/tecnologia-4/semana2_tec4_p1.html",
-"s": 249899
+"s": 249903
 },
 {
 "u": "periodo-1/tecnologia-4/semana3_tec4_p1.html",
-"s": 251406
+"s": 251410
 },
 {
 "u": "periodo-1/tecnologia-4/semana4_tec4_p1.html",
-"s": 252101
+"s": 252105
 },
 {
 "u": "periodo-1/tecnologia-4/semana5_tec4_p1.html",
-"s": 252233
+"s": 252237
 },
 {
 "u": "periodo-1/tecnologia-4/semana6_tec4_p1.html",
-"s": 251270
+"s": 251274
 },
 {
 "u": "periodo-1/tecnologia-4/semana7_tec4_p1.html",
-"s": 250917
+"s": 250921
 },
 {
 "u": "periodo-1/tecnologia-4/semana8_tec4_p1.html",
-"s": 250990
+"s": 250994
 },
 {
 "u": "periodo-1/tecnologia-4/semana9_tec4_p1.html",
-"s": 251018
+"s": 251022
 },
 {
 "u": "recursos/imagenes/incrustadas/030d91076a7c75.webp",
@@ -2829,31 +2833,31 @@
 },
 {
 "u": "periodo-4/aritmetica-4/index_aritmetica4_p4.html",
-"s": 120607
+"s": 120611
 },
 {
 "u": "periodo-4/aritmetica-4/semana1_mat4_p4.html",
-"s": 390790
+"s": 390794
 },
 {
 "u": "periodo-4/aritmetica-4/semana2_mat4_p4.html",
-"s": 396365
+"s": 396369
 },
 {
 "u": "periodo-4/aritmetica-4/semana3_mat4_p4.html",
-"s": 381522
+"s": 381526
 },
 {
 "u": "periodo-4/aritmetica-4/semana4_mat4_p4.html",
-"s": 433390
+"s": 433394
 },
 {
 "u": "periodo-4/aritmetica-4/semana5_mat4_p4.html",
-"s": 442180
+"s": 442184
 },
 {
 "u": "periodo-4/aritmetica-4/semana6_mat4_p4.html",
-"s": 435548
+"s": 435552
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",
@@ -3535,35 +3539,35 @@
 "4-aritmetica-5": [
 {
 "u": "periodo-4/aritmetica-5/index_aritmetica5_p4.html",
-"s": 121513
+"s": 121517
 },
 {
 "u": "periodo-4/aritmetica-5/semana1_mat5_p4.html",
-"s": 389233
+"s": 389237
 },
 {
 "u": "periodo-4/aritmetica-5/semana2_mat5_p4.html",
-"s": 388824
+"s": 388828
 },
 {
 "u": "periodo-4/aritmetica-5/semana3_mat5_p4.html",
-"s": 388999
+"s": 389003
 },
 {
 "u": "periodo-4/aritmetica-5/semana4_mat5_p4.html",
-"s": 444007
+"s": 444011
 },
 {
 "u": "periodo-4/aritmetica-5/semana5_mat5_p4.html",
-"s": 412157
+"s": 412161
 },
 {
 "u": "periodo-4/aritmetica-5/semana6_mat5_p4.html",
-"s": 415233
+"s": 415237
 },
 {
 "u": "periodo-4/aritmetica-5/semana7_mat5_p4.html",
-"s": 424790
+"s": 424794
 },
 {
 "u": "recursos/imagenes/incrustadas/00e400f17bd15e.webp",
@@ -4401,35 +4405,35 @@
 "4-tecnologia-4": [
 {
 "u": "periodo-4/tecnologia-4/index_tecnologia4_p4.html",
-"s": 117581
+"s": 117585
 },
 {
 "u": "periodo-4/tecnologia-4/semana1_tec4_p4.html",
-"s": 382460
+"s": 382464
 },
 {
 "u": "periodo-4/tecnologia-4/semana2_tec4_p4.html",
-"s": 388356
+"s": 388360
 },
 {
 "u": "periodo-4/tecnologia-4/semana3_tec4_p4.html",
-"s": 387476
+"s": 387480
 },
 {
 "u": "periodo-4/tecnologia-4/semana4_tec4_p4.html",
-"s": 434501
+"s": 434505
 },
 {
 "u": "periodo-4/tecnologia-4/semana5_tec4_p4.html",
-"s": 438572
+"s": 438576
 },
 {
 "u": "periodo-4/tecnologia-4/semana6_tec4_p4.html",
-"s": 421451
+"s": 421455
 },
 {
 "u": "periodo-4/tecnologia-4/semana7_tec4_p4.html",
-"s": 427884
+"s": 427888
 },
 {
 "u": "recursos/imagenes/incrustadas/001cf7caac649e.webp",
@@ -5115,27 +5119,27 @@
 },
 {
 "u": "periodo-4/tecnologia-5/index_tecnologia5_p4.html",
-"s": 118912
+"s": 118916
 },
 {
 "u": "periodo-4/tecnologia-5/semana1_tec5_p4.html",
-"s": 385264
+"s": 385268
 },
 {
 "u": "periodo-4/tecnologia-5/semana2_tec5_p4.html",
-"s": 394145
+"s": 394149
 },
 {
 "u": "periodo-4/tecnologia-5/semana3_tec5_p4.html",
-"s": 415094
+"s": 415098
 },
 {
 "u": "periodo-4/tecnologia-5/semana4_tec5_p4.html",
-"s": 461724
+"s": 461728
 },
 {
 "u": "periodo-4/tecnologia-5/semana5_tec5_p4.html",
-"s": 472250
+"s": 472254
 },
 {
 "u": "recursos/imagenes/incrustadas/00079957204209.webp",

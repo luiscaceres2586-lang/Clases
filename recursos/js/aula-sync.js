@@ -1,11 +1,11 @@
 /* ===========================================================================
-   AULA ONLINE · SINCRONIZACIÓN v2   (Profe Luis · Colegio Simón Bolívar)
+   AULA ONLINE · SINCRONIZACIÓN v3   (Profe Luis · Colegio Simón Bolívar)
    Guarda el avance de cada estudiante EN LÍNEA (Google Sheets) y lo recupera
    en cualquier computador o celular, sin tocar la lógica de cada clase.
 
    Cómo se usa: una sola línea, como PRIMERA etiqueta dentro de <head> de
    cada índice de curso y de cada clase (semana):
-        <script src="../aula-sync.js"></script>
+        <script src="../aula-sync.js?v=3"></script>
 
    Qué hace:
    · Lee la sesión que el estudiante abrió en la portada (apodo + PIN).
@@ -34,11 +34,14 @@
   function llamar(accion, datos, op) {
     var s = ses(); op = op || {};
     if (!s) return Promise.reject(Object.assign(new Error('sin-sesion'), { codigo: 'sesion' }));
+    var cuerpo = JSON.stringify(Object.assign({ accion: accion, token: s.token }, datos || {}));
+    if (cuerpo.length > 59000) return Promise.reject(Object.assign(new Error('Solicitud demasiado grande'), { codigo: 'tamano' }));
     function una(k) {
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
       var tm = setTimeout(function () { if (ctrl) ctrl.abort(); }, op.timeout || 30000);
-      return fetch(s.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: !!op.keepalive,
-        body: JSON.stringify(Object.assign({ accion: accion, token: s.token }, datos || {})), signal: ctrl ? ctrl.signal : undefined })
+      /* keepalive solo admite ~64 KB: si cabe, la petición sobrevive al cierre de la pestaña */
+      return fetch(s.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: !!op.keepalive && cuerpo.length < 55000,
+        body: cuerpo, signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) { return r.json(); })
         .then(function (j) { clearTimeout(tm); if (!j || j.ok !== true) { var e = new Error((j && j.error) || 'error'); e.codigo = j && j.codigo; throw e; } return j; })
         .catch(function (e) {
@@ -114,38 +117,108 @@
       return r;
     };
   }
+  /* firma de una nota: si cambia la nota, el avance o «completada», se envía enseguida (no hay que esperar 15 s) */
+  var ultFirma = {};
+  function firma(v) { try { var o = JSON.parse(v), p = o.porcentajeAvance != null ? o.porcentajeAvance : o.porcentaje; return String(o.nota) + '|' + String(p) + '|' + (o.completada ? 1 : 0); } catch (e) { return null; } }
+  try { for (var ii = 0; ii < LS.length; ii++) { var kk = LS.key(ii); if (kk && /_(data|resumen)$/.test(kk)) ultFirma[kk] = firma(leer(kk)); } } catch (e) {}
   function notar(k) {
     if (k.indexOf('aula_') === 0 || fin) return;
     if (hidratando) { duranteHidratacion[k] = 1; return; }
     var a = sucias(); if (a.indexOf(k) < 0) { a.push(k); guardarSucias(a); }
-    programar();
+    var rapido = false;
+    if (/_(data|resumen)$/.test(k)) { var f = firma(leer(k)); if (f && f !== ultFirma[k]) { ultFirma[k] = f; rapido = true; } }
+    programar(rapido ? 1500 : 0);
   }
-  function programar() { if (timer || fin) return; timer = setTimeout(function () { timer = null; empujar(false); }, 15000); }
+  var venceEn = 0;
+  function programar(ms) {
+    if (fin) return;
+    var espera = ms || 15000, vence = Date.now() + espera;
+    if (timer && venceEn <= vence) return;            // ya hay un envío programado que llega antes
+    clearTimeout(timer); venceEn = vence;
+    timer = setTimeout(function () { timer = null; venceEn = 0; empujar(false); }, espera);
+  }
+
+  /* estado visible para depurar y para mostrar «pendiente» */
+  var fallos = 0, ultimoOk = 0, ultimoError = '', bloqueadas = {};
+  function peso(x) { return /_(data|resumen)$/.test(x) ? 0 : 1; }
+  /* reparte las claves en grupos que caben en una petición (el servidor rechaza más de 60 000 caracteres) */
+  function grupos(vals) {
+    var orden = Object.keys(vals).sort(function (a, b) { return peso(a) - peso(b); }), out = [], act = {}, tam = 0, n = 0;
+    orden.forEach(function (x) {
+      var t = x.length + vals[x].length + 12;
+      if (n && tam + t > 30000) { out.push(act); act = {}; tam = 0; n = 0; }
+      act[x] = vals[x]; tam += t; n++;
+    });
+    if (n) out.push(act);
+    return out;
+  }
+  function esRed(e) { return !(e && e.codigo) || e.codigo === 'ocupado' || e.codigo === 'servidor'; }
 
   function empujar(urgente) {
     if (hidratando || fin || bloqueado) return Promise.resolve();
     if (sinHidratar) return reintentar();
-    if (enVuelo) { programar(); return Promise.resolve(); }
-    var claves = sucias(); if (!claves.length) return Promise.resolve();
-    var k = {}, enviados = {};
-    claves.forEach(function (x) { var v = leer(x); if (v !== null && v.length <= 30000) { k[x] = v; enviados[x] = v; } });
-    var items = [{ clave: claveL, datos: JSON.stringify({ n: nombreReal(), k: k }), merge: true }];
-    try { if (typeof window.AULA_RESUMEN === 'function') { var r = window.AULA_RESUMEN(); if (r) items[0].resumen = r; } } catch (e) {}
-    var ki = {}, hay = false;
-    Object.keys(k).forEach(function (x) { if (/_(data|resumen)$/.test(x)) { ki[x] = k[x]; hay = true; } });
-    if (hay) items.push({ clave: claveI, datos: JSON.stringify({ n: nombreReal(), k: ki }), merge: true });
-    enVuelo = true; aviso('☁️ Guardando…', 'info');
-    return llamar('estadoGuardarLote', { items: items }, { keepalive: !!urgente }).then(function (j) {
-      if (j.t && j.t[0]) escribir('aula_t:' + claveL, String(j.t[0]));
-      if (j.t && j.t[1]) escribir('aula_t:' + claveI, String(j.t[1]));
-      var ahora = sucias().filter(function (x) { return !(x in enviados) || leer(x) !== enviados[x]; });
-      guardarSucias(ahora); aviso('☁️ Avance guardado', 'ok', 1800);
-      if (j.xp > 0) aviso('⭐ ¡+' + j.xp + ' XP por completar la clase!', 'ok', 4500);
+    if (enVuelo) { programar(2000); return Promise.resolve(); }
+    var claves = sucias().filter(function (x) { return !(bloqueadas[x] && bloqueadas[x] > Date.now()); });
+    var resumen = null;
+    try { if (typeof window.AULA_RESUMEN === 'function') resumen = window.AULA_RESUMEN() || null; } catch (e) {}
+    if (!claves.length) return Promise.resolve();
+    var vals = {}, enviados = {};
+    claves.forEach(function (x) { var v = leer(x); if (v !== null && v.length <= 30000) { vals[x] = v; enviados[x] = v; } });
+    var ki = {};
+    Object.keys(vals).forEach(function (x) { if (/_(data|resumen)$/.test(x)) ki[x] = vals[x]; });
+    var gs = grupos(vals); if (!gs.length) gs = [{}];
+    enVuelo = true; pendiente(true); aviso('☁️ Guardando…', 'info');
+    var xpTotal = 0, notaSrv = null, sinCabida = false;
+
+    function enviar(idx) {
+      if (idx >= gs.length) return Promise.resolve();
+      var k = gs[idx], items = [{ clave: claveL, datos: JSON.stringify({ n: nombreReal(), k: k }), merge: true }];
+      if (idx === 0) {
+        if (resumen) items[0].resumen = resumen;
+        if (Object.keys(ki).length) items.push({ clave: claveI, datos: JSON.stringify({ n: nombreReal(), k: ki }), merge: true });
+      }
+      return llamar('estadoGuardarLote', { items: items }, { keepalive: !!urgente && idx === 0 }).catch(function (e) {
+        /* El avance no cabe o el servidor lo rechaza: la NOTA (resumen) debe llegar igual → envío ligero sin claves */
+        if (e && !esRed(e) && e.codigo !== 'sesion' && idx === 0 && resumen) {
+          return llamar('estadoGuardarLote', { items: [{ clave: claveL, datos: JSON.stringify({ n: nombreReal(), k: {} }), merge: true, resumen: resumen }] }, { keepalive: !!urgente })
+            .then(function (j2) { sinCabida = true; return j2; });
+        }
+        throw e;
+      }).then(function (j) {
+        if (j.t && j.t[0]) escribir('aula_t:' + claveL, String(j.t[0]));
+        if (idx === 0 && j.t && j.t[1]) escribir('aula_t:' + claveI, String(j.t[1]));
+        if (j.avisos && j.avisos.length) sinCabida = true;
+        xpTotal += j.xp || 0;
+        if (j.notas && j.notas[0] && j.notas[0].nota != null) notaSrv = j.notas[0].nota;
+        Object.keys(k).forEach(function (x) { if (!sinCabida) delete bloqueadas[x]; });
+        if (sinCabida) Object.keys(k).forEach(function (x) { bloqueadas[x] = Date.now() + 10 * 60 * 1000; });
+        return enviar(idx + 1);
+      });
+    }
+    return enviar(0).then(function () {
+      fallos = 0; ultimoOk = Date.now(); ultimoError = '';
+      var ahora = sucias().filter(function (x) { return !(x in enviados) || leer(x) !== enviados[x] || (bloqueadas[x] && bloqueadas[x] > Date.now()); });
+      guardarSucias(ahora);
+      if (sinCabida) aviso('✅ Tu nota quedó guardada · ⚠️ el avance detallado de esta clase es muy grande', 'mal', 6000);
+      else aviso(notaSrv != null ? ('☁️ Nota guardada: ' + Number(notaSrv).toFixed(1)) : '☁️ Avance guardado', 'ok', 2200);
+      if (xpTotal > 0) aviso('⭐ ¡+' + xpTotal + ' XP por completar la clase!', 'ok', 4500);
     }).catch(function (e) {
+      fallos++; ultimoError = (e && (e.codigo || e.message)) || 'error';
       if (e && e.codigo === 'sesion') { fin = true; aviso('⚠️ Tu sesión venció: entra de nuevo por la portada', 'mal'); }
-      else aviso('⚠️ Sin conexión · se guardará al volver', 'mal', 4000);
-    }).then(function () { enVuelo = false; if (sucias().length && !fin) { clearTimeout(timer); timer = null; timer = setTimeout(function () { timer = null; empujar(false); }, 20000); } });
+      else if (esRed(e)) aviso('⚠️ Sin conexión · se guardará al volver', 'mal', 4000);
+      else aviso('⚠️ No se pudo guardar (' + ultimoError + '). Avísale al profe', 'mal', 6000);
+    }).then(function () {
+      enVuelo = false; pendiente(false);
+      if (fin) return;
+      var queda = sucias().filter(function (x) { return !(bloqueadas[x] && bloqueadas[x] > Date.now()); });
+      if (queda.length) {
+        /* espera creciente con azar: 4 s, 8 s, 16 s … hasta 60 s (no saturar al servidor cuando hay muchos conectados) */
+        var espera = fallos ? Math.min(60000, 4000 * Math.pow(2, fallos - 1)) * (0.8 + Math.random() * 0.4) : 15000;
+        programar(espera);
+      }
+    });
   }
+  function pendiente(v) { try { window.__aulaSyncPendiente = !!v; } catch (e) {} }
 
   /* ---------- traer el avance del servidor ---------- */
   function renombrar(k, viejo, nuevo) {
@@ -184,9 +257,10 @@
     if (a.length) { guardarSucias(a); programar(); }
   }
 
+  /* ---------- lecciones: cargar el avance antes de arrancar (máx. 5 s de espera) ---------- */
   if (rol === 'leccion') {
     hidratando = true; veloOn('☁️ Cargando tu avance…');
-    llamar('estadoCargar', { clave: claveL }, { timeout: 7000 }).then(function (j) {
+    llamar('estadoCargar', { clave: claveL }, { timeout: 5000 }).then(function (j) {
       if (!j.datos) return false;
       var rec = JSON.parse(j.datos);
       if (String(rec.t) === leer('aula_t:' + claveL)) return false;     // ya tengo lo último
@@ -198,20 +272,53 @@
       return 'fallo';
     }).then(function (c) { terminar(c === true, 'aula_hyd:' + claveL, c === 'fallo'); });
   } else {
-    hidratando = true; veloOn('☁️ Cargando tu avance…');
-    llamar('estadoCargarPrefijo', { prefijo: 'i.' }, { timeout: 8000 }).then(function (j) {
-      var cambio = false;
-      Object.keys(j.estados || {}).forEach(function (clave) {
-        try {
-          var rec = JSON.parse(j.estados[clave]);
-          if (String(rec.t) === leer('aula_t:' + clave)) return;
-          var hermana = 'aula_dirty:l.' + clave.slice(2);
-          if ((leer(hermana) || '[]') !== '[]') return;                   // esa clase tiene cambios sin enviar en este equipo
-          aplicar(rec, clave); cambio = true;
-        } catch (e) {}
-      });
-      return cambio;
-    }).catch(function () { return false; }).then(function (c) { terminar(c, 'aula_hydi'); });
+    /* ---------- índices: se pintan YA con lo que hay en el equipo; el servidor se consulta en segundo plano
+       y, si trae algo nuevo, la pantalla se actualiza sola (antes: velo de hasta 8 s y recarga completa) ---------- */
+    hidratando = false;
+    var ultPull = 0, tirando = false;
+    var firmaIndice = function () {
+      try {
+        if (typeof progreso === 'function' && typeof SEMANAS !== 'undefined') return SEMANAS.map(function (x) { return JSON.stringify(progreso(x.n)); }).join('|');
+      } catch (e) {}
+      return null;
+    };
+    var refrescarVistas = function (antes) {
+      try { window.dispatchEvent(new CustomEvent('aula-sync-actualizado')); } catch (e) {}
+      var vivo = typeof window.renderizarSemanas === 'function' || typeof window.AulaIndiceRefrescar === 'function';
+      if (vivo) {
+        try { if (typeof window.AulaIndiceRefrescar === 'function') window.AulaIndiceRefrescar(); else window.dispatchEvent(new Event('storage')); } catch (e) {}
+        return;
+      }
+      /* índice sencillo (se pinta una sola vez): solo se recarga si lo que se ve cambió de verdad, y como máximo una vez cada 20 s */
+      var ahora = firmaIndice();
+      if (ahora !== null && antes !== null && ahora === antes) return;
+      var ult = Number(SS.getItem('aula_hydi_r') || 0);
+      if (Date.now() - ult < 20000) return;
+      try { SS.setItem('aula_hydi_r', String(Date.now())); } catch (e) {}
+      location.reload();
+    };
+    var traerIndice = function () {
+      if (tirando) return; tirando = true;
+      var antes = firmaIndice();
+      llamar('estadoCargarPrefijo', { prefijo: 'i.' }, { timeout: 8000 }).then(function (j) {
+        var cambio = false;
+        Object.keys(j.estados || {}).forEach(function (clave) {
+          try {
+            var rec = JSON.parse(j.estados[clave]);
+            if (String(rec.t) === leer('aula_t:' + clave)) return;
+            var hermana = 'aula_dirty:l.' + clave.slice(2);
+            if ((leer(hermana) || '[]') !== '[]') return;                   // esa clase tiene cambios sin enviar en este equipo
+            aplicar(rec, clave); cambio = true;
+          } catch (e) {}
+        });
+        return cambio;
+      }).catch(function (e) { if (e && e.codigo === 'sesion') aviso('⚠️ Tu sesión venció: entra de nuevo por la portada', 'mal'); return false; })
+        .then(function (c) { tirando = false; ultPull = Date.now(); if (c) refrescarVistas(antes); });
+    };
+    traerIndice();
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - ultPull > 30000) traerIndice(); });
+    window.addEventListener('focus', function () { if (Date.now() - ultPull > 30000) traerIndice(); });
+    window.AulaSync.refrescar = traerIndice;
   }
 
   /* ---------- guardar al salir o al cambiar de pestaña ---------- */
@@ -219,4 +326,7 @@
   window.addEventListener('pagehide', function () { empujar(true); });
   window.addEventListener('online', function () { if (sucias().length) empujar(false); });
   window.AulaSync.empujar = function () { return empujar(false); };
+  /* envío inmediato (p. ej. al terminar el reto final) y estado para mostrar «pendiente» */
+  window.AulaSync.empujarYa = function () { clearTimeout(timer); timer = null; venceEn = 0; return empujar(true); };
+  window.AulaSync.estado = function () { return { activo: true, pendientes: sucias().length, enVuelo: enVuelo, fallos: fallos, ultimoOk: ultimoOk, ultimoError: ultimoError, hidratando: hidratando, sinHidratar: sinHidratar }; };
 })();

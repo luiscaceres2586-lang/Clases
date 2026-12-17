@@ -767,6 +767,8 @@ if (!studentName) {
     if (ses) { studentName = ses.nombre || ''; studentGrupo = ses.grupo || studentGrupo; }
   } catch(e) {}
 }
+// Sesión del Aula (portal): si el estudiante inició sesión allí, la clase usa su nombre aunque se abra sin pasar por el índice
+try { const _as = JSON.parse(localStorage.getItem('aula_sesion_v1') || 'null'); if (!studentName && _as && _as.token && (_as.nombre || _as.apodo)) { studentName = _as.nombre || _as.apodo; studentGrupo = _as.grupo || studentGrupo; } } catch(e) {}
 const NOMBRE_VALIDO = !!studentName;
 
 // 4) Normalización — función ÚNICA, reutilizada para nombre Y grupo (Prioridad 8-G/8-K)

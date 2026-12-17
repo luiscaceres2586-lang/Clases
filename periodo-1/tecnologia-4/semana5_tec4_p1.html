@@ -1465,10 +1465,12 @@ const memoria = {}; let usandoMemoria = false;
 // Identidad: si el estudiante entró por la portada del Aula (sesión «aula_sesion_v1») manda la sesión; si no, ?est=&grupo= (pruebas o uso suelto).
 // Nunca se adivina desde otras claves del navegador: en una sala compartida mezclaría estudiantes.
 const _SES = (() => { try { const x = JSON.parse(almacen().getItem('aula_sesion_v1') || 'null'); return x && x.token && (x.nombre || x.apodo) ? x : null; } catch (e) { return null; } })();
-const NOMBRE = ((_SES && (_SES.nombre || _SES.apodo)) || qs.get('est') || 'Invitado').trim(), GRUPO = ((_SES && _SES.grupo) || qs.get('grupo') || '000').trim();
+// Contexto que deja el índice del curso al abrir la semana (sessionStorage): sirve de respaldo si la sesión del Aula no está en este navegador.
+const _CTX = (() => { try { const x = JSON.parse(sessionStorage.getItem('clase_contexto') || 'null'); return x && x.studentName ? x : null; } catch (e) { return null; } })();
+const NOMBRE = ((_SES && (_SES.nombre || _SES.apodo)) || (_CTX && _CTX.studentName) || qs.get('est') || 'Invitado').trim(), GRUPO = ((_SES && _SES.grupo) || (_CTX && _CTX.grupo) || qs.get('grupo') || '000').trim();
 const NOMBRE_NORM = norm(NOMBRE), GRUPO_NORM = norm(GRUPO);
 /* El menú superior (aula-menu.js) lee el nombre de estos elementos: sin sesión del Aula ni ?est= la clase queda «SIN NOMBRE» (nota no válida), igual que en las demás clases. */
-(function () { const b = document.getElementById('hud-nombre-badge'), n = document.getElementById('hud-nombre-texto'), g = document.getElementById('hud-grupo-texto'); if (!b || !n) return; const ok = !!_SES || !!qs.get('est'); b.className = ok ? 'valido' : 'invalido'; n.textContent = ok ? NOMBRE : '⚠ SIN NOMBRE'; if (g) g.textContent = ok ? 'Grupo ' + GRUPO : 'NOTA NO VÁLIDA'; })();
+(function () { const b = document.getElementById('hud-nombre-badge'), n = document.getElementById('hud-nombre-texto'), g = document.getElementById('hud-grupo-texto'); if (!b || !n) return; const ok = !!_SES || !!_CTX || !!qs.get('est'); b.className = ok ? 'valido' : 'invalido'; n.textContent = ok ? NOMBRE : '⚠ SIN NOMBRE'; if (g) g.textContent = ok ? 'Grupo ' + GRUPO : 'NOTA NO VÁLIDA'; })();
 const SKEY = 'aula:' + CLASE_ID + ':' + GRUPO_NORM + ':' + NOMBRE_NORM, IKEY = 'aula_progreso_v2';
 const ERRORES = []; window.addEventListener('error', e => ERRORES.push(String(e.message)));
 const $ = id => document.getElementById(id);

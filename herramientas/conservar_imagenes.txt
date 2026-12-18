@@ -1,0 +1,3 @@
+# Clases que NO se aligeran: sus imágenes se quedan DENTRO del HTML (una clase pesada = una clase con gráficos, juegos y planeación completos).
+# Una ruta o patrón por línea, relativo a la raíz del repo (se admiten * y ?).  El bot diario (optimizar_imagenes.py) las salta.
+periodo-1/aritmetica-4/semana*_mat4_p1.html

@@ -20,7 +20,7 @@ Uso (desde la raíz del repo):
 Se puede ejecutar varias veces sin problema: lo que ya está convertido no se vuelve a tocar.
 Requiere:  pip install pillow
 """
-import argparse, base64, glob, hashlib, io, math, os, re, sys
+import argparse, base64, fnmatch, glob, hashlib, io, math, os, re, sys
 
 try:
     from PIL import Image, ImageChops, ImageStat
@@ -35,6 +35,25 @@ RX_CRUDO = re.compile(r"""(['"])((?:iVBORw0KGgo|/9j/|UklGR|R0lGOD|PHN2Zy|PD94b)[
 FIRMA = (('iVBORw0KGgo', 'png'), ('/9j/', 'jpeg'), ('UklGR', 'webp'), ('R0lGOD', 'gif'), ('PHN2Zy', 'svg+xml'), ('PD94b', 'svg+xml'))
 # Uso típico:  src="data:image/png;base64,${img}"  → cuando la constante pasa a ser una ruta, sobra el prefijo
 RX_PREFIJO = re.compile(r'data:image/(?:png|jpeg|webp|gif|svg\+xml);base64,(?=\$\{)')
+CONSERVAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'conservar_imagenes.txt')   # clases que NO se aligeran (peso = riqueza gráfica)
+
+
+def patrones_conservar():
+    """Patrones (glob, relativos a la raíz del repo) de las clases cuyas imágenes deben seguir DENTRO del HTML."""
+    pats = []
+    if os.path.exists(CONSERVAR):
+        for linea in open(CONSERVAR, encoding='utf-8'):
+            linea = linea.split('#')[0].strip()
+            if linea:
+                pats.append(linea)
+    return pats
+
+
+def se_conserva(ruta, pats):
+    rel = os.path.relpath(ruta, RAIZ).replace(os.sep, '/')
+    return any(fnmatch.fnmatch(rel, p) for p in pats)
+
+
 MAX_LADO = 1400        # ninguna imagen necesita más píxeles que esto en una pantalla de celular
 UMBRAL_DB = 36         # fidelidad mínima aceptada frente al original (si no la alcanza, sube la calidad)
 EXT = {'png': 'png', 'jpeg': 'jpg', 'jpg': 'jpg', 'webp': 'webp', 'gif': 'gif', 'svg+xml': 'svg'}
@@ -86,6 +105,9 @@ def main():
     antes = despues_html = 0
     reemplazos = 0
 
+    conservar = patrones_conservar()
+    omitidas = [p for p in paginas if se_conserva(p, conservar)]
+    paginas = [p for p in paginas if p not in omitidas]
     for p in paginas:
         txt = open(p, encoding='utf-8').read()
         n0 = len(txt.encode('utf-8'))
@@ -147,6 +169,7 @@ def main():
     img = sum(len(b) for b in nuevos.values())
     mb = lambda x: f'{x / 1048576:7.1f} MB'
     print(f'Páginas revisadas:        {len(paginas)}')
+    print(f'Páginas que conservan sus imágenes (conservar_imagenes.txt): {len(omitidas)}')
     print(f'Imágenes incrustadas:     {reemplazos}  →  {len(nuevos)} archivos distintos')
     print(f'HTML antes:               {mb(antes)}')
     print(f'HTML después:             {mb(despues_html)}')

@@ -76,9 +76,15 @@ jobs:
       - name: Aligerar imágenes y actualizar la lista de «Sin internet»
         if: ${{ !inputs.solo_revisar }}
         run: |
-          # Las clases reconstruidas traen sus imágenes dentro del HTML: el repo de clases las saca a archivos compartidos y regenera el manifiesto
+          # Las clases reconstruidas traen sus imágenes dentro del HTML: el repo de clases las saca a archivos compartidos y regenera el manifiesto.
+          # Las clases listadas en herramientas/conservar_imagenes.txt (Aritmética 4° P1) se SALTAN: su peso (≥ 2 MB) es su riqueza gráfica.
           if [ -f herramientas/optimizar_imagenes.py ]; then python herramientas/optimizar_imagenes.py; fi
           if [ -f herramientas/crear_manifiesto.py ]; then python herramientas/crear_manifiesto.py; fi
+
+      - name: Verificar el peso mínimo de las clases (2 MB)
+        id: peso
+        continue-on-error: true
+        run: python herramientas/verificar_peso.py | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Resumen en la pantalla de la ejecución
         if: always()
@@ -99,6 +105,12 @@ jobs:
           git commit -m "Clases al día con el prompt $V ($N actualizadas, la lección no cambia)"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
+
+      - name: Avisar si alguna clase pesa menos del mínimo
+        if: steps.peso.outcome == 'failure'
+        run: |
+          echo '::error::Alguna clase pesa menos de 2 MB: le faltan gráficos, juegos o contenido. Revisa herramientas/peso_minimo.txt y el resumen de esta ejecución.'
+          exit 1
 
       - name: Avisar si alguna clase fue rechazada
         if: steps.act.outcome == 'failure'

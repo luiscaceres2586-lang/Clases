@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 140088
+"s": 141990
 },
 {
 "u": "listas/lista.js",
@@ -1618,7 +1618,7 @@
 },
 {
 "u": "recursos/js/aula-offline.js",
-"s": 4535
+"s": 6959
 },
 {
 "u": "recursos/js/aula-puente.js",
@@ -2451,10 +2451,6 @@
 }
 ],
 "4-aritmetica-4": [
-{
-"u": "periodo-4/aritmetica-4/clase 1.png",
-"s": 2410392
-},
 {
 "u": "periodo-4/aritmetica-4/index_aritmetica4_p4.html",
 "s": 120611
@@ -4737,10 +4733,6 @@
 }
 ],
 "4-tecnologia-5": [
-{
-"u": "periodo-4/tecnologia-5/clase 1.png",
-"s": 2304884
-},
 {
 "u": "periodo-4/tecnologia-5/index_tecnologia5_p4.html",
 "s": 118916

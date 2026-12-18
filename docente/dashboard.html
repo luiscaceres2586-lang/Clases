@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tablero del Docente · Aula Gamificada</title>
+<style>
+:root{--navy:#0b1440;--navy2:#142a6e;--blue:#1d4fd8;--gold:#ffd23f;--bg:#eef2f9;--card:#fff;--ink:#0f1b3d;--mut:#64748b;--line:#e2e8f0;--ok:#16a34a;--bad:#dc2626;--mid:#f59e0b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+/* ---------- acceso ---------- */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#2f6bff55,transparent 45%),radial-gradient(circle at 85% 90%,#ffd23f33,transparent 40%),linear-gradient(160deg,var(--navy),var(--navy2))}
+.lbox{width:min(400px,100%);background:#fff;border-radius:26px;padding:30px 26px;box-shadow:0 30px 70px #0008;text-align:center}
+.lbox .ic{font-size:3rem}.lbox h1{margin:6px 0 2px;font-size:1.5rem}.lbox p{margin:0 0 18px;color:var(--mut);font-size:.92rem}
+.lbox input{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:14px;margin-bottom:10px;font-size:1rem}
+.lbox input:focus{outline:none;border-color:var(--blue)}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:800;cursor:pointer;background:linear-gradient(#2f6bff,#1d4fd8);color:#fff;box-shadow:0 4px 0 #14389a}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #14389a}.btn.full{width:100%}
+.btn.gold{background:linear-gradient(#ffd23f,#ffb000);color:#3b2a00;box-shadow:0 4px 0 #b57e00}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--line);}
+.btn.mini{padding:7px 11px;font-size:.82rem;box-shadow:none}
+#lerr{color:var(--bad);font-weight:700;min-height:1.3em;margin-top:8px;font-size:.9rem}
+/* ---------- tablero ---------- */
+#app{display:none}
+header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;position:sticky;top:0;z-index:20;box-shadow:0 6px 18px #0b144055}
+header.top h1{margin:0;font-size:1.25rem;display:flex;align-items:center;gap:10px}
+header.top small{opacity:.75;display:block;font-weight:600;font-size:.74rem}
+.sp{flex:1}
+.pill{background:#ffffff1f;border-radius:99px;padding:6px 12px;font-size:.8rem;font-weight:700}
+.sel,.srch{border:0;border-radius:12px;padding:9px 12px;font-weight:700;background:#fff;color:var(--ink)}
+.srch{min-width:200px}
+main{max-width:1500px;margin:0 auto;padding:18px 18px 40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 2px 0 var(--line),0 10px 22px #1d4fd814;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--c,#1d4fd8)}
+.kpi b{display:block;font-size:2rem;line-height:1.1}.kpi span{color:var(--mut);font-weight:700;font-size:.82rem}.kpi i{position:absolute;right:14px;top:12px;font-size:1.6rem;opacity:.9;font-style:normal}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tab{border:0;background:#fff;border-radius:14px;padding:10px 16px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 var(--line);color:var(--ink);position:relative}
+.tab.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 #14389a}
+.tab em{font-style:normal;background:var(--bad);color:#fff;border-radius:99px;font-size:.68rem;padding:2px 6px;margin-left:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:22px;box-shadow:0 2px 0 var(--line),0 10px 24px #1d4fd814;overflow:hidden}
+.card h2{margin:0;padding:14px 18px;font-size:1.02rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.card h2 .sp{flex:1}
+.scroll{overflow:auto;max-height:72vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.86rem}
+th,td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:#f8fafc;z-index:2;font-size:.74rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+th.band{color:#fff;font-size:.8rem;letter-spacing:0}
+td.nm{text-align:left;font-weight:700;min-width:210px;position:sticky;left:0;background:#fff;z-index:1;cursor:pointer}
+th.nm{text-align:left;left:0;z-index:3}
+tr:hover td{background:#f1f5ff}tr:hover td.nm{background:#eaf0ff}
+.n{border-radius:8px;padding:3px 0;font-weight:800;min-width:34px;display:inline-block}
+.n-ok{background:#bbf7d0;color:#14532d}.n-mid{background:#fef08a;color:#713f12}.n-bad{background:#fecaca;color:#991b1b}.n-0{color:#cbd5e1;font-weight:500}
+.bar{width:64px;height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden;display:inline-block;vertical-align:middle}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#16a34a)}
+.ch{display:inline-block;border-radius:99px;padding:2px 8px;font-weight:800;font-size:.74rem;margin:0 1px}
+.ch.f{background:#fecaca;color:#991b1b}.ch.r{background:#fed7aa;color:#9a3412}.ch.t{background:#fef3c7;color:#92400e}.ch.s{background:#e9d5ff;color:#6b21a8}.ch.e{background:#bbf7d0;color:#14532d}
+.est{font-size:.7rem;font-weight:800;border-radius:99px;padding:2px 8px}.est.a{background:#dcfce7;color:#166534}.est.p{background:#f1f5f9;color:#64748b}.est.b{background:#fecaca;color:#991b1b}
+.dot-on{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px;box-shadow:0 0 0 3px #22c55e33}.dot-off{display:inline-block;width:9px;height:9px;border-radius:50%;background:#cbd5e1;margin-right:6px}
+.side .card{margin-bottom:16px}
+.al{padding:10px 16px;border-bottom:1px solid var(--line);font-size:.86rem;cursor:pointer}.al:hover{background:#fff7f7}.al b{display:block}.al span{color:var(--mut);font-size:.8rem}
+.vacio{padding:18px;color:var(--mut);text-align:center;font-weight:600}
+.cmp{padding:12px 16px}.cmp div{margin:8px 0;font-size:.82rem;font-weight:700}.cmp .t{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:4px}.cmp .t i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f6bff,#22d3ee)}
+.fe{padding:10px 16px;border-bottom:1px solid var(--line);font-size:.82rem}.fe b{font-size:.78rem}.fe span{display:block;color:var(--mut)}
+/* ---------- ventana del estudiante ---------- */
+#modal{position:fixed;inset:0;background:#0b144099;display:none;place-items:center;z-index:50;padding:14px}
+.mb{background:#fff;border-radius:26px;width:min(820px,100%);max-height:92vh;overflow:auto;box-shadow:0 30px 80px #0009}
+.mh{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 22px;border-radius:26px 26px 0 0;display:flex;gap:12px;align-items:center}
+.mh h3{margin:0;font-size:1.2rem}.mh small{opacity:.8;font-weight:600}.mh button{margin-left:auto;background:#ffffff22;color:#fff;border:0;border-radius:12px;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
+.mbody{padding:18px 22px}
+.mst{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}.mst div{background:#f1f5f9;border-radius:14px;padding:10px;text-align:center}.mst b{display:block;font-size:1.3rem}.mst span{font-size:.74rem;color:var(--mut);font-weight:700}
+.mm{margin:12px 0}.mm h4{margin:0 0 6px}.wk{display:flex;flex-wrap:wrap;gap:6px}.wk div{text-align:center;font-size:.7rem;color:var(--mut);font-weight:700}.wk .n{display:block;margin-top:2px;min-width:40px;padding:6px 0}
+.hist{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.snd{background:#fff7e0;border-radius:18px;padding:14px;margin-top:14px}.snd select,.snd textarea{width:100%;border:2px solid #fde68a;border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}.snd textarea{min-height:76px;resize:vertical}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;transition:.3s;z-index:99;max-width:90vw}#toast.on2{transform:translateX(-50%)}
+.only-print{display:none}
+@media print{
+  @page{size:landscape;margin:10mm}
+  body{background:#fff}header.top,.kpis,.tabs,.side,.noprint,.mb,#modal,#toast{display:none!important}
+  .only-print{display:block;margin-bottom:8px}.only-print h1{margin:0;font-size:15px}.only-print p{margin:2px 0 0;font-size:11px;color:#334155}
+  main{padding:0;max-width:none}.grid{display:block}.card{box-shadow:none;border-radius:0}.scroll{max-height:none;overflow:visible}
+  table{font-size:9.5px}th,td{padding:3px 4px}td.nm,th.nm{position:static;min-width:0}th{position:static}
+  .cx{display:none}
+}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="lbox" id="lf" autocomplete="off">
+    <div class="ic">📊</div>
+    <h1>Tablero del Docente</h1>
+    <p>Aula Gamificada · acceso solo para el docente</p>
+    <input id="u" placeholder="Usuario" autocomplete="username" required>
+    <input id="c" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+    <button class="btn full" type="submit">Entrar</button>
+    <div id="lerr"></div>
+  </form>
+</section>
+
+<div id="app">
+  <header class="top">
+    <h1>📊 <span>Tablero del Docente<small id="hsub">Cargando…</small></span></h1>
+    <div class="sp"></div>
+    <span class="pill" id="hora">—</span>
+    <select class="sel" id="per" title="Período"><option value="1">Período 1</option><option value="2">Período 2</option><option value="3">Período 3</option><option value="4">Período 4</option></select>
+    <input class="srch" id="q" type="search" placeholder="🔎 Buscar estudiante…">
+    <button class="btn gold mini" id="bref">🔄 Actualizar</button>
+    <button class="btn ghost mini" id="bcsv">⬇ Excel (CSV)</button>
+    <button class="btn ghost mini" id="bprint">🖨️ Imprimir</button>
+    <button class="btn ghost mini" id="bsal">Salir</button>
+  </header>
+
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="only-print"><h1 id="pt1"></h1><p id="pt2"></p></div>
+    <div class="grid">
+      <section class="card">
+        <h2 id="tt">Planilla</h2>
+        <div class="scroll"><table id="tbl"></table></div>
+      </section>
+      <aside class="side noprint">
+        <div class="card"><h2>⚠️ En alerta</h2><div id="alertas"></div></div>
+        <div class="card"><h2>📈 Comparación de grupos</h2><div class="cmp" id="cmp"></div></div>
+        <div class="card"><h2>✉️ Últimos mensajes</h2><div id="feed"></div></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div id="modal"><div class="mb" id="mb"></div></div>
+<div id="toast"></div>
+
+<script src="../recursos/js/aula-config.js?v=20261110a"></script>
+<script>
+(function(){
+'use strict';
+var API=(window.AULA_CONFIG||{}).API_URL, TK='aula_doc_token', D=null, grp='', per=4, q='', timer=null, SEM=9;
+var TIPOS=[['Aviso','📢'],['Falla','📅'],['Disciplina','🚫'],['Sin tarea','📚'],['No trabaja','😴'],['Felicitación','🌟'],['Nota privada','🔒']];
+var CONT=['Fallas','Reportes','Sin tarea','No trabaja','⭐'], CCLS=['f','r','t','s','e'];
+var $=function(i){return document.getElementById(i)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var t=$('toast');t.textContent=m;t.className='on2';clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=''},3800)}
+function api(accion,datos){
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({accion:accion,token:sessionStorage.getItem(TK)},datos||{}))})
+   .then(function(r){return r.json()}).then(function(j){
+     if(!j.ok){ if(j.codigo==='sesion'){salir(true)} throw new Error(j.error||'Error del servidor'); } return j; });
+}
+/* ---------- acceso ---------- */
+$('lf').addEventListener('submit',function(e){
+  e.preventDefault(); $('lerr').textContent='Entrando…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'docLogin',usuario:$('u').value,clave:$('c').value})})
+   .then(function(r){return r.json()}).then(function(j){
+     if(!j.ok){$('lerr').textContent=j.error||'No se pudo entrar';return}
+     sessionStorage.setItem(TK,j.token);$('c').value='';$('lerr').textContent='';abrir();
+   }).catch(function(){$('lerr').textContent='Sin conexión con el servidor.'});
+});
+function salir(vencida){sessionStorage.removeItem(TK);clearInterval(timer);D=null;$('app').style.display='none';$('login').style.display='grid';$('lerr').textContent=vencida?'Tu sesión venció. Entra de nuevo.':''}
+$('bsal').onclick=function(){salir(false)};
+function abrir(){$('login').style.display='none';$('app').style.display='block';cargar(true);clearInterval(timer);timer=setInterval(function(){if(!document.hidden)cargar(false)},90000)}
+function cargar(primera){
+  $('hsub').textContent='Actualizando…';
+  return api('docResumen').then(function(j){
+    D=j; if(primera){per=Number(j.periodo)||4;$('per').value=String(per);grp=grp||j.grupos[0]}
+    indexar();pintar();
+  }).catch(function(e){$('hsub').textContent='⚠️ '+e.message;toast(e.message)});
+}
+/* ---------- datos ---------- */
+var IX={};
+function indexar(){
+  IX={s:{},d:{},max:{}};
+  D.sem.forEach(function(x){IX.s[x[0]+'|'+x[1]+'|'+x[2]+'|'+x[3]]=x;var k=x[1]+'|'+x[2];IX.max[k]=Math.max(IX.max[k]||0,x[3])});
+  D.dias.forEach(function(x){IX.d[x[0]+'|'+x[1]+'|'+x[2]]=x[3]});
+}
+function mats(g){var n=g.charAt(0);return [{k:'mat'+n,t:'🔢 Aritmética '+n+'°',c:'#1d4fd8'},{k:'tec'+n,t:'💻 Tecnología '+n+'°',c:'#7c3aed'}]}
+function alumnos(g){return D.jugadores.filter(function(p){return p.grupo===g}).sort(function(a,b){return (a.lista||999)-(b.lista||999)})}
+function resumenMat(id,m){
+  var ns=[],av=0,W=Math.max(SEM,IX.max[m.k+'|'+per]||0),w=[];
+  for(var s=1;s<=W;s++){var x=IX.s[id+'|'+m.k+'|'+per+'|'+s];w.push(x?x[4]:null);if(x){av+=x[5];if(x[4]>0)ns.push(x[4])}}
+  var prom=ns.length?Math.round(ns.reduce(function(a,b){return a+b},0)/ns.length*10)/10:null;
+  return {w:w,W:W,prom:prom,av:Math.round(av/W),veces:IX.d[id+'|'+m.k+'|'+per]||0};
+}
+function alertasDe(p,rs){
+  var c=p.cont||{},m=[];
+  if((c['Fallas']||0)>=3)m.push(c['Fallas']+' fallas');
+  if((c['Reportes']||0)>=2)m.push(c['Reportes']+' reportes de disciplina');
+  if((c['Sin tarea']||0)>=3)m.push(c['Sin tarea']+' veces sin tarea');
+  if((c['No trabaja']||0)>=3)m.push('no trabaja en clase ('+c['No trabaja']+')');
+  rs.forEach(function(r){if(r.prom!==null&&r.prom<3)m.push('promedio '+r.prom)});
+  if(p.estado==='Pendiente')m.push('no ha activado su perfil');
+  return m;
+}
+/* ---------- pintar ---------- */
+function nc(v){return v===null||v===undefined||v===''?'n-0':(v>=4?'n-ok':(v>=3?'n-mid':(v>0?'n-bad':'n-0')))}
+function fmt(v){return v===null||v===undefined?'·':(Math.round(v*10)/10).toFixed(1)}
+function pintar(){
+  $('hora').textContent='🕒 '+D.hora; $('hsub').textContent='Período '+per+' · '+D.jugadores.length+' estudiantes';
+  kpis();tabs();tabla();lateral();
+}
+function kpis(){
+  var tot=D.jugadores.length,act=0,hoy=0,sumP=0,nP=0,sumA=0,nA=0,al=0,on=0;
+  D.jugadores.forEach(function(p){
+    if(p.estado!=='Pendiente')act++; if((p.ult||'').slice(0,10)===D.hoy)hoy++; if(p.enLinea)on++;
+    var rs=mats(p.grupo).map(function(m){return resumenMat(p.id,m)});
+    rs.forEach(function(r){if(r.prom!==null){sumP+=r.prom;nP++} sumA+=r.av;nA++});
+    if(alertasDe(p,rs).length)al++;
+  });
+  var K=[['👥',tot,'Estudiantes','#1d4fd8'],['✅',act,'Perfiles activados','#16a34a'],['🟢',hoy+' <small style="font-size:.9rem;color:#64748b">('+on+' en línea)</small>','Entraron hoy','#22c55e'],
+    ['⭐',nP?(sumP/nP).toFixed(1):'—','Nota promedio','#f59e0b'],['📈',nA?Math.round(sumA/nA)+'%':'—','Avance medio','#06b6d4'],['⚠️',al,'En alerta','#dc2626']];
+  $('kpis').innerHTML=K.map(function(k){return '<div class="kpi" style="--c:'+k[3]+'"><i>'+k[0]+'</i><b>'+k[1]+'</b><span>'+k[2]+'</span></div>'}).join('');
+}
+function tabs(){
+  $('tabs').innerHTML=D.grupos.map(function(g){
+    var n=alumnos(g).filter(function(p){return alertasDe(p,mats(g).map(function(m){return resumenMat(p.id,m)})).length}).length;
+    return '<button class="tab'+(g===grp?' on':'')+'" data-g="'+esc(g)+'">Grupo '+esc(g)+(n?'<em>'+n+'</em>':'')+'</button>';
+  }).join('');
+  Array.prototype.forEach.call($('tabs').children,function(b){b.onclick=function(){grp=b.getAttribute('data-g');pintar()}});
+}
+function tabla(){
+  var ms=mats(grp),al=alumnos(grp),ql=q.toLowerCase();
+  if(ql)al=al.filter(function(p){return (p.nombre+' '+p.apodo).toLowerCase().indexOf(ql)>=0});
+  var Ws=ms.map(function(m){return Math.max(SEM,IX.max[m.k+'|'+per]||0)});
+  var h1='<tr><th class="nm" rowspan="2">Estudiante</th><th rowspan="2">Estado</th>';
+  ms.forEach(function(m,i){h1+='<th class="band" style="background:'+m.c+'" colspan="'+(Ws[i]+3)+'">'+m.t+'</th>'});
+  h1+='<th rowspan="2">XP</th><th rowspan="2" class="cx">Racha</th><th class="band" style="background:#b91c1c" colspan="5">Anotaciones</th><th rowspan="2" class="cx noprint">✉️</th></tr><tr>';
+  ms.forEach(function(m,i){for(var s=1;s<=Ws[i];s++)h1+='<th>S'+s+'</th>';h1+='<th>Prom</th><th>Avance</th><th>Veces</th>'});
+  CONT.forEach(function(c){h1+='<th>'+esc(c)+'</th>'});h1+='</tr>';
+  var body='',sumas=ms.map(function(){return {p:[],a:[],v:[],w:[]}});
+  al.forEach(function(p){
+    var rs=ms.map(function(m){return resumenMat(p.id,m)}),est=p.estado==='Pendiente'?['p','Sin activar']:(p.estado==='Bloqueado'?['b','Bloqueado']:['a','Activo']);
+    body+='<tr><td class="nm" data-id="'+esc(p.id)+'"><span class="'+(p.enLinea?'dot-on':'dot-off')+'"></span>'+(p.lista?'<span style="color:#94a3b8">'+p.lista+'.</span> ':'')+esc(p.nombre||p.apodo||'(sin nombre)')+(p.buzon?' <span title="Mensajes sin leer por el estudiante" class="ch t">📬'+p.buzon+'</span>':'')+'</td>'+
+      '<td><span class="est '+est[0]+'">'+est[1]+'</span></td>';
+    rs.forEach(function(r,i){
+      for(var s=0;s<Ws[i];s++){var v=s<r.w.length?r.w[s]:null;body+='<td><span class="n '+nc(v)+'">'+fmt(v)+'</span></td>'}
+      body+='<td><span class="n '+nc(r.prom)+'">'+fmt(r.prom)+'</span></td><td><span class="bar"><i style="width:'+r.av+'%"></i></span> <b style="font-size:.74rem">'+r.av+'%</b></td><td><b>'+r.veces+'</b></td>';
+      if(r.prom!==null)sumas[i].p.push(r.prom);sumas[i].a.push(r.av);sumas[i].v.push(r.veces);
+      r.w.forEach(function(v,k){(sumas[i].w[k]=sumas[i].w[k]||[]);if(v!==null&&v>0)sumas[i].w[k].push(v)});
+    });
+    body+='<td><b>'+p.xp+'</b></td><td class="cx">🔥'+p.racha+'</td>';
+    CONT.forEach(function(c,i){var v=(p.cont||{})[c]||0;body+='<td>'+(v?'<span class="ch '+CCLS[i]+'">'+v+'</span>':'<span style="color:#cbd5e1">0</span>')+'</td>'});
+    body+='<td class="cx noprint"><button class="btn mini" data-m="'+esc(p.id)+'">✉️</button></td></tr>';
+  });
+  function pr(a){return a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length*10)/10:null}
+  var ft='<tr style="font-weight:800;background:#e2e8f0"><td class="nm" style="background:#e2e8f0;cursor:default">PROMEDIO DEL GRUPO</td><td></td>';
+  ms.forEach(function(m,i){for(var s=0;s<Ws[i];s++)ft+='<td>'+fmt(pr(sumas[i].w[s]||[]))+'</td>';ft+='<td>'+fmt(pr(sumas[i].p))+'</td><td>'+Math.round(pr(sumas[i].a)||0)+'%</td><td>'+(pr(sumas[i].v)||0)+'</td>'});
+  ft+='<td colspan="'+(2+CONT.length+1)+'"></td></tr>';
+  $('tbl').innerHTML='<thead>'+h1+'</thead><tbody>'+(al.length?body+ft:'<tr><td class="vacio" colspan="30">No hay estudiantes para mostrar.</td></tr>')+'</tbody>';
+  $('tt').innerHTML='📋 Grupo '+esc(grp)+' <span class="sp"></span><span style="font-size:.8rem;color:#64748b;font-weight:700">'+al.length+' estudiantes · Período '+per+'</span>';
+  $('pt1').textContent='COLEGIO INTEGRADO SIMÓN BOLÍVAR · SEDE SAN MARTÍN · CÚCUTA';
+  $('pt2').textContent='Planilla de notas y avance · Grupo '+grp+' · Período '+per+' · Docente: Profe Luis · Corte: '+D.hora;
+  Array.prototype.forEach.call($('tbl').querySelectorAll('[data-id]'),function(td){td.onclick=function(){ficha(td.getAttribute('data-id'))}});
+  Array.prototype.forEach.call($('tbl').querySelectorAll('[data-m]'),function(b){b.onclick=function(){ficha(b.getAttribute('data-m'),true)}});
+}
+function lateral(){
+  var A=[],cmp=[];
+  D.grupos.forEach(function(g){
+    var al=alumnos(g),ms=mats(g),sp=0,np=0,sa=0,na=0;
+    al.forEach(function(p){
+      var rs=ms.map(function(m){return resumenMat(p.id,m)}),m=alertasDe(p,rs);
+      rs.forEach(function(r){if(r.prom!==null){sp+=r.prom;np++}sa+=r.av;na++});
+      if(m.length)A.push({g:g,p:p,m:m});
+    });
+    cmp.push({g:g,prom:np?sp/np:0,av:na?sa/na:0,n:al.length});
+  });
+  $('alertas').innerHTML=A.length?A.slice(0,40).map(function(a){return '<div class="al" data-id="'+esc(a.p.id)+'"><b>'+esc(a.p.nombre||a.p.apodo)+' <span>· '+esc(a.g)+'</span></b><span>'+esc(a.m.join(' · '))+'</span></div>'}).join(''):'<div class="vacio">Sin alertas 🎉</div>';
+  Array.prototype.forEach.call($('alertas').children,function(d){d.onclick=function(){var id=d.getAttribute('data-id');if(id)ficha(id)}});
+  $('cmp').innerHTML=cmp.map(function(c){return '<div>Grupo '+esc(c.g)+' <span style="float:right;color:#64748b">nota '+(c.prom?c.prom.toFixed(1):'—')+' · avance '+Math.round(c.av)+'%</span><div class="t"><i style="width:'+Math.round(c.av)+'%"></i></div></div>'}).join('');
+  $('feed').innerHTML=D.anot.length?D.anot.slice(0,8).map(function(a){return '<div class="fe"><b>'+esc(a.tipo)+' · '+esc(a.nombre)+' ('+esc(a.grupo)+')</b><span>'+esc(a.mensaje.length>90?a.mensaje.slice(0,87)+'…':a.mensaje)+'</span><span style="font-size:.72rem">'+esc(a.fecha)+' · '+esc(a.estado)+'</span></div>'}).join(''):'<div class="vacio">Aún no has enviado mensajes.</div>';
+}
+/* ---------- ficha del estudiante ---------- */
+function ficha(id,foco){
+  var p=D.jugadores.filter(function(x){return x.id===id})[0]; if(!p)return;
+  var ms=mats(p.grupo),h='<div class="mh"><div><h3>'+esc(p.nombre||p.apodo)+'</h3><small>Grupo '+esc(p.grupo)+(p.lista?' · N° '+p.lista:'')+(p.apodo?' · «'+esc(p.apodo)+'»':'')+' · último ingreso '+esc(p.ult||'—')+'</small></div><button id="mx">✕</button></div><div class="mbody">';
+  h+='<div class="mst"><div><b>'+p.nivel+'</b><span>Nivel</span></div><div><b>'+p.xp+'</b><span>XP</span></div><div><b>🔥'+p.racha+'</b><span>Racha</span></div>';
+  CONT.forEach(function(c){h+='<div><b>'+((p.cont||{})[c]||0)+'</b><span>'+esc(c)+'</span></div>'});h+='</div>';
+  ms.forEach(function(m){var r=resumenMat(p.id,m);
+    h+='<div class="mm"><h4 style="color:'+m.c+'">'+m.t+' <small style="color:#64748b;font-weight:700">· prom '+fmt(r.prom)+' · avance '+r.av+'% · '+r.veces+' veces</small></h4><div class="wk">';
+    r.w.forEach(function(v,i){h+='<div>S'+(i+1)+'<span class="n '+nc(v)+'">'+fmt(v)+'</span></div>'});h+='</div></div>'});
+  var hs=D.anot.filter(function(a){return a.id===p.id});
+  h+='<h4 style="margin:14px 0 6px">📝 Historial de anotaciones</h4><div class="hist">'+(hs.length?hs.map(function(a){return '<div class="fe"><b>'+esc(a.tipo)+'</b> <span style="display:inline;float:right;font-size:.72rem">'+esc(a.fecha)+' · '+esc(a.estado)+'</span><span>'+esc(a.mensaje)+'</span></div>'}).join(''):'<div class="vacio">Sin anotaciones.</div>')+'</div>';
+  h+='<div class="snd"><b>✉️ Escribirle a '+esc((p.apodo||p.nombre||'').split(' ')[0])+'</b> <small style="color:#92400e">— le llega a su buzón en el perfil</small><div style="height:8px"></div>'+
+     '<select id="stipo">'+TIPOS.map(function(t){return '<option>'+t[1]+' '+t[0]+'</option>'}).join('')+'</select><textarea id="smsg" maxlength="400" placeholder="Escribe el mensaje…"></textarea><button class="btn" id="senv">Enviar al buzón</button></div></div>';
+  $('mb').innerHTML=h;$('modal').style.display='grid';
+  $('mx').onclick=cerrar; if(foco)setTimeout(function(){$('smsg').focus()},50);
+  $('senv').onclick=function(){
+    var msg=$('smsg').value.trim(); if(!msg){toast('Escribe el mensaje');return}
+    $('senv').disabled=true;$('senv').textContent='Enviando…';
+    api('docAnotar',{id:p.id,tipo:$('stipo').value,mensaje:msg}).then(function(j){toast('✅ '+j.mensaje);cerrar();cargar(false)})
+      .catch(function(e){toast('❌ '+e.message);$('senv').disabled=false;$('senv').textContent='Enviar al buzón'});
+  };
+}
+function cerrar(){$('modal').style.display='none'}
+$('modal').addEventListener('click',function(e){if(e.target===$('modal'))cerrar()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+/* ---------- controles ---------- */
+$('per').onchange=function(){per=Number(this.value);pintar()};
+$('q').oninput=function(){q=this.value.trim();tabla()};
+$('bref').onclick=function(){cargar(false).then(function(){toast('Datos actualizados')})};
+$('bprint').onclick=function(){window.print()};
+$('bcsv').onclick=function(){
+  var ms=mats(grp),rows=[],cab=['N°','Estudiante','Estado'];
+  ms.forEach(function(m){var W=Math.max(SEM,IX.max[m.k+'|'+per]||0);for(var s=1;s<=W;s++)cab.push(m.t.replace(/^\S+\s/,'')+' S'+s);cab.push(m.t.replace(/^\S+\s/,'')+' Prom',m.t.replace(/^\S+\s/,'')+' Avance %',m.t.replace(/^\S+\s/,'')+' Veces')});
+  cab=cab.concat(['XP','Racha'],CONT);rows.push(cab);
+  alumnos(grp).forEach(function(p){
+    var r=[p.lista,p.nombre||p.apodo,p.estado==='Pendiente'?'Sin activar':p.estado];
+    ms.forEach(function(m){var x=resumenMat(p.id,m);for(var s=0;s<x.W;s++)r.push(x.w[s]===null||x.w[s]===undefined?'':x.w[s]);r.push(x.prom===null?'':x.prom,x.av,x.veces)});
+    r.push(p.xp,p.racha);CONT.forEach(function(c){r.push((p.cont||{})[c]||0)});rows.push(r);
+  });
+  var csv='\ufeff'+rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='planilla_grupo_'+grp+'_periodo_'+per+'.csv';document.body.appendChild(a);a.click();a.remove();
+};
+if(!API){$('lerr').textContent='Falta API_URL en recursos/js/aula-config.js'}
+else if(sessionStorage.getItem(TK)){abrir()}
+})();
+</script>
+</body>
+</html>

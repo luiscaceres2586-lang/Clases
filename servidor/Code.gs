@@ -226,7 +226,8 @@ function perfilPropio(j) {
     id: String(j.p[P.ID]), apodo: String(j.p[P.APODO]), nombre: String(j.p[P.NOMBRE] || ''), lista: Number(j.p[P.LISTA]) || 0, avatar: Number(j.p[P.AVATAR]),
     grado: Number(j.p[P.GRADO]), grupo: String(j.p[P.GRUPO]), nivel: nivelDe(xp), xp: xp,
     xpEnNivel: xp % CFG.XP_POR_NIVEL, xpPorNivel: CFG.XP_POR_NIVEL,
-    monedas: Number(j.p[P.MON]), racha: Number(j.p[P.RACHA]), visitasHoy: vis, hoy: hoy
+    monedas: Number(j.p[P.MON]), racha: Number(j.p[P.RACHA]), visitasHoy: vis, hoy: hoy,
+    buzon: Number(j.prog.buzon) || 0
   };
 }
 
@@ -585,6 +586,7 @@ function _upsertNota(j, clave, r, salida) {
   var avance = Math.round(_num(r.avance, 0, 100)), aciertos = Math.round(_num(r.aciertos, 0, 999)), preg = Math.round(_num(r.preguntas, 0, 999));
   var nota = Math.round(_num(r.nota, 0, 5) * 10) / 10, semana = Math.round(_num(r.semana, 0, 99)), materia = _txt(r.materia, 40);
   var nombre = String(j.p[P.NOMBRE] || ''), apodo = String(j.p[P.APODO] || ''), grupo = String(j.p[P.GRUPO]);
+  if (avance > 0 || preg > 0) _contarDia(j, clave);   // cuenta los días distintos en que trabajó la clase (Planilla.gs)
   var previoAvance = 0;
   if (fila) {
     var previa = h.getRange(fila, N.AVANCE + 1, 1, 5).getValues()[0];   // avance, aciertos, preguntas, nota
@@ -626,7 +628,7 @@ function accionEstadoGuardarLote(req) {
       }
       if (it.resumen) { var rn = {}; xp += _upsertNota(j, _claveEstado(it.clave), it.resumen, rn); notas.push(rn); }
     });
-    if (xp > 0) guardarJugador(j);
+    if (xp > 0 || j._dirty) guardarJugador(j);
     marcarEnLinea(String(j.p[P.ID]));
     return { ok: true, t: ts, xp: xp, avisos: avisos, notas: notas };
   });
@@ -704,7 +706,8 @@ var RUTAS = {
   estadoGuardarLote: accionEstadoGuardarLote, estadoCargarPrefijo: accionEstadoCargarPrefijo, notasPropias: accionNotasPropias,
   activar: accionActivar, listaPrimerIngreso: accionListaPrimerIngreso,
   docLogin: accionDocLogin, docDatos: accionDocDatos, docPin: accionDocPin, docNota: accionDocNota,
-  docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado
+  docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado,
+  buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen
 };
 
 /* ============================ PUNTOS DE ENTRADA ========================== */
@@ -887,6 +890,8 @@ function onOpen() {
       .addItem('🚪 Abrir / cerrar el primer ingreso', 'menuPrimerIngreso')
       .addItem('📊 Actualizar resumen por grupo', 'menuActualizarResumen')
       .addSeparator()
+      .addSubMenu(agregarMenuPlanillas(SpreadsheetApp.getUi()))
+      .addSeparator()
       .addItem('🔑 Restablecer PIN por apodo', 'menuRestablecerPin')
       .addItem('⭐ Dar XP a un estudiante', 'menuDarXP')
       .addItem('🚫 Bloquear / desbloquear perfil', 'menuBloquear')
@@ -935,16 +940,7 @@ function adminEliminar(apodo) {
   return conLock(function () {
     var j = cargarPorApodo(apodo);
     if (!j) throw new ErrorApi('No existe ese apodo.', 'no_existe');
-    var id = String(j.p[P.ID]);
-    // Estados (de abajo hacia arriba)
-    var he = hoja(CFG.HOJA_ESTADOS), n = he.getLastRow();
-    if (n >= 2) {
-      var ids = he.getRange(2, 1, n - 1, 1).getValues();
-      for (var i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === id) he.deleteRow(i + 2);
-    }
-    hoja(CFG.HOJA_SEG).deleteRow(j.filaS);
-    hoja(CFG.HOJA_PERFILES).deleteRow(j.filaP);
-    cache().remove('rk');
+    _purgarEstudiante(j);   // borra perfil, PIN, progreso, notas y mensajes (Planilla.gs)
     return 'Perfil eliminado: ' + apodo;
   });
 }
@@ -1148,15 +1144,12 @@ function accionDocEliminar(req) {
   _leerTokenDoc(req.token);
   return conLock(function () {
     var j = cargarJugador(String(req.id || '')); if (!j) throw new ErrorApi('No existe ese estudiante.', 'no_existe');
-    var id = String(j.p[P.ID]), apodo = String(j.p[P.APODO]), i;
-    var he = hoja(CFG.HOJA_ESTADOS), n = he.getLastRow();
-    if (n >= 2) { var ids = he.getRange(2, 1, n - 1, 1).getValues(); for (i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === id) he.deleteRow(i + 2); }
-    var hn = hoja(CFG.HOJA_NOTAS), nn = hn.getLastRow();
-    if (nn >= 2) { var kn = hn.getRange(2, N.ID + 1, nn - 1, 1).getValues(); for (i = kn.length - 1; i >= 0; i--) if (String(kn[i][0]) === id) hn.deleteRow(i + 2); }
-    hoja(CFG.HOJA_SEG).deleteRow(j.filaS); hoja(CFG.HOJA_PERFILES).deleteRow(j.filaP); cache().remove('rk');
+    var apodo = String(j.p[P.APODO] || j.p[P.NOMBRE]);
+    _purgarEstudiante(j);   // perfil, PIN, progreso, notas y mensajes (Planilla.gs)
     return { ok: true, mensaje: 'Perfil eliminado: ' + apodo + '.' };
   });
 }
+
 function accionDocEstado(req) {
   _leerTokenDoc(req.token); var e = String(req.estado || '');
   if (e !== 'Bloqueado' && e !== 'Activo') throw new ErrorApi('Estado inválido.', 'dato');

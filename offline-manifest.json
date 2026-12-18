@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 141990
+"s": 142078
 },
 {
 "u": "listas/lista.js",
@@ -1618,7 +1618,7 @@
 },
 {
 "u": "recursos/js/aula-offline.js",
-"s": 6959
+"s": 6958
 },
 {
 "u": "recursos/js/aula-puente.js",
@@ -1634,23 +1634,31 @@
 },
 {
 "u": "recursos/js/barra-curso.js",
-"s": 8760
+"s": 8772
 },
 {
 "u": "recursos/js/confetti.browser.js",
 "s": 17469
 },
 {
+"u": "recursos/js/indice-directo.js",
+"s": 2379
+},
+{
 "u": "recursos/js/indice-juego.js",
-"s": 3047
+"s": 3373
 },
 {
 "u": "recursos/js/mapa-niveles.js",
-"s": 8554
+"s": 8566
+},
+{
+"u": "recursos/js/progreso-v2.js",
+"s": 1467
 },
 {
 "u": "recursos/js/selector-niveles.js",
-"s": 7679
+"s": 7691
 },
 {
 "u": "recursos/videos/demo/que-es-un-millon.mp4",
@@ -1665,7 +1673,7 @@
 "1-aritmetica-4": [
 {
 "u": "periodo-1/aritmetica-4/index_aritmetica4_p1.html",
-"s": 120729
+"s": 121178
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
@@ -2299,7 +2307,7 @@
 "1-tecnologia-4": [
 {
 "u": "periodo-1/tecnologia-4/index_tecnologia4_p1.html",
-"s": 12586
+"s": 12647
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
@@ -2453,7 +2461,7 @@
 "4-aritmetica-4": [
 {
 "u": "periodo-4/aritmetica-4/index_aritmetica4_p4.html",
-"s": 120611
+"s": 121270
 },
 {
 "u": "periodo-4/aritmetica-4/semana1_mat4_p4.html",
@@ -3159,7 +3167,7 @@
 "4-aritmetica-5": [
 {
 "u": "periodo-4/aritmetica-5/index_aritmetica5_p4.html",
-"s": 121517
+"s": 122176
 },
 {
 "u": "periodo-4/aritmetica-5/semana1_mat5_p4.html",
@@ -4025,7 +4033,7 @@
 "4-tecnologia-4": [
 {
 "u": "periodo-4/tecnologia-4/index_tecnologia4_p4.html",
-"s": 117585
+"s": 118244
 },
 {
 "u": "periodo-4/tecnologia-4/semana1_tec4_p4.html",
@@ -4735,7 +4743,7 @@
 "4-tecnologia-5": [
 {
 "u": "periodo-4/tecnologia-5/index_tecnologia5_p4.html",
-"s": 118916
+"s": 119575
 },
 {
 "u": "periodo-4/tecnologia-5/semana1_tec5_p4.html",

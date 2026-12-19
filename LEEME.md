@@ -40,7 +40,7 @@ Lo que NO se pudo comprobar: la lista real de estudiantes (viene del servidor de
 Bolí es la única mascota de la portada y los índices. ARIA vive solo dentro de las clases.
 
 ## Usar las clases sin internet SIN descargar el ZIP (cuando se abre la página por internet)
-- En la portada hay un botón **📥 Usar sin internet**: guarda en el equipo la portada y un curso completo (una sola vez, con internet). Después el curso abre aunque se vaya la señal.
+- En la portada hay un botón **📥 Sin internet** que abre el panel de descargas: una tarjeta por período (1 a 4) con su botón **Descargar período**, barra de progreso y estado, más un botón para bajar el **ZIP completo**. Se guarda una sola vez, con internet; después el período abre aunque se vaya la señal.
 - Funciona con un *service worker* (`sw.js`) y una lista de archivos (`offline-manifest.json`). Solo corre en páginas https (por ejemplo GitHub Pages); con archivos locales no hace falta.
 - **Cada vez que agregues clases o imágenes, regenera la lista:** `python herramientas/crear_manifiesto.py` y sube `offline-manifest.json`.
 - Las páginas, scripts y estilos se piden primero a internet (así llegan las actualizaciones) y, si no hay señal o va muy lenta, se usa lo guardado.

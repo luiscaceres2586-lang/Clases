@@ -39,7 +39,7 @@ D.head.appendChild(st);
 var box=D.createElement('div');box.className='sn';grid.after(box);
 var titulo=grid.previousElementSibling;if(titulo&&titulo.classList.contains('sec-title'))titulo.style.display='none';
 function info(s){
-  var d=null;try{d=obtenerDataSemana(null,s.num)}catch(e){}
+  var d=null;d=window.AulaProgresoV2?AulaProgresoV2.semana(s.num):null;
   var nota=d&&d.nota!=null?parseFloat(d.nota)||0:0,av=d?parseInt(d.porcentajeAvance)||0:0;
   av=Math.max(0,Math.min(100,av));
   return {s:s,nota:nota,av:av,final:av>=100,abierta:!!s.archivo&&s.disponible!==false,empezada:!!d};

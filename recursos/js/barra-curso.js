@@ -3,7 +3,7 @@
 var D=document,dash=D.getElementById('screen-dashboard');if(!dash)return;
 var R=D.currentScript.src.split('js/')[0]+'imagenes/interfaz/barra/',path=location.pathname,tec=/tecnologia/i.test(path),p=tec?'t_':'m_';
 var P=+((path.match(/periodo-(\d)/)||[])[1]||1),G=(path.match(/-([45])\//)||[])[1]||'4';
-var ACT=(window.AULA_CONFIG&&AULA_CONFIG.PERIODO_ACTUAL)||4;
+var ACT=(window.AULA_CONFIG&&AULA_CONFIG.PERIODO_ACTUAL)||1;
 function urlP(n){return path.replace(/periodo-\d/,'periodo-'+n).replace(/_p\d\.html/,'_p'+n+'.html')}
 var st=D.createElement('style');st.textContent=`
 body.bc-on #aula-ctx,body.bc-on #app-header,body.bc-on #btn-inicio-flotante{display:none!important}

@@ -31,7 +31,7 @@
     box.appendChild(el('p', '', 'Guarda tu curso en este equipo UNA vez, con internet. Después podrás abrirlo aunque se vaya la señal.'));
     var cargando = el('p', '', 'Buscando las clases…'); box.appendChild(cargando);
     fetch('offline-manifest.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) {
-      man = m; cargando.remove(); var cfg = window.AULA_CONFIG || {}, per = String(cfg.PERIODO_ACTUAL || 4);
+      man = m; cargando.remove(); var cfg = window.AULA_CONFIG || {}, per = String(cfg.PERIODO_ACTUAL || 1);
       Object.keys(m.cursos).filter(function (k) { return k.split('-')[0] === per; }).forEach(function (k) {
         var f = el('div', 'off-fila'), t = el('div', 'off-t'); t.appendChild(el('b', '', nombre(k))); var est = el('small', '', 'Revisando…'); t.appendChild(est); f.appendChild(t);
         var b = el('button', 'btn', '📥 Guardar (' + mb(lista(k).reduce(function (s, i) { return s + i.s; }, 0)) + ')'); b.type = 'button';

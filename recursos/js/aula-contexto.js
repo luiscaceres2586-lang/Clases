@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   /* El período en curso se cambia en recursos/js/aula-config.js */
-  var CFG = { PERIODO_ACTUAL: 4 };
+  var CFG = { PERIODO_ACTUAL: +((window.AULA_CONFIG || {}).PERIODO_ACTUAL) || 1 };
   if (window.AULA_CONFIG) for (var k in window.AULA_CONFIG) CFG[k] = window.AULA_CONFIG[k];
 
   var KM = 'aula_modo';

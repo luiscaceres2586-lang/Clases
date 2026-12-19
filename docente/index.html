@@ -37,11 +37,12 @@ tbody tr.cl:hover{background:#f3f8ff;cursor:pointer}
 <main class="w hid" id="app">
  <div class="kpis" id="kpis"></div>
  <div class="barra"><select id="fg"><option value="">Todos los grados</option><option>4</option><option>5</option></select><select id="fc"><option value="">Todos los cursos</option></select><select id="fm"><option value="">Todas las materias</option><option>Aritmética</option><option>Tecnología</option></select><select id="fp"><option value="">Todos los períodos</option><option>1</option><option>2</option><option>3</option><option>4</option></select><input id="fb" type="search" placeholder="🔎 Buscar nombre o apodo"></div>
- <div class="tabs"><button class="b on" data-t="est">👥 Estudiantes</button><button class="b" data-t="sem">📅 Semanas</button><button class="b" data-t="act">🕒 Actividad</button></div>
- <div class="card" id="t-est"></div><div class="card hid" id="t-sem"></div><div class="card hid" id="t-act"></div>
+ <div class="tabs"><button class="b on" data-t="est">👥 Estudiantes</button><button class="b" data-t="sem">📅 Semanas</button><button class="b" data-t="act">🕒 Actividad</button><button class="b" data-t="diag">📋 Diagnóstico</button></div>
+ <div class="card" id="t-est"></div><div class="card hid" id="t-sem"></div><div class="card hid" id="t-act"></div><div class="card hid" id="t-diag"></div>
 </main>
 <aside class="dw hid" id="dw"></aside><div class="toast hid" id="toast"></div>
-<script src="../recursos/js/aula-config.js?v=20261110a"></script>
+<script src="../recursos/js/aula-config.js?v=20261217a"></script>
+<script src="../recursos/js/xlsx-mini.js?v=20261217a"></script>
 <script>
 var API=(window.AULA_CONFIG||{}).API_URL,TK='aula_doc_token',D=null,timer=null,tab='est',sel=null;
 function $(i){return document.getElementById(i)}
@@ -69,12 +70,12 @@ function filas(){var f=filtros(),porId={};D.notas.forEach(function(n){if((f.m&&n
     return{j:j,cl:cl,u:u,prom:prom,hechas:cl.filter(function(c){return c.avance>=100}).length}})}
 function prepararFiltros(){var s=$('fc'),v=s.value;if(s.options.length<=1){D.grupos.forEach(function(g){var o=h('option','',g);o.value=g;s.appendChild(o)});s.value=v}}
 ['fg','fc','fm','fp'].forEach(function(i){$(i).addEventListener('change',pintar)});$('fb').addEventListener('input',pintar);
-[].forEach.call(document.querySelectorAll('.tabs .b'),function(b){b.onclick=function(){tab=b.getAttribute('data-t');[].forEach.call(document.querySelectorAll('.tabs .b'),function(x){x.classList.toggle('on',x===b)});['est','sem','act'].forEach(function(t){$('t-'+t).classList.toggle('hid',t!==tab)});pintar()}});
+[].forEach.call(document.querySelectorAll('.tabs .b'),function(b){b.onclick=function(){tab=b.getAttribute('data-t');[].forEach.call(document.querySelectorAll('.tabs .b'),function(x){x.classList.toggle('on',x===b)});['est','sem','act','diag'].forEach(function(t){$('t-'+t).classList.toggle('hid',t!==tab)});pintar();if(tab==='diag'&&!DG&&!DGERR)cargarDiag()}});
 function nChip(v,doc){var c=h('span','chip '+(v>=4?'v':v>=3?'a':'r'),v.toFixed(1)+(doc?' ✏️':''));return c}
 function pintar(){if(!D)return;var F=filas(),hoy=D.hora.slice(0,10);
   var k=$('kpis');k.innerHTML='';[[F.length,'Estudiantes'],[F.filter(function(x){return x.j.enLinea}).length,'En línea ahora'],[F.filter(function(x){return x.j.ult.slice(0,10)===hoy}).length,'Activos hoy'],
    [(function(){var a=F.filter(function(x){return x.prom!=null});return a.length?(a.reduce(function(s,x){return s+x.prom},0)/a.length).toFixed(1):'—'})(),'Promedio general'],[F.reduce(function(s,x){return s+x.hechas},0),'Clases completadas']].forEach(function(d){var e=h('div','kpi');e.appendChild(h('b','',d[0]));e.appendChild(h('span','',d[1]));k.appendChild(e)});
-  if(tab==='est')pintarEst(F);else if(tab==='sem')pintarSem(F);else pintarAct()}
+  if(tab==='est')pintarEst(F);else if(tab==='sem')pintarSem(F);else if(tab==='diag')pintarDiag();else pintarAct()}
 function th(t,orden){var e=h('th','',t);if(orden)e.onclick=function(){ordenE=ordenE===orden?'-'+orden:orden;pintar()};return e}
 var ordenE='nombre';
 function pintarEst(F){var box=$('t-est');box.innerHTML='';var o=ordenE,inv=o.charAt(0)==='-',kk=inv?o.slice(1):o;
@@ -90,7 +91,7 @@ function pintarEst(F){var box=$('t-est');box.innerHTML='';var o=ordenE,inv=o.cha
     var cp=r.insertCell();if(x.prom!=null)cp.appendChild(nChip(x.prom));else cp.textContent='—';
     r.insertCell().textContent=x.hechas+'/'+x.cl.length;r.insertCell().textContent=j.enLinea?'🟢 en línea':hace(j.ult)});
   box.appendChild(t)}
-function pintarSem(F){var box=$('t-sem');box.innerHTML='';var f=filtros(),mat=f.m||'Aritmética',per=f.p||'4';
+function pintarSem(F){var box=$('t-sem');box.innerHTML='';var f=filtros(),mat=f.m||'Aritmética',per=f.p||'1';
   var aviso=h('div','aviso','Matriz de semanas · '+mat+' · período '+per+'  (usa los filtros de arriba para cambiar la materia y el período)');aviso.style.margin='8px';box.appendChild(aviso);
   var sems=[1,2,3,4,5,6,7,8,9],t=h('table','mx'),hd=t.createTHead().insertRow();hd.appendChild(h('th','','Estudiante'));hd.appendChild(h('th','','Curso'));sems.forEach(function(s){hd.appendChild(h('th','','S'+s))});hd.appendChild(h('th','','Promedio'));
   var tb=t.createTBody(),porId={};D.notas.forEach(function(n){if(n.materia===mat&&String(n.periodo)===per){(porId[n.id]=porId[n.id]||{})[n.semana]=n}});
@@ -114,6 +115,30 @@ function ficha(id,refrescar){var j=D.jugadores.filter(function(x){return x.id===
       var cd=r.insertCell(),inp=h('input','nota');inp.type='number';inp.min=0;inp.max=5;inp.step=0.1;inp.value=n.docente==null?'':n.docente;cd.appendChild(inp);var g=h('button','b s g','✔');g.title='Guardar nota del docente';g.onclick=function(){var v=inp.value===''?null:Number(inp.value);api('docNota',{id:id,clave:n.clave,nota:v}).then(function(){toast('Nota guardada');cargar()}).catch(manejar)};cd.appendChild(g);
       var cf=r.insertCell();cf.appendChild(nChip(n.final,n.docente!=null));r.insertCell().textContent=hace(n.ult);var cr=r.insertCell(),rs=h('button','b s','↺');rs.title='Reiniciar esta clase: borra su nota y su avance';rs.onclick=function(){if(!confirm('¿Reiniciar S'+n.semana+' '+n.materia+' de '+j.apodo+'? Empezará de cero.'))return;api('docResetClase',{id:id,clave:n.clave}).then(function(r){toast('Clase reiniciada');dw.querySelector('.msg').textContent=r.mensaje;cargar()}).catch(manejar)};cr.appendChild(rs)});card.appendChild(t)}
   dw.appendChild(card)}
+
+/* ---- diagnóstico inicial: vista previa, avance y Excel ---- */
+var DG=null,DGERR='',DIAGS=[{id:'diag_mat4_p1',n:'Aritmética 4°',u:'../periodo-1/aritmetica-4/diagnostico_mat4_p1.html'},{id:'diag_mat5_p1',n:'Aritmética 5°',u:'../periodo-1/aritmetica-5/diagnostico_mat5_p1.html'},{id:'diag_tec4_p1',n:'Tecnología 4°',u:'../periodo-1/tecnologia-4/diagnostico_tec4_p1.html'},{id:'diag_tec5_p1',n:'Tecnología 5°',u:'../periodo-1/tecnologia-5/diagnostico_tec5_p1.html'}];
+function cargarDiag(){DGERR='';return api('docDiagnostico').then(function(j){DG=j;pintarDiag()}).catch(function(e){if(e&&e.codigo==='sesion'){manejar(e);return}DGERR=(e&&e.message)||'Sin conexión';if(/desconocida/i.test(DGERR))DGERR='El servidor todavía no tiene el módulo de diagnóstico. Reemplaza Code.gs en Apps Script y publica una nueva versión (ver docs/ACTUALIZAR_SERVIDOR_NOTAS.md). La vista previa de abajo funciona igual.';DG=null;pintarDiag()})}
+function pintarDiag(){var box=$('t-diag');box.innerHTML='';var top=h('div','act');top.appendChild(h('b','','📋 Diagnóstico inicial · Período 1 · 2027'));top.appendChild(h('div','ap','Cada estudiante lo hace desde su índice antes de la semana 1. «Ver» lo abre en vista docente: recorres todo sin contestar y sin guardar nada.'));
+ var acc=h('div');acc.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';var rf=h('button','b s','↻ Cargar respuestas');rf.onclick=function(){cargarDiag()};acc.appendChild(rf);var dx=h('button','b s','⬇ Descargar Excel (.xlsx)');dx.onclick=excelDiag;acc.appendChild(dx);top.appendChild(acc);box.appendChild(top);
+ if(DGERR)box.appendChild(h('div','aviso',DGERR));
+ var t=h('table'),hd=t.createTHead().insertRow();['Diagnóstico','Vista previa','Han respondido','Retos acertados (promedio)','Por curso','Último envío'].forEach(function(x){hd.appendChild(h('th','',x))});var tb=t.createTBody();
+ DIAGS.forEach(function(d){var r=tb.insertRow(),filas=DG?DG.resumen.filter(function(x){return String(x[13])===d.id}):[],pc={},suma=0,n=0,ult='';
+  filas.forEach(function(x){pc[x[1]]=(pc[x[1]]||0)+1;if(x[10]!==''&&isFinite(Number(x[10]))){suma+=Number(x[10]);n++}if(String(x[0])>ult)ult=String(x[0])});
+  r.insertCell().textContent=d.n;var c=r.insertCell(),b=h('button','b s','👁 Ver');b.onclick=function(){window.open(d.u,'_blank')};c.appendChild(b);
+  r.insertCell().textContent=DG?String(filas.length):'—';r.insertCell().textContent=DG&&n?Math.round(suma/n)+' %':'—';r.insertCell().textContent=DG?Object.keys(pc).sort().map(function(g){return g+': '+pc[g]}).join(' · ')||'—':'—';r.insertCell().textContent=ult||'—'});
+ var w=h('div');w.style.cssText='overflow:auto';w.appendChild(t);box.appendChild(w);
+ box.appendChild(h('div','aviso','🔒 Los estudiantes escriben con sus palabras, así que revisa los textos libres antes de compartirlos. Las respuestas viven en tu hoja de cálculo («Diagnóstico» y «Diagnóstico respuestas»); el Excel de aquí es una copia para analizarlas.'))}
+function _n(v){return v!==''&&v!=null&&isFinite(Number(v))?Number(v):v}
+function excelDiag(){if(!DG){toast('Primero pulsa «Cargar respuestas»');return}if(!DG.resumen.length){toast('Todavía no hay diagnósticos enviados');return}
+ var CAB=['Fecha','Grupo','Nombre completo','Apodo','Grado','Materia','Año','Período','Aciertos','Total','% acierto','Resumen','ID','Diagnóstico'],hojas=[];
+ hojas.push({nombre:'Resumen',anchos:[17,8,30,14,7,12,7,8,9,7,10,70,10,16],filas:[CAB].concat(DG.resumen.map(function(f){return f.map(function(v,i){return [4,6,7,8,9,10].indexOf(i)>=0?_n(v):v})}))});
+ DIAGS.forEach(function(d){var rs=DG.resumen.filter(function(x){return String(x[13])===d.id});if(!rs.length)return;var porId={},claves=[],vistos={};
+  DG.respuestas.forEach(function(r){if(String(r[12])!==d.id)return;var k=r[7]+' · '+r[8];if(!vistos[k]){vistos[k]=1;claves.push(k)}(porId[r[11]]=porId[r[11]]||{})[k]=r[9]});
+  var cab=['Grupo','Nombre completo','Apodo','Aciertos','Total','% acierto'].concat(claves);
+  hojas.push({nombre:d.n,anchos:[8,30,14,9,7,10].concat(claves.map(function(){return 26})),filas:[cab].concat(rs.map(function(x){var a=porId[x[12]]||{};return [x[1],x[2],x[3],_n(x[8]),_n(x[9]),_n(x[10])].concat(claves.map(function(k){return a[k]==null?'':_n(a[k])}))}))})});
+ hojas.push({nombre:'Respuestas (detalle)',anchos:[17,8,30,7,12,7,8,20,50,60,12,10,16],filas:[['Fecha','Grupo','Nombre completo','Grado','Materia','Año','Período','Sección','Pregunta','Respuesta','Correcta (1=sí, 0=no)','ID','Diagnóstico']].concat(DG.respuestas.map(function(f){return f.map(function(v,i){return [3,5,6,10].indexOf(i)>=0?_n(v):v})}))});
+ var a=document.createElement('a');a.href=URL.createObjectURL(AulaXlsx.crear(hojas));a.download='diagnostico-periodo1-2027.xlsx';document.body.appendChild(a);a.click();a.remove()}
 /* ---- exportar ---- */
 $('csv').onclick=function(){if(!D)return;var f=filtros(),L=[['Curso','Nombre','Apodo','Materia','Período','Semana','Avance %','Aciertos','Preguntas','Nota automática','Nota docente','Nota final','Última vez']];
   var ids={};filas().forEach(function(x){ids[x.j.id]=x.j});D.notas.forEach(function(n){var j=ids[n.id];if(!j||(f.m&&n.materia!==f.m)||(f.p&&String(n.periodo)!==f.p))return;L.push([j.grupo,j.nombre,j.apodo,n.materia,n.periodo,n.semana,n.avance,n.aciertos,n.preguntas,n.nota,n.docente==null?'':n.docente,n.final,n.ult])});

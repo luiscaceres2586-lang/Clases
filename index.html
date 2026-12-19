@@ -529,8 +529,8 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
 @media (prefers-reduced-motion:reduce){.pt-card img,.pt-logo img,.pt-jugar,.pt-nube,.pt-sol{animation:none!important}}
 </style>
 
-<script src="recursos/js/aula-config.js?v=20261110a"></script>
-<script src="recursos/js/aula-contexto.js?v=20261212a"></script>
+<script src="recursos/js/aula-config.js?v=20261217a"></script>
+<script src="recursos/js/aula-contexto.js?v=20261217a"></script>
 <script src="recursos/js/aula-notas.js?v=1"></script>
 <script src="recursos/js/aula-fx.js?v=2"></script>
 </head>
@@ -831,7 +831,7 @@ function cfLoop(){cx.clearRect(0,0,cfc.width,cfc.height);parts=parts.filter(func
 
 /* ============ NOTAS: chip del HUD, promedio por mundo y detalle por semana ============ */
 var AREA_DE={aritmetica:'mat',tecnologia:'tec'};
-function periodoVisible(){return +((window.AULA_CONFIG||{}).PERIODO_ACTUAL)||4}
+function periodoVisible(){return +((window.AULA_CONFIG||{}).PERIODO_ACTUAL)||1}
 function fmtNota(n){return (Math.round(n*10)/10).toFixed(1)}
 function pintarNotas(){
   var N=window.AulaNotas;if(!N)return;
@@ -1281,7 +1281,7 @@ else if(SES){
 
 /* ============ INICIO POR PÁGINAS: Grado → Área → Período (una pregunta por pantalla) ============ */
 (function(){
-var C=window.AULA_CONFIG||{},ACT=+C.PERIODO_ACTUAL||4,LISTOS=C.PERIODOS_LISTOS||[4],IM='recursos/imagenes/';
+var C=window.AULA_CONFIG||{},ACT=+C.PERIODO_ACTUAL||1,LISTOS=C.PERIODOS_LISTOS||[1],IM='recursos/imagenes/';
 var AREAS={aritmetica:{n:'Aritmética',i:'🔢',k:'#ffb020'},tecnologia:{n:'Tecnología',i:'💻',k:'#22d3ee'}};
 var COL=[['#d9ffec','#1fa86a'],['#eadfff','#6d3fe0'],['#ffdbe8','#e03a72'],['#fff3c2','#d9a100']];
 var S={p:0,g:0,a:'',auto:false,pend:0},sl=[].slice.call(document.querySelectorAll('.sl')),pts=[].slice.call(document.querySelectorAll('#pasos i'));

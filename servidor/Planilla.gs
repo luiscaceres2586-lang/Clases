@@ -542,6 +542,11 @@ function menuActualizacionAuto() {
 function actualizarPlanillasAuto() { try { actualizarPlanillas(); actualizarPanel(); } catch (e) { try { console.error(String(e)); } catch (x) {} } }
 function menuActualizarPanel() { _seguro(actualizarPanel); }
 
+// Quita el bloqueo de 15 minutos del panel docente (se activa tras 5 intentos fallidos de clave)
+function menuDesbloquearDocente() {
+  _seguro(function () { cache().remove('dl:bloq'); cache().remove('dl:n'); return '🔓 Acceso docente desbloqueado. Ya puedes entrar al panel con tu usuario y clave.'; });
+}
+
 function agregarMenuPlanillas(ui) {
   return ui.createMenu('📑 Planillas y buzón')
     .addItem('🚀 Activar planillas y buzón (una sola vez)', 'menuActivarPlanillas')
@@ -555,7 +560,9 @@ function agregarMenuPlanillas(ui) {
     .addSeparator()
     .addItem('➕ Agregar un estudiante', 'menuAgregarEstudiante')
     .addItem('🗑️ Eliminar un estudiante (grupo y N° de lista)', 'menuEliminarEstudiante')
-    .addItem('📢 Enviar un aviso a todo un grupo', 'menuAvisoGrupo');
+    .addItem('📢 Enviar un aviso a todo un grupo', 'menuAvisoGrupo')
+    .addSeparator()
+    .addItem('🔓 Desbloquear el acceso del docente', 'menuDesbloquearDocente');
 }
 
 /* ===================== TABLERO WEB (docente/dashboard.html) ===================== */

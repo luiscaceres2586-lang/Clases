@@ -30,11 +30,49 @@ tbody tr.cl:hover{background:#f3f8ff;cursor:pointer}
 .aviso{background:#fff7d6;border:2px solid #f2d36b;border-radius:12px;padding:8px 12px;font-weight:700;font-size:.88rem;margin:8px 0}
 .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--n);color:#fff;padding:9px 18px;border-radius:99px;font-weight:800;z-index:50}
 @media(max-width:700px){td,th{padding:5px}.pb{width:50px}}
+
+/* ===== tema renovado (escudo y mascotas del aula) ===== */
+body{background:radial-gradient(circle at 12% 0,#ffffffaa,transparent 40%),linear-gradient(180deg,#e6f0ff,#cfe3ff) fixed}
+header{background:linear-gradient(135deg,#0b1a5c,#1d3fae);box-shadow:0 8px 22px rgba(11,26,92,.35);padding:8px 18px}
+header h1{display:flex;align-items:center;gap:10px;font-size:1.12rem}header h1 small{display:none}
+header h1 img{height:40px;width:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+header h1 span{line-height:1.15}header h1 em{display:block;font-style:normal;font-size:.72rem;font-weight:700;opacity:.8}
+.b{transition:transform .12s,box-shadow .12s;box-shadow:0 3px 0 rgba(11,26,92,.25)}.b:hover{transform:translateY(-1px)}.b:active{transform:translateY(2px);box-shadow:none}
+header label{font-weight:700;font-size:.85rem;margin:0 4px}
+/* acceso */
+#login{max-width:none;min-height:calc(100vh - 58px);display:grid;place-items:center;padding:20px;margin:0;background:radial-gradient(circle at 15% 20%,#2f6bff55,transparent 45%),radial-gradient(circle at 88% 85%,#ffd23f44,transparent 40%),linear-gradient(160deg,#0b1a5c,#1a3a9e)}
+.lw{display:flex;align-items:flex-end;justify-content:center;gap:6px;width:100%}
+.lw .mascota{width:min(230px,28vw);margin-bottom:-6px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));animation:flota 3.2s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.login{margin:0;max-width:390px;width:100%;padding:26px 24px 22px;border-radius:28px;border:4px solid #fff;box-shadow:0 26px 60px rgba(0,0,0,.4)}
+.login .esc{height:92px;width:auto;margin:-64px auto 6px;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.login h2{font-size:1.5rem}.login p{margin:2px 0 14px;font-size:.84rem;font-weight:700;opacity:.75}
+.in{display:flex;align-items:center;gap:8px;border:3px solid var(--n);border-radius:14px;padding:0 10px;margin:8px 0;background:#f6f9ff}
+.in:focus-within{border-color:var(--az);box-shadow:0 0 0 4px #2563ff33}.in span{font-size:1.15rem}
+.login .in input{border:0;background:transparent;margin:0;padding:11px 4px;outline:none;flex:1;min-width:0}
+.in button{border:0;background:none;cursor:pointer;font-size:1.1rem;padding:4px}
+.login .b.p{font-size:1.05rem;padding:12px;background:linear-gradient(#3b7bff,#1d4fd8);border-color:#14389a;box-shadow:0 5px 0 #14389a}
+@media(max-width:760px){.lw{flex-direction:column;align-items:center}.lw .mascota{width:130px;margin:0 0 -22px;position:relative;z-index:2}.login{padding-top:30px}.login .esc{height:70px;margin-top:-52px}}
+/* tablero */
+.ban{display:flex;align-items:center;gap:14px;border-radius:24px;padding:14px 22px;margin-bottom:14px;color:#fff;background:linear-gradient(120deg,#1d4fd8,#22a6f2);box-shadow:0 12px 26px rgba(29,79,216,.35);position:relative;overflow:hidden}
+.ban:after{content:"";position:absolute;right:-40px;top:-60px;width:230px;height:230px;border-radius:50%;background:#ffffff1f}
+.ban h2{margin:0;font-size:1.45rem}.ban p{margin:4px 0 0;font-weight:700;opacity:.92}.ban div{flex:1;z-index:1}
+.ban img{height:104px;width:auto;margin:-8px 0 -22px;z-index:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+@media(max-width:600px){.ban img{display:none}}
+.kpi{border-radius:20px;border-bottom:5px solid var(--kc,#2563ff);transition:transform .15s}.kpi:hover{transform:translateY(-3px)}
+.kpi:nth-child(1){--kc:#2563ff}.kpi:nth-child(2){--kc:#22c55e}.kpi:nth-child(3){--kc:#06b6d4}.kpi:nth-child(4){--kc:#f59e0b}.kpi:nth-child(5){--kc:#8b5cf6}.kpi:nth-child(6){--kc:#ef4444}
+.kpi b{font-size:1.95rem;color:var(--kc,#0b1a5c)}
+.tabs .b{padding:8px 16px;border-color:#fff;box-shadow:0 3px 0 #b9cdf3}.tabs .b.on{background:linear-gradient(#1d3fae,#0b1a5c);border-color:#0b1a5c;box-shadow:0 3px 0 #050e33}
+.card{border-radius:22px;box-shadow:0 12px 28px rgba(10,50,140,.16)}
+th{background:#e4edff;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:#26397f}
+tbody tr:nth-child(even){background:#fafcff}
+.dw{border-radius:26px 0 0 26px}
 </style></head><body>
-<header><h1>👩‍🏫 Panel docente · Aula Gamificada <small id="hora"></small></h1>
-<span id="ctl" class="hid"><button class="b s" id="ref">↻ Actualizar</button> <label><input type="checkbox" id="auto" checked> automático (20 s)</label> <button class="b s" id="csv">⬇ Notas (Excel)</button> <button class="b s" id="sal">Salir</button></span></header>
-<main class="w" id="login"><form class="login" id="fl"><h2>Entrar</h2><p>Solo para el docente.</p><input id="u" placeholder="Usuario" autocomplete="username" required><input id="c" type="password" placeholder="Clave" autocomplete="current-password" required><button class="b p" type="submit">Entrar</button><div class="err" id="le"></div></form></main>
+<header><h1><img src="../recursos/imagenes/escudo/escudo_simon-bolivar-oficial.png" alt="Escudo"><span>Panel docente · Aula Gamificada<em>Colegio Integrado Simón Bolívar · Sede San Martín</em></span> <small id="hora"></small></h1>
+<span id="ctl" class="hid"><button class="b s" id="ref">↻ Actualizar</button> <label><input type="checkbox" id="auto" checked> Auto</label> <button class="b s" id="csv">⬇ Notas (Excel)</button> <button class="b s" id="sal">Salir</button></span></header>
+<main class="w" id="login"><div class="lw"><img class="mascota" src="../recursos/imagenes/personajes/personajes_boli-birrete.png" alt="" loading="lazy"><form class="login" id="fl"><img class="esc" src="../recursos/imagenes/escudo/escudo_simon-bolivar-oficial.png" alt="Escudo del colegio"><h2>Panel docente</h2><p>Solo para el docente</p><label class="in"><span>👤</span><input id="u" placeholder="Usuario" autocomplete="username" required></label><label class="in"><span>🔑</span><input id="c" type="password" placeholder="Clave" autocomplete="current-password" required><button type="button" id="ojo" title="Mostrar u ocultar la clave" aria-label="Mostrar u ocultar la clave">👁️</button></label><button class="b p" type="submit">Entrar</button><div class="err" id="le"></div></form></div></main>
 <main class="w hid" id="app">
+ <section class="ban"><div><h2>¡Hola, Profe Luis! 👋</h2><p>Aquí tienes el avance de tus grupos de un vistazo.</p></div><img src="../recursos/imagenes/personajes/personajes_boli-v2-laptop.png" alt="" loading="lazy"></section>
  <div class="kpis" id="kpis"></div>
  <div class="barra"><select id="fg"><option value="">Todos los grados</option><option>4</option><option>5</option></select><select id="fc"><option value="">Todos los cursos</option></select><select id="fm"><option value="">Todas las materias</option><option>Aritmética</option><option>Tecnología</option></select><select id="fp"><option value="">Todos los períodos</option><option>1</option><option>2</option><option>3</option><option>4</option></select><input id="fb" type="search" placeholder="🔎 Buscar nombre o apodo"></div>
  <div class="tabs"><button class="b on" data-t="est">👥 Estudiantes</button><button class="b" data-t="sem">📅 Semanas</button><button class="b" data-t="act">🕒 Actividad</button><button class="b" data-t="diag">📋 Diagnóstico</button></div>
@@ -57,6 +95,7 @@ $('fl').addEventListener('submit',function(ev){ev.preventDefault();$('le').textC
   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'docLogin',usuario:$('u').value,clave:$('c').value})}).then(function(r){return r.json()}).then(function(j){
     if(!j.ok)throw new Error(j.error||'No pude entrar.');$('c').value='';sessionStorage.setItem(TK,j.token);entrar()}).catch(function(e){$('le').textContent=e.message||'No pude conectar con el servidor.'})});
 function entrar(){$('login').classList.add('hid');$('app').classList.remove('hid');$('ctl').classList.remove('hid');cargar();clearInterval(timer);timer=setInterval(function(){if($('auto').checked&&!document.hidden&&!$('dw').matches(':hover'))cargar(true)},20000)}
+$('ojo').onclick=function(){var c=$('c');c.type=c.type==='password'?'text':'password'};
 $('sal').onclick=sesionVencida;$('ref').onclick=function(){cargar()};
 function cargar(silencio){return api('docDatos').then(function(j){D=j;$('hora').textContent='· actualizado '+j.hora.slice(11);prepararFiltros();pintar();if(sel)ficha(sel,true)}).catch(function(e){if(!silencio)manejar(e);else if(e&&e.codigo==='sesion')manejar(e)})}
 /* ---- datos derivados ---- */

@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 142078
+"s": 142425
 },
 {
 "u": "listas/lista.js",
@@ -1565,8 +1565,12 @@
 "s": 4758
 },
 {
+"u": "recursos/js/aula-buzon.js",
+"s": 11507
+},
+{
 "u": "recursos/js/aula-config.js",
-"s": 1073
+"s": 5706
 },
 {
 "u": "recursos/js/aula-contexto.js",

@@ -29,12 +29,12 @@
   var st = document.createElement('style');
   st.textContent = '\
 #ab-btn{position:fixed;right:12px;top:58px;z-index:2147482000;width:54px;height:54px;border-radius:50%;border:3px solid #fff;background:linear-gradient(#2f6bff,#1d3fae);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.45);display:none;padding:0}\
-#ab-btn.on{display:block}#ab-btn:hover{transform:scale(1.08)}\
+#ab-btn.on{display:block}body.ab-portada #ab-btn{top:136px}body.ab-portada #ab-aviso{top:138px}#ab-btn:hover{transform:scale(1.08)}\
 #ab-btn .n{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;border-radius:99px;background:#ef233c;border:2px solid #fff;font:900 .8rem/20px system-ui,sans-serif;display:none}\
 #ab-btn.nuevo{background:linear-gradient(#ffb020,#ff6a00);animation:abPulso 1s ease-in-out infinite}#ab-btn.nuevo .n{display:block}\
 @keyframes abPulso{0%,100%{transform:scale(1) rotate(0);box-shadow:0 0 0 0 rgba(255,176,32,.85),0 5px 14px rgba(0,0,0,.45)}25%{transform:scale(1.14) rotate(-10deg)}50%{transform:scale(1.14) rotate(10deg);box-shadow:0 0 0 16px rgba(255,176,32,0),0 5px 14px rgba(0,0,0,.45)}75%{transform:scale(1.1) rotate(-6deg)}}\
-#ab-aviso{position:fixed;left:50%;top:56px;transform:translate(-50%,-140%);z-index:2147482500;width:min(460px,94vw);background:linear-gradient(135deg,#ffd23f,#ffb000);color:#3b2a00;border:3px solid #fff;border-radius:20px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-family:"Trebuchet MS",system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}\
-#ab-aviso.on{transform:translate(-50%,0)}#ab-aviso .ic{font-size:2rem;animation:abPulso 1s ease-in-out infinite}\
+#ab-aviso{position:fixed;left:50%;top:56px;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,calc(-100% - 90px));z-index:2147482500;width:min(460px,94vw);background:linear-gradient(135deg,#ffd23f,#ffb000);color:#3b2a00;border:3px solid #fff;border-radius:20px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-family:"Trebuchet MS",system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s,visibility 0s .45s}\
+#ab-aviso.on{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0);transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s,visibility 0s}#ab-aviso .ic{font-size:2rem;animation:abPulso 1s ease-in-out infinite}\
 #ab-aviso b{display:block;font-size:1rem}#ab-aviso span{display:block;font-size:.84rem;font-weight:700;opacity:.9;max-height:2.6em;overflow:hidden}\
 #ab-aviso button{border:0;border-radius:12px;padding:8px 12px;font-weight:900;cursor:pointer;background:#0b1a5c;color:#fff}#ab-aviso .x{background:transparent;color:#3b2a00;font-size:1.1rem;padding:4px 8px}\
 #ab-modal{position:fixed;inset:0;z-index:2147482800;background:rgba(5,12,45,.72);display:none;align-items:center;justify-content:center;padding:14px;font-family:"Trebuchet MS",system-ui,sans-serif}#ab-modal.on{display:flex}\
@@ -58,7 +58,7 @@
   var mo = el('div'); mo.id = 'ab-modal';
   var box = el('div'); box.id = 'ab-box'; var hd = el('header'), h2 = el('h2', '', '📬 Buzón de tu profe'), cx = el('button', '', '✕'); cx.type = 'button'; cx.setAttribute('aria-label', 'Cerrar');
   hd.appendChild(h2); hd.appendChild(cx); var lista = el('div'); lista.id = 'ab-lista'; box.appendChild(hd); box.appendChild(lista); mo.appendChild(box);
-  function montar() { if (!document.body) return false; document.body.appendChild(btn); document.body.appendChild(av); document.body.appendChild(mo); return true; }
+  function montar() { if (!document.body) return false; if (document.getElementById('opsPer')) document.body.classList.add('ab-portada'); document.body.appendChild(btn); document.body.appendChild(av); document.body.appendChild(mo); return true; }
 
   /* ---------- pintar ---------- */
   function pintarBoton() {

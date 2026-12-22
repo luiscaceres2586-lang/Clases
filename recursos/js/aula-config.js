@@ -64,7 +64,7 @@ window.AULA_CONFIG = { PERIODO_ACTUAL: 1, PERIODOS_LISTOS: [1, 4], AVATARES: 8, 
   try {
     if (/\/docente\//.test(location.pathname)) return;
     var cs = document.currentScript; if (!cs || !cs.src) return;
-    var s = document.createElement('script'); s.src = cs.src.replace(/aula-config\.js.*$/, 'aula-buzon.js?v=20261219a'); s.async = true;
+    var s = document.createElement('script'); s.src = cs.src.replace(/aula-config\.js.*$/, 'aula-buzon.js?v=20261219b'); s.async = true;
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
 })();

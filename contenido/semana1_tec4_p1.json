@@ -77,7 +77,9 @@
      "t": "Cuidan a las personas",
      "d": "También nos ayudan a respetarnos: turnos, voz baja y ayuda al compañero."
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-normas.svg",
+   "alt": "¿Para qué sirven las normas?"
   },
   {
    "id": "t03",
@@ -167,7 +169,9 @@
      "d": "Las teclas se presionan, no se golpean; los cables no se halan.",
      "ej": "Si el mouse falla: levanto la mano y aviso"
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-reglas.svg",
+   "alt": "Tres reglas de oro para cuidar el equipo"
   },
   {
    "id": "t05",
@@ -363,7 +367,9 @@
      "t": "Respeta el equipo de otro",
      "d": "No uses el computador de otro niño sin permiso."
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-convive.svg",
+   "alt": "Normas de convivencia en la sala"
   },
   {
    "id": "t08",
@@ -493,7 +499,9 @@
      "t": "Espera a que se apague",
      "d": "Cuando la pantalla se apague, puedes levantarte."
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-apagar.svg",
+   "alt": "Cómo apagar bien el computador"
   },
   {
    "id": "t12",
@@ -711,7 +719,9 @@
      "d": "Cada 20 minutos mira a lo lejos unos segundos.",
      "ej": "Mira por la ventana y estira las manos"
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-cuerpo.svg",
+   "alt": "Cuida tu cuerpo frente a la pantalla"
   },
   {
    "id": "t16",
@@ -877,7 +887,9 @@
      "d": "Al terminar, cierra tu sesión para que nadie use tu trabajo.",
      "ej": "Inicio → Cerrar sesión"
     }
-   ]
+   ],
+   "imagen": "../../recursos/imagenes/tec4-p1/w1-sesion.svg",
+   "alt": "Cuida tu sesión y tus archivos"
   },
   {
    "id": "t21",

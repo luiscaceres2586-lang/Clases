@@ -1,0 +1,879 @@
+{
+ "id": "diag_mat5_p1",
+ "materia": "Aritmética",
+ "area": "mat",
+ "grado": 5,
+ "periodo": 1,
+ "anio": 2027,
+ "mundo": "a5",
+ "titulo": "Misión Explorador: Aritmética 5°",
+ "ruta": "periodo-1/aritmetica-5/diagnostico_mat5_p1.html",
+ "volver": "index_aritmetica5_p1.html",
+ "intro": [
+  "🎮 No es un examen: ¡no tiene nota!",
+  "🧭 Recorrerás 5 estaciones con juegos y preguntas",
+  "💬 Cuéntame con sinceridad: aquí no hay respuestas malas",
+  "⏱️ Dura unos 15 minutos"
+ ],
+ "estaciones": [
+  {
+   "id": "yo",
+   "titulo": "Conóceme",
+   "icono": "🧭",
+   "color": "#7c3aed",
+   "guia": "sakura",
+   "sub": "Quiero saber quién eres y qué te hace sonreír.",
+   "pasos": [
+    {
+     "id": "duelos",
+     "tipo": "duelo",
+     "etiqueta": "Duelos de preferencias",
+     "pregunta": "¡Duelo de gustos! ¿Con cuál te quedas?",
+     "pares": [
+      {
+       "a": {
+        "v": "videojuegos",
+        "t": "Videojuegos",
+        "e": "🎮"
+       },
+       "b": {
+        "v": "dibujar",
+        "t": "Dibujar",
+        "e": "🎨"
+       }
+      },
+      {
+       "a": {
+        "v": "solo",
+        "t": "Trabajar solo",
+        "e": "🧍"
+       },
+       "b": {
+        "v": "equipo",
+        "t": "Trabajar en equipo",
+        "e": "👥"
+       }
+      },
+      {
+       "a": {
+        "v": "numeros",
+        "t": "Los números",
+        "e": "🔢"
+       },
+       "b": {
+        "v": "cuentos",
+        "t": "Los cuentos",
+        "e": "📖"
+       }
+      },
+      {
+       "a": {
+        "v": "computador",
+        "t": "El computador",
+        "e": "💻"
+       },
+       "b": {
+        "v": "libro",
+        "t": "El libro y el cuaderno",
+        "e": "📚"
+       }
+      },
+      {
+       "a": {
+        "v": "misterio",
+        "t": "Resolver misterios",
+        "e": "🕵️"
+       },
+       "b": {
+        "v": "construir",
+        "t": "Construir cosas",
+        "e": "🏗️"
+       }
+      },
+      {
+       "a": {
+        "v": "pizza",
+        "t": "Pizza",
+        "e": "🍕"
+       },
+       "b": {
+        "v": "hamburguesa",
+        "t": "Hamburguesa",
+        "e": "🍔"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fav",
+     "tipo": "tarjetas",
+     "etiqueta": "Materia favorita",
+     "pregunta": "¿Cuál es tu materia favorita?",
+     "opciones": [
+      {
+       "v": "matematicas",
+       "t": "Matemáticas",
+       "e": "🔢"
+      },
+      {
+       "v": "tecnologia",
+       "t": "Tecnología",
+       "e": "💻"
+      },
+      {
+       "v": "espanol",
+       "t": "Español",
+       "e": "📖"
+      },
+      {
+       "v": "ciencias",
+       "t": "Ciencias",
+       "e": "🔬"
+      },
+      {
+       "v": "sociales",
+       "t": "Sociales",
+       "e": "🌎"
+      },
+      {
+       "v": "ingles",
+       "t": "Inglés",
+       "e": "🔤"
+      },
+      {
+       "v": "artistica",
+       "t": "Artística",
+       "e": "🎨"
+      },
+      {
+       "v": "edfisica",
+       "t": "Educación Física",
+       "e": "⚽"
+      }
+     ]
+    },
+    {
+     "id": "gustos",
+     "tipo": "chips",
+     "etiqueta": "Lo que le gusta hacer",
+     "pregunta": "¿Qué te gusta hacer en tu tiempo libre?",
+     "max": 4,
+     "opciones": [
+      {
+       "v": "videojuegos",
+       "t": "Videojuegos",
+       "e": "🎮"
+      },
+      {
+       "v": "dibujar",
+       "t": "Dibujar",
+       "e": "🎨"
+      },
+      {
+       "v": "leer",
+       "t": "Leer",
+       "e": "📚"
+      },
+      {
+       "v": "deporte",
+       "t": "Deporte",
+       "e": "⚽"
+      },
+      {
+       "v": "musica",
+       "t": "Música",
+       "e": "🎵"
+      },
+      {
+       "v": "bailar",
+       "t": "Bailar",
+       "e": "💃"
+      },
+      {
+       "v": "cocinar",
+       "t": "Cocinar",
+       "e": "🍳"
+      },
+      {
+       "v": "armar",
+       "t": "Armar cosas",
+       "e": "🧱"
+      },
+      {
+       "v": "videos",
+       "t": "Ver videos",
+       "e": "📺"
+      },
+      {
+       "v": "animales",
+       "t": "Cuidar animales",
+       "e": "🐾"
+      },
+      {
+       "v": "historias",
+       "t": "Inventar historias",
+       "e": "✍️"
+      },
+      {
+       "v": "ayudar",
+       "t": "Ayudar a otros",
+       "e": "🤝"
+      }
+     ]
+    },
+    {
+     "id": "aprende",
+     "tipo": "tarjetas",
+     "etiqueta": "Cómo aprende mejor",
+     "pregunta": "¿Cómo aprendes mejor?",
+     "opciones": [
+      {
+       "v": "juego",
+       "t": "Jugando",
+       "e": "🎮"
+      },
+      {
+       "v": "videos",
+       "t": "Viendo videos",
+       "e": "🎬"
+      },
+      {
+       "v": "manos",
+       "t": "Haciendo con las manos",
+       "e": "🛠️"
+      },
+      {
+       "v": "escuchando",
+       "t": "Escuchando",
+       "e": "👂"
+      },
+      {
+       "v": "equipo",
+       "t": "En equipo",
+       "e": "👥"
+      },
+      {
+       "v": "solo",
+       "t": "Solo y tranquilo",
+       "e": "🧘"
+      }
+     ]
+    },
+    {
+     "id": "divertido",
+     "tipo": "texto",
+     "etiqueta": "Algo divertido de él/ella",
+     "pregunta": "Cuéntame algo divertido o especial de ti",
+     "pista": "Escribe aquí…",
+     "inicios": [
+      "Mi comida favorita es…",
+      "Algo que me hace reír es…",
+      "Soy muy bueno en…"
+     ],
+     "opcional": true,
+     "max": 240
+    },
+    {
+     "id": "sueno",
+     "tipo": "texto",
+     "etiqueta": "Lo que quiere ser",
+     "pregunta": "¿Qué te gustaría ser cuando seas grande? ¿Por qué?",
+     "pista": "Cuando sea grande quiero ser…",
+     "inicios": [
+      "Quiero ser…",
+      "Me gustaría trabajar en…"
+     ],
+     "opcional": true,
+     "max": 240
+    }
+   ]
+  },
+  {
+   "id": "recuerdo",
+   "titulo": "Mi recuerdo",
+   "icono": "🧠",
+   "color": "#0284c7",
+   "guia": "fenec",
+   "sub": "Viajemos al año pasado: ¿qué recuerdas de Aritmética?",
+   "pasos": [
+    {
+     "id": "gusto_ano",
+     "tipo": "escala",
+     "etiqueta": "Año pasado",
+     "pregunta": "Piensa en las clases de Aritmética del año pasado",
+     "items": [
+      {
+       "id": "gusto",
+       "t": "¿Qué tanto te gustaron?",
+       "e": "❤️"
+      },
+      {
+       "id": "dificil",
+       "t": "¿Qué tan difíciles te parecieron?",
+       "e": "🧗"
+      },
+      {
+       "id": "juegos",
+       "t": "¿Qué tanto te divirtieron los juegos y retos?",
+       "e": "🎮"
+      }
+     ]
+    },
+    {
+     "id": "recuerdos",
+     "tipo": "chips",
+     "etiqueta": "Temas que recuerda",
+     "pregunta": "¿De cuáles de estos temas te acuerdas?",
+     "max": 8,
+     "opciones": [
+      {
+       "v": "millones",
+       "t": "Números hasta millones",
+       "e": "🔢"
+      },
+      {
+       "v": "multdiv",
+       "t": "Multiplicar y dividir",
+       "e": "✖️"
+      },
+      {
+       "v": "fracciones",
+       "t": "Fracciones",
+       "e": "🍕"
+      },
+      {
+       "v": "decimales",
+       "t": "Decimales",
+       "e": "🔟"
+      },
+      {
+       "v": "areaper",
+       "t": "Área y perímetro",
+       "e": "📐"
+      },
+      {
+       "v": "geometria",
+       "t": "Ángulos y figuras",
+       "e": "🔺"
+      },
+      {
+       "v": "medidas",
+       "t": "Medidas (tiempo, peso)",
+       "e": "⚖️"
+      },
+      {
+       "v": "graficas",
+       "t": "Gráficas y datos",
+       "e": "📊"
+      }
+     ]
+    },
+    {
+     "id": "mejor",
+     "tipo": "texto",
+     "etiqueta": "Lo que más le gustó del año pasado",
+     "pregunta": "¿Qué fue lo que MÁS te gustó de Aritmética el año pasado?",
+     "pista": "Lo que más me gustó fue…",
+     "inicios": [
+      "Lo que más me gustó fue…",
+      "Me encantó cuando…"
+     ],
+     "opcional": true,
+     "max": 240
+    },
+    {
+     "id": "dificil_txt",
+     "tipo": "texto",
+     "etiqueta": "Lo más difícil del año pasado",
+     "pregunta": "¿Qué se te hizo más difícil? (puedes saltar esta)",
+     "pista": "Lo que se me hizo difícil fue…",
+     "inicios": [
+      "Se me hizo difícil…",
+      "No entendía muy bien…"
+     ],
+     "opcional": true,
+     "max": 240
+    },
+    {
+     "id": "ayuda",
+     "tipo": "tarjetas",
+     "etiqueta": "Qué hace cuando se complica",
+     "pregunta": "Cuando algo se me complica, yo…",
+     "opciones": [
+      {
+       "v": "profe",
+       "t": "Le pido ayuda al profe",
+       "e": "🙋"
+      },
+      {
+       "v": "companero",
+       "t": "Le pregunto a un compañero",
+       "e": "🤝"
+      },
+      {
+       "v": "otra_vez",
+       "t": "Lo intento otra vez",
+       "e": "🔁"
+      },
+      {
+       "v": "despues",
+       "t": "Lo dejo para después",
+       "e": "😬"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "retos",
+   "titulo": "Mini retos",
+   "icono": "🎯",
+   "color": "#ea580c",
+   "guia": "antarez",
+   "sub": "Pruebas rápidas para saber qué llevas en tu mochila de conocimientos.",
+   "pasos": [
+    {
+     "id": "r1",
+     "tipo": "quiz",
+     "etiqueta": "Reto: leer 3.450.000",
+     "tema": "Números",
+     "pregunta": "¿Cómo se lee 3.450.000?",
+     "opciones": [
+      {
+       "t": "Tres millones cuatrocientos cincuenta mil",
+       "ok": true
+      },
+      {
+       "t": "Trescientos cuarenta y cinco mil"
+      },
+      {
+       "t": "Tres mil cuatrocientos cincuenta"
+      },
+      {
+       "t": "Tres millones cuatro mil quinientos"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "tipo": "quiz",
+     "etiqueta": "Reto: multiplicar 23 × 14",
+     "tema": "Multiplicación",
+     "pregunta": "¿Cuánto es 23 × 14?",
+     "opciones": [
+      {
+       "t": "322",
+       "ok": true
+      },
+      {
+       "t": "312"
+      },
+      {
+       "t": "302"
+      },
+      {
+       "t": "332"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "tipo": "quiz",
+     "etiqueta": "Reto: dividir 85 ÷ 4",
+     "tema": "División",
+     "pregunta": "¿Cuánto es 85 ÷ 4?",
+     "opciones": [
+      {
+       "t": "21 y sobra 1",
+       "ok": true
+      },
+      {
+       "t": "20 y sobra 5"
+      },
+      {
+       "t": "22 y sobra 3"
+      },
+      {
+       "t": "21 y sobra 4"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "tipo": "quiz",
+     "etiqueta": "Reto: fracción equivalente a 1/2",
+     "tema": "Fracciones",
+     "pregunta": "¿Cuál fracción es equivalente a 1/2?",
+     "opciones": [
+      {
+       "t": "2/4",
+       "ok": true
+      },
+      {
+       "t": "1/4"
+      },
+      {
+       "t": "2/3"
+      },
+      {
+       "t": "3/4"
+      }
+     ],
+     "imagen": "🍕 ½ = ?"
+    },
+    {
+     "id": "r5",
+     "tipo": "unir",
+     "etiqueta": "Reto: fracciones y decimales",
+     "tema": "Decimales",
+     "pregunta": "Une cada fracción con su decimal",
+     "pares": [
+      [
+       "1/2",
+       "0,5"
+      ],
+      [
+       "1/4",
+       "0,25"
+      ],
+      [
+       "3/4",
+       "0,75"
+      ],
+      [
+       "1/10",
+       "0,1"
+      ]
+     ]
+    },
+    {
+     "id": "r6",
+     "tipo": "clasificar",
+     "etiqueta": "Reto: fracciones y el 1",
+     "tema": "Fracciones",
+     "pregunta": "¿Menor o mayor que 1 entero?",
+     "zonas": [
+      {
+       "id": "menor",
+       "t": "Menor que 1",
+       "e": "⬇️"
+      },
+      {
+       "id": "mayor",
+       "t": "Mayor que 1",
+       "e": "⬆️"
+      }
+     ],
+     "items": [
+      {
+       "t": "3/4",
+       "z": "menor"
+      },
+      {
+       "t": "5/3",
+       "z": "mayor"
+      },
+      {
+       "t": "1/2",
+       "z": "menor"
+      },
+      {
+       "t": "7/4",
+       "z": "mayor"
+      },
+      {
+       "t": "2/5",
+       "z": "menor"
+      },
+      {
+       "t": "9/8",
+       "z": "mayor"
+      }
+     ]
+    },
+    {
+     "id": "r7",
+     "tipo": "ordenar",
+     "etiqueta": "Reto: ordenar números grandes",
+     "tema": "Números",
+     "pregunta": "Ordénalos de MENOR a MAYOR",
+     "items": [
+      "89.500",
+      "120.000",
+      "1.250.000",
+      "3.400.000"
+     ]
+    },
+    {
+     "id": "r8",
+     "tipo": "relampago",
+     "etiqueta": "Reto: relámpago de medidas y números",
+     "tema": "Medidas",
+     "seg": 10,
+     "pregunta": "⚡ Relámpago",
+     "items": [
+      {
+       "t": "El área de un rectángulo de 4 cm por 3 cm es 12 cm²",
+       "v": true
+      },
+      {
+       "t": "El perímetro de un cuadrado de lado 5 cm es 20 cm",
+       "v": true
+      },
+      {
+       "t": "1/2 es mayor que 3/4",
+       "v": false
+      },
+      {
+       "t": "0,5 es igual a 1/2",
+       "v": true
+      },
+      {
+       "t": "100 × 10 = 10.000",
+       "v": false
+      },
+      {
+       "t": "Un millón tiene seis ceros",
+       "v": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confianza",
+   "titulo": "Mi confianza",
+   "icono": "🚦",
+   "color": "#16a34a",
+   "guia": "tanuki",
+   "sub": "Dime qué tan seguro te sientes y qué estilo de clase prefieres.",
+   "pasos": [
+    {
+     "id": "semaforo",
+     "tipo": "semaforo",
+     "etiqueta": "Confianza",
+     "pregunta": "¿Qué tan seguro te sientes con cada tema?",
+     "items": [
+      {
+       "id": "c1",
+       "t": "Leer y escribir números de millones"
+      },
+      {
+       "id": "c2",
+       "t": "Multiplicar con 2 y 3 cifras"
+      },
+      {
+       "id": "c3",
+       "t": "Dividir con residuo"
+      },
+      {
+       "id": "c4",
+       "t": "Fracciones y fracciones equivalentes"
+      },
+      {
+       "id": "c5",
+       "t": "Decimales"
+      },
+      {
+       "id": "c6",
+       "t": "Problemas de la vida diaria"
+      }
+     ]
+    },
+    {
+     "id": "estilo",
+     "tipo": "escala",
+     "etiqueta": "Estilo de clase",
+     "pregunta": "¿Qué tanto te gustaría que las clases tuvieran…?",
+     "items": [
+      {
+       "id": "juegos",
+       "t": "Juegos y retos",
+       "e": "🎮"
+      },
+      {
+       "id": "equipo",
+       "t": "Trabajo en equipo",
+       "e": "👥"
+      },
+      {
+       "id": "pc",
+       "t": "Usar el computador",
+       "e": "💻"
+      },
+      {
+       "id": "crear",
+       "t": "Dibujar o crear cosas",
+       "e": "🎨"
+      },
+      {
+       "id": "tiempo",
+       "t": "Retos contra el reloj",
+       "e": "⏱️"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metas",
+   "titulo": "Mis metas",
+   "icono": "🚀",
+   "color": "#db2777",
+   "guia": "sensei",
+   "sub": "Último tramo: ¿qué quieres lograr este año?",
+   "pasos": [
+    {
+     "id": "meta",
+     "tipo": "tarjetas",
+     "etiqueta": "Meta del período",
+     "pregunta": "En este período quiero…",
+     "opciones": [
+      {
+       "v": "notas",
+       "t": "Sacar muy buenas notas",
+       "e": "🏆"
+      },
+      {
+       "v": "aprender",
+       "t": "Aprender cosas nuevas",
+       "e": "💡"
+      },
+      {
+       "v": "divertirme",
+       "t": "Divertirme aprendiendo",
+       "e": "🎉"
+      },
+      {
+       "v": "mejorar",
+       "t": "Mejorar en lo que me cuesta",
+       "e": "📈"
+      }
+     ]
+    },
+    {
+     "id": "pedir",
+     "tipo": "texto",
+     "etiqueta": "Qué le pide al profe",
+     "pregunta": "¿Qué le pedirías a tu profe para que las clases sean geniales?",
+     "pista": "Le pediría…",
+     "inicios": [
+      "Le pediría…",
+      "Me gustaría que hubiera…"
+     ],
+     "opcional": true,
+     "max": 240
+    }
+   ]
+  }
+ ],
+ "resumenCampos": [
+  {
+   "etiqueta": "Materia favorita",
+   "paso": "fav",
+   "e": "⭐"
+  },
+  {
+   "etiqueta": "Le gusta hacer",
+   "paso": "gustos",
+   "e": "💡"
+  },
+  {
+   "etiqueta": "Aprende mejor",
+   "paso": "aprende",
+   "e": "🧠"
+  },
+  {
+   "etiqueta": "Lo mejor del año pasado",
+   "paso": "mejor",
+   "e": "🏆"
+  }
+ ],
+ "insignias": [
+  {
+   "id": "curioso",
+   "e": "🧭",
+   "t": "Explorador curioso",
+   "d": "Completaste el diagnóstico",
+   "si": {
+    "tipo": "siempre"
+   }
+  },
+  {
+   "id": "retos",
+   "e": "🎯",
+   "t": "Cazador de retos",
+   "d": "Superaste muchos retos a la primera",
+   "si": {
+    "tipo": "acierto",
+    "min": 0.7
+   }
+  },
+  {
+   "id": "artista",
+   "e": "🎨",
+   "t": "Alma creativa",
+   "d": "Te encanta dibujar y crear",
+   "si": {
+    "tipo": "incluye",
+    "paso": "gustos",
+    "valor": "dibujar"
+   }
+  },
+  {
+   "id": "gamer",
+   "e": "🎮",
+   "t": "Jugador estrella",
+   "d": "Los juegos te motivan",
+   "si": {
+    "tipo": "incluye",
+    "paso": "gustos",
+    "valor": "videojuegos"
+   }
+  },
+  {
+   "id": "lector",
+   "e": "📚",
+   "t": "Ratón de biblioteca",
+   "d": "Te gusta leer",
+   "si": {
+    "tipo": "incluye",
+    "paso": "gustos",
+    "valor": "leer"
+   }
+  },
+  {
+   "id": "atleta",
+   "e": "⚽",
+   "t": "Atleta",
+   "d": "El deporte es lo tuyo",
+   "si": {
+    "tipo": "incluye",
+    "paso": "gustos",
+    "valor": "deporte"
+   }
+  },
+  {
+   "id": "equipo",
+   "e": "🤝",
+   "t": "Compañero de equipo",
+   "d": "Aprendes mejor en equipo",
+   "si": {
+    "tipo": "igual",
+    "paso": "aprende",
+    "valor": "equipo"
+   }
+  },
+  {
+   "id": "manos",
+   "e": "🛠️",
+   "t": "Constructor",
+   "d": "Aprendes haciendo con las manos",
+   "si": {
+    "tipo": "igual",
+    "paso": "aprende",
+    "valor": "manos"
+   }
+  }
+ ]
+}

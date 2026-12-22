@@ -226,7 +226,8 @@ function perfilPropio(j) {
     id: String(j.p[P.ID]), apodo: String(j.p[P.APODO]), nombre: String(j.p[P.NOMBRE] || ''), lista: Number(j.p[P.LISTA]) || 0, avatar: Number(j.p[P.AVATAR]),
     grado: Number(j.p[P.GRADO]), grupo: String(j.p[P.GRUPO]), nivel: nivelDe(xp), xp: xp,
     xpEnNivel: xp % CFG.XP_POR_NIVEL, xpPorNivel: CFG.XP_POR_NIVEL,
-    monedas: Number(j.p[P.MON]), racha: Number(j.p[P.RACHA]), visitasHoy: vis, hoy: hoy
+    monedas: Number(j.p[P.MON]), racha: Number(j.p[P.RACHA]), visitasHoy: vis, hoy: hoy,
+    buzon: Number(j.prog.buzon) || 0
   };
 }
 
@@ -585,6 +586,7 @@ function _upsertNota(j, clave, r, salida) {
   var avance = Math.round(_num(r.avance, 0, 100)), aciertos = Math.round(_num(r.aciertos, 0, 999)), preg = Math.round(_num(r.preguntas, 0, 999));
   var nota = Math.round(_num(r.nota, 0, 5) * 10) / 10, semana = Math.round(_num(r.semana, 0, 99)), materia = _txt(r.materia, 40);
   var nombre = String(j.p[P.NOMBRE] || ''), apodo = String(j.p[P.APODO] || ''), grupo = String(j.p[P.GRUPO]);
+  if (avance > 0 || preg > 0) _contarDia(j, clave);   // cuenta los días distintos en que trabajó la clase (Planilla.gs)
   var previoAvance = 0;
   if (fila) {
     var previa = h.getRange(fila, N.AVANCE + 1, 1, 5).getValues()[0];   // avance, aciertos, preguntas, nota
@@ -626,7 +628,7 @@ function accionEstadoGuardarLote(req) {
       }
       if (it.resumen) { var rn = {}; xp += _upsertNota(j, _claveEstado(it.clave), it.resumen, rn); notas.push(rn); }
     });
-    if (xp > 0) guardarJugador(j);
+    if (xp > 0 || j._dirty) guardarJugador(j);
     marcarEnLinea(String(j.p[P.ID]));
     return { ok: true, t: ts, xp: xp, avisos: avisos, notas: notas };
   });
@@ -704,7 +706,9 @@ var RUTAS = {
   estadoGuardarLote: accionEstadoGuardarLote, estadoCargarPrefijo: accionEstadoCargarPrefijo, notasPropias: accionNotasPropias,
   activar: accionActivar, listaPrimerIngreso: accionListaPrimerIngreso,
   docLogin: accionDocLogin, docDatos: accionDocDatos, docPin: accionDocPin, docNota: accionDocNota,
-  docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado
+  docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado,
+  buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen,
+  diagGuardar: accionDiagGuardar, docDiagnostico: accionDocDiagnostico
 };
 
 /* ============================ PUNTOS DE ENTRADA ========================== */
@@ -887,6 +891,8 @@ function onOpen() {
       .addItem('🚪 Abrir / cerrar el primer ingreso', 'menuPrimerIngreso')
       .addItem('📊 Actualizar resumen por grupo', 'menuActualizarResumen')
       .addSeparator()
+      .addSubMenu(agregarMenuPlanillas(SpreadsheetApp.getUi()))
+      .addSeparator()
       .addItem('🔑 Restablecer PIN por apodo', 'menuRestablecerPin')
       .addItem('⭐ Dar XP a un estudiante', 'menuDarXP')
       .addItem('🚫 Bloquear / desbloquear perfil', 'menuBloquear')
@@ -935,16 +941,7 @@ function adminEliminar(apodo) {
   return conLock(function () {
     var j = cargarPorApodo(apodo);
     if (!j) throw new ErrorApi('No existe ese apodo.', 'no_existe');
-    var id = String(j.p[P.ID]);
-    // Estados (de abajo hacia arriba)
-    var he = hoja(CFG.HOJA_ESTADOS), n = he.getLastRow();
-    if (n >= 2) {
-      var ids = he.getRange(2, 1, n - 1, 1).getValues();
-      for (var i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === id) he.deleteRow(i + 2);
-    }
-    hoja(CFG.HOJA_SEG).deleteRow(j.filaS);
-    hoja(CFG.HOJA_PERFILES).deleteRow(j.filaP);
-    cache().remove('rk');
+    _purgarEstudiante(j);   // borra perfil, PIN, progreso, notas y mensajes (Planilla.gs)
     return 'Perfil eliminado: ' + apodo;
   });
 }
@@ -1148,15 +1145,12 @@ function accionDocEliminar(req) {
   _leerTokenDoc(req.token);
   return conLock(function () {
     var j = cargarJugador(String(req.id || '')); if (!j) throw new ErrorApi('No existe ese estudiante.', 'no_existe');
-    var id = String(j.p[P.ID]), apodo = String(j.p[P.APODO]), i;
-    var he = hoja(CFG.HOJA_ESTADOS), n = he.getLastRow();
-    if (n >= 2) { var ids = he.getRange(2, 1, n - 1, 1).getValues(); for (i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === id) he.deleteRow(i + 2); }
-    var hn = hoja(CFG.HOJA_NOTAS), nn = hn.getLastRow();
-    if (nn >= 2) { var kn = hn.getRange(2, N.ID + 1, nn - 1, 1).getValues(); for (i = kn.length - 1; i >= 0; i--) if (String(kn[i][0]) === id) hn.deleteRow(i + 2); }
-    hoja(CFG.HOJA_SEG).deleteRow(j.filaS); hoja(CFG.HOJA_PERFILES).deleteRow(j.filaP); cache().remove('rk');
+    var apodo = String(j.p[P.APODO] || j.p[P.NOMBRE]);
+    _purgarEstudiante(j);   // perfil, PIN, progreso, notas y mensajes (Planilla.gs)
     return { ok: true, mensaje: 'Perfil eliminado: ' + apodo + '.' };
   });
 }
+
 function accionDocEstado(req) {
   _leerTokenDoc(req.token); var e = String(req.estado || '');
   if (e !== 'Bloqueado' && e !== 'Activo') throw new ErrorApi('Estado inválido.', 'dato');
@@ -1165,4 +1159,67 @@ function accionDocEstado(req) {
     j.p[P.ESTADO] = e; j.s[S.VER] = Number(j.s[S.VER]) + 1; guardarJugador(j);
     return { ok: true, mensaje: String(j.p[P.APODO]) + ': ' + e + '.' };
   });
+}
+
+
+/* ==========================================================================================
+   DIAGNÓSTICO INICIAL (v2.1) · gustos, recuerdos del año pasado y mini retos de cada estudiante
+   Dos hojas que se crean solas la primera vez:
+     «Diagnóstico»            → una fila por estudiante y diagnóstico (aciertos, resumen de gustos)
+     «Diagnóstico respuestas» → una fila por pregunta (formato largo: ideal para tablas dinámicas en Excel)
+   El panel docente descarga ambas como Excel (.xlsx). Guardar de nuevo reemplaza lo anterior del mismo estudiante.
+   ========================================================================================== */
+var DIAG = {
+  HOJA: 'Diagnóstico', HOJA_R: 'Diagnóstico respuestas', MAX_FILAS: 120, MAX_TXT: 600,
+  CAB: ['Fecha', 'Grupo', 'Nombre completo', 'Apodo', 'Grado', 'Materia', 'Año', 'Período', 'Aciertos', 'Total', '% acierto', 'Resumen', 'ID', 'Diagnóstico'],
+  CAB_R: ['Fecha', 'Grupo', 'Nombre completo', 'Grado', 'Materia', 'Año', 'Período', 'Sección', 'Pregunta', 'Respuesta', 'Correcta (1=sí, 0=no)', 'ID', 'Diagnóstico']
+};
+function _hojaDiag(nombre, cab) {
+  var h = libro().getSheetByName(nombre);
+  if (!h) {
+    h = libro().insertSheet(nombre);
+    h.getRange(1, 1, 1, cab.length).setValues([cab]).setFontWeight('bold');
+    h.setFrozenRows(1);
+  }
+  return h;
+}
+function _celdaDiag(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').slice(0, max); }
+function _borrarDiag(h, colId, id, did) {          // borra lo anterior de este estudiante y diagnóstico (ID y Diagnóstico son columnas contiguas)
+  var n = h.getLastRow(); if (n < 2) return;
+  var v = h.getRange(2, colId, n - 1, 2).getValues();
+  for (var i = v.length - 1; i >= 0; i--) if (String(v[i][0]) === id && String(v[i][1]) === did) h.deleteRow(i + 2);
+}
+function accionDiagGuardar(req) {
+  var did = String(req.id || '');
+  if (!/^diag_[a-z0-9_]{3,40}$/.test(did)) throw new ErrorApi('Diagnóstico inválido.', 'dato');
+  var resp = req.respuestas;
+  if (!Array.isArray(resp) || resp.length < 1 || resp.length > DIAG.MAX_FILAS) throw new ErrorApi('Respuestas inválidas.', 'dato');
+  var anio = Math.round(_num(req.anio, 2020, 2100)), periodo = Math.round(_num(req.periodo, 1, 4)), grado = Math.round(_num(req.grado, 1, 11));
+  var aciertos = Math.round(_num(req.aciertos, 0, 999)), total = Math.round(_num(req.total, 0, 999)), materia = _txt(req.materia, 30);
+  return conLock(function () {
+    var j = autenticar(req.token), id = String(j.p[P.ID]), cuando = horaStr();
+    var nombre = String(j.p[P.NOMBRE] || j.p[P.APODO]), grupo = String(j.p[P.GRUPO]), apodo = String(j.p[P.APODO]);
+    var hS = _hojaDiag(DIAG.HOJA, DIAG.CAB), hR = _hojaDiag(DIAG.HOJA_R, DIAG.CAB_R);
+    _borrarDiag(hS, 13, id, did); _borrarDiag(hR, 12, id, did);
+    var f1 = hS.getLastRow() + 1;
+    hS.getRange(f1, 1, 1, 14).setNumberFormat('@');
+    hS.getRange(f1, 9, 1, 3).setNumberFormat('General');
+    hS.getRange(f1, 1, 1, 14).setValues([[cuando, grupo, nombre, apodo, grado, materia, anio, periodo, aciertos, total, total ? Math.round(aciertos / total * 100) : '', _celdaDiag(req.resumen, 500), id, did]]);
+    var filas = resp.map(function (r) {
+      var c = (r && (r.c === 1 || r.c === 0)) ? r.c : '';
+      return [cuando, grupo, nombre, grado, materia, anio, periodo, _celdaDiag(r && r.s, 60), _celdaDiag(r && r.q, 160), _celdaDiag(r && r.a, DIAG.MAX_TXT), c, id, did];
+    });
+    var f2 = hR.getLastRow() + 1;
+    hR.getRange(f2, 1, filas.length, 13).setNumberFormat('@');
+    hR.getRange(f2, 11, filas.length, 1).setNumberFormat('General');
+    hR.getRange(f2, 1, filas.length, 13).setValues(filas);
+    return { ok: true, guardado: filas.length };
+  });
+}
+function accionDocDiagnostico(req) {
+  _leerTokenDoc(req.token);
+  var hs = libro().getSheetByName(DIAG.HOJA), hr = libro().getSheetByName(DIAG.HOJA_R), out = { ok: true, hora: horaStr(), resumen: [], respuestas: [] };
+  if (hs && hs.getLastRow() >= 2) out.resumen = hs.getRange(2, 1, hs.getLastRow() - 1, DIAG.CAB.length).getValues();
+  if (hr && hr.getLastRow() >= 2) out.respuestas = hr.getRange(2, 1, Math.min(hr.getLastRow() - 1, 60000), DIAG.CAB_R.length).getValues();
+  return out;
 }

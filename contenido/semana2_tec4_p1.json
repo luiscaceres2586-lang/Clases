@@ -105,7 +105,9 @@
      "d": "Nos ayuda a comunicarnos, movernos, estudiar y cuidarnos."
     }
    ],
-   "id": "t03"
+   "id": "t03",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-que.svg",
+   "alt": "Misión 1 · ¿Qué es la tecnología?"
   },
   {
    "type": "enlazar",
@@ -356,7 +358,9 @@
      "d": "Así duran más y no hay accidentes."
     }
    ],
-   "id": "t09"
+   "id": "t09",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-artefactos.svg",
+   "alt": "Misión 2 · Artefactos de la casa y de la escuela"
   },
   {
    "type": "drag",
@@ -580,7 +584,9 @@
      "ej": "Cartas → mensajes de celular"
     }
    ],
-   "id": "t14"
+   "id": "t14",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-ayuda.svg",
+   "alt": "Misión 3 · La tecnología nos ayuda"
   },
   {
    "type": "enlazar",
@@ -785,7 +791,9 @@
      "d": "Pregunta al docente antes de probar algo nuevo."
     }
    ],
-   "id": "t19"
+   "id": "t19",
+   "imagen": "../../recursos/imagenes/tec4-p1/w2-uso.svg",
+   "alt": "Misión 4 · Uso responsable de la tecnología"
   },
   {
    "type": "drag",

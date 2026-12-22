@@ -52,7 +52,7 @@ function pintar(){
     if(c.classList.contains('cam-verde')){var cr=D.createElement('img');cr.className='mn-cri';cr.alt='';cr.src=R+'imagenes/interfaz/mapa/cristal.webp';c.appendChild(cr)}
     var t=c.querySelector('.cam-nota'),v=t?parseFloat(t.textContent.replace(/[^0-9.]/g,'')):0,e=v>=4.5?3:v>=3.8?2:v>=3?1:0;
     if(c.classList.contains('cam-verde'))ok++;estrellas+=e;
-    var num=parseInt(c.querySelector('.cam-numero').textContent.replace(/\D/g,'')),d=null;try{d=obtenerDataSemana(null,num)}catch(x){}
+    var num=parseInt(c.querySelector('.cam-numero').textContent.replace(/\D/g,'')),d=null;d=window.AulaProgresoV2?AulaProgresoV2.semana(num):null;
     var nota=d&&d.nota!=null?parseFloat(d.nota)||0:v,av=d?Math.max(0,Math.min(100,parseInt(d.porcentajeAvance)||0)):0,fin=av>=100;
     var info=D.createElement('span');info.className='mn-info'+(nota>0?(fin?' fin':' par'):'');
     var nt=D.createElement('b');nt.textContent=nota>0?nota.toFixed(1):'—';var br=D.createElement('span'),fi=D.createElement('i'),tx=D.createElement('small');fi.style.width=av+'%';tx.textContent=av+'%';br.appendChild(fi);br.appendChild(tx);info.appendChild(nt);info.appendChild(br);c.appendChild(info);

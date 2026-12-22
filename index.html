@@ -430,13 +430,28 @@ footer small{display:block;font-size:.8rem;opacity:.85;margin-top:2px;font-weigh
 .mas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px}.btn.mini{font-size:.78rem;padding:6px 14px;min-height:0;letter-spacing:.02em}
 .op small:empty{display:none}
 @media(max-width:600px){.ops:not(.per){grid-template-columns:repeat(2,1fr)}.ops:not(.per) .op img{height:84px}.sl.on{min-height:0}}
-/* ===== panel «Usar sin internet» ===== */
-.offp{max-width:760px;margin:14px auto;background:rgba(255,255,255,.88);border:4px solid #fff;border-radius:26px;padding:16px 18px;color:#0b1a5c;box-shadow:0 14px 30px rgba(10,50,140,.25)}
-.offp h3{margin:0 0 6px;font-size:1.4rem}.offp p{margin:6px 0;font-weight:700}
-.off-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-top:2px dashed rgba(11,26,92,.2)}
-.off-t{flex:1 1 220px}.off-t b{display:block}.off-t small,.off-fila>small{font-weight:800;opacity:.85}
-.off-bar{display:none;flex:1 0 100%;height:14px;border-radius:99px;background:rgba(11,26,92,.15);overflow:hidden}.off-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#16a34a);transition:width .2s}
-.off-aviso{color:#b3202e}
+/* ===== panel «Usar sin internet»: tarjetas por período ===== */
+.offp{max-width:940px;margin:14px auto;background:rgba(255,255,255,.92);border:4px solid #fff;border-radius:28px;padding:18px 18px 20px;color:#0b1a5c;box-shadow:0 14px 30px rgba(10,50,140,.25)}
+.off-head{text-align:center}.off-head h3{margin:0 0 4px;font-size:clamp(1.25rem,3.4vw,1.7rem)}.off-head p{margin:4px auto;font-weight:700;max-width:560px}
+.off-zip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin:14px 0 16px;padding:14px 18px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#0b1440,#1d4fd8);box-shadow:0 6px 0 #07103a,0 12px 22px rgba(10,50,140,.3)}
+.off-t{flex:1 1 240px}.off-t b{display:block;font-size:1.05rem}.off-t small{font-weight:700;opacity:.92}
+.off-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.off-card{--c:#2f6bff;--c2:#1d4fd8;display:flex;flex-direction:column;border-radius:24px;background:#fff;border:3px solid var(--c);overflow:hidden;box-shadow:0 7px 0 rgba(11,26,92,.18),0 14px 24px rgba(10,50,140,.16);transition:transform .15s}
+.off-card:hover{transform:translateY(-3px)}
+.off-top{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2))}
+.off-num{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--c);font:900 1.7rem "Arial Rounded MT Bold","Arial Black",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.off-tt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}.off-tt b{font-size:1.15rem;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.off-tag{font-size:.7rem;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.28);white-space:nowrap}
+.off-body{display:flex;flex-direction:column;gap:9px;padding:14px;flex:1}
+.off-cur{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-weight:800;font-size:.9rem}
+.off-size{font-weight:900;font-size:.85rem;color:var(--c2)}
+.off-est{font-weight:800;font-size:.82rem;padding:6px 10px;border-radius:12px;background:rgba(11,26,92,.07)}
+.off-est.ok{background:#dcfce7;color:#14532d}.off-est.mal{background:#fee2e2;color:#b3202e}
+.off-bar{display:none;height:14px;border-radius:99px;background:rgba(11,26,92,.15);overflow:hidden}.off-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#16a34a);transition:width .2s}
+.off-pr{font-weight:800;opacity:.85;min-height:1em}
+.off-card .btn{width:100%;margin-top:auto;font-size:.88rem;padding:11px 12px}
+.off-card.pronto{filter:grayscale(.85);opacity:.75}.off-vacio{margin:0;font-weight:800;text-align:center;padding:18px 4px}
+.off-cargando{text-align:center;font-weight:800}
 /* ===== ventana de entrada y PIN: claras y brillantes ===== */
 .gate{background:radial-gradient(800px 420px at 12% -4%,rgba(255,255,255,.7),transparent 62%),radial-gradient(700px 420px at 92% 18%,rgba(255,236,150,.55),transparent 60%),linear-gradient(180deg,#2f8cff 0%,#5ab8ff 52%,#c4ecff 100%)}
 .gbox{background:linear-gradient(180deg,#3d8dff,#2764e6);border:5px solid #fff;box-shadow:0 10px 0 #1a47b3,0 26px 48px rgba(10,50,140,.45)}
@@ -529,8 +544,8 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
 @media (prefers-reduced-motion:reduce){.pt-card img,.pt-logo img,.pt-jugar,.pt-nube,.pt-sol{animation:none!important}}
 </style>
 
-<script src="recursos/js/aula-config.js?v=20261110a"></script>
-<script src="recursos/js/aula-contexto.js?v=20261212a"></script>
+<script src="recursos/js/aula-config.js?v=20261217a"></script>
+<script src="recursos/js/aula-contexto.js?v=20261217a"></script>
 <script src="recursos/js/aula-notas.js?v=1"></script>
 <script src="recursos/js/aula-fx.js?v=2"></script>
 </head>
@@ -831,7 +846,7 @@ function cfLoop(){cx.clearRect(0,0,cfc.width,cfc.height);parts=parts.filter(func
 
 /* ============ NOTAS: chip del HUD, promedio por mundo y detalle por semana ============ */
 var AREA_DE={aritmetica:'mat',tecnologia:'tec'};
-function periodoVisible(){return +((window.AULA_CONFIG||{}).PERIODO_ACTUAL)||4}
+function periodoVisible(){return +((window.AULA_CONFIG||{}).PERIODO_ACTUAL)||1}
 function fmtNota(n){return (Math.round(n*10)/10).toFixed(1)}
 function pintarNotas(){
   var N=window.AulaNotas;if(!N)return;
@@ -1281,7 +1296,7 @@ else if(SES){
 
 /* ============ INICIO POR PÁGINAS: Grado → Área → Período (una pregunta por pantalla) ============ */
 (function(){
-var C=window.AULA_CONFIG||{},ACT=+C.PERIODO_ACTUAL||4,LISTOS=C.PERIODOS_LISTOS||[4],IM='recursos/imagenes/';
+var C=window.AULA_CONFIG||{},ACT=+C.PERIODO_ACTUAL||1,LISTOS=C.PERIODOS_LISTOS||[1],IM='recursos/imagenes/';
 var AREAS={aritmetica:{n:'Aritmética',i:'🔢',k:'#ffb020'},tecnologia:{n:'Tecnología',i:'💻',k:'#22d3ee'}};
 var COL=[['#d9ffec','#1fa86a'],['#eadfff','#6d3fe0'],['#ffdbe8','#e03a72'],['#fff3c2','#d9a100']];
 var S={p:0,g:0,a:'',auto:false,pend:0},sl=[].slice.call(document.querySelectorAll('.sl')),pts=[].slice.call(document.querySelectorAll('#pasos i'));

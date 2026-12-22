@@ -3,7 +3,7 @@
 var D=document,dash=D.getElementById('screen-dashboard');if(!dash)return;
 var R=D.currentScript.src.split('js/')[0]+'imagenes/interfaz/barra/',path=location.pathname,tec=/tecnologia/i.test(path),p=tec?'t_':'m_';
 var P=+((path.match(/periodo-(\d)/)||[])[1]||1),G=(path.match(/-([45])\//)||[])[1]||'4';
-var ACT=(window.AULA_CONFIG&&AULA_CONFIG.PERIODO_ACTUAL)||4;
+var ACT=(window.AULA_CONFIG&&AULA_CONFIG.PERIODO_ACTUAL)||1;
 function urlP(n){return path.replace(/periodo-\d/,'periodo-'+n).replace(/_p\d\.html/,'_p'+n+'.html')}
 var st=D.createElement('style');st.textContent=`
 body.bc-on #aula-ctx,body.bc-on #app-header,body.bc-on #btn-inicio-flotante{display:none!important}
@@ -29,7 +29,7 @@ body.bc-on #bc{display:flex}
 @media(max-width:760px){.bc-cur{margin-left:auto;font-size:1rem;text-align:right}.bc-menu{width:100%;justify-content:space-between;gap:2px}.bc-b{width:auto;flex:1;min-width:0;font-size:.55rem}.bc-b img{width:26px;height:26px}.bc-av{width:36px;height:36px}}`;
 D.head.appendChild(st);
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function semanas(){try{return INDEX_SEMANAS_META.map(function(s){var d=null;try{d=obtenerDataSemana(null,s.num)}catch(e){}
+function semanas(){try{return INDEX_SEMANAS_META.map(function(s){var d=null;d=window.AulaProgresoV2?AulaProgresoV2.semana(s.num):null;
   var n=d&&d.nota!=null?parseFloat(d.nota)||0:0,a=d?Math.min(100,parseInt(d.porcentajeAvance)||0):0;return{s:s,nota:n,av:a,ok:!!s.archivo&&s.disponible!==false}})}catch(e){return[]}}
 function entrar(x){abrirSemana(x.s.num,x.s.archivo,x.s.tema)}
 var bar=el('div');bar.id='bc';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Menú del curso');

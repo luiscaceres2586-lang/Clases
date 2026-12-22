@@ -23,7 +23,7 @@ def imagenes_de(archivos):
 cursos = {}
 for d in sorted(glob.glob(os.path.join(RAIZ, 'periodo-*', '*-*'))):
     fs = [f for f in glob.glob(os.path.join(d, '*')) if os.path.isfile(f) and not f.endswith('.gitkeep') and not os.path.basename(f).startswith('_')]
-    if any(os.path.basename(f).startswith('semana') for f in fs):
+    if any(os.path.basename(f).startswith(('semana', 'diagnostico_')) for f in fs):
         per = os.path.basename(os.path.dirname(d)).split('-')[1]; cursos[f'{per}-{os.path.basename(d)}'] = [item(f) for f in sorted(fs) + imagenes_de(fs)]
 m = {'nucleo': [item(p) for p in sorted(set(nucleo))], 'cursos': cursos}
 open(os.path.join(RAIZ, 'offline-manifest.json'), 'w', encoding='utf-8').write(json.dumps(m, ensure_ascii=False, indent=0))

@@ -1,14 +1,23 @@
 # -*- coding: utf-8 -*-
 """Convierte contenido/semanaN_tec4_p1.json al motor «monolito» de las clases de Aritmética P1
 (panel lateral, nota, vidas, ARIA...) cambiando solo paleta, íconos y contenido."""
-import json, re, sys, html, os
+import json, re, sys, html, os, base64
 sys.path.insert(0, os.path.dirname(__file__))
 from scan import find_const, find_func
+from memoria_parche import ICONOS_JS
 
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 # Plantilla congelada: es la clase semana8_mat4_p1 de Aritmética (motor y diseño del Aula). No se edita a mano.
 TPL = open(os.path.join(REPO, 'recursos', 'plantillas', 'monolito-base-p1.html'), encoding='utf-8').read()
 IMGP = '../../recursos/imagenes/'
+
+def uri(ruta_rel, base_dir):
+    """Incrusta una imagen como data URI (así la clase pesa y funciona sin cargar archivos sueltos)."""
+    f = os.path.normpath(os.path.join(base_dir, ruta_rel))
+    if not os.path.exists(f):
+        return ruta_rel
+    mime = {'.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg'}.get(os.path.splitext(f)[1].lower(), 'application/octet-stream')
+    return f'data:{mime};base64,' + base64.b64encode(open(f, 'rb').read()).decode()
 
 def E(x):  # texto seguro para HTML dentro de plantilla JS
     return html.escape(str(x), quote=False).replace('`', "'").replace('${', '$ {').replace('\\', '/')
@@ -110,19 +119,23 @@ def build(c, cuad, mini=None, area_label='Tecnología e Informática'):
             p.setdefault('ej', p.get('ejemplo', ''))
 
     # ===== IMG =====
-    imgs = {}
     keys = ['t_a', 't_b', 't_c', 't_d', 't_e', 't_f']
-    for i, inf in enumerate(infos[:6]):
-        imgs[keys[i]] = inf['imagen']
+    ban = os.path.join(REPO, 'recursos', 'imagenes', 'tec4-p1', 'banners')
+    imgs = {}
+    for i in range(6):
+        bp = os.path.join(ban, f's{n}-{i+1}.png')
+        if os.path.exists(bp):
+            imgs[keys[i]] = uri(os.path.relpath(bp, os.path.join(REPO, 'periodo-1', 'tecnologia-4')), os.path.join(REPO, 'periodo-1', 'tecnologia-4'))
+        elif i < len(infos):
+            imgs[keys[i]] = infos[i]['imagen']
     base = ['chip_pieza_correcta', 'chip_sigue_armando', 'char_robot', 'logo_lockup']
     a, b = find_const(t, 'IMG'); bloque = t[a:b]
     keep = [l for l in bloque.split('\n') if any(l.strip().startswith(k + ':') for k in base)]
     lines = [l.rstrip(',') for l in keep] + [f'  {k}: {J(v)}' for k, v in imgs.items()]
-    # título / meta: reutiliza las imágenes de la semana
-    first, last = infos[0]['imagen'], infos[-1]['imagen']
-    lines += [f'  t_titulo: {J(first)}', f'  t_meta: {J(last)}', f'  t_mapa: {J(infos[len(infos)//2]["imagen"])}']
-    t = rep_const(t, 'IMG', 'const IMG = {\n' + ',\n'.join(lines) + '\n};')
-    IK = lambda i: f'IMG.{keys[min(i, len(infos)-1)]}'
+    ultima = [k for k in keys if k in imgs][-1]
+    t = rep_const(t, 'IMG', 'const IMG = {\n' + ',\n'.join(lines) + '\n};\nIMG.t_titulo = IMG.t_a; IMG.t_mapa = IMG.t_c || IMG.t_a; IMG.t_meta = IMG.' + ultima + ';')
+    IK = lambda i: f'${{IMG.{keys[min(i, len([k for k in keys if k in imgs]) - 1)]}}}'
+    HAY = len([k for k in keys if k in imgs])
 
     # ===== datos simples =====
     t = rep_const(t, 'SEMANA_NUM', f'const SEMANA_NUM = {n};')
@@ -168,7 +181,7 @@ def build(c, cuad, mini=None, area_label='Tecnología e Informática'):
         for j, inf in enumerate(gr):
             gi = infos.index(inf)
             pas = ''.join(f'<p style="font-size:.88rem;line-height:1.7;margin-top:4px">{"①②③④"[x]} <strong>{E(p["t"])}</strong>: {E(p["d"])} <em style="color:var(--muted)">(Ej.: {E(p["ej"])})</em></p>' for x, p in enumerate(inf['pasos'][:4]))
-            out += img_block(inf['imagen'], inf['alt'], 460 if j == 0 else 440)
+            out += img_block(IK(gi), inf['alt'], 460 if j == 0 else 440)
             out += ttag(strip_pre(inf['titulo']).upper(), 'gr' if j % 2 == 0 else 'gd')
             out += mc(E(inf['texto']), 'Ejemplo: ' + E(inf['ejemplo'])) + pas + '<div style="height:8px"></div>'
         pv = gr[-1]['previa']
@@ -191,12 +204,12 @@ def build(c, cuad, mini=None, area_label='Tecnología e Informática'):
     if ord_:
         pasos_o = ''.join(f'<p style="font-size:.95rem;font-weight:800;margin:6px 0;color:var(--primary-dark)">{"①②③④⑤⑥"[i]} {E(x)}</p>' for i, x in enumerate(ord_[0]['items']))
     hechos = ''.join(f'<p style="font-size:.88rem;line-height:1.6;margin:4px 0;color:var(--text2)">{"✅" if it["correcta"] == 0 else "❌"} {E(it["texto"])}: <em>{E(it["porQue"])}</em></p>' for it in relitems[:4])
-    s11 = img_block(infos[min(3, g - 1)]['imagen'], infos[min(3, g - 1)]['alt'], 440) + ttag('🪜 EL ORDEN IMPORTA', 'gd') + \
+    s11 = img_block(IK(4 if HAY >= 5 else min(3, g - 1)), infos[min(3, g - 1)]['alt'], 440) + ttag('🪜 EL ORDEN IMPORTA', 'gd') + \
         mc(E(ord_[0]['instruccion']) if ord_ else 'Repasa el orden de los pasos.', E(ord_[0]['porQue']) if ord_ else '') + (f'<div class="mc" style="margin-bottom:12px">{pasos_o}</div>' if pasos_o else '') + \
         (ttag('🔎 DATOS CLAVE', 'gr') + f'<div class="mc" style="margin-bottom:12px">{hechos}</div>' if hechos else '')
     tareas = ''.join(f'<p>{["✏️", "🧩", "📝", "🔍", "🎨"][i % 5]} {E(x)}</p>' for i, x in enumerate(taller[:5]))
     ab = by('abierta')
-    s14 = img_block(infos[0]['imagen'], infos[0]['alt'], 440) + ttag('🏡 PARA TU CUADERNO', 'gr') + caja('📝 Taller de la semana:', [x.replace('✏️ ', '') for x in [tareas]] if False else [f'{["✏️", "🧩", "📝", "🔍", "🎨"][i % 5]} {E(x)}' for i, x in enumerate(taller[:5])]) + \
+    s14 = img_block(IK(5 if HAY >= 6 else 0), infos[0]['alt'], 440) + ttag('🏡 PARA TU CUADERNO', 'gr') + caja('📝 Taller de la semana:', [x.replace('✏️ ', '') for x in [tareas]] if False else [f'{["✏️", "🧩", "📝", "🔍", "🎨"][i % 5]} {E(x)}' for i, x in enumerate(taller[:5])]) + \
         (mc('🗣️ Cuéntaselo a tu familia: ' + E(ab[0]['prompts'][0])) if ab else '')
 
     infos_sl = [
@@ -394,6 +407,33 @@ def build(c, cuad, mini=None, area_label='Tecnología e Informática'):
     t = sub1(t, "{qKey:'quiz1',nombre:'Quiz 1',pregs:8}", "{qKey:'quiz1',nombre:'Quiz 1',pregs:" + str(n1) + "}")
     t = sub1(t, "{qKey:'quiz2',nombre:'Quiz 2',pregs:8}", "{qKey:'quiz2',nombre:'Quiz 2',pregs:" + str(n2) + "}")
     t = sub1(t, "{qKey:'evalFinal',nombre:'Evaluación Final',pregs:14}", "{qKey:'evalFinal',nombre:'Evaluación Final',pregs:" + str(nf) + "}")
+
+    # ===== juego extra: memoria de parejas (tarjetas del tamaño del texto y con dibujo pequeño) =====
+    me = by('memoria')
+    mp = [{'a': x['a'], 'b': x['b']} for x in (me[0]['pares'] if me else [{'a': q['izq'], 'b': q['der']} for q in en['pares']])][:5]
+    mem_js = ("const MEM_PARES = " + J(mp) + ";\nconst MEM_ICONOS = " + ICONOS_JS + ";\nlet MEMJ = null;\n"
+        "function memEsc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\"/g,'&quot;');}\n"
+        "function memIcono(t,lado){const n=String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();for(const [re,e] of MEM_ICONOS){if(new RegExp(re).test(n))return e;}return lado==='a'?'🧩':'💡';}\n"
+        "function memIniciar(){const n=MEM_PARES.length,c=[...Array(2*n).keys()];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}MEMJ={c:c,vol:[],hechos:[],jug:0,bloq:false,fb:''};}\n"
+        "function memCartas(){const n=MEM_PARES.length,g=MEMJ;return g.c.map((v,i)=>{const p=v%n,lado=v<n?'a':'b',par=g.hechos.includes(p),vis=par||g.vol.includes(i),txt=MEM_PARES[p][lado],w=Math.round(Math.min(176,Math.max(98,24+8.5*Math.min(String(txt).length,17))));\n"
+        "  return `<button type=\"button\" class=\"mem-c ${par?'par':vis?'vista':''}\" style=\"width:${w}px\" ${par?'disabled':''} onclick=\"memClick(${i})\" aria-label=\"${vis?memEsc(txt):'Carta oculta'}\">${vis?`<span class=\"mi\">${memIcono(txt,lado)}</span><span class=\"mt\">${memEsc(txt)}</span>`:'<span class=\"mi\">❓</span>'}</button>`;}).join('');}\n"
+        "function memBloque(){if(!MEMJ)memIniciar();const g=MEMJ,n=MEM_PARES.length,fin=g.hechos.length===n;\n"
+        "  return `<div id=\"mem-box\" class=\"mem-box\"><p class=\"mem-t\">🧠 Juego extra: memoria de parejas</p><p class=\"mem-s\">Toca dos cartas: si son pareja se quedan descubiertas. <strong>Jugadas: ${g.jug} · Parejas: ${g.hechos.length}/${n}</strong></p><div class=\"mem-grid\">${memCartas()}</div><p class=\"mem-f\">${fin?'🎉 ¡Todas las parejas en '+g.jug+' jugadas!':g.fb}</p><button class=\"mbtn\" style=\"margin-top:6px\" onclick=\"memReiniciar()\">🔄 Jugar otra vez</button></div>`;}\n"
+        "function memPintar(){const b=document.getElementById('mem-box');if(b){const t=document.createElement('div');t.innerHTML=memBloque();b.replaceWith(t.firstChild);}}\n"
+        "function memReiniciar(){memIniciar();memPintar();}\n"
+        "function memClick(i){const g=MEMJ,n=MEM_PARES.length;if(!g||g.bloq||g.vol.includes(i)||g.hechos.includes(g.c[i]%n))return;g.vol.push(i);\n"
+        "  if(g.vol.length===2){g.jug++;const pa=g.c[g.vol[0]]%n,pb=g.c[g.vol[1]]%n;if(pa===pb){g.hechos.push(pa);g.vol=[];g.fb='✅ ¡Pareja!';if(g.hechos.length===n){try{dispararConfeti({particleCount:70,spread:75,origin:{y:.6}});}catch(e){}}}\n"
+        "  else{g.bloq=true;g.fb='❌ No son pareja, inténtalo otra vez';setTimeout(()=>{g.vol=[];g.bloq=false;g.fb='';memPintar();},900);}}memPintar();}\n")
+    t = sub1(t, "function rMatch(s) {", mem_js + "function rMatch(s) {")
+    a, b = find_func(t, 'rMatch'); fn = t[a:b]
+    cola = "✅ Completado</p></div>`}`;\n}"
+    assert fn.endswith(cola), repr(fn[-80:])
+    t = t[:a] + fn[:-len("`}`;\n}")] + "`}\n    ${memBloque()}`;\n}" + t[b:]
+    css_mem = (".mem-box{margin-top:16px;padding:12px;border:3px dashed var(--accent2);border-radius:14px;background:#fff}.mem-t{font-family:var(--font-ui);color:var(--primary-dark);font-size:.9rem;margin-bottom:4px}"
+               ".mem-s{font-size:.8rem;color:var(--text2);margin-bottom:8px}.mem-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0}"
+               ".mem-c{flex:0 0 auto;min-height:84px;border:3px solid var(--accent2);border-radius:14px;background:linear-gradient(135deg,var(--accent2),var(--primary));color:#fff;font:inherit;cursor:pointer;padding:8px 10px;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.2}"
+               ".mem-c .mi{font-size:1.7rem;line-height:1}.mem-c .mt{font-size:.85rem;font-weight:700}.mem-c.vista{background:#fff;color:#1f2937}.mem-c.par{background:#dcfce7;color:#14532d;border-color:#22c55e;cursor:default}.mem-f{min-height:1.2em;font-weight:800;font-size:.85rem;color:var(--primary-dark)}")
+    i = t.index('</style>'); t = t[:i] + css_mem + '\n' + t[i:]
 
     # ===== paleta Tecnología (solo color) =====
     for x, y in [('--primary:#D93025;', '--primary:#1D4ED8;'), ('--primary-light:#FFE9E5;', '--primary-light:#E8F0FF;'), ('--accent:#FFC21A;', '--accent:#FFB800;'), ('--accent2:#0B8A75;', '--accent2:#8B3DF0;'),

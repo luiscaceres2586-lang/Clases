@@ -8,3 +8,6 @@ docente-claves*.txt
 _prueba*.html
 *.pyc
 __pycache__/
+
+# Banners de Tecnología P1 (fuente de las imágenes incrustadas; se regeneran con herramientas/monolito_tec/ilustrar.py)
+recursos/imagenes/tec4-p1/banners/

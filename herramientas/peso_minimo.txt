@@ -1,0 +1,5 @@
+# Peso mínimo de las clases (en MB) y las clases a las que se aplica.
+# Si una clase pesa menos, herramientas/verificar_peso.py lo avisa en rojo (la clase está incompleta: le faltan gráficos, juegos o contenido).
+MINIMO_MB = 2
+periodo-1/aritmetica-4/semana*_mat4_p1.html
+periodo-1/tecnologia-4/semana*_tec4_p1.html

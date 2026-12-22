@@ -53,8 +53,8 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
 </style>
 <link rel="stylesheet" href="../../recursos/css/aula-juego-v38.css">
 <link rel="stylesheet" href="../../recursos/css/aula-claro.css?v=1">
-<script src="../../recursos/js/aula-config.js?v=20261110a"></script>
-<script src="../../recursos/js/aula-contexto.js?v=20261215d"></script>
+<script src="../../recursos/js/aula-config.js?v=20261217a"></script>
+<script src="../../recursos/js/aula-contexto.js?v=20261217a"></script>
 </head>
 <body>
 <div id="fx-intro" role="dialog" aria-label="Inicio de la misión">
@@ -866,9 +866,9 @@ Object.assign(CLAVE_HECHO, { enlazar: 'enl_done_', ordenar: 'ord_done_', memoria
     '.v28-ord .it{flex:1;min-height:46px;text-align:left;padding:8px 10px;border:2px solid #64748b;border-radius:12px;background:#fff;color:#1f2937;font:inherit;cursor:pointer}' +
     '.v28-ord .it.sel{outline:4px solid #fbbf24}.v28-ord .it.bien{border-color:#22c55e;background:#dcfce7}.v28-ord .it.mal{border-color:#f59e0b;background:#fef3c7}' +
     '.v28-ord .n{min-width:28px;height:28px;border-radius:50%;background:#6d28d9;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}' +
-    '.v28-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}' +
-    '.v28-mem button{aspect-ratio:1/1.05;border:3px solid #6d28d9;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#3b82f6);color:#fff;font:inherit;font-size:1.6rem;cursor:pointer;padding:4px;touch-action:manipulation}' +
-    '.v28-mem button.vista{background:#fff;color:#1f2937;font-size:.8rem;font-weight:600}.v28-mem button.par{background:#dcfce7;color:#14532d;border-color:#22c55e;font-size:.8rem;font-weight:600;cursor:default}' +
+    '.v28-mem{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0}' +
+    '.v28-mem button{flex:0 0 auto;min-height:84px;border:3px solid #6d28d9;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#3b82f6);color:#fff;font:inherit;cursor:pointer;padding:8px 10px;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.2}.v28-mem button .mi{font-size:1.7rem;line-height:1}.v28-mem button .mt{font-size:.85rem;font-weight:700}' +
+    '.v28-mem button.vista{background:#fff;color:#1f2937}.v28-mem button.par{background:#dcfce7;color:#14532d;border-color:#22c55e;cursor:default}' +
     '.v28-hud{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:6px 0}.v28-barra{height:12px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin:6px 0}' +
     '.v28-barra i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);border-radius:8px}' +
     '.v28-rel .grande{display:block;width:100%;min-height:58px;margin:8px 0;font-size:1.1rem}.v28-rel .enun{font-size:1.2rem;text-align:center;padding:14px 6px}' +
@@ -926,13 +926,17 @@ function rOrdenar(s) {
 }
 
 // ───────── 3 · MEMORIA (parejas de cartas) ─────────
+const V28_ICONOS = [['mouse|raton','🖱️'],['teclado','⌨️'],['monitor|pantalla','🖥️'],['impresora','🖨️'],['computador|computadora|laptop|portatil|equipo','💻'],['wifi|inalambr','📶'],['internet|telarana|\\bred\\b','🌐'],['navegador|chrome|edge|firefox','🧭'],['buscador|google|bing|buscar','🔎'],['correo|carta|mensaje|email','✉️'],['chat|conversa','💬'],['videollamada|video','📹'],['celular|telefono|movil','📱'],['contrasena|clave|candado|privad','🔒'],['seguro|seguridad|proteg|escudo','🛡️'],['netiqueta|respeto|amable|gracias','🤝'],['tijera|cortar','✂️'],['martillo|clavar','🔨'],['destornillador|atornill|tornillo','🪛'],['regla|medir|metro','📏'],['lapiz|escribir','✏️'],['cuaderno|libreta','📓'],['grapadora|grapa','📎'],['arbol|bosque','🌳'],['madera','🪵'],['lana|oveja','🐑'],['algodon|camiseta','👕'],['hierro|metal|mineral|roca|piedra','⛏️'],['arcilla|vasija|alfar','🏺'],['mochila|tejid|tejer|telar','🧶'],['fabrica|industr|serie|maquina','🏭'],['robot','🤖'],['artesan|a mano','🖐️'],['natural|planta|flor|\\brio\\b|montana','🌿'],['artificial|carro|casa','🏠'],['procesado|jugo|botella','🧃'],['agua|lluvia','💧'],['animal|vaca|leche|cuero','🐄'],['vegetal','🌱'],['sumar|suma\\b','➕'],['restar|resta\\b','➖'],['multiplic','✖️'],['divis|repartir','➗'],['fraccion|mitad|cuarto|pizza','🍕'],['decimal','🔢'],['dinero|moneda|precio|cambio','💰'],['reloj|hora|tiempo','⏰'],['area|perimetro|angulo|triangulo|cuadrado|circulo|figura','📐'],['numero|cifra|valor','🔢'],['norma|orden','📜'],['postura|espalda|cuerpo','🧍'],['apag','🔌'],['semaforo|rojo|verde','🚦'],['ayuda|adulto|familia','🧑‍🤝‍🧑'],['dato','🗂️'],['herramienta','🧰'],['idea|inventa|invento','💡'],['necesidad','🎯'],['problema|reto','🧩']];
+function v28Ico(t, lado, par) { const o = lado === 'a' ? (par && par.ia) : (par && par.ib); if (o) return o; const n = String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  for (const [re, e] of V28_ICONOS) if (new RegExp(re).test(n)) return e; return lado === 'a' ? '🧩' : '💡'; }
+function v28MemW(t) { return Math.round(Math.min(176, Math.max(98, 24 + 8.5 * Math.min(String(t).length, 17)))); }
 function rMemoria(s) {
   const g = v28G(s), n = s.pares.length; if (!g.cartas) { g.cartas = v28Mezcla(2 * n, s.id + 'm', false); g.vol = []; g.hechos = []; g.jug = 0; }
   const estrellas = g.hechos.length === n ? (g.jug <= n + 2 ? 3 : g.jug <= 2 * n ? 2 : 1) : 0;
   return '<h2>' + esc(s.titulo) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '') +
     tarjeta('Encuentra las parejas ocultas.', 'Toca dos cartas: si son pareja se quedan descubiertas.', 'Descubre todas las parejas (o «No me sale»).', 'Jugadas: ' + g.jug + ' · Parejas: ' + g.hechos.length + '/' + n) +
     '<div class="v28-mem">' + g.cartas.map((c, i) => { const p = c % n, cara = c < n ? 'a' : 'b', par = g.hechos.includes(p), vis = par || g.vol.includes(i);
-      return '<button type="button" data-test="mem-carta" data-accion="v28-mem" data-i="' + i + '" data-p="' + p + '" data-l="' + cara + '" class="' + (par ? 'par' : vis ? 'vista' : '') + '"' + (par ? ' disabled' : '') + ' aria-label="' + (vis ? esc(s.pares[p][cara]) : 'Carta oculta') + '">' + (vis ? esc(s.pares[p][cara]) : '❓') + '</button>'; }).join('') + '</div>' +
+      return '<button type="button" data-test="mem-carta" data-accion="v28-mem" data-i="' + i + '" data-p="' + p + '" data-l="' + cara + '" class="' + (par ? 'par' : vis ? 'vista' : '') + '" style="width:' + v28MemW(s.pares[p][cara]) + 'px"' + (par ? ' disabled' : '') + ' aria-label="' + (vis ? esc(s.pares[p][cara]) : 'Carta oculta') + '">' + (vis ? '<span class="mi">' + v28Ico(s.pares[p][cara], cara, s.pares[p]) + '</span><span class="mt">' + esc(s.pares[p][cara]) + '</span>' : '<span class="mi">❓</span>') + '</button>'; }).join('') + '</div>' +
     (g.hechos.length === n ? '<p data-test="mem-fb">🎉 ¡Todas las parejas! ' + '⭐'.repeat(estrellas) + '☆'.repeat(3 - estrellas) + ' en ' + g.jug + ' jugadas.</p>' : '<p data-test="mem-fb">' + (g.fb || '') + '</p>');
 }
 

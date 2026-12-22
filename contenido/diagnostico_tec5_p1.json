@@ -1,0 +1,880 @@
+{
+ "id": "diag_tec5_p1",
+ "materia": "Tecnología",
+ "area": "tec",
+ "grado": 5,
+ "periodo": 1,
+ "anio": 2027,
+ "mundo": "t5",
+ "titulo": "Misión Explorador: Tecnología 5°",
+ "ruta": "periodo-1/tecnologia-5/diagnostico_tec5_p1.html",
+ "volver": "index_tecnologia5_p1.html",
+ "intro": [
+  "🎮 No es un examen: ¡no tiene nota!",
+  "🧭 Recorrerás 5 estaciones con juegos y preguntas",
+  "💬 Cuéntame con sinceridad: aquí no hay respuestas malas",
+  "⏱️ Dura unos 15 minutos"
+ ],
+ "estaciones": [
+  {
+   "id": "yo",
+   "titulo": "Conóceme",
+   "icono": "🧭",
+   "color": "#7c3aed",
+   "guia": "sakura",
+   "sub": "Quiero saber quién eres y qué te hace sonreír.",
+   "pasos": [
+    {
+     "id": "duelos",
+     "tipo": "duelo",
+     "etiqueta": "Duelos de preferencias",
+     "pregunta": "¡Duelo de gustos! ¿Con cuál te quedas?",
+     "pares": [
+      {
+       "a": {
+        "v": "videojuegos",
+        "t": "Videojuegos",
+        "e": "🎮"
+       },
+       "b": {
+        "v": "dibujar",
+        "t": "Dibujar",
+        "e": "🎨"
+       }
+      },
+      {
+       "a": {
+        "v": "solo",
+        "t": "Trabajar solo",
+        "e": "🧍"
+       },
+       "b": {
+        "v": "equipo",
+        "t": "Trabajar en equipo",
+        "e": "👥"
+       }
+      },
+      {
+       "a": {
+        "v": "numeros",
+        "t": "Los números",
+        "e": "🔢"
+       },
+       "b": {
+        "v": "cuentos",
+        "t": "Los cuentos",
+        "e": "📖"
+       }
+      },
+      {
+       "a": {
+        "v": "computador",
+        "t": "El computador",
+        "e": "💻"
+       },
+       "b": {
+        "v": "libro",
+        "t": "El libro y el cuaderno",
+        "e": "📚"
+       }
+      },
+      {
+       "a": {
+        "v": "misterio",
+        "t": "Resolver misterios",
+        "e": "🕵️"
+       },
+       "b": {
+        "v": "construir",
+        "t": "Construir cosas",
+        "e": "🏗️"
+       }
+      },
+      {
+       "a": {
+        "v": "pizza",
+        "t": "Pizza",
+        "e": "🍕"
+       },
+       "b": {
+        "v": "hamburguesa",
+        "t": "Hamburguesa",
+        "e": "🍔"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fav",
+     "tipo": "tarjetas",
+     "etiqueta": "Materia favorita",
+     "pregunta": "¿Cuál es tu materia favorita?",
+     "opciones": [
+      {
+       "v": "matematicas",
+       "t": "Matemáticas",
+       "e": "🔢"
+      },
+      {
+       "v": "tecnologia",
+       "t": "Tecnología",
+       "e": "💻"
+      },
+      {
+       "v": "espanol",
+       "t": "Español",
+       "e": "📖"
+      },
+      {
+       "v": "ciencias",
+       "t": "Ciencias",
+       "e": "🔬"
+      },
+      {
+       "v": "sociales",
+       "t": "Sociales",
+       "e": "🌎"
+      },
+      {
+       "v": "ingles",
+       "t": "Inglés",
+       "e": "🔤"
+      },
+      {
+       "v": "artistica",
+       "t": "Artística",
+       "e": "🎨"
+      },
+      {
+       "v": "edfisica",
+       "t": "Educación Física",
+       "e": "⚽"
+      }
+     ]
+    },
+    {
+     "id": "gustos",
+     "tipo": "chips",
+     "etiqueta": "Lo que le gusta hacer",
+     "pregunta": "¿Qué te gusta hacer en tu tiempo libre?",
+     "max": 4,
+     "opciones": [
+      {
+       "v": "videojuegos",
+       "t": "Videojuegos",
+       "e": "🎮"
+      },
+      {
+       "v": "dibujar",
+       "t": "Dibujar",
+       "e": "🎨"
+      },
+      {
+       "v": "leer",
+       "t": "Leer",
+       "e": "📚"
+      },
+      {
+       "v": "deporte",
+       "t": "Deporte",
+       "e": "⚽"
+      },
+      {
+       "v": "musica",
+       "t": "Música",
+       "e": "🎵"
+      },
+      {
+       "v": "bailar",
+       "t": "Bailar",
+       "e": "💃"
+      },
+      {
+       "v": "cocinar",
+       "t": "Cocinar",
+       "e": "🍳"
+      },
+      {
+       "v": "armar",
+       "t": "Armar cosas",
+       "e": "🧱"
+      },
+      {
+       "v": "videos",
+       "t": "Ver videos",
+       "e": "📺"
+      },
+      {
+       "v": "animales",
+       "t": "Cuidar animales",
+       "e": "🐾"
+      },
+      {
+       "v": "historias",
+       "t": "Inventar historias",
+       "e": "✍️"
+      },
+      {
+       "v": "ayudar",
+       "t": "Ayudar a otros",
+       "e": "🤝"
+      }
+     ]
+    },
+    {
+     "id": "aprende",
+     "tipo": "tarjetas",
+     "etiqueta": "Cómo aprende mejor",
+     "pregunta": "¿Cómo aprendes mejor?",
+     "opciones": [
+      {
+       "v": "juego",
+       "t": "Jugando",
+       "e": "🎮"
+      },
+      {
+       "v": "videos",
+       "t": "Viendo videos",
+       "e": "🎬"
+      },
+      {
+       "v": "manos",
+       "t": "Haciendo con las manos",
+       "e": "🛠️"
+      },
+      {
+       "v": "escuchando",
+       "t": "Escuchando",
+       "e": "👂"
+      },
+      {
+       "v": "equipo",
+       "t": "En equipo",
+       "e": "👥"
+      },
+      {
+       "v": "solo",
+       "t": "Solo y tranquilo",
+       "e": "🧘"
+      }
+     ]
+    },
+    {
+     "id": "divertido",
+     "tipo": "texto",
+     "etiqueta": "Algo divertido de él/ella",
+     "pregunta": "Cuéntame algo divertido o especial de ti",
+     "pista": "Escribe aquí…",
+     "inicios": [
+      "Mi comida favorita es…",
+      "Algo que me hace reír es…",
+      "Soy muy bueno en…"
+     ],
+     "opcional": true,
+     "max": 240
+    },
+    {
+     "id": "sueno",
+     "tipo": "texto",
+     "etiqueta": "Lo que quiere ser",
+     "pregunta": "¿Qué te gustaría ser cuando seas grande? ¿Por qué?",
+     "pista": "Cuando sea grande quiero ser…",
+     "inicios": [
+      "Quiero ser…",
+      "Me gustaría trabajar en…"
+     ],
+     "opcional": true,
+     "max": 240
+    }
+   ]
+  },
+  {
+   "id": "recuerdo",
+   "titulo": "Mi recuerdo",
+   "icono": "🧠",
+   "color": "#0284c7",
+   "guia": "fenec",
+   "sub": "Viajemos al año pasado: ¿qué recuerdas de Tecnología?",
+   "pasos": [
+    {
+     "id": "gusto_ano",
+     "tipo": "escala",
+     "etiqueta": "Año pasado",
+     "pregunta": "Piensa en las clases de Tecnología del año pasado",
+     "items": [
+      {
+       "id": "gusto",
+       "t": "¿Qué tanto te gustaron?",
+       "e": "❤️"
+      },
+      {
+       "id": "dificil",
+       "t": "¿Qué tan difíciles te parecieron?",
+       "e": "🧗"
+      },
+      {
+       "id": "juegos",
+       "t": "¿Qué tanto te divirtieron los juegos y retos?",
+       "e": "🎮"
+      }
+     ]
+    },
+    {
+     "id": "recuerdos",
+     "tipo": "chips",
+     "etiqueta": "Temas que recuerda",
+     "pregunta": "¿De cuáles de estos temas te acuerdas?",
+     "max": 8,
+     "opciones": [
+      {
+       "v": "hwsw",
+       "t": "Hardware y software",
+       "e": "🖥️"
+      },
+      {
+       "v": "archivos",
+       "t": "Archivos y carpetas",
+       "e": "📁"
+      },
+      {
+       "v": "word",
+       "t": "Escribir en Word",
+       "e": "📝"
+      },
+      {
+       "v": "internet",
+       "t": "Buscar en internet",
+       "e": "🔎"
+      },
+      {
+       "v": "seguridad",
+       "t": "Seguridad en internet",
+       "e": "🛡️"
+      },
+      {
+       "v": "presentaciones",
+       "t": "Presentaciones",
+       "e": "📊"
+      },
+      {
+       "v": "bloques",
+       "t": "Programar con bloques",
+       "e": "🧩"
+      },
+      {
+       "v": "juegos",
+       "t": "Juegos educativos",
+       "e": "🎮"
+      }
+     ]
+    },
+    {
+     "id": "mejor",
+     "tipo": "texto",
+     "etiqueta": "Lo que más le gustó del año pasado",
+     "pregunta": "¿Qué fue lo que MÁS te gustó de Tecnología el año pasado?",
+     "pista": "Lo que más me gustó fue…",
+     "inicios": [
+      "Lo que más me gustó fue…",
+      "Me encantó cuando…"
+     ],
+     "opcional": true,
+     "max": 240
+    },
+    {
+     "id": "dificil_txt",
+     "tipo": "texto",
+     "etiqueta": "Lo más difícil del año pasado",
+     "pregunta": "¿Qué se te hizo más difícil? (puedes saltar esta)",
+     "pista": "Lo que se me hizo difícil fue…",
+     "inicios": [
+      "Se me hizo difícil…",
+      "No entendía muy bien…"
+     ],
+     "opcional": true,
+     "max": 240
+    },
+    {
+     "id": "ayuda",
+     "tipo": "tarjetas",
+     "etiqueta": "Qué hace cuando se complica",
+     "pregunta": "Cuando algo se me complica, yo…",
+     "opciones": [
+      {
+       "v": "profe",
+       "t": "Le pido ayuda al profe",
+       "e": "🙋"
+      },
+      {
+       "v": "companero",
+       "t": "Le pregunto a un compañero",
+       "e": "🤝"
+      },
+      {
+       "v": "otra_vez",
+       "t": "Lo intento otra vez",
+       "e": "🔁"
+      },
+      {
+       "v": "despues",
+       "t": "Lo dejo para después",
+       "e": "😬"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "retos",
+   "titulo": "Mini retos",
+   "icono": "🎯",
+   "color": "#ea580c",
+   "guia": "antarez",
+   "sub": "Pruebas rápidas para saber qué llevas en tu mochila de conocimientos.",
+   "pasos": [
+    {
+     "id": "r1",
+     "tipo": "quiz",
+     "etiqueta": "Reto: qué es el software",
+     "tema": "Computador",
+     "pregunta": "¿Qué es el software?",
+     "opciones": [
+      {
+       "t": "Los programas del computador",
+       "ok": true
+      },
+      {
+       "t": "Las piezas que se tocan"
+      },
+      {
+       "t": "El cable de energía"
+      },
+      {
+       "t": "La pantalla"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "tipo": "quiz",
+     "etiqueta": "Reto: para qué sirve una carpeta",
+     "tema": "Archivos",
+     "pregunta": "¿Para qué sirve una carpeta?",
+     "opciones": [
+      {
+       "t": "Para organizar archivos",
+       "ok": true
+      },
+      {
+       "t": "Para dibujar"
+      },
+      {
+       "t": "Para apagar el equipo"
+      },
+      {
+       "t": "Para conectarse a internet"
+      }
+     ],
+     "imagen": "📁"
+    },
+    {
+     "id": "r3",
+     "tipo": "quiz",
+     "etiqueta": "Reto: un desconocido te escribe",
+     "tema": "Seguridad",
+     "pregunta": "Un desconocido te escribe y te pide tus datos. ¿Qué haces?",
+     "opciones": [
+      {
+       "t": "No respondo y aviso a un adulto",
+       "ok": true
+      },
+      {
+       "t": "Le doy mis datos"
+      },
+      {
+       "t": "Le respondo rápido"
+      },
+      {
+       "t": "Le mando una foto"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "tipo": "quiz",
+     "etiqueta": "Reto: negrita en el procesador de texto",
+     "tema": "Texto",
+     "pregunta": "En un procesador de texto, ¿qué hace el botón N (negrita)?",
+     "opciones": [
+      {
+       "t": "Pone las letras más gruesas",
+       "ok": true
+      },
+      {
+       "t": "Subraya el texto"
+      },
+      {
+       "t": "Borra el texto"
+      },
+      {
+       "t": "Cambia el tamaño de la hoja"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "tipo": "unir",
+     "etiqueta": "Reto: palabras de internet",
+     "tema": "Internet",
+     "pregunta": "Une cada palabra con su significado",
+     "pares": [
+      [
+       "Navegador",
+       "Programa para ver páginas web"
+      ],
+      [
+       "Buscador",
+       "Sitio para encontrar información"
+      ],
+      [
+       "Archivo",
+       "Documento guardado"
+      ],
+      [
+       "Contraseña",
+       "Clave secreta para entrar"
+      ]
+     ]
+    },
+    {
+     "id": "r6",
+     "tipo": "clasificar",
+     "etiqueta": "Reto: hardware o software",
+     "tema": "Computador",
+     "pregunta": "¿Hardware o software?",
+     "zonas": [
+      {
+       "id": "h",
+       "t": "Hardware (se toca)",
+       "e": "🖱️"
+      },
+      {
+       "id": "s",
+       "t": "Software (programas)",
+       "e": "💾"
+      }
+     ],
+     "items": [
+      {
+       "t": "Teclado",
+       "z": "h"
+      },
+      {
+       "t": "Word",
+       "z": "s"
+      },
+      {
+       "t": "Monitor",
+       "z": "h"
+      },
+      {
+       "t": "Navegador",
+       "z": "s"
+      },
+      {
+       "t": "Mouse",
+       "z": "h"
+      },
+      {
+       "t": "Paint",
+       "z": "s"
+      }
+     ]
+    },
+    {
+     "id": "r7",
+     "tipo": "ordenar",
+     "etiqueta": "Reto: buscar información",
+     "tema": "Internet",
+     "pregunta": "Ordena los pasos para buscar información",
+     "items": [
+      "Pensar qué quiero buscar",
+      "Abrir el navegador",
+      "Escribir palabras clave",
+      "Leer los resultados",
+      "Elegir una página confiable"
+     ]
+    },
+    {
+     "id": "r8",
+     "tipo": "relampago",
+     "etiqueta": "Reto: relámpago de internet",
+     "tema": "Seguridad",
+     "seg": 10,
+     "pregunta": "⚡ Relámpago",
+     "items": [
+      {
+       "t": "Todo lo que sale en internet es verdad",
+       "v": false
+      },
+      {
+       "t": "Copiar una tarea sin decir la fuente no está bien",
+       "v": true
+      },
+      {
+       "t": "Una contraseña segura mezcla letras, números y símbolos",
+       "v": true
+      },
+      {
+       "t": "El software se puede tocar",
+       "v": false
+      },
+      {
+       "t": "Cerrar sesión al terminar protege tu cuenta",
+       "v": true
+      },
+      {
+       "t": "Puedo publicar fotos de otros sin permiso",
+       "v": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confianza",
+   "titulo": "Mi confianza",
+   "icono": "🚦",
+   "color": "#16a34a",
+   "guia": "tanuki",
+   "sub": "Dime qué tan seguro te sientes y qué estilo de clase prefieres.",
+   "pasos": [
+    {
+     "id": "semaforo",
+     "tipo": "semaforo",
+     "etiqueta": "Confianza",
+     "pregunta": "¿Qué tan seguro te sientes con cada tema?",
+     "items": [
+      {
+       "id": "c1",
+       "t": "Partes del computador y su función"
+      },
+      {
+       "id": "c2",
+       "t": "Organizar archivos y carpetas"
+      },
+      {
+       "id": "c3",
+       "t": "Escribir y dar formato a un texto"
+      },
+      {
+       "id": "c4",
+       "t": "Buscar información en internet"
+      },
+      {
+       "id": "c5",
+       "t": "Seguridad y contraseñas"
+      },
+      {
+       "id": "c6",
+       "t": "Crear una presentación"
+      }
+     ]
+    },
+    {
+     "id": "estilo",
+     "tipo": "escala",
+     "etiqueta": "Estilo de clase",
+     "pregunta": "¿Qué tanto te gustaría que las clases tuvieran…?",
+     "items": [
+      {
+       "id": "juegos",
+       "t": "Juegos y retos",
+       "e": "🎮"
+      },
+      {
+       "id": "equipo",
+       "t": "Trabajo en equipo",
+       "e": "👥"
+      },
+      {
+       "id": "pc",
+       "t": "Usar el computador",
+       "e": "💻"
+      },
+      {
+       "id": "crear",
+       "t": "Dibujar o crear cosas",
+       "e": "🎨"
+      },
+      {
+       "id": "tiempo",
+       "t": "Retos contra el reloj",
+       "e": "⏱️"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metas",
+   "titulo": "Mis metas",
+   "icono": "🚀",
+   "color": "#db2777",
+   "guia": "sensei",
+   "sub": "Último tramo: ¿qué quieres lograr este año?",
+   "pasos": [
+    {
+     "id": "meta",
+     "tipo": "tarjetas",
+     "etiqueta": "Meta del período",
+     "pregunta": "En este período quiero…",
+     "opciones": [
+      {
+       "v": "notas",
+       "t": "Sacar muy buenas notas",
+       "e": "🏆"
+      },
+      {
+       "v": "aprender",
+       "t": "Aprender cosas nuevas",
+       "e": "💡"
+      },
+      {
+       "v": "divertirme",
+       "t": "Divertirme aprendiendo",
+       "e": "🎉"
+      },
+      {
+       "v": "mejorar",
+       "t": "Mejorar en lo que me cuesta",
+       "e": "📈"
+      }
+     ]
+    },
+    {
+     "id": "pedir",
+     "tipo": "texto",
+     "etiqueta": "Qué le pide al profe",
+     "pregunta": "¿Qué le pedirías a tu profe para que las clases sean geniales?",
+     "pista": "Le pediría…",
+     "inicios": [
+      "Le pediría…",
+      "Me gustaría que hubiera…"
+     ],
+     "opcional": true,
+     "max": 240
+    }
+   ]
+  }
+ ],
+ "resumenCampos": [
+  {
+   "etiqueta": "Materia favorita",
+   "paso": "fav",
+   "e": "⭐"
+  },
+  {
+   "etiqueta": "Le gusta hacer",
+   "paso": "gustos",
+   "e": "💡"
+  },
+  {
+   "etiqueta": "Aprende mejor",
+   "paso": "aprende",
+   "e": "🧠"
+  },
+  {
+   "etiqueta": "Lo mejor del año pasado",
+   "paso": "mejor",
+   "e": "🏆"
+  }
+ ],
+ "insignias": [
+  {
+   "id": "curioso",
+   "e": "🧭",
+   "t": "Explorador curioso",
+   "d": "Completaste el diagnóstico",
+   "si": {
+    "tipo": "siempre"
+   }
+  },
+  {
+   "id": "retos",
+   "e": "🎯",
+   "t": "Cazador de retos",
+   "d": "Superaste muchos retos a la primera",
+   "si": {
+    "tipo": "acierto",
+    "min": 0.7
+   }
+  },
+  {
+   "id": "artista",
+   "e": "🎨",
+   "t": "Alma creativa",
+   "d": "Te encanta dibujar y crear",
+   "si": {
+    "tipo": "incluye",
+    "paso": "gustos",
+    "valor": "dibujar"
+   }
+  },
+  {
+   "id": "gamer",
+   "e": "🎮",
+   "t": "Jugador estrella",
+   "d": "Los juegos te motivan",
+   "si": {
+    "tipo": "incluye",
+    "paso": "gustos",
+    "valor": "videojuegos"
+   }
+  },
+  {
+   "id": "lector",
+   "e": "📚",
+   "t": "Ratón de biblioteca",
+   "d": "Te gusta leer",
+   "si": {
+    "tipo": "incluye",
+    "paso": "gustos",
+    "valor": "leer"
+   }
+  },
+  {
+   "id": "atleta",
+   "e": "⚽",
+   "t": "Atleta",
+   "d": "El deporte es lo tuyo",
+   "si": {
+    "tipo": "incluye",
+    "paso": "gustos",
+    "valor": "deporte"
+   }
+  },
+  {
+   "id": "equipo",
+   "e": "🤝",
+   "t": "Compañero de equipo",
+   "d": "Aprendes mejor en equipo",
+   "si": {
+    "tipo": "igual",
+    "paso": "aprende",
+    "valor": "equipo"
+   }
+  },
+  {
+   "id": "manos",
+   "e": "🛠️",
+   "t": "Constructor",
+   "d": "Aprendes haciendo con las manos",
+   "si": {
+    "tipo": "igual",
+    "paso": "aprende",
+    "valor": "manos"
+   }
+  }
+ ]
+}

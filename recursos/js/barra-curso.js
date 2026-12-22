@@ -30,7 +30,7 @@ body.bc-on #bc{display:flex}
 D.head.appendChild(st);
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function semanas(){try{return INDEX_SEMANAS_META.map(function(s){var d=null;d=window.AulaProgresoV2?AulaProgresoV2.semana(s.num):null;
-  var n=d&&d.nota!=null?parseFloat(d.nota)||0:0,a=d?Math.min(100,parseInt(d.porcentajeAvance)||0):0;return{s:s,nota:n,av:a,ok:!!s.archivo&&s.disponible!==false}})}catch(e){return[]}}
+  var n=d&&d.nota!=null?parseFloat(d.nota)||0:0,a=d?Math.min(100,parseInt(d.porcentajeAvance)||0):0;return{s:s,nota:n,av:a,ok:!!s.archivo&&s.disponible!==false&&!(window.AulaProgresoV2&&AulaProgresoV2.bloqueada(s.num))}})}catch(e){return[]}}
 function entrar(x){abrirSemana(x.s.num,x.s.archivo,x.s.tema)}
 var bar=el('div');bar.id='bc';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Menú del curso');
 var yo=el('div','bc-yo'),av=el('div','bc-av'),dt=el('div'),nom=el('b'),nota=el('span','bc-nota');dt.appendChild(nom);dt.appendChild(nota);yo.appendChild(av);yo.appendChild(dt);bar.appendChild(yo);

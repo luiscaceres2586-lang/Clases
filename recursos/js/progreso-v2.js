@@ -2,7 +2,18 @@
    Así el mapa, el selector y la barra muestran las notas de Tecnología igual que las de Aritmética. */
 (function(){
 var m=location.pathname.match(/periodo-(\d)\/(aritmetica|tecnologia)-(\d)\//);
+/* Clases pausadas por el docente (consulta pública al servidor; se guarda 60 s) */
+var cfg=null;
+try{var c0=JSON.parse(sessionStorage.getItem('aula_cfg')||'null');if(c0&&Date.now()-c0.t<60000)cfg=c0.d}catch(e){}
+(function(){
+  if(cfg)return;
+  var api=null;try{var ss=JSON.parse(localStorage.getItem('aula_sesion_v1')||'null');api=ss&&ss.api}catch(e){}
+  api=api||(window.AULA_CONFIG||{}).API_URL;if(!api)return;
+  fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'config'})}).then(function(r){return r.json()}).then(function(j){
+    if(j&&j.ok){cfg=j;try{sessionStorage.setItem('aula_cfg',JSON.stringify({t:Date.now(),d:j}))}catch(e){}window.dispatchEvent(new Event('aula-config'))}}).catch(function(){});
+})();
 window.AulaProgresoV2={
+  bloqueada:function(n){var id=this.claseId(n);return !!(cfg&&id&&(cfg.bloqueadas||[]).indexOf(id)>=0)},
   /* Avance y nota de una semana, sirva el índice que sirva (grande: obtenerDataSemana(pk); sencillo: obtenerDataSemana(null,n)) */
   semana:function(n){
     try{

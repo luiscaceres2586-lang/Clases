@@ -31,7 +31,7 @@ SEMANAS.forEach(function(s){
 });
 if(SES){D.getElementById('h-name').textContent=SES.nombreCorto;var im=D.createElement('img');im.alt='';im.src=avatarSrc(SES.avatar);D.getElementById('h-avatar').appendChild(im);
   if(cuantas){var b=D.getElementById('h-nota-badge');b.textContent='⭐ '+(suma/cuantas).toFixed(1);b.classList.remove('hidden')}}
-['mapa-niveles.js?v=6','selector-niveles.js?v=2','barra-curso.js?v=4'].forEach(function(f){var s=D.createElement('script');s.src=base+f;s.async=false;D.body.appendChild(s)});
+['mapa-niveles.js?v=6','selector-niveles.js?v=3','barra-curso.js?v=20261217c'].forEach(function(f){var s=D.createElement('script');s.src=base+f;s.async=false;D.body.appendChild(s)});
 if(AVISO)toast(AVISO);
 addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 })();

@@ -1,30 +1,50 @@
-# Panel del docente (seguimiento y administración)
+# Centro de control del docente
 
-Página: `docente/index.html` → en GitHub Pages: `https://TU-USUARIO.github.io/Clases/docente/` (la misma dirección de la portada, agregando `/docente/`).
-Solo funciona **con internet** (lee los datos del servidor de Google).
+> Hay **dos páginas** de docente que comparten el mismo servidor y la misma clave:
+> - `docente/centro.html` → **Centro de control** (esta guía): estadísticas, tiempo en pantalla, salidas de pestaña, intentos, vidas, avatares, XP y pausar clases.
+> - `docente/index.html` y `docente/dashboard.html` → paneles anteriores (planilla imprimible, mensajes, períodos).
 
-## Qué ves y qué puedes hacer
-- **Indicadores:** estudiantes, quiénes están en línea ahora, activos hoy, promedio general y clases completadas.
-- **Estudiantes:** por cada uno, el **período y la semana que está haciendo**, la clase, el **avance (%)**, la **nota parcial** (se actualiza mientras juega, aunque la clase no haya terminado), el promedio, cuántas clases lleva y su última actividad. Se actualiza solo cada 20 segundos.
-- **Semanas:** matriz estudiante × semana (verde = completada, amarillo = en curso con su %, rojo = nota baja).
-- **Actividad:** lo último que hicieron (clases abiertas, completadas, XP).
-- **Filtros:** grado, curso, materia, período y búsqueda por nombre. **⬇ Notas (Excel)** descarga las notas filtradas.
-- **Ficha del estudiante** (clic en su fila): 🔑 restablecer su clave · ⛔ bloquear/activar · 🗑 eliminar perfil · y por cada clase: **nota del docente** (reemplaza a la automática; vacía = vuelve la automática) y **↺ reiniciar** esa clase.
+Página: `docente/centro.html` → `https://TU-USUARIO.github.io/Clases/docente/` (la dirección de la portada + `/docente/`).
+Funciona desde **cualquier computador o celular con internet**. Sin tu usuario y clave el servidor no entrega ningún dato.
+
+## Qué puedes ver
+Filtros arriba: **curso** (401, 402, 403, 501, 502), **materia** (Aritmética / Tecnología), **período** y **semana**. Así ves, por ejemplo, solo «401 · Aritmética · Período 4».
+
+| Pestaña | Para qué sirve |
+|---|---|
+| **Resumen** | Estudiantes, en línea, activos hoy, avance medio, promedio, tiempo medio y alertas; distribución de notas, avance por semana, tiempo en pantalla, ranking de XP, lo más urgente y la actividad reciente. |
+| **Estudiantes** | Tabla ordenable: avance, promedio, **tiempo en pantalla**, **salidas de pestaña**, **intentos**, vidas usadas, último ingreso y XP. Botón **⬇ Excel (CSV)** e **Imprimir / PDF**. |
+| **Semanas** | Matriz estudiante × semana con la nota (colores) o el % de avance si va en curso. Pasa el mouse por una casilla: avance, tiempo, salidas e intentos. |
+| **Atención** | Avisos automáticos: más de 3 días sin entrar, notas bajo 3, 10 o más salidas de pestaña, 4 o más intentos, 3 o más vidas usadas, notas muy altas en muy poco tiempo y cuentas bloqueadas. |
+| **Clases** | **Pausar o abrir** cada clase (por semana, materia y grado) y escribir un **aviso** para todos. Cuántos estudiantes la han abierto. |
+| **Actividad** | Últimos movimientos del Aula. |
+
+## Qué puedes hacer con cada estudiante (clic en su nombre)
+- 🖼️ **Cambiar su avatar** (10 opciones) · ✏️ corregir **nombre** y **N° de lista** · ⭐ **sumar o restar XP**.
+- 🔑 **Restablecer su clave** (las claves actuales no se pueden ver, así debe ser; la nueva aparece una sola vez para que la anotes).
+- ⛔ Bloquear / activar la cuenta · 🗑 eliminar el perfil (pide escribir su apodo para confirmar).
+- Por clase: **nota del docente** (reemplaza la automática; vacía = vuelve la automática), **❤️ devolver vidas** (+1 o +3) y **↺ reiniciar** la clase.
+
+## Qué se mide (y qué NO)
+Por estudiante y semana: **tiempo activo en pantalla** (pestaña visible, con foco y con movimiento en el último minuto), **cuántas veces salió de la pestaña o de la ventana**, **cuánto tiempo estuvo fuera**, **cuántas veces abrió la clase**, **intentos**, **vidas usadas** y **notas de cada intento**. No se guarda lo que escribe ni lo que responde.
+Los datos llegan cuando el estudiante tiene internet: quien trabaja sin conexión aparece cuando vuelva a conectarse. La página se actualiza sola cada 20 segundos.
 
 ## Instalación (una sola vez, 5 minutos)
-1. En Google Apps Script abre tu proyecto, borra todo `Code.gs` y pega el contenido nuevo de **`servidor/Code.gs`** de este repositorio. Guarda.
-2. **Implementar → Administrar implementaciones →** ✏️ (editar) **→ Versión: «Nueva versión» → Implementar.** La dirección (URL) se mantiene igual.
-3. Abre tu hoja de cálculo y **recarga la página**. Aparece (o se actualiza) el menú **Aula Gamificada → 👩‍🏫 Crear o cambiar el usuario docente**. Escribe tu usuario y tu clave (mínimo 8 caracteres) y confírmala. La primera vez Google pide autorización: acéptala.
-4. Abre el panel y entra con ese usuario y clave.
+1. En Google Apps Script abre tu proyecto, borra todo `Code.gs` y pega el contenido nuevo de **`servidor/Code.gs`**. Guarda.
+2. **Implementar → Administrar implementaciones →** ✏️ **→ Versión: «Nueva versión» → Implementar.** La dirección (URL) no cambia.
+3. En tu hoja de cálculo recarga la página y usa el menú **Aula Gamificada → 👩‍🏫 Crear o cambiar el usuario docente** (usuario de 4 a 30 caracteres y clave de **mínimo 8**).
+4. Abre la página del centro de control y entra con ese usuario y clave.
 
 ## Seguridad (léelo)
-- **Tu clave NO está en el repositorio ni en el código.** Se crea desde el menú de la hoja y queda guardada solo cifrada en las propiedades del script.
-- Si ya escribiste tu clave en un chat u otro lugar, **elige una distinta** en el paso 3 y no la repitas en otros sitios.
-- Tras 5 intentos fallidos el acceso se bloquea 15 minutos. Tu sesión dura 6 horas; al cambiar la clave se cierran todas las sesiones.
-- **Las claves de los estudiantes no se pueden ver:** se guardan cifradas (así debe ser). Sí puedes **restablecerlas**: el panel muestra la nueva clave una vez para que la anotes.
-- Cualquiera puede abrir la página del panel, pero sin tu usuario y clave el servidor no entrega ningún dato.
+- La clave se valida **en el servidor** y se guarda solo cifrada. **No pongas tu clave en el código ni en el repositorio.** Tras 5 intentos fallidos el acceso se bloquea 15 minutos; la sesión dura 6 horas.
+- ⚠️ Las clases del repositorio todavía contienen una clave de docente escrita en texto (`CLAVE_DOC`) para un panel dentro de la clase. Como el repositorio es público, **cualquiera puede leerla**: no uses esa misma clave aquí y, si la usas en otro sitio, cámbiala.
+- Todo lo que cambias (clases pausadas, vidas, notas) queda en tu hoja de Google, no en el repositorio.
 
-## Cosas que debes saber
-- Los datos llegan cuando los equipos de los estudiantes **están en línea** y sincronizan (cada pocos segundos mientras juegan). Quien trabaja sin internet aparece cuando vuelva a conectarse.
-- **↺ Reiniciar** borra la nota y deja una marca: cuando el estudiante abre esa clase **en línea**, su equipo borra su avance local de esa clase y empieza de cero. No devuelve el XP ya ganado.
-- Pruebas: `node herramientas/pruebas/probar_docente.js` simula el servidor de Google y comprueba todas las acciones (sin tocar tu hoja).
+## Cómo llegan tus cambios a los estudiantes
+- **Clase pausada / aviso:** se consulta al abrir el mapa y cada clase (se guarda 60 segundos). Un candado reemplaza el botón de entrar.
+- **Vidas devueltas, nota del docente, reinicio:** el estudiante las recibe la próxima vez que abra esa clase **con internet** (la página puede recargarse una vez sola).
+- **Avatar, XP, nombre y estado:** se ven en su siguiente sincronización.
+
+## Pruebas
+`node herramientas/pruebas/probar_docente.js` y `node herramientas/pruebas/probar_control_docente.js` simulan el servidor de Google y comprueban todas las acciones (sin tocar tu hoja).
+Para ver el panel con estudiantes inventados: `node herramientas/pruebas/servidor_http.js` y abre `docente/centro.html?api=http://localhost:8787` (usuario `profe`, clave `ClaveDePrueba-2026`).

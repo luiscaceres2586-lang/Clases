@@ -341,7 +341,7 @@ function validarPinNuevo(pin) {
 
 /* =============================== ACCIONES ================================ */
 function accionEstado() {
-  return { ok: true, grupos: CFG.GRUPOS, avatares: CFG.AVATARES, mundos: CFG.MUNDOS, xpPorNivel: CFG.XP_POR_NIVEL, registroLibre: CFG.REGISTRO_LIBRE, primerIngresoAbierto: props().getProperty('PRIMER_INGRESO') !== 'cerrado' };
+  return { ok: true, grupos: CFG.GRUPOS, avatares: CFG.AVATARES, mundos: CFG.MUNDOS, xpPorNivel: CFG.XP_POR_NIVEL, registroLibre: CFG.REGISTRO_LIBRE, periodos: _periodosPublicos(), primerIngresoAbierto: props().getProperty('PRIMER_INGRESO') !== 'cerrado' };
 }
 function accionRanking() {
   var r = construirRanking();
@@ -626,7 +626,10 @@ function accionEstadoGuardarLote(req) {
         if (!(eItem && eItem.esApi) || !it.resumen) throw eItem;
         ts.push(0); avisos.push({ i: idx, codigo: eItem.codigo, error: eItem.message });
       }
-      if (it.resumen) { var rn = {}; xp += _upsertNota(j, _claveEstado(it.clave), it.resumen, rn); notas.push(rn); }
+      if (it.resumen) {
+        var rn = {}; xp += _upsertNota(j, _claveEstado(it.clave), it.resumen, rn); notas.push(rn);
+        try { cache().put('vv:' + String(j.p[P.ID]), JSON.stringify({ c: String(it.clave).slice(0, 60), m: _txt(it.resumen.materia, 40), s: Math.round(_num(it.resumen.semana, 0, 99)), a: rn.avance, n: rn.nota, ac: Math.round(_num(it.resumen.aciertos, 0, 999)), p: Math.round(_num(it.resumen.preguntas, 0, 999)), t: ahora() }), 1800); } catch (eV) {}
+      }
     });
     if (xp > 0 || j._dirty) guardarJugador(j);
     marcarEnLinea(String(j.p[P.ID]));
@@ -698,6 +701,90 @@ function accionListaPrimerIngreso(req) {
   return resp;
 }
 
+/* ============== v3 · CENTRO DE CONTROL DEL DOCENTE: telemetría, vidas, perfiles y control de clases ============== */
+var STEM_RE = /^semana\d{1,2}_(mat|tec)[45]_p[1-4]$/;
+function _stemValido(s) { s = String(s || '').replace(/^[lict]\./, ''); if (!STEM_RE.test(s)) throw new ErrorApi('Clase inválida.', 'dato'); return s; }
+function _cfgAula() {
+  var o = {}; try { o = JSON.parse(props().getProperty('AULA_CFG') || '{}') || {}; } catch (e) { o = {}; }
+  return { bloqueadas: Array.isArray(o.bloqueadas) ? o.bloqueadas.filter(function (x) { return STEM_RE.test(String(x)); }) : [], aviso: String(o.aviso || '').slice(0, 160) };
+}
+/* Pública: los índices y las clases la consultan para saber si una clase está pausada y si hay un aviso del profe */
+function accionConfig() { var c = _cfgAula(); return { ok: true, bloqueadas: c.bloqueadas, aviso: c.aviso }; }
+function accionDocConfig(req) {
+  _leerTokenDoc(req.token);
+  if (req.guardar) {
+    var b = Array.isArray(req.bloqueadas) ? req.bloqueadas : [], limpio = [], i;
+    for (i = 0; i < b.length && i < 400; i++) { var s = String(b[i]); if (STEM_RE.test(s) && limpio.indexOf(s) < 0) limpio.push(s); }
+    props().setProperty('AULA_CFG', JSON.stringify({ bloqueadas: limpio, aviso: String(req.aviso || '').replace(/[<>]/g, '').slice(0, 160) }));
+  }
+  var c = _cfgAula(); return { ok: true, bloqueadas: c.bloqueadas, aviso: c.aviso };
+}
+/* Telemetría del estudiante: una fila «t.<mat|tec><grado>_p<n>» por período y materia, con una entrada por semana */
+function accionDocTele(req) {
+  _leerTokenDoc(req.token);
+  var h = hoja(CFG.HOJA_ESTADOS), n = h.getLastRow(), out = [];
+  if (n >= 2) {
+    var fs = h.getRange(2, 1, n - 1, 4).getValues();
+    for (var i = 0; i < fs.length; i++) {
+      var ck = String(fs[i][1]); if (ck.indexOf('t.') !== 0) continue;
+      var rec = {}; try { rec = JSON.parse(String(fs[i][2])) || {}; } catch (e) { rec = {}; }
+      var sem = {}, k = rec.k || {};
+      for (var w in k) { try { var o = JSON.parse(k[w]); if (o && typeof o === 'object') sem[w] = o; } catch (e2) {} }
+      out.push({ id: String(fs[i][0]), clave: ck, semanas: sem, act: String(fs[i][3] || '') });
+    }
+  }
+  return { ok: true, tele: out, hora: horaStr() };
+}
+function accionDocVidas(req) {
+  _leerTokenDoc(req.token);
+  var stem = _stemValido(req.clave), cant = Math.floor(Number(req.cantidad));
+  if (!(cant >= 1 && cant <= 10)) throw new ErrorApi('Las vidas a dar van de 1 a 10.', 'dato');
+  return conLock(function () {
+    var id = String(req.id || ''), he = hoja(CFG.HOJA_ESTADOS), ne = he.getLastRow(), cambiadas = 0, fila = 0, rec = null, i;
+    if (ne >= 2) { var fs = he.getRange(2, 1, ne - 1, 3).getValues(); for (i = 0; i < fs.length; i++) if (String(fs[i][0]) === id && String(fs[i][1]) === 'l.' + stem) { fila = i + 2; try { rec = JSON.parse(String(fs[i][2])) || {}; } catch (e) { rec = null; } break; } }
+    if (!fila || !rec) throw new ErrorApi('No encontré el progreso de esa clase. El estudiante debe haberla abierto con internet.', 'no_existe');
+    var k = rec.k || {};
+    for (var x in k) {
+      if (typeof k[x] !== 'string') continue;
+      var o; try { o = JSON.parse(k[x]); } catch (e3) { continue; }
+      if (o && typeof o === 'object' && typeof o.vidasUsadas === 'number' && o.vidasUsadas > 0) { o.vidasUsadas = Math.max(0, o.vidasUsadas - cant); k[x] = JSON.stringify(o); cambiadas++; }
+    }
+    if (!cambiadas) throw new ErrorApi('Ese estudiante no ha usado vidas en esa clase: ya tiene todas.', 'sin_cambio');
+    rec.k = k; rec.t = ahora(); he.getRange(fila, 3, 1, 2).setValues([[JSON.stringify(rec), horaStr()]]);
+    var j = cargarJugador(id); if (j) registrarAvance(j, '-', 'Docente devolvió ' + cant + ' vida(s) en ' + stem, 0);
+    return { ok: true, mensaje: 'Listo: se devolvieron hasta ' + cant + ' vida(s). El estudiante las ve al abrir la clase con internet.' };
+  });
+}
+function accionDocAvatar(req) {
+  _leerTokenDoc(req.token); var av = Math.floor(Number(req.avatar));
+  if (!(av >= 1 && av <= CFG.AVATARES)) throw new ErrorApi('Avatar inválido (1 a ' + CFG.AVATARES + ').', 'dato');
+  return conLock(function () {
+    var j = cargarJugador(String(req.id || '')); if (!j) throw new ErrorApi('No existe ese estudiante.', 'no_existe');
+    j.p[P.AVATAR] = av; guardarJugador(j); cache().remove('rk'); registrarAvance(j, '-', 'Avatar cambiado por el docente', 0);
+    return { ok: true, mensaje: 'Avatar de ' + j.p[P.APODO] + ' cambiado.' };
+  });
+}
+function accionDocXP(req) {
+  _leerTokenDoc(req.token); var xp = Math.floor(Number(req.xp));
+  if (!xp || Math.abs(xp) > 1000) throw new ErrorApi('Escribe una cantidad entre -1000 y 1000.', 'dato');
+  return conLock(function () {
+    var j = cargarJugador(String(req.id || '')); if (!j) throw new ErrorApi('No existe ese estudiante.', 'no_existe');
+    var nuevo = Math.max(0, Number(j.p[P.XP]) + xp); j.p[P.XP] = nuevo; j.p[P.NIVEL] = nivelDe(nuevo);
+    registrarAvance(j, '-', 'Docente: ' + String(req.motivo || 'ajuste de XP').slice(0, 60), xp); guardarJugador(j); cache().remove('rk');
+    return { ok: true, mensaje: j.p[P.APODO] + ' ahora tiene ' + nuevo + ' XP.' };
+  });
+}
+function accionDocPerfil(req) {
+  _leerTokenDoc(req.token);
+  return conLock(function () {
+    var j = cargarJugador(String(req.id || '')); if (!j) throw new ErrorApi('No existe ese estudiante.', 'no_existe');
+    if (req.nombre != null) { var nm = String(req.nombre).replace(/[<>]/g, '').trim().slice(0, 120); if (nm.length < 3) throw new ErrorApi('El nombre es muy corto.', 'dato'); j.p[P.NOMBRE] = nm; }
+    if (req.lista != null && req.lista !== '') { var li = Math.floor(Number(req.lista)); if (!(li >= 0 && li <= 99)) throw new ErrorApi('N° de lista inválido.', 'dato'); j.p[P.LISTA] = li; }
+    guardarJugador(j); cache().remove('rk');
+    return { ok: true, mensaje: 'Datos de ' + j.p[P.APODO] + ' guardados.' };
+  });
+}
+
 var RUTAS = {
   estado: accionEstado, ranking: accionRanking, registrar: accionRegistrar, entrar: accionEntrar,
   sincronizar: accionSincronizar, visitar: accionVisitar, actividad: accionActividad,
@@ -708,11 +795,17 @@ var RUTAS = {
   docLogin: accionDocLogin, docDatos: accionDocDatos, docPin: accionDocPin, docNota: accionDocNota,
   docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado,
   buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen,
-  diagGuardar: accionDiagGuardar, docDiagnostico: accionDocDiagnostico
+  diagGuardar: accionDiagGuardar, docDiagnostico: accionDocDiagnostico,
+  docAviso: accionDocAviso, docAnotEstado: accionDocAnotEstado, docPeriodos: accionDocPeriodos, docPeriodoGuardar: accionDocPeriodoGuardar,
+  config: accionConfig, docConfig: accionDocConfig, docTele: accionDocTele, docVidas: accionDocVidas, docAvatar: accionDocAvatar, docXP: accionDocXP, docPerfil: accionDocPerfil
 };
 
 /* ============================ PUNTOS DE ENTRADA ========================== */
-function doGet() { return salida({ ok: true, servicio: 'Aula Gamificada', version: 'v2', mensaje: 'Servidor activo', hora: horaStr() }); }
+function doGet() {
+  // Sirve para comprobar que la implementación quedó actualizada: abre la dirección del servidor en el navegador.
+  var nuevo = typeof RUTAS === 'object' && !!RUTAS.docResumen && !!RUTAS.docAviso && !!RUTAS.docPeriodoGuardar;
+  return salida({ ok: true, servicio: 'Aula Gamificada', version: 'v3', planillasYPanelDocente: nuevo, acciones: Object.keys(RUTAS).length, mensaje: nuevo ? 'Servidor actualizado ✅' : 'Falta pegar Planilla.gs', hora: horaStr() });
+}
 function doPost(e) {
   var req;
   try {
@@ -1079,17 +1172,19 @@ function _periodoDe(clave) { var m = /_p(\d)(?:\D|$)/.exec(String(clave)); retur
 function accionDocDatos(req) {
   _leerTokenDoc(req.token);
   var per = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P), notas = leerTabla(hoja(CFG.HOJA_NOTAS), NC_N), claves = [], en = {}, i, k;
-  for (i = 0; i < per.length; i++) claves.push('on:' + per[i][P.ID]);
-  for (i = 0; i < claves.length; i += 90) { var got = cache().getAll(claves.slice(i, i + 90)); for (k in got) en[k] = true; }
+  for (i = 0; i < per.length; i++) { claves.push('on:' + per[i][P.ID]); claves.push('vv:' + per[i][P.ID]); }
+  var vivo = {};
+  for (i = 0; i < claves.length; i += 90) { var got = cache().getAll(claves.slice(i, i + 90)); for (k in got) { if (!got[k]) continue; if (k.indexOf('on:') === 0) en[k] = true; else { try { vivo[k.slice(3)] = JSON.parse(got[k]); } catch (eJ) {} } } }
   var jugadores = per.map(function (f) {
     return { id: String(f[P.ID]), nombre: String(f[P.NOMBRE] || ''), apodo: String(f[P.APODO]), avatar: Number(f[P.AVATAR]) || 0, grado: Number(f[P.GRADO]) || 0, grupo: String(f[P.GRUPO]),
-      lista: Number(f[P.LISTA]) || 0, nivel: Number(f[P.NIVEL]) || 1, xp: Number(f[P.XP]) || 0, racha: Number(f[P.RACHA]) || 0, ult: String(f[P.ULT] || ''), estado: String(f[P.ESTADO] || ''), enLinea: !!en['on:' + f[P.ID]] };
+      lista: Number(f[P.LISTA]) || 0, nivel: Number(f[P.NIVEL]) || 1, xp: Number(f[P.XP]) || 0, racha: Number(f[P.RACHA]) || 0, ult: String(f[P.ULT] || ''), estado: String(f[P.ESTADO] || ''), enLinea: !!en['on:' + f[P.ID]], vivo: vivo[String(f[P.ID])] || null };
   });
   var filasNotas = notas.map(function (f) {
     var cl = String(f[N.CLAVE] || '');
     return { id: String(f[N.ID]), grupo: String(f[N.GRUPO]), nombre: String(f[N.NOMBRE]), apodo: String(f[N.APODO]), materia: String(f[N.MATERIA]), semana: Number(f[N.SEMANA]) || 0, periodo: _periodoDe(cl),
       avance: Number(f[N.AVANCE]) || 0, aciertos: Number(f[N.ACIERTOS]) || 0, preguntas: Number(f[N.PREG]) || 0, nota: Number(f[N.NOTA]) || 0,
-      docente: f[N.DOCENTE] === '' || f[N.DOCENTE] == null ? null : Number(f[N.DOCENTE]), final: Number(f[N.FINAL]) || 0, ult: String(f[N.ULT] || ''), clave: cl };
+      docente: f[N.DOCENTE] === '' || f[N.DOCENTE] == null ? null : Number(f[N.DOCENTE]),
+      final: (f[N.DOCENTE] !== '' && f[N.DOCENTE] != null && isFinite(Number(f[N.DOCENTE]))) ? Number(f[N.DOCENTE]) : (Number(f[N.NOTA]) || 0), ult: String(f[N.ULT] || ''), clave: cl };
   });
   var ha = hoja(CFG.HOJA_AVANCES), na = ha.getLastRow(), act = [];
   if (na >= 2) { var desde = Math.max(2, na - 79); act = ha.getRange(desde, 1, na - desde + 1, 6).getValues().reverse().map(function (f) { return { hora: String(f[0]), id: String(f[1]), apodo: String(f[2]), mundo: String(f[3]), actividad: String(f[4]), xp: Number(f[5]) || 0 }; }); }

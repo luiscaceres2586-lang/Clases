@@ -12,6 +12,21 @@
  *   - Agregar o eliminar estudiantes desde el menú, aviso a todo un grupo, modo impresión y copia fija.
  *****************************************************************************/
 
+/* ===========================================================================
+   ▶ PARA EJECUTAR DESDE EL EDITOR DE APPS SCRIPT
+   Elige PASO_1_ACTIVAR_PLANILLAS en la lista de funciones de arriba y pulsa «Ejecutar» (solo la primera vez).
+   Las funciones que empiezan con guion bajo (_) son piezas internas: NO se ejecutan solas.
+   =========================================================================== */
+function PASO_1_ACTIVAR_PLANILLAS() {
+  var msg = activarPlanillas();
+  Logger.log(msg);
+  try { SpreadsheetApp.getUi().alert('Aula Gamificada', msg, SpreadsheetApp.getUi().ButtonSet.OK); } catch (e) {}
+}
+function PASO_2_DESBLOQUEAR_DOCENTE() {
+  cache().remove('dl:bloq'); cache().remove('dl:n');
+  Logger.log('Acceso docente desbloqueado.');
+}
+
 var PL = {
   HOJA_ANOT: 'Anotaciones', HOJA_PANEL: 'Panel docente', PRE: 'Grupo ',
   FILA_CAB: 5, FILA1: 6, SEMANAS: 9, MAX_SEMANAS: 14, MAX_MSG: 400, MAX_DIAS_CLAVES: 300,
@@ -222,7 +237,7 @@ function menuActivarPlanillas() { _seguro(activarPlanillas); }
 function _datosBase() {
   var per = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P), notas = leerTabla(hoja(CFG.HOJA_NOTAS), NC_N), seg = leerTabla(hoja(CFG.HOJA_SEG), NC_S), prog = {};
   seg.forEach(function (s) { var id = String(s[S.ID]); if (!id) return; try { prog[id] = JSON.parse(s[S.PROG] || '{}'); } catch (e) { prog[id] = {}; } });
-  var agr = {}, dias = {}, maxSem = {};
+  var agr = {}, dias = {}, diasSem = {}, maxSem = {};
   function claveInfo(cl) {
     var m = /_(mat|tec)(\d)_/.exec(cl); if (!m) return null;
     return { mat: m[1] + m[2], per: _periodoDe(cl), sem: (/semana(\d+)/.exec(cl) || [])[1] };
@@ -241,10 +256,11 @@ function _datosBase() {
     var d = prog[id].dias || {};
     Object.keys(d).forEach(function (cl) {
       var ci = claveInfo(cl); if (!ci || !ci.per) return;
-      var k = id + '|' + ci.mat + '|' + ci.per; dias[k] = (dias[k] || 0) + (Number(d[cl][0]) || 0);
+      var n = Number(d[cl][0]) || 0, k = id + '|' + ci.mat + '|' + ci.per; dias[k] = (dias[k] || 0) + n;
+      if (ci.sem) { var ks = k + '|' + Number(ci.sem); diasSem[ks] = (diasSem[ks] || 0) + n; }
     });
   });
-  return { per: per, prog: prog, agr: agr, dias: dias, maxSem: maxSem, anot: _leerAnot() };
+  return { per: per, prog: prog, agr: agr, dias: dias, diasSem: diasSem, maxSem: maxSem, anot: _leerAnot() };
 }
 function _materiasDe(grado) {
   return [{ k: 'mat' + grado, t: '🔢 Aritmética ' + grado + '°', c: '#1d4fd8' }, { k: 'tec' + grado, t: '💻 Tecnología ' + grado + '°', c: '#7c3aed' }];
@@ -482,13 +498,7 @@ function menuAvisoGrupo() {
   var m = _pedir('Aviso a un grupo', 'Mensaje para TODOS los estudiantes del grupo ' + g + ':'); if (!m) return;
   _seguro(function () {
     g = String(g).trim(); if (CFG.GRUPOS.indexOf(g) < 0) throw new ErrorApi('Ese grupo no existe.', 'grupo');
-    var n = 0;
-    conLock(function () {
-      leerTabla(hoja(CFG.HOJA_PERFILES), NC_P).forEach(function (f) {
-        if (!f[P.ID] || String(f[P.GRUPO]) !== g || f[P.ESTADO] === 'Bloqueado') return;
-        var j = cargarJugador(String(f[P.ID])); if (j) { _registrarAnotacion(j, 'Aviso', m); n++; }
-      });
-    });
+    var n = conLock(function () { return _difundir(_idsDeGrupo(g), 'Aviso', m); });
     return 'Aviso enviado a ' + n + ' estudiante(s) del grupo ' + g + '.';
   });
 }
@@ -542,6 +552,11 @@ function menuActualizacionAuto() {
 function actualizarPlanillasAuto() { try { actualizarPlanillas(); actualizarPanel(); } catch (e) { try { console.error(String(e)); } catch (x) {} } }
 function menuActualizarPanel() { _seguro(actualizarPanel); }
 
+// Quita el bloqueo de 15 minutos del panel docente (se activa tras 5 intentos fallidos de clave)
+function menuDesbloquearDocente() {
+  _seguro(function () { cache().remove('dl:bloq'); cache().remove('dl:n'); return '🔓 Acceso docente desbloqueado. Ya puedes entrar al panel con tu usuario y clave.'; });
+}
+
 function agregarMenuPlanillas(ui) {
   return ui.createMenu('📑 Planillas y buzón')
     .addItem('🚀 Activar planillas y buzón (una sola vez)', 'menuActivarPlanillas')
@@ -555,7 +570,9 @@ function agregarMenuPlanillas(ui) {
     .addSeparator()
     .addItem('➕ Agregar un estudiante', 'menuAgregarEstudiante')
     .addItem('🗑️ Eliminar un estudiante (grupo y N° de lista)', 'menuEliminarEstudiante')
-    .addItem('📢 Enviar un aviso a todo un grupo', 'menuAvisoGrupo');
+    .addItem('📢 Enviar un aviso a todo un grupo', 'menuAvisoGrupo')
+    .addSeparator()
+    .addItem('🔓 Desbloquear el acceso del docente', 'menuDesbloquearDocente');
 }
 
 /* ===================== TABLERO WEB (docente/dashboard.html) ===================== */
@@ -573,8 +590,102 @@ function accionDocResumen(req) {
   });
   var sem = Object.keys(D.agr).map(function (k) { var p = k.split('|'), a = D.agr[k]; return [p[0], p[1], Number(p[2]), Number(p[3]), Math.round(a.nota * 10) / 10, Math.round(a.avance)]; });
   var dias = Object.keys(D.dias).map(function (k) { var p = k.split('|'); return [p[0], p[1], Number(p[2]), D.dias[k]]; });
+  var ds = Object.keys(D.diasSem).map(function (k) { var p = k.split('|'); return [p[0], p[1], Number(p[2]), Number(p[3]), D.diasSem[k]]; });
   var anot = D.anot.filter(function (f) { return String(f[A.ESTADO]) !== 'Oculta'; }).slice(-300).reverse().map(function (f) {
-    return { fecha: _txtF(f[A.FECHA]), grupo: String(f[A.GRUPO]), lista: Number(f[A.LISTA]) || 0, nombre: String(f[A.NOMBRE]), tipo: String(f[A.TIPO]), mensaje: String(f[A.MENSAJE]), estado: String(f[A.ESTADO]), id: String(f[A.ID]) };
+    return { idn: String(f[A.IDN]), fecha: _txtF(f[A.FECHA]), grupo: String(f[A.GRUPO]), lista: Number(f[A.LISTA]) || 0, nombre: String(f[A.NOMBRE]), tipo: String(f[A.TIPO]), mensaje: String(f[A.MENSAJE]), estado: String(f[A.ESTADO]), id: String(f[A.ID]) };
   });
-  return { ok: true, hora: horaStr(), hoy: hoyStr(), periodo: _periodoPlanilla(), grupos: CFG.GRUPOS, jugadores: jug, sem: sem, dias: dias, anot: anot };
+  var pp = _periodosPublicos();
+  return { ok: true, hora: horaStr(), hoy: hoyStr(), periodo: pp ? pp.activo : _periodoPlanilla(), periodos: pp, grupos: CFG.GRUPOS, jugadores: jug, sem: sem, dias: dias, ds: ds, anot: anot };
+}
+
+/* ============ ENVÍO MASIVO · PERÍODOS ACTIVOS · CONTROL DESDE EL PANEL DOCENTE ============ */
+function _idsDeGrupo(g) {
+  var out = [];
+  leerTabla(hoja(CFG.HOJA_PERFILES), NC_P).forEach(function (f) { if (f[P.ID] && (!g || String(f[P.GRUPO]) === g)) out.push(String(f[P.ID])); });
+  return out;
+}
+// Un mensaje para muchos estudiantes de una sola vez (rápido: 2 escrituras en total). Llamar dentro de conLock.
+function _difundir(ids, tipoTxt, mensaje) {
+  var t = _tipoDe(tipoTxt), msg = _limpiarMsg(mensaje);
+  if (!msg) throw new ErrorApi('Escribe el mensaje.', 'dato');
+  var hA = libro().getSheetByName(PL.HOJA_ANOT);
+  if (!hA) throw new ErrorApi('Falta la hoja "' + PL.HOJA_ANOT + '". Usa el menú → Planillas y buzón → Activar.', 'config');
+  var set = {}; ids.forEach(function (i) { set[String(i)] = true; });
+  var fecha = horaStr(), filas = [], ok = {};
+  leerTabla(hoja(CFG.HOJA_PERFILES), NC_P).forEach(function (f) {
+    var id = String(f[P.ID]); if (!id || !set[id] || f[P.ESTADO] === 'Bloqueado') return;
+    ok[id] = true;
+    filas.push([fecha, String(f[P.GRUPO]), Number(f[P.LISTA]) || '', String(f[P.NOMBRE] || f[P.APODO] || ''), _tipoLabel(t), msg, t.v ? 'Nuevo' : 'Privada', id, 'n' + aleatorio(8)]);
+  });
+  if (!filas.length) return 0;
+  hA.getRange(hA.getLastRow() + 1, 1, filas.length, NC_A).setValues(filas);
+  if (t.v) {
+    var hs = hoja(CFG.HOJA_SEG), n = hs.getLastRow();
+    if (n >= 2) {
+      var col = hs.getRange(2, 1, n - 1, NC_S).getValues().map(function (s) {
+        if (!ok[String(s[S.ID])]) return [s[S.PROG]];
+        var p; try { p = JSON.parse(s[S.PROG] || '{}'); } catch (e) { p = {}; }
+        p.buzon = (Number(p.buzon) || 0) + 1; return [JSON.stringify(p)];
+      });
+      hs.getRange(2, S.PROG + 1, col.length, 1).setValues(col);
+    }
+  }
+  return filas.length;
+}
+function accionDocAviso(req) {
+  _leerTokenDoc(req.token);
+  var alc = String(req.alcance || ''), ids;
+  if (alc === 'todos') ids = _idsDeGrupo('');
+  else if (alc === 'grupo') { var g = String(req.grupo || ''); if (CFG.GRUPOS.indexOf(g) < 0) throw new ErrorApi('Ese grupo no existe.', 'grupo'); ids = _idsDeGrupo(g); }
+  else if (alc === 'ids') { ids = Array.isArray(req.ids) ? req.ids.slice(0, 250).map(String) : []; if (!ids.length) throw new ErrorApi('No hay destinatarios.', 'dato'); }
+  else throw new ErrorApi('Destinatarios no válidos.', 'dato');
+  return conLock(function () {
+    var n = _difundir(ids, req.tipo, req.mensaje);
+    if (!n) throw new ErrorApi('No encontré estudiantes para ese envío.', 'no_existe');
+    return { ok: true, enviados: n, mensaje: 'Mensaje enviado a ' + n + (n === 1 ? ' estudiante.' : ' estudiantes.') };
+  });
+}
+// Retirar o devolver un mensaje del buzón del estudiante (cambia el Estado en la hoja Anotaciones)
+function accionDocAnotEstado(req) {
+  _leerTokenDoc(req.token);
+  var lista = Array.isArray(req.idns) ? req.idns.slice(0, 300).map(String) : (req.idn ? [String(req.idn)] : []), nuevo = String(req.estado || '');
+  if (!lista.length || ['Oculta', 'Nuevo'].indexOf(nuevo) < 0) throw new ErrorApi('Datos inválidos.', 'dato');
+  var set = {}; lista.forEach(function (i) { set[i] = true; });
+  return conLock(function () {
+    var h = libro().getSheetByName(PL.HOJA_ANOT), n = h ? h.getLastRow() : 0;
+    if (n < 2) throw new ErrorApi('No hay mensajes.', 'no_existe');
+    var rg = h.getRange(2, 1, n - 1, NC_A).getValues(), col = [], cambios = 0;
+    rg.forEach(function (f) {
+      var est = f[A.ESTADO];
+      if (set[String(f[A.IDN])] && est !== nuevo) { est = nuevo; cambios++; }
+      col.push([est]);
+    });
+    if (!cambios) throw new ErrorApi('No encontré esos mensajes.', 'no_existe');
+    h.getRange(2, A.ESTADO + 1, col.length, 1).setValues(col);
+    return { ok: true, cambios: cambios, mensaje: nuevo === 'Oculta' ? 'Mensaje retirado del buzón (' + cambios + ').' : 'Mensaje devuelto al buzón (' + cambios + ').' };
+  });
+}
+
+/* ---- Período activo y períodos abiertos (los demás quedan cerrados «temporalmente» para los estudiantes) ---- */
+function _periodosPublicos() {
+  var t = props().getProperty('PERIODOS'); if (!t) return null;
+  try {
+    var o = JSON.parse(t), act = Number(o.activo), ab = (o.abiertos || []).map(Number).filter(function (n) { return n >= 1 && n <= 4; });
+    if (!(act >= 1 && act <= 4)) return null;
+    if (ab.indexOf(act) < 0) ab.push(act);
+    ab.sort();
+    return { activo: act, abiertos: ab };
+  } catch (e) { return null; }
+}
+function accionDocPeriodos(req) { _leerTokenDoc(req.token); return { ok: true, periodos: _periodosPublicos() }; }
+function accionDocPeriodoGuardar(req) {
+  _leerTokenDoc(req.token);
+  var act = Math.floor(Number(req.activo));
+  if (!(act >= 1 && act <= 4)) throw new ErrorApi('Elige un período del 1 al 4.', 'dato');
+  var ab = (Array.isArray(req.abiertos) ? req.abiertos : []).map(Number).filter(function (n) { return n >= 1 && n <= 4; });
+  if (ab.indexOf(act) < 0) ab.push(act);
+  ab = ab.filter(function (n, i) { return ab.indexOf(n) === i; }).sort();
+  props().setProperty('PERIODOS', JSON.stringify({ activo: act, abiertos: ab }));
+  props().setProperty('PERIODO_PLANILLA', String(act));
+  return { ok: true, periodos: _periodosPublicos(), mensaje: 'Período activo: ' + act + ' · abiertos: ' + ab.join(', ') + '.' };
 }

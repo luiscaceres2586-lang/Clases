@@ -33,7 +33,7 @@ function crear() {
       formatDate: (d, z, f) => { const p = n => String(n).padStart(2, '0'), o = new Date(d.getTime() - 5 * 3600e3); const Y = o.getUTCFullYear(), M = p(o.getUTCMonth() + 1), D = p(o.getUTCDate()), h = p(o.getUTCHours()), m = p(o.getUTCMinutes()); return f === 'yyyy-MM-dd' ? `${Y}-${M}-${D}` : `${Y}-${M}-${D} ${h}:${m}`; } } };
   const libro = { getSheetByName: n => hojas[n] || null };
   vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', '..', 'servidor', 'Code.gs'), 'utf8') + '\n;this.__P=P;this.__N=N;this.__S=S;this.__CFG=CFG;', ctx);
+  vm.runInContext(['Code.gs', 'Planilla.gs'].map(f => fs.existsSync(path.join(__dirname, '..', '..', 'servidor', f)) ? fs.readFileSync(path.join(__dirname, '..', '..', 'servidor', f), 'utf8') : '').join('\n') + '\n;this.__P=P;this.__N=N;this.__S=S;this.__CFG=CFG;', ctx);
   props.SS_ID = 'simulado'; props.SECRETO = 'secreto-de-prueba'; props.PEPPER = 'pimienta-de-prueba';
   const C = ctx.__CFG, P = ctx.__P, N = ctx.__N, S = ctx.__S;
   hojas[C.HOJA_PERFILES] = new Hoja(C.HOJA_PERFILES, [['ID', 'Nombre', 'Lista', 'Apodo', 'Avatar', 'Grado', 'Grupo', 'Nivel', 'XP', 'Monedas', 'Racha', 'Última', 'Creado', 'Estado']]);

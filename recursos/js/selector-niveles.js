@@ -42,7 +42,7 @@ function info(s){
   var d=null;d=window.AulaProgresoV2?AulaProgresoV2.semana(s.num):null;
   var nota=d&&d.nota!=null?parseFloat(d.nota)||0:0,av=d?parseInt(d.porcentajeAvance)||0:0;
   av=Math.max(0,Math.min(100,av));
-  return {s:s,nota:nota,av:av,final:av>=100,abierta:!!s.archivo&&s.disponible!==false,empezada:!!d};
+  return {s:s,nota:nota,av:av,final:av>=100,pausada:!!(window.AulaProgresoV2&&AulaProgresoV2.bloqueada(s.num)),abierta:!!s.archivo&&s.disponible!==false&&!(window.AulaProgresoV2&&AulaProgresoV2.bloqueada(s.num)),empezada:!!d};
 }
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function img(i){var m=el('img');m.src=ARTE[i%9];m.alt='';return m}
@@ -60,7 +60,7 @@ function pintar(){
     var ds=el('div','sn-datos');
     [[x.nota>0?(x.final?'Nota final':'Nota parcial'):'Nota',x.nota>0?x.nota.toFixed(1):'—'],['Has avanzado',x.av+'%']].forEach(function(p){var c=el('div','sn-dato');c.appendChild(el('small','',p[0]));c.appendChild(el('b','',p[1]));ds.appendChild(c)});
     v.appendChild(ds);var b=el('div','sn-barra'),r=el('i');r.style.width=x.av+'%';b.appendChild(r);v.appendChild(b);
-    var j=el('button','sn-jugar',!x.abierta?'🔒 Próximamente':x.final?'🔁 REPASAR':x.empezada?'▶ CONTINUAR':'▶ JUGAR');j.type='button';j.disabled=!x.abierta;j.onclick=function(){entrar(x)};v.appendChild(j);
+    var j=el('button','sn-jugar',!x.abierta?(x.pausada?'⏸️ En pausa por tu profe':'🔒 Próximamente'):x.final?'🔁 REPASAR':x.empezada?'▶ CONTINUAR':'▶ JUGAR');j.type='button';j.disabled=!x.abierta;j.onclick=function(){entrar(x)};v.appendChild(j);
   }
   L.forEach(function(x,i){
     var t=el('button','sn-n'+(x.abierta?'':' no')+(x.s.num===elegida?' on':''));t.type='button';color(t,i);
@@ -75,5 +75,5 @@ function pintar(){
     lista.appendChild(t);if(x.s.num===elegida)vista(x,i);
   });
 }
-new MutationObserver(pintar).observe(grid,{childList:true});pintar();
+new MutationObserver(pintar).observe(grid,{childList:true});addEventListener('aula-config',pintar);pintar();
 })();

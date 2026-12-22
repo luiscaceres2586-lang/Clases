@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 142078
+"s": 142425
 },
 {
 "u": "listas/lista.js",
@@ -1821,12 +1821,16 @@
 "s": 4758
 },
 {
+"u": "recursos/js/aula-buzon.js",
+"s": 11878
+},
+{
 "u": "recursos/js/aula-config.js",
-"s": 1073
+"s": 5706
 },
 {
 "u": "recursos/js/aula-contexto.js",
-"s": 11248
+"s": 11420
 },
 {
 "u": "recursos/js/aula-cuadernos-datos.js",
@@ -1893,12 +1897,16 @@
 "s": 21407
 },
 {
+"u": "recursos/js/aula-telemetria.js",
+"s": 8801
+},
+{
 "u": "recursos/js/aula-visual.js",
 "s": 12475
 },
 {
 "u": "recursos/js/barra-curso.js",
-"s": 8772
+"s": 8831
 },
 {
 "u": "recursos/js/confetti.browser.js",
@@ -1910,7 +1918,7 @@
 },
 {
 "u": "recursos/js/indice-juego.js",
-"s": 3373
+"s": 3381
 },
 {
 "u": "recursos/js/mapa-niveles.js",
@@ -1918,11 +1926,11 @@
 },
 {
 "u": "recursos/js/progreso-v2.js",
-"s": 1467
+"s": 2343
 },
 {
 "u": "recursos/js/selector-niveles.js",
-"s": 7691
+"s": 7899
 },
 {
 "u": "recursos/js/xlsx-mini.js",

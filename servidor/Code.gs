@@ -626,7 +626,10 @@ function accionEstadoGuardarLote(req) {
         if (!(eItem && eItem.esApi) || !it.resumen) throw eItem;
         ts.push(0); avisos.push({ i: idx, codigo: eItem.codigo, error: eItem.message });
       }
-      if (it.resumen) { var rn = {}; xp += _upsertNota(j, _claveEstado(it.clave), it.resumen, rn); notas.push(rn); }
+      if (it.resumen) {
+        var rn = {}; xp += _upsertNota(j, _claveEstado(it.clave), it.resumen, rn); notas.push(rn);
+        try { cache().put('vv:' + String(j.p[P.ID]), JSON.stringify({ c: String(it.clave).slice(0, 60), m: _txt(it.resumen.materia, 40), s: Math.round(_num(it.resumen.semana, 0, 99)), a: rn.avance, n: rn.nota, ac: Math.round(_num(it.resumen.aciertos, 0, 999)), p: Math.round(_num(it.resumen.preguntas, 0, 999)), t: ahora() }), 1800); } catch (eV) {}
+      }
     });
     if (xp > 0 || j._dirty) guardarJugador(j);
     marcarEnLinea(String(j.p[P.ID]));
@@ -1080,17 +1083,19 @@ function _periodoDe(clave) { var m = /_p(\d)(?:\D|$)/.exec(String(clave)); retur
 function accionDocDatos(req) {
   _leerTokenDoc(req.token);
   var per = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P), notas = leerTabla(hoja(CFG.HOJA_NOTAS), NC_N), claves = [], en = {}, i, k;
-  for (i = 0; i < per.length; i++) claves.push('on:' + per[i][P.ID]);
-  for (i = 0; i < claves.length; i += 90) { var got = cache().getAll(claves.slice(i, i + 90)); for (k in got) en[k] = true; }
+  for (i = 0; i < per.length; i++) { claves.push('on:' + per[i][P.ID]); claves.push('vv:' + per[i][P.ID]); }
+  var vivo = {};
+  for (i = 0; i < claves.length; i += 90) { var got = cache().getAll(claves.slice(i, i + 90)); for (k in got) { if (!got[k]) continue; if (k.indexOf('on:') === 0) en[k] = true; else { try { vivo[k.slice(3)] = JSON.parse(got[k]); } catch (eJ) {} } } }
   var jugadores = per.map(function (f) {
     return { id: String(f[P.ID]), nombre: String(f[P.NOMBRE] || ''), apodo: String(f[P.APODO]), avatar: Number(f[P.AVATAR]) || 0, grado: Number(f[P.GRADO]) || 0, grupo: String(f[P.GRUPO]),
-      lista: Number(f[P.LISTA]) || 0, nivel: Number(f[P.NIVEL]) || 1, xp: Number(f[P.XP]) || 0, racha: Number(f[P.RACHA]) || 0, ult: String(f[P.ULT] || ''), estado: String(f[P.ESTADO] || ''), enLinea: !!en['on:' + f[P.ID]] };
+      lista: Number(f[P.LISTA]) || 0, nivel: Number(f[P.NIVEL]) || 1, xp: Number(f[P.XP]) || 0, racha: Number(f[P.RACHA]) || 0, ult: String(f[P.ULT] || ''), estado: String(f[P.ESTADO] || ''), enLinea: !!en['on:' + f[P.ID]], vivo: vivo[String(f[P.ID])] || null };
   });
   var filasNotas = notas.map(function (f) {
     var cl = String(f[N.CLAVE] || '');
     return { id: String(f[N.ID]), grupo: String(f[N.GRUPO]), nombre: String(f[N.NOMBRE]), apodo: String(f[N.APODO]), materia: String(f[N.MATERIA]), semana: Number(f[N.SEMANA]) || 0, periodo: _periodoDe(cl),
       avance: Number(f[N.AVANCE]) || 0, aciertos: Number(f[N.ACIERTOS]) || 0, preguntas: Number(f[N.PREG]) || 0, nota: Number(f[N.NOTA]) || 0,
-      docente: f[N.DOCENTE] === '' || f[N.DOCENTE] == null ? null : Number(f[N.DOCENTE]), final: Number(f[N.FINAL]) || 0, ult: String(f[N.ULT] || ''), clave: cl };
+      docente: f[N.DOCENTE] === '' || f[N.DOCENTE] == null ? null : Number(f[N.DOCENTE]),
+      final: (f[N.DOCENTE] !== '' && f[N.DOCENTE] != null && isFinite(Number(f[N.DOCENTE]))) ? Number(f[N.DOCENTE]) : (Number(f[N.NOTA]) || 0), ult: String(f[N.ULT] || ''), clave: cl };
   });
   var ha = hoja(CFG.HOJA_AVANCES), na = ha.getLastRow(), act = [];
   if (na >= 2) { var desde = Math.max(2, na - 79); act = ha.getRange(desde, 1, na - desde + 1, 6).getValues().reverse().map(function (f) { return { hora: String(f[0]), id: String(f[1]), apodo: String(f[2]), mundo: String(f[3]), actividad: String(f[4]), xp: Number(f[5]) || 0 }; }); }

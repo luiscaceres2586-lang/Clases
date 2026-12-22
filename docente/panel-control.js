@@ -238,7 +238,12 @@
     cargar(false).then(function () {
       if (tabAct !== t) return;
       ({ pla: pPlanilla, cla: pClase, men: pMensajes, per: pPeriodos })[t]();
-    }).catch(function () { c.innerHTML = '<div class="vacio">No pude cargar los datos. Toca ↻ Actualizar.</div>'; });
+    }).catch(function (e) {
+      var m = String((e && e.message) || '');
+      c.innerHTML = /desconocida/i.test(m)
+        ? '<div class="pc-aviso">🛠️ <b>Falta actualizar el servidor de Google.</b><br>En Apps Script reemplaza <b>Code.gs</b> y agrega <b>Planilla.gs</b> (carpeta <i>servidor/</i> del repositorio) y luego usa <b>Implementar → Administrar implementaciones → editar → Nueva versión</b>. Después toca ↻ Actualizar.</div>'
+        : '<div class="vacio">No pude cargar los datos (' + esc(m) + '). Toca ↻ Actualizar.</div>';
+    });
   }
   window.PC = {
     mostrar: mostrar,
@@ -246,6 +251,30 @@
     salir: function () { R = null; try { localStorage.removeItem('aula_vista_docente'); } catch (e) {} },
     recargar: function () { return cargar(true).then(function () { if (MIS[tabAct]) mostrar(tabAct); }); }
   };
+  /* ---------- EN VIVO: qué está haciendo cada estudiante ahora (usa los datos que ya trae el panel) ---------- */
+  var sigVivo = '';
+  function pintarVivo() {
+    var box = g('vivo'); if (!box) return;
+    var Dd = window.D; if (!Dd || !Dd.jugadores) return;
+    var en = Dd.jugadores.filter(function (j) { return j.enLinea || (j.vivo && Dd.ahora && Dd.ahora - j.vivo.t < 300000); });
+    var sg = JSON.stringify(en.map(function (j) { return [j.id, j.enLinea, j.vivo && [j.vivo.c, j.vivo.a, j.vivo.n, j.vivo.t]]; }));
+    if (sg === sigVivo) return; sigVivo = sg;
+    if (!en.length) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    var h = '<h2 class="pc-vh">🟢 En vivo ahora <span class="pc-ch e">' + en.length + '</span><small>lo que hacen tus estudiantes en este momento</small></h2><div class="pc-vivo">';
+    en.sort(function (a, b) { return (b.vivo ? b.vivo.t : 0) - (a.vivo ? a.vivo.t : 0); }).forEach(function (j) {
+      var v = j.vivo;
+      h += '<div class="pc-vc"><b>' + esc(j.nombre || j.apodo) + '</b> <span class="gris">· ' + esc(j.grupo) + '</span>';
+      if (v) {
+        h += '<div class="pc-vm">' + esc(v.m || 'Clase') + (v.s ? ' · Semana ' + v.s : '') + '</div>' +
+          '<div class="pc-vb"><span class="pc-bar" style="width:100%"><i style="width:' + (v.a || 0) + '%"></i></span><b>' + (v.a || 0) + '%</b></div>' +
+          '<div class="pc-vn"><span class="n ' + nc(v.n) + '">⭐ ' + fmt(v.n) + '</span>' + (v.p ? ' <span class="gris">' + v.ac + '/' + v.p + ' aciertos</span>' : '') + '</div>';
+      } else h += '<div class="pc-vm gris">En la plataforma (sin clase abierta)</div>';
+      h += '</div>';
+    });
+    box.innerHTML = h + '</div>';
+  }
+  setInterval(function () { try { pintarVivo(); } catch (e) {} }, 2000);
   var ref = g('ref'); if (ref) ref.addEventListener('click', function () { if (MIS[tabAct]) PC.recargar(); });
   try { if (sessionStorage.getItem('aula_doc_token')) PC.entrar(); } catch (e) {}
 })();

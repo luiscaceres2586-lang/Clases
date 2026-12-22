@@ -12,6 +12,21 @@
  *   - Agregar o eliminar estudiantes desde el menú, aviso a todo un grupo, modo impresión y copia fija.
  *****************************************************************************/
 
+/* ===========================================================================
+   ▶ PARA EJECUTAR DESDE EL EDITOR DE APPS SCRIPT
+   Elige PASO_1_ACTIVAR_PLANILLAS en la lista de funciones de arriba y pulsa «Ejecutar» (solo la primera vez).
+   Las funciones que empiezan con guion bajo (_) son piezas internas: NO se ejecutan solas.
+   =========================================================================== */
+function PASO_1_ACTIVAR_PLANILLAS() {
+  var msg = activarPlanillas();
+  Logger.log(msg);
+  try { SpreadsheetApp.getUi().alert('Aula Gamificada', msg, SpreadsheetApp.getUi().ButtonSet.OK); } catch (e) {}
+}
+function PASO_2_DESBLOQUEAR_DOCENTE() {
+  cache().remove('dl:bloq'); cache().remove('dl:n');
+  Logger.log('Acceso docente desbloqueado.');
+}
+
 var PL = {
   HOJA_ANOT: 'Anotaciones', HOJA_PANEL: 'Panel docente', PRE: 'Grupo ',
   FILA_CAB: 5, FILA1: 6, SEMANAS: 9, MAX_SEMANAS: 14, MAX_MSG: 400, MAX_DIAS_CLAVES: 300,

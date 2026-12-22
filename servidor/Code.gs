@@ -716,7 +716,11 @@ var RUTAS = {
 };
 
 /* ============================ PUNTOS DE ENTRADA ========================== */
-function doGet() { return salida({ ok: true, servicio: 'Aula Gamificada', version: 'v2', mensaje: 'Servidor activo', hora: horaStr() }); }
+function doGet() {
+  // Sirve para comprobar que la implementación quedó actualizada: abre la dirección del servidor en el navegador.
+  var nuevo = typeof RUTAS === 'object' && !!RUTAS.docResumen && !!RUTAS.docAviso && !!RUTAS.docPeriodoGuardar;
+  return salida({ ok: true, servicio: 'Aula Gamificada', version: 'v3', planillasYPanelDocente: nuevo, acciones: Object.keys(RUTAS).length, mensaje: nuevo ? 'Servidor actualizado ✅' : 'Falta pegar Planilla.gs', hora: horaStr() });
+}
 function doPost(e) {
   var req;
   try {

@@ -341,7 +341,7 @@ function validarPinNuevo(pin) {
 
 /* =============================== ACCIONES ================================ */
 function accionEstado() {
-  return { ok: true, grupos: CFG.GRUPOS, avatares: CFG.AVATARES, mundos: CFG.MUNDOS, xpPorNivel: CFG.XP_POR_NIVEL, registroLibre: CFG.REGISTRO_LIBRE, primerIngresoAbierto: props().getProperty('PRIMER_INGRESO') !== 'cerrado' };
+  return { ok: true, grupos: CFG.GRUPOS, avatares: CFG.AVATARES, mundos: CFG.MUNDOS, xpPorNivel: CFG.XP_POR_NIVEL, registroLibre: CFG.REGISTRO_LIBRE, periodos: _periodosPublicos(), primerIngresoAbierto: props().getProperty('PRIMER_INGRESO') !== 'cerrado' };
 }
 function accionRanking() {
   var r = construirRanking();
@@ -708,7 +708,8 @@ var RUTAS = {
   docLogin: accionDocLogin, docDatos: accionDocDatos, docPin: accionDocPin, docNota: accionDocNota,
   docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado,
   buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen,
-  diagGuardar: accionDiagGuardar, docDiagnostico: accionDocDiagnostico
+  diagGuardar: accionDiagGuardar, docDiagnostico: accionDocDiagnostico,
+  docAviso: accionDocAviso, docAnotEstado: accionDocAnotEstado, docPeriodos: accionDocPeriodos, docPeriodoGuardar: accionDocPeriodoGuardar
 };
 
 /* ============================ PUNTOS DE ENTRADA ========================== */

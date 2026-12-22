@@ -1306,12 +1306,14 @@ function resumen(){var r=$('resumen');r.innerHTML='';if(S.p<1){r.style.display='
 function ir(n){S.p=n;S.pend=0;sl.forEach(function(x,i){x.classList.toggle('on',i===n)});pts.forEach(function(d,i){d.className=i<=(n>=2?1:0)?'on':''});
   $('pn').textContent=String(n>=2?2:1);if(n===2)periodos();resumen();try{window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}catch(e){}}
 function periodos(){var box=$('opsPer');box.innerHTML='';
-  for(var n=1;n<=4;n++)(function(n){var ok=LISTOS.indexOf(n)>=0,b=el('button','op'+(ok?'':' lock')+(n===ACT?' now':''));b.type='button';
+  var AB=C.PERIODOS_ABIERTOS;
+  for(var n=1;n<=4;n++)(function(n){var listo=LISTOS.indexOf(n)>=0,cerrado=listo&&AB&&AB.indexOf(n)<0,ok=listo&&!cerrado,b=el('button','op'+(ok?'':' lock')+(n===ACT?' now':''));b.type='button';
     b.style.setProperty('--bg',COL[n-1][0]);b.style.setProperty('--sh',COL[n-1][1]);
     var im=el('img');im.alt='';im.src=IM+'periodos/periodos_periodo-'+n+'.png';b.appendChild(im);
-    b.appendChild(el('b','','Período '+n));b.appendChild(el('small','',n===ACT&&ok?'⭐ ¡Vamos aquí!':(ok?'':'🚧 Pronto')));
-    b.addEventListener('click',function(){elegir(n,ok,b)});box.appendChild(b)})(n)}
-function elegir(n,ok,b){
+    b.appendChild(el('b','','Período '+n));b.appendChild(el('small','',n===ACT&&ok?'⭐ ¡Vamos aquí!':(ok?'':(cerrado?'🔒 Cerrado por ahora':'🚧 Pronto'))));
+    b.addEventListener('click',function(){elegir(n,ok,b,cerrado)});box.appendChild(b)})(n)}
+function elegir(n,ok,b,cerrado){
+  if(cerrado){toast('🔒 El período '+n+' está cerrado por ahora. Tu profe lo abrirá cuando toque.');decir('aria_duda','Ese período está cerrado por ahora. ¡Vamos en el período '+ACT+'!',6000);return}
   if(!ok){toast('🚧 Las clases del período '+n+' aún no están listas.');decir('aria_duda','Esas clases todavía están en construcción. ¡Vamos en el período '+ACT+'!',6000);return}
   if(n!==ACT&&S.pend!==n){S.pend=n;toast('⚠️ Ahora vamos en el PERÍODO '+ACT+'. Toca otra vez si de verdad quieres el '+n+'.');return}
   var id=(S.a==='aritmetica'?'a':'t')+S.g,url='periodo-'+n+'/'+S.a+'-'+S.g+'/index_'+S.a+S.g+'_p'+n+'.html',r=b.getBoundingClientRect();

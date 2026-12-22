@@ -67,7 +67,7 @@ header label{font-weight:700;font-size:.85rem;margin:0 4px}
 th{background:#e4edff;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:#26397f}
 tbody tr:nth-child(even){background:#fafcff}
 .dw{border-radius:26px 0 0 26px}
-</style></head><body>
+</style><link rel="stylesheet" href="panel-control.css?v=1"></head><body>
 <header><h1><img src="../recursos/imagenes/escudo/escudo_simon-bolivar-oficial.png" alt="Escudo"><span>Panel docente · Aula Gamificada<em>Colegio Integrado Simón Bolívar · Sede San Martín</em></span> <small id="hora"></small></h1>
 <span id="ctl" class="hid"><button class="b s" id="ref">↻ Actualizar</button> <label><input type="checkbox" id="auto" checked> Auto</label> <button class="b s" id="csv">⬇ Notas (Excel)</button> <button class="b s" id="sal">Salir</button></span></header>
 <main class="w" id="login"><div class="lw"><img class="mascota" src="../recursos/imagenes/personajes/personajes_boli-birrete.png" alt="" loading="lazy"><form class="login" id="fl"><img class="esc" src="../recursos/imagenes/escudo/escudo_simon-bolivar-oficial.png" alt="Escudo del colegio"><h2>Panel docente</h2><p>Solo para el docente</p><label class="in"><span>👤</span><input id="u" placeholder="Usuario" autocomplete="username" required></label><label class="in"><span>🔑</span><input id="c" type="password" placeholder="Clave" autocomplete="current-password" required><button type="button" id="ojo" title="Mostrar u ocultar la clave" aria-label="Mostrar u ocultar la clave">👁️</button></label><button class="b p" type="submit">Entrar</button><div class="err" id="le"></div></form></div></main>
@@ -75,8 +75,8 @@ tbody tr:nth-child(even){background:#fafcff}
  <section class="ban"><div><h2>¡Hola, Profe Luis! 👋</h2><p>Aquí tienes el avance de tus grupos de un vistazo.</p></div><img src="../recursos/imagenes/personajes/personajes_boli-v2-laptop.png" alt="" loading="lazy"></section>
  <div class="kpis" id="kpis"></div>
  <div class="barra"><select id="fg"><option value="">Todos los grados</option><option>4</option><option>5</option></select><select id="fc"><option value="">Todos los cursos</option></select><select id="fm"><option value="">Todas las materias</option><option>Aritmética</option><option>Tecnología</option></select><select id="fp"><option value="">Todos los períodos</option><option>1</option><option>2</option><option>3</option><option>4</option></select><input id="fb" type="search" placeholder="🔎 Buscar nombre o apodo"></div>
- <div class="tabs"><button class="b on" data-t="est">👥 Estudiantes</button><button class="b" data-t="sem">📅 Semanas</button><button class="b" data-t="act">🕒 Actividad</button><button class="b" data-t="diag">📋 Diagnóstico</button></div>
- <div class="card" id="t-est"></div><div class="card hid" id="t-sem"></div><div class="card hid" id="t-act"></div><div class="card hid" id="t-diag"></div>
+ <div class="tabs"><button class="b on" data-t="est">👥 Estudiantes</button><button class="b" data-t="sem">📅 Semanas</button><button class="b" data-t="act">🕒 Actividad</button><button class="b" data-t="diag">📋 Diagnóstico</button><button class="b" data-t="pla">📑 Planilla</button><button class="b" data-t="cla">📚 Clase</button><button class="b" data-t="men">✉️ Mensajes</button><button class="b" data-t="per">⚙️ Períodos</button></div>
+ <div class="card" id="t-est"></div><div class="card hid" id="t-sem"></div><div class="card hid" id="t-act"></div><div class="card hid" id="t-diag"></div><div class="card hid" id="t-pla"></div><div class="card hid" id="t-cla"></div><div class="card hid" id="t-men"></div><div class="card hid" id="t-per"></div>
 </main>
 <aside class="dw hid" id="dw"></aside><div class="toast hid" id="toast"></div>
 <script src="../recursos/js/aula-config.js?v=20261217a"></script>
@@ -88,13 +88,13 @@ function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)
 function api(accion,datos){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({accion:accion,token:sessionStorage.getItem(TK)},datos||{}))}).then(function(r){return r.json()}).then(function(j){
   if(!j||j.ok!==true){var e=new Error((j&&j.error)||'Error inesperado.');e.codigo=j&&j.codigo;throw e}return j})}
 function toast(t){var b=$('toast');b.textContent=t;b.classList.remove('hid');clearTimeout(toast._t);toast._t=setTimeout(function(){b.classList.add('hid')},3500)}
-function sesionVencida(){sessionStorage.removeItem(TK);clearInterval(timer);$('app').classList.add('hid');$('ctl').classList.add('hid');$('dw').classList.add('hid');$('login').classList.remove('hid')}
+function sesionVencida(){if(window.PC)PC.salir();sessionStorage.removeItem(TK);clearInterval(timer);$('app').classList.add('hid');$('ctl').classList.add('hid');$('dw').classList.add('hid');$('login').classList.remove('hid')}
 function manejar(e){if(e&&e.codigo==='sesion'){sesionVencida();$('le').textContent=e.message}else toast('⚠️ '+(e&&e.message||'Sin conexión'))}
 /* ---- inicio de sesión ---- */
 $('fl').addEventListener('submit',function(ev){ev.preventDefault();$('le').textContent='';
   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'docLogin',usuario:$('u').value,clave:$('c').value})}).then(function(r){return r.json()}).then(function(j){
     if(!j.ok)throw new Error(j.error||'No pude entrar.');$('c').value='';sessionStorage.setItem(TK,j.token);entrar()}).catch(function(e){$('le').textContent=e.message||'No pude conectar con el servidor.'})});
-function entrar(){$('login').classList.add('hid');$('app').classList.remove('hid');$('ctl').classList.remove('hid');cargar();clearInterval(timer);timer=setInterval(function(){if($('auto').checked&&!document.hidden&&!$('dw').matches(':hover'))cargar(true)},20000)}
+function entrar(){if(window.PC)PC.entrar();$('login').classList.add('hid');$('app').classList.remove('hid');$('ctl').classList.remove('hid');cargar();clearInterval(timer);timer=setInterval(function(){if($('auto').checked&&!document.hidden&&!$('dw').matches(':hover'))cargar(true)},20000)}
 $('ojo').onclick=function(){var c=$('c');c.type=c.type==='password'?'text':'password'};
 $('sal').onclick=sesionVencida;$('ref').onclick=function(){cargar()};
 function cargar(silencio){return api('docDatos').then(function(j){D=j;$('hora').textContent='· actualizado '+j.hora.slice(11);prepararFiltros();pintar();if(sel)ficha(sel,true)}).catch(function(e){if(!silencio)manejar(e);else if(e&&e.codigo==='sesion')manejar(e)})}
@@ -109,7 +109,7 @@ function filas(){var f=filtros(),porId={};D.notas.forEach(function(n){if((f.m&&n
     return{j:j,cl:cl,u:u,prom:prom,hechas:cl.filter(function(c){return c.avance>=100}).length}})}
 function prepararFiltros(){var s=$('fc'),v=s.value;if(s.options.length<=1){D.grupos.forEach(function(g){var o=h('option','',g);o.value=g;s.appendChild(o)});s.value=v}}
 ['fg','fc','fm','fp'].forEach(function(i){$(i).addEventListener('change',pintar)});$('fb').addEventListener('input',pintar);
-[].forEach.call(document.querySelectorAll('.tabs .b'),function(b){b.onclick=function(){tab=b.getAttribute('data-t');[].forEach.call(document.querySelectorAll('.tabs .b'),function(x){x.classList.toggle('on',x===b)});['est','sem','act','diag'].forEach(function(t){$('t-'+t).classList.toggle('hid',t!==tab)});pintar();if(tab==='diag'&&!DG&&!DGERR)cargarDiag()}});
+[].forEach.call(document.querySelectorAll('.tabs .b'),function(b){b.onclick=function(){tab=b.getAttribute('data-t');[].forEach.call(document.querySelectorAll('.tabs .b'),function(x){x.classList.toggle('on',x===b)});['est','sem','act','diag','pla','cla','men','per'].forEach(function(t){$('t-'+t).classList.toggle('hid',t!==tab)});if(window.PC)PC.mostrar(tab);if(D&&['pla','cla','men','per'].indexOf(tab)<0)pintar();if(tab==='diag'&&!DG&&!DGERR)cargarDiag()}});
 function nChip(v,doc){var c=h('span','chip '+(v>=4?'v':v>=3?'a':'r'),v.toFixed(1)+(doc?' ✏️':''));return c}
 function pintar(){if(!D)return;var F=filas(),hoy=D.hora.slice(0,10);
   var k=$('kpis');k.innerHTML='';[[F.length,'Estudiantes'],[F.filter(function(x){return x.j.enLinea}).length,'En línea ahora'],[F.filter(function(x){return x.j.ult.slice(0,10)===hoy}).length,'Activos hoy'],
@@ -184,4 +184,5 @@ $('csv').onclick=function(){if(!D)return;var f=filtros(),L=[['Curso','Nombre','A
   var csv='\ufeff'+L.map(function(r){return r.map(function(c){c=String(c);return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')}).join('\r\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='notas-aula-gamificada.csv';document.body.appendChild(a);a.click();a.remove()};
 if(sessionStorage.getItem(TK))entrar();
-</script></body></html>
+</script>
+<script src="panel-control.js?v=1"></script></body></html>

@@ -52,3 +52,5 @@
 .pc-vm{font-weight:700;color:#334155;margin:3px 0}.pc-vb{display:flex;align-items:center;gap:8px}.pc-vb .pc-bar{flex:1;width:auto}.pc-vn{margin-top:5px}
 
 .pc-vs{font-size:.8rem;font-weight:800;color:#1d4fd8;margin-bottom:3px}
+
+.pc-vp{color:#991b1b}.pc-prob{padding:4px 14px 12px;display:grid;gap:6px}.pc-prob div{background:#fff1f1;border:2px solid #fecaca;border-radius:12px;padding:8px 12px;font-size:.86rem}.pc-prob div span:last-child{display:block;color:#991b1b;font-weight:700}.pc-prob p{margin:2px 0 0;font-size:.78rem}

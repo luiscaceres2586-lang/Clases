@@ -857,7 +857,7 @@ var RUTAS = {
   docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado,
   buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen,
   diagGuardar: accionDiagGuardar, docDiagnostico: accionDocDiagnostico,
-  docAviso: accionDocAviso, docAnotEstado: accionDocAnotEstado, docPeriodos: accionDocPeriodos, docPeriodoGuardar: accionDocPeriodoGuardar,
+  latido: accionLatido, docAviso: accionDocAviso, docAnotEstado: accionDocAnotEstado, docPeriodos: accionDocPeriodos, docPeriodoGuardar: accionDocPeriodoGuardar,
   config: accionConfig, docConfig: accionDocConfig, docTele: accionDocTele, docVidas: accionDocVidas, docAvatar: accionDocAvatar, docXP: accionDocXP, docPerfil: accionDocPerfil
 };
 
@@ -1233,12 +1233,12 @@ function _periodoDe(clave) { var m = /_p(\d)(?:\D|$)/.exec(String(clave)); retur
 function accionDocDatos(req) {
   _leerTokenDoc(req.token);
   var per = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P), notas = leerTabla(hoja(CFG.HOJA_NOTAS), NC_N), claves = [], en = {}, i, k;
-  for (i = 0; i < per.length; i++) { claves.push('on:' + per[i][P.ID]); claves.push('vv:' + per[i][P.ID]); }
-  var vivo = {};
-  for (i = 0; i < claves.length; i += 90) { var got = cache().getAll(claves.slice(i, i + 90)); for (k in got) { if (!got[k]) continue; if (k.indexOf('on:') === 0) en[k] = true; else { try { vivo[k.slice(3)] = JSON.parse(got[k]); } catch (eJ) {} } } }
+  for (i = 0; i < per.length; i++) { claves.push('on:' + per[i][P.ID]); claves.push('vv:' + per[i][P.ID]); claves.push('pd:' + per[i][P.ID]); }
+  var vivo = {}, pdat = {};
+  for (i = 0; i < claves.length; i += 90) { var got = cache().getAll(claves.slice(i, i + 90)); for (k in got) { if (!got[k]) continue; if (k.indexOf('on:') === 0) en[k] = true; else { try { (k.indexOf('pd:') === 0 ? pdat : vivo)[k.slice(3)] = JSON.parse(got[k]); } catch (eJ) {} } } }
   var jugadores = per.map(function (f) {
     return { id: String(f[P.ID]), nombre: String(f[P.NOMBRE] || ''), apodo: String(f[P.APODO]), avatar: Number(f[P.AVATAR]) || 0, grado: Number(f[P.GRADO]) || 0, grupo: String(f[P.GRUPO]),
-      lista: Number(f[P.LISTA]) || 0, nivel: Number(f[P.NIVEL]) || 1, xp: Number(f[P.XP]) || 0, racha: Number(f[P.RACHA]) || 0, ult: String(f[P.ULT] || ''), estado: String(f[P.ESTADO] || ''), enLinea: !!en['on:' + f[P.ID]], vivo: vivo[String(f[P.ID])] || null };
+      lista: Number(f[P.LISTA]) || 0, nivel: Number(f[P.NIVEL]) || 1, xp: Number(f[P.XP]) || 0, racha: Number(f[P.RACHA]) || 0, ult: String(f[P.ULT] || ''), estado: String(f[P.ESTADO] || ''), enLinea: !!en['on:' + f[P.ID]], vivo: vivo[String(f[P.ID])] || null, pd: pdat[String(f[P.ID])] || null };
   });
   var filasNotas = notas.map(function (f) {
     var cl = String(f[N.CLAVE] || '');

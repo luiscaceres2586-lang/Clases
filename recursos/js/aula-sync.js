@@ -332,10 +332,61 @@
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - ultPull > 30000) traerIndice(); });
     window.addEventListener('focus', function () { if (Date.now() - ultPull > 30000) traerIndice(); });
     window.AulaSync.refrescar = traerIndice;
+
+    /* ---------- notas oficiales: si el docente ajustó una nota, el índice muestra ESA (igual que la portada) ---------- */
+    (function () {
+      var firmaOf = '';
+      var oficiales = function () { try { return window.AulaNotas ? AulaNotas.semanas({}) : []; } catch (e) { return []; } };
+      var conOficial = function (r, pk) {
+        var m = /^(mat|tec)_(\d)_[A-Za-z0-9]+_p(\d)_s(\d+)$/.exec(String(pk));
+        if (!m || !r) return r;
+        var L = oficiales();
+        for (var i = 0; i < L.length; i++) {
+          var x = L[i];
+          if (x.area === m[1] && +x.grado === +m[2] && +x.periodo === +m[3] && +x.semana === +m[4]) {
+            if (x.docente == null) return r;                      // sin ajuste del docente: manda la nota que sacó en la clase
+            var o = {}; for (var k in r) o[k] = r[k];
+            o.nota = typeof r.nota === 'string' ? String(x.nota) : x.nota; o._oficial = true; return o;
+          }
+        }
+        return r;
+      };
+      var enganchar = function () {
+        var f = window.leerProgresoUniversal;
+        if (typeof f !== 'function') return false;
+        if (f.__of) return true;
+        var nf = function (pk, nombre) { var r = f.apply(this, arguments); try { return conOficial(r, pk); } catch (e) { return r; } };
+        nf.__of = true; window.leerProgresoUniversal = nf; return true;
+      };
+      var repintar = function () {
+        var f = JSON.stringify(oficiales().map(function (x) { return [x.area, x.grado, x.periodo, x.semana, x.nota, x.docente]; }));
+        if (f === firmaOf) return; firmaOf = f;
+        try { if (typeof window.AulaIndiceRefrescar === 'function') window.AulaIndiceRefrescar(); else { if (typeof window.cargarDatosDashboard === 'function') window.cargarDatosDashboard(); if (typeof window.renderizarSemanas === 'function') window.renderizarSemanas(); } } catch (e) {}
+      };
+      var arrancar = function () {
+        var intentos = 0, t = setInterval(function () {
+          if (enganchar()) { clearInterval(t); try { AulaNotas.escuchar(function () { enganchar(); repintar(); }); AulaNotas.traer({ min: 45000 }); } catch (e) {} repintar(); }
+          else if (++intentos > 60) clearInterval(t);
+        }, 250);
+      };
+      try {
+        var tag = document.querySelector('script[src*="aula-sync.js"]'), base = tag ? tag.src.replace(/aula-sync\.js.*$/, '') : '';
+        if (window.AulaNotas) arrancar();
+        else if (base) { var sc = document.createElement('script'); sc.src = base + 'aula-notas.js?v=20261220a'; sc.async = true; sc.onload = arrancar; (document.head || document.documentElement).appendChild(sc); }
+      } catch (e) {}
+    })();
   }
 
   /* ---------- guardar al salir o al cambiar de pestaña ---------- */
-  function salidaSegura() { clearTimeout(timer); timer = null; venceEn = 0; empujar(true); }
+  /* latido: avisa al servidor cada ~40 s cuántos cambios tiene sin enviar (y cuándo sale de la clase).
+     Si deja de latir sin avisar que salió, el docente ve «sin señal» (probablemente sin internet). */
+  function latido(salio) {
+    if (fin || rol !== 'leccion' || !ses()) return;
+    if (!salio && navigator.onLine === false) return;
+    llamar('latido', { clave: claveL, n: (fallos > 0 ? sucias().length : 0), salio: salio ? 1 : 0 }, { timeout: 8000, keepalive: !!salio }).catch(function (e) { if (e && e.codigo === 'sesion') fin = true; });
+  }
+  if (rol === 'leccion') { setTimeout(function () { latido(false); }, 5000); setInterval(function () { latido(false); }, 40000); }
+  function salidaSegura() { clearTimeout(timer); timer = null; venceEn = 0; empujar(true); latido(true); }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') salidaSegura(); });
   window.addEventListener('pagehide', salidaSegura);
   document.addEventListener('freeze', salidaSegura);

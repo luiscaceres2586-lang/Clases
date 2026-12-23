@@ -5,9 +5,21 @@ Uso:  python herramientas/verificar_peso.py           # informa y sale con 1 si 
       python herramientas/verificar_peso.py --aviso   # solo avisa (salida 0)
 Por qué: una clase de menos de 2 MB casi siempre le falta algo (gráficos, juegos o planeación).
 """
-import fnmatch, glob, os, sys
+import fnmatch, glob, os, re, sys
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+
+def peso(ruta):
+    """HTML más las imágenes que la clase carga de recursos/imagenes/incrustadas/."""
+    with open(ruta, encoding='utf-8', errors='replace') as f:
+        usadas = set(re.findall(r'recursos/imagenes/incrustadas/([0-9a-f]{14}\.\w+)', f.read()))
+    total = os.path.getsize(ruta)
+    for n in usadas:
+        img = os.path.join(RAIZ, 'recursos', 'imagenes', 'incrustadas', n)
+        if os.path.isfile(img):
+            total += os.path.getsize(img)
+    return total
 
 
 def main():
@@ -30,7 +42,7 @@ def main():
         rel = os.path.relpath(p, RAIZ).replace(os.sep, '/')
         if not any(fnmatch.fnmatch(rel, q) for q in pats):
             continue
-        mb = os.path.getsize(p) / 1048576
+        mb = peso(p) / 1048576
         ok = mb >= minimo
         print(f"  {'OK ' if ok else 'BAJA'}  {mb:5.2f} MB  {rel}")
         if not ok:

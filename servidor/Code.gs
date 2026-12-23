@@ -227,7 +227,7 @@ function perfilPropio(j) {
     grado: Number(j.p[P.GRADO]), grupo: String(j.p[P.GRUPO]), nivel: nivelDe(xp), xp: xp,
     xpEnNivel: xp % CFG.XP_POR_NIVEL, xpPorNivel: CFG.XP_POR_NIVEL,
     monedas: Number(j.p[P.MON]), racha: Number(j.p[P.RACHA]), visitasHoy: vis, hoy: hoy,
-    buzon: Number(j.prog.buzon) || 0
+    buzon: Number(j.prog.buzon) || 0, mascota: !!j.prog.masc
   };
 }
 
@@ -393,7 +393,9 @@ function accionEntrar(req) {
   try { res = conLock(function () {
     var j = cargarJugador(idPre);
     if (!j || j.p[P.ESTADO] === 'Bloqueado') throw new ErrorApi('No encontré ese perfil. Revisa tu grupo y tu número de lista.', 'no_existe');
+    var olvido = 'Toca tu mascota secreta para crear una clave nueva.';
     if (Number(j.s[S.BLOQ]) > ahora()) {
+      if (j.prog.masc) throw new ErrorApi(olvido, 'olvido');
       var min = Math.ceil((Number(j.s[S.BLOQ]) - ahora()) / 60000);
       throw new ErrorApi('Perfil bloqueado por seguridad. Intenta de nuevo en ' + min + ' minuto' + (min === 1 ? '' : 's') + ' o pide ayuda al Profe.', 'bloqueado');
     }
@@ -402,6 +404,7 @@ function accionEntrar(req) {
       if (intentos >= CFG.MAX_INTENTOS) { j.s[S.INT] = 0; j.s[S.BLOQ] = ahora() + CFG.BLOQUEO_MIN * 60000; }
       else { j.s[S.INT] = intentos; }
       hoja(CFG.HOJA_SEG).getRange(j.filaS, 1, 1, NC_S).setValues([j.s]);
+      if (j.prog.masc && intentos >= MASCOTA.FALLOS_PIN) throw new ErrorApi(olvido, 'olvido');
       if (intentos >= CFG.MAX_INTENTOS) throw new ErrorApi('PIN incorrecto muchas veces. El perfil se bloqueó ' + CFG.BLOQUEO_MIN + ' minutos por seguridad.', 'bloqueado');
       throw new ErrorApi('PIN incorrecto. Te ' + (restan === 1 ? 'queda 1 intento' : 'quedan ' + restan + ' intentos') + '.', 'pin_incorrecto');
     }
@@ -454,6 +457,63 @@ function accionActivar(req) {
     return { ok: true, token: crearToken(String(j.p[P.ID]), String(j.s[S.VER])), perfil: perfilPropio(j), bono: bono };
   }); } finally { volcarAvDif(); }
   res.ranking = construirRanking();   // fuera del bloqueo (usa caché)
+  return res;
+}
+
+/* ---- Mascota secreta: el estudiante recupera solo su clave ---- */
+var MASCOTA = { TOTAL: 10, FALLOS_PIN: 4, PASE_SEG: 600 };
+function _mascota(v) {
+  var n = Math.floor(Number(v));
+  if (!(n >= 1 && n <= MASCOTA.TOTAL)) throw new ErrorApi('Elige una mascota.', 'dato');
+  return n;
+}
+// Solo se elige si no tiene una: así nadie la cambia en una sesión que quedó abierta
+function accionGuardarMascota(req) {
+  var n = _mascota(req.mascota);
+  return conLock(function () {
+    var j = autenticar(req.token);
+    if (j.prog.masc) throw new ErrorApi('Ya tienes tu mascota secreta.', 'ya_tiene');
+    var sal = 'm' + aleatorio(16);
+    j.prog.masc = { s: sal, h: hashPin(n, sal) };
+    guardarJugador(j);
+    return { ok: true };
+  });
+}
+// Paso 1: toca su mascota (un intento al día). Si acierta recibe un pase corto para crear la clave.
+function accionRecuperarMascota(req) {
+  var n = _mascota(req.mascota);
+  return conLock(function () {
+    var j = cargarJugador(String(req.id || ''));
+    if (!j || j.p[P.ESTADO] !== 'Activo' || !j.prog.masc) throw new ErrorApi('Pídele ayuda al Profe para recuperar tu clave.', 'sin_mascota');
+    var hoy = hoyStr();
+    if (j.prog.mascFallo === hoy) throw new ErrorApi('Hoy ya no puedes intentar con la mascota. Vuelve mañana o pide ayuda al Profe.', 'mascota_limite');
+    var bien = igualSeguro(hashPin(n, j.prog.masc.s), j.prog.masc.h);
+    if (!bien) j.prog.mascFallo = hoy;
+    guardarJugador(j);
+    registrarAvance(j, '-', bien ? 'Acertó su mascota secreta' : 'Falló la mascota secreta', 0);
+    if (!bien) throw new ErrorApi('Esa no es tu mascota. Vuelve mañana o pide ayuda al Profe.', 'mascota_mal');
+    var b = Utilities.base64EncodeWebSafe(j.p[P.ID] + '.' + (Math.floor(ahora() / 1000) + MASCOTA.PASE_SEG) + '.' + j.s[S.VER], Utilities.Charset.UTF_8);
+    return { ok: true, pase: b + '.' + firmar('R:' + b) };   // 'R:' impide usar el pase como sesión
+  });
+}
+// Paso 2: crea la clave nueva y entra
+function accionRecuperarPin(req) {
+  var pin = validarPinNuevo(req.pinNuevo), malo = new ErrorApi('Se acabó el tiempo. Vuelve a empezar.', 'pase');
+  var p = String(req.pase || '').split('.');
+  if (p.length !== 2 || !igualSeguro(firmar('R:' + p[0]), p[1])) throw malo;
+  var d = Utilities.newBlob(Utilities.base64DecodeWebSafe(p[0])).getDataAsString().split('.');
+  if (Number(d[1]) < Math.floor(ahora() / 1000)) throw malo;
+  var res = conLock(function () {
+    var j = cargarJugador(d[0]);
+    if (!j || j.p[P.ESTADO] !== 'Activo' || String(j.s[S.VER]) !== d[2]) throw malo;   // cambiar la clave sube la versión: el pase sirve una vez
+    var sal = 's' + aleatorio(16);
+    j.s[S.SAL] = sal; j.s[S.HASH] = hashPin(pin, sal); j.s[S.VER] = Number(j.s[S.VER]) + 1; j.s[S.INT] = 0; j.s[S.BLOQ] = 0;
+    var bono = abrirSesion(j);
+    guardarJugador(j);
+    registrarAvance(j, '-', 'Recuperó su clave con la mascota', 0);
+    return { ok: true, token: crearToken(String(j.p[P.ID]), String(j.s[S.VER])), perfil: perfilPropio(j), bono: bono };
+  });
+  res.ranking = construirRanking();
   return res;
 }
 
@@ -792,7 +852,7 @@ var RUTAS = {
   perfilActualizar: accionPerfilActualizar, cambiarPin: accionCambiarPin,
   estadoGuardar: accionEstadoGuardar, estadoCargar: accionEstadoCargar,
   estadoGuardarLote: accionEstadoGuardarLote, estadoCargarPrefijo: accionEstadoCargarPrefijo, notasPropias: accionNotasPropias,
-  activar: accionActivar, listaPrimerIngreso: accionListaPrimerIngreso,
+  activar: accionActivar, guardarMascota: accionGuardarMascota, recuperarMascota: accionRecuperarMascota, recuperarPin: accionRecuperarPin, listaPrimerIngreso: accionListaPrimerIngreso,
   docLogin: accionDocLogin, docDatos: accionDocDatos, docPin: accionDocPin, docNota: accionDocNota,
   docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado,
   buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen,
@@ -1197,6 +1257,7 @@ function accionDocPin(req) {
     var j = cargarJugador(String(req.id || '')); if (!j) throw new ErrorApi('No existe ese estudiante.', 'no_existe');
     var sal = 's' + aleatorio(16);
     j.s[S.SAL] = sal; j.s[S.HASH] = hashPin(pin, sal); j.s[S.VER] = Number(j.s[S.VER]) + 1; j.s[S.INT] = 0; j.s[S.BLOQ] = 0;
+    delete j.prog.masc; delete j.prog.mascFallo;   // al entrar elige mascota de nuevo
     guardarJugador(j); registrarAvance(j, '-', 'Clave restablecida por el docente', 0);
     return { ok: true, mensaje: 'Clave restablecida para ' + j.p[P.APODO] + '.' };
   });

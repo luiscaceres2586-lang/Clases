@@ -29,8 +29,8 @@
     '#fx-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;box-shadow:0 0 10px #5eeaff,0 0 18px #a855f7}' +
     'html.fx-on.fx-seen #fx-ring,html.fx-on.fx-seen #fx-dot{opacity:1}' +
     'html.fx-away #fx-ring,html.fx-away #fx-dot{opacity:0!important}' +
-    '#fx-ring.fx-hover{scale:1.55;border-color:rgba(255,210,63,.95);box-shadow:0 0 18px rgba(255,210,63,.8),inset 0 0 10px rgba(255,120,0,.4)}' +
-    '#fx-ring.fx-down{scale:.72}' +
+    '#fx-ring.fx-hover{border-color:rgba(255,210,63,.95);box-shadow:0 0 18px rgba(255,210,63,.8),inset 0 0 10px rgba(255,120,0,.4)}' +
+    '#fx-ring.fx-down{border-color:rgba(255,255,255,.95)}' +
     '.fx-pressed{scale:.94!important;filter:brightness(1.25)!important}' +
     '.fx-in{animation:fxIn .4s cubic-bezier(.2,.9,.3,1) both}' +
     '@keyframes fxIn{from{opacity:0;translate:0 20px;scale:.975;filter:blur(3px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}' +
@@ -84,7 +84,7 @@
 
   /* ═══ estado ═══ */
   var canvas, ctx, ring, dot, wipe, toggle, W = 0, H = 0, dpr = 1;
-  var parts = [], raf = 0, last = 0, mx = -100, my = -100, rx = -100, ry = -100, lastMove = 0, lastX = -999, lastY = -999, lastTrail = 0, hue = 190, listos = false;
+  var rs = 1, parts = [], raf = 0, last = 0, mx = -100, my = -100, rx = -100, ry = -100, lastMove = 0, lastX = -999, lastY = -999, lastTrail = 0, hue = 190, listos = false;
   var COLORES = [190, 280, 45, 330];
 
   function medir() { W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1); if (canvas) { canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); } }
@@ -92,9 +92,11 @@
   function loop(t) {
     raf = 0;
     if (!on() || !ctx) { if (ctx) ctx.clearRect(0, 0, W, H); return; }
-    var dt = Math.min(50, t - last); last = t;
-    ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
-    if (fine && ring) { rx += (mx - rx) * 0.24; ry += (my - ry) * 0.24; ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)'; dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)'; }
+    var dt = Math.max(0, Math.min(50, t - last)); last = t;
+    ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter'; var escalando = false;
+    if (fine && ring) { var ak = 1 - Math.exp(-dt / 20); rx += (mx - rx) * ak; ry += (my - ry) * ak; if (Math.abs(mx - rx) < .15) rx = mx; if (Math.abs(my - ry) < .15) ry = my; var rt = ring.classList.contains('fx-down') ? .72 : (ring.classList.contains('fx-hover') ? 1.55 : 1); rs += (rt - rs) * (1 - Math.exp(-dt / 55)); if (Math.abs(rt - rs) < .004) rs = rt; escalando = rs !== rt;
+      /* el tamaño va DENTRO del mismo transform que la posición: así el círculo nunca se aleja del puntero */
+      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) scale(' + rs + ')'; dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)'; }
     for (var i = parts.length - 1; i >= 0; i--) {
       var p = parts[i]; p.life -= dt; if (p.life <= 0) { parts.splice(i, 1); continue; }
       var k = p.life / p.max, f = dt / 16;
@@ -104,7 +106,7 @@
       g.addColorStop(0, 'hsla(' + p.h + ',100%,80%,' + k + ')'); g.addColorStop(1, 'hsla(' + p.h + ',100%,60%,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r * 3, 0, 6.2832); ctx.fill();
     }
-    if (parts.length || (fine && performance.now() - lastMove < 1400)) raf = requestAnimationFrame(loop);
+    if (parts.length || escalando || (fine && performance.now() - lastMove < 1400)) raf = requestAnimationFrame(loop);
   }
   function chispa(x, y, o) { if (parts.length > 170) parts.shift(); parts.push(o); }
   function trail(x, y) {
@@ -127,15 +129,16 @@
   function onMove(e) {
     if (!on() || !ctx) return; var t = e.pointerType;
     mx = e.clientX; my = e.clientY; lastMove = performance.now(); root.classList.remove('fx-away');
+    if (dot) dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';   /* el punto sigue al cursor al instante, sin esperar al siguiente cuadro */
     if (!root.classList.contains('fx-seen')) { rx = mx; ry = my; root.classList.add('fx-seen'); }
     if (t === 'touch') return;
     var d = Math.abs(mx - lastX) + Math.abs(my - lastY);
     if (d > 14 && lastMove - lastTrail > 22) { lastTrail = lastMove; lastX = mx; lastY = my; trail(mx, my); }
     arrancarLoop();
   }
-  function onOver(e) { if (!ring) return; var t = e.target && e.target.closest && e.target.closest(SEL); ring.classList.toggle('fx-hover', !!t); }
+  function onOver(e) { if (!ring) return; var t = e.target && e.target.closest && e.target.closest(SEL); ring.classList.toggle('fx-hover', !!t); arrancarLoop(); }
   function onDown(e) { if (!on()) return; if (ring) ring.classList.add('fx-down'); burst(e.clientX, e.clientY); pulsar(e); }
-  function onUp() { if (ring) ring.classList.remove('fx-down'); }
+  function onUp() { if (ring) { ring.classList.remove('fx-down'); arrancarLoop(); } }
 
   function iniciar() {
     if (listos) return; listos = true;

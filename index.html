@@ -547,7 +547,7 @@ footer{background:transparent!important;border-top:0!important;color:#0b1a5c!imp
 <script src="recursos/js/aula-config.js?v=20261217a"></script>
 <script src="recursos/js/aula-contexto.js?v=20261217a"></script>
 <script src="recursos/js/aula-notas.js?v=2"></script>
-<script src="recursos/js/aula-fx.js?v=2"></script>
+<script src="recursos/js/aula-fx.js?v=3"></script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -1345,17 +1345,22 @@ window.__ptNotas=function(){
     var t=el('span','pt-nt','⭐ '+fmtNota(r.prom));t.title='Tu promedio en '+AREAS[m.a].n+' '+m.g+'°';c.appendChild(t)});
   try{ptVer(ptAct)}catch(e){}
 };
+function ptPreviaHTML(i){var m=PT[i],n=AREAS[m.a].n;return '<span class="ic" aria-hidden="true">'+m.ic+'</span><div><h3>'+n+' · Grado '+m.g+'°</h3><p>'+m.lema+'</p><div class="pt-chips">'+m.ch.map(function(c){return '<span>'+c+'</span>'}).join('')+'<span>📅 Período '+ACT+' en curso</span>'+miNotaChip(m)+'</div></div>'}
+var ptMT=0;
+function ptMedir(){clearTimeout(ptMT);ptMT=setTimeout(function(){var p=$('ptPrevia');if(!p||!p.offsetWidth)return;var c=p.cloneNode(false);c.removeAttribute('id');c.style.cssText='position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0;min-height:0;box-sizing:border-box;width:'+p.getBoundingClientRect().width+'px';p.parentNode.appendChild(c);var h=0;for(var k=0;k<PT.length;k++){c.innerHTML=ptPreviaHTML(k);h=Math.max(h,c.getBoundingClientRect().height)}c.remove();p.style.setProperty('--pt-h',Math.ceil(h)+'px')},80)}
+window.addEventListener('resize',ptMedir);
 function ptVer(i){ptAct=i;[].forEach.call($('ptMundos').children,function(c,k){c.classList.toggle('on',k===i);c.setAttribute('aria-selected',String(k===i))});
-  var m=PT[i],n=AREAS[m.a].n;$('ptPrevia').innerHTML='<span class="ic" aria-hidden="true">'+m.ic+'</span><div><h3>'+n+' · Grado '+m.g+'°</h3><p>'+m.lema+'</p><div class="pt-chips">'+m.ch.map(function(c){return '<span>'+c+'</span>'}).join('')+'<span>📅 Período '+ACT+' en curso</span>'+miNotaChip(m)+'</div></div>';
-  $('ptJugar').textContent='▶ ¡Entrar a '+n+' '+m.g+'°!'}
+  var m=PT[i],n=AREAS[m.a].n;$('ptPrevia').innerHTML=ptPreviaHTML(i);
+  $('ptJugar').textContent='▶ ¡Entrar a '+n+' '+m.g+'°!';ptMedir()}
 function ptTuGrado(g){ptGrado=g;[].forEach.call($('ptMundos').children,function(c,k){var t=c.querySelector('.pt-tu');if(t)t.remove();if(PT[k].g===g){var s=el('span','pt-tu','⭐ Tu grado');c.appendChild(s)}});
   if(PT[ptAct].g!==g){for(var k=0;k<PT.length;k++)if(PT[k].g===g&&PT[k].a===PT[ptAct].a){ptVer(k);break}}}
 (function(){var box=$('ptMundos');PT.forEach(function(m,i){var b=el('button','pt-card '+m.cl);b.type='button';b.setAttribute('role','tab');b.setAttribute('data-test','portada-mundo');
   b.innerHTML='<span class="pt-gr">'+m.g+'°</span><img src="recursos/imagenes/portada-mundos/'+m.im+'.webp" alt=""><b>'+AREAS[m.a].n+'</b><small>Grado '+m.g+'°</small>';
-  b.addEventListener('click',function(){ptVer(i)});b.addEventListener('mouseenter',function(){ptVer(i)});box.appendChild(b)});
+  b.addEventListener('click',function(){ptVer(i)});box.appendChild(b)});
+  box.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0);if(!d)return;e.preventDefault();var n=(ptAct+d+PT.length)%PT.length;ptVer(n);box.children[n].focus()});
   var pref=0;try{pref=+localStorage.getItem('aula_grado_pref')||0}catch(e){}
   var ini=0;for(var k=0;k<PT.length;k++)if(pref&&PT[k].g===pref){ini=k;break}
-  ptVer(ini);if(pref)ptTuGrado(pref);window.__ptNotas()})();
+  ptVer(ini);if(pref)ptTuGrado(pref);window.__ptNotas();try{new IntersectionObserver(function(e){if(e[0].isIntersecting)ptMedir()}).observe($('ptPrevia'))}catch(e){}})();
 $('ptJugar').addEventListener('click',function(){var m=PT[ptAct];S.g=m.g;S.a=m.a;try{localStorage.setItem('aula_grado_pref',String(S.g))}catch(e){}pintarMundos();ir(2)});
 $('verLiga').addEventListener('click',function(){var x=$('extra'),a=x.hidden;x.hidden=!a;this.setAttribute('aria-expanded',String(a));if(a)x.scrollIntoView({behavior:reduce?'auto':'smooth'})});
 try{new MutationObserver(sync).observe($('hNom'),{childList:true,characterData:true,subtree:true})}catch(e){}
@@ -1401,6 +1406,17 @@ html.vivo .pt-jugar{animation:ptLate 1.4s ease-in-out infinite!important}
 html.vivo .pt-mano{animation:vvFlota .9s ease-in-out infinite}
 @media(max-width:700px){.vv.pc{display:none}.pt-card img.isla{height:100px!important}}
 .sl[data-s="0"] .pt-mundos .pt-card.on{background:url(recursos/imagenes/portada-viva/aro.webp) center 68px/96% auto no-repeat!important}
+</style>
+<style id="portada-estable">
+/* Selector de mundos estable: la caja (área del clic) nunca se mueve con el cursor, así no "tiembla" ni cambia sola */
+.pt-card:hover{transform:none}
+.pt-card.on:hover{transform:translateY(-8px) scale(1.04)}
+.pt-card img.isla{transition:scale .25s,translate .22s ease-out}
+.pt-card:not(.on):hover img.isla{translate:0 -7px}
+.pt-card:focus-visible{outline:4px solid #ffd23f;outline-offset:4px}
+/* el cuadro de "Entrar" no cambia de altura ni de ancho según el mundo elegido */
+.pt-previa{min-height:var(--pt-h,0)}
+.pt-jugar{min-width:min(100%,20.5em)}
 </style>
 <script id="portada-viva-js">(function(){
 var D=document,R=D.documentElement,F='recursos/imagenes/portada-viva/',cielo=D.querySelector('.pt-cielo'),box=D.getElementById('ptMundos'),jugar=D.getElementById('ptJugar');

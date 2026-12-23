@@ -59,7 +59,10 @@
     var L = locales(), res = {}, k;
     for (k in L) res[k] = L[k];
     oficiales().forEach(function (o) {
-      var it = { area: o.area, grado: o.grado, periodo: o.periodo, semana: o.semana, nota: o.final != null ? o.final : o.nota, avance: o.avance, docente: o.docente };
+      var dc = (o.docente != null && isFinite(Number(o.docente))) ? Number(o.docente) : null;
+      /* la nota del docente manda; si no hay, la que envió la clase (nunca un 0 por una fórmula de la hoja sin calcular) */
+      var nv = dc != null ? dc : (parseFloat(o.nota) > 0 ? parseFloat(o.nota) : (parseFloat(o.final) || 0));
+      var it = { area: o.area, grado: +o.grado, periodo: +o.periodo, semana: +o.semana, nota: Math.max(0, Math.min(5, nv)), avance: Math.max(0, Math.min(100, parseInt(o.avance, 10) || 0)), docente: dc };
       var previo = res[id(it)];
       if (!previo) { res[id(it)] = it; return; }
       /* la oficial manda en la nota (puede traer el ajuste del docente); el avance es el mayor de los dos */

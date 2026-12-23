@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="../../recursos/js/aula-sync.js?v=4"></script>
+<script src="../../recursos/js/aula-sync.js?v=5"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Semana 4 · El Virus ILOVEYOU · Tecnología 5° · Período 4</title>
@@ -1490,7 +1490,7 @@ function calcTotal() {
   // que lo lea (Panel Docente, resumen del estudiante) también vea el valor tope.
   if ((st.aciertos||0) > TOTAL_PREGS) { st.aciertos = TOTAL_PREGS; save(); }
   const aciertosValidos = Math.min(st.aciertos||0, TOTAL_PREGS);
-  const nota = (aciertosValidos / TOTAL_PREGS) * 5.0;
+  const nota = Math.round((aciertosValidos / TOTAL_PREGS) * 50) / 10;
   return Math.max(0.0, Math.min(5.0, parseFloat(nota.toFixed(1))));
 }
 

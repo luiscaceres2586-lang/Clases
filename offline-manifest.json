@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 142425
+"s": 144000
 },
 {
 "u": "listas/lista.js",
@@ -1850,7 +1850,7 @@
 },
 {
 "u": "recursos/js/aula-fx.js",
-"s": 22731
+"s": 23447
 },
 {
 "u": "recursos/js/aula-guias.js",
@@ -1882,7 +1882,7 @@
 },
 {
 "u": "recursos/js/aula-notas.js",
-"s": 7368
+"s": 7735
 },
 {
 "u": "recursos/js/aula-offline.js",
@@ -1894,7 +1894,7 @@
 },
 {
 "u": "recursos/js/aula-sync.js",
-"s": 23723
+"s": 28118
 },
 {
 "u": "recursos/js/aula-telemetria.js",
@@ -1957,43 +1957,43 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 4793302
+"s": 4793318
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 4943551
+"s": 4943567
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_historia.html",
-"s": 275600
+"s": 275618
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_islas.html",
-"s": 281173
+"s": 281191
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",
-"s": 4711922
+"s": 4711938
 },
 {
 "u": "periodo-1/aritmetica-4/semana4_mat4_p1.html",
-"s": 4940998
+"s": 4941014
 },
 {
 "u": "periodo-1/aritmetica-4/semana5_mat4_p1.html",
-"s": 4763897
+"s": 4763913
 },
 {
 "u": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
-"s": 4636112
+"s": 4636128
 },
 {
 "u": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
-"s": 4707075
+"s": 4707091
 },
 {
 "u": "periodo-1/aritmetica-4/semana8_mat4_p1.html",
-"s": 4764386
+"s": 4764402
 },
 {
 "u": "recursos/imagenes/incrustadas/01189c22eec7d0.webp",
@@ -2605,39 +2605,39 @@
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
-"s": 4393172
+"s": 4393188
 },
 {
 "u": "periodo-1/tecnologia-4/semana2_tec4_p1.html",
-"s": 4504448
+"s": 4504464
 },
 {
 "u": "periodo-1/tecnologia-4/semana3_tec4_p1.html",
-"s": 4323374
+"s": 4323390
 },
 {
 "u": "periodo-1/tecnologia-4/semana4_tec4_p1.html",
-"s": 4467694
+"s": 4467710
 },
 {
 "u": "periodo-1/tecnologia-4/semana5_tec4_p1.html",
-"s": 4486216
+"s": 4486232
 },
 {
 "u": "periodo-1/tecnologia-4/semana6_tec4_p1.html",
-"s": 4438510
+"s": 4438526
 },
 {
 "u": "periodo-1/tecnologia-4/semana7_tec4_p1.html",
-"s": 4534069
+"s": 4534085
 },
 {
 "u": "periodo-1/tecnologia-4/semana8_tec4_p1.html",
-"s": 4428925
+"s": 4428941
 },
 {
 "u": "periodo-1/tecnologia-4/semana9_tec4_p1.html",
-"s": 4355206
+"s": 4355222
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",
@@ -2965,27 +2965,27 @@
 },
 {
 "u": "periodo-4/aritmetica-4/semana1_mat4_p4.html",
-"s": 391359
+"s": 391375
 },
 {
 "u": "periodo-4/aritmetica-4/semana2_mat4_p4.html",
-"s": 396934
+"s": 396950
 },
 {
 "u": "periodo-4/aritmetica-4/semana3_mat4_p4.html",
-"s": 382091
+"s": 382107
 },
 {
 "u": "periodo-4/aritmetica-4/semana4_mat4_p4.html",
-"s": 433959
+"s": 433975
 },
 {
 "u": "periodo-4/aritmetica-4/semana5_mat4_p4.html",
-"s": 442749
+"s": 442765
 },
 {
 "u": "periodo-4/aritmetica-4/semana6_mat4_p4.html",
-"s": 436117
+"s": 436133
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",
@@ -3671,7 +3671,7 @@
 },
 {
 "u": "periodo-4/aritmetica-5/semana1_mat5_p4.html",
-"s": 389616
+"s": 389632
 },
 {
 "u": "periodo-4/aritmetica-5/semana2_mat5_p4.html",
@@ -4541,27 +4541,27 @@
 },
 {
 "u": "periodo-4/tecnologia-4/semana2_tec4_p4.html",
-"s": 388739
+"s": 388755
 },
 {
 "u": "periodo-4/tecnologia-4/semana3_tec4_p4.html",
-"s": 387859
+"s": 387875
 },
 {
 "u": "periodo-4/tecnologia-4/semana4_tec4_p4.html",
-"s": 434884
+"s": 434900
 },
 {
 "u": "periodo-4/tecnologia-4/semana5_tec4_p4.html",
-"s": 438955
+"s": 438971
 },
 {
 "u": "periodo-4/tecnologia-4/semana6_tec4_p4.html",
-"s": 421834
+"s": 421850
 },
 {
 "u": "periodo-4/tecnologia-4/semana7_tec4_p4.html",
-"s": 428267
+"s": 428283
 },
 {
 "u": "recursos/imagenes/incrustadas/001cf7caac649e.webp",
@@ -5251,19 +5251,19 @@
 },
 {
 "u": "periodo-4/tecnologia-5/semana2_tec5_p4.html",
-"s": 394528
+"s": 394544
 },
 {
 "u": "periodo-4/tecnologia-5/semana3_tec5_p4.html",
-"s": 415477
+"s": 415493
 },
 {
 "u": "periodo-4/tecnologia-5/semana4_tec5_p4.html",
-"s": 462107
+"s": 462123
 },
 {
 "u": "periodo-4/tecnologia-5/semana5_tec5_p4.html",
-"s": 472633
+"s": 472649
 },
 {
 "u": "recursos/imagenes/incrustadas/00079957204209.webp",

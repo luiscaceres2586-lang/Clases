@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="../../recursos/js/aula-sync.js?v=4"></script>
+<script src="../../recursos/js/aula-sync.js?v=5"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Semana 1 · Reino de los Decimales · Aritmética 4° · Período 4</title>
@@ -1215,7 +1215,7 @@ function aciertosReal() {
 //   La mejor nota solo SUBE; solo pdResetCompleto() (Panel Docente) la pone en cero.
 // ═══════════════════════════════════════════════════════════════════════
 function calcTotal() {
-  const nota = (aciertosReal() / TOTAL_PREGS) * 5.0;
+  const nota = Math.round((aciertosReal() / TOTAL_PREGS) * 50) / 10;
   return Math.max(0.0, Math.min(5.0, parseFloat(nota.toFixed(1))));
 }
 function actualizarMejorNota() {

@@ -1163,7 +1163,7 @@ function calcTotal() {
   // que lo lea (Panel Docente, resumen del estudiante) también vea el valor tope.
   if ((st.aciertos||0) > TOTAL_PREGS) { st.aciertos = TOTAL_PREGS; save(); }
   const aciertosValidos = Math.min(st.aciertos||0, TOTAL_PREGS);
-  const nota = (aciertosValidos / TOTAL_PREGS) * 5.0;
+  const nota = Math.round((aciertosValidos / TOTAL_PREGS) * 50) / 10;
   return Math.max(0.0, Math.min(5.0, parseFloat(nota.toFixed(1))));
 }
 

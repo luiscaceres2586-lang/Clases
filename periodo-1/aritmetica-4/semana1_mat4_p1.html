@@ -1134,7 +1134,7 @@ function calcTotal() {
   // la clase, pase lo que pase con el conteo de responderQuiz(). Tope duro.
   const aciertosTope = Math.min(aciertosReal(), TOTAL_PREGS);
   st.aciertos = aciertosTope;
-  const nota = (aciertosTope / TOTAL_PREGS) * 5.0;
+  const nota = Math.round((aciertosTope / TOTAL_PREGS) * 50) / 10;
   return Math.max(0.0, Math.min(5.0, parseFloat(nota.toFixed(1))));
 }
 

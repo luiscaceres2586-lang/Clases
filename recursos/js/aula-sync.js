@@ -1,5 +1,5 @@
 /* ===========================================================================
-   AULA ONLINE · SINCRONIZACIÓN v3   (Profe Luis · Colegio Simón Bolívar)
+   AULA ONLINE · SINCRONIZACIÓN v4   (Profe Luis · Colegio Simón Bolívar)
    Guarda el avance de cada estudiante EN LÍNEA (Google Sheets) y lo recupera
    en cualquier computador o celular, sin tocar la lógica de cada clase.
 
@@ -125,14 +125,15 @@
     if (k.indexOf('aula_') === 0 || fin) return;
     if (hidratando) { duranteHidratacion[k] = 1; return; }
     var a = sucias(); if (a.indexOf(k) < 0) { a.push(k); guardarSucias(a); }
-    var rapido = false;
-    if (/_(data|resumen)$/.test(k)) { var f = firma(leer(k)); if (f && f !== ultFirma[k]) { ultFirma[k] = f; rapido = true; } }
-    programar(rapido ? 1500 : 0);
+    var rapido = 0;
+    if (/_(data|resumen)$/.test(k)) { var f = firma(leer(k)); if (f && f !== ultFirma[k]) { ultFirma[k] = f; rapido = 1500; } }
+    else if (/_session$|_resume_/.test(k)) rapido = 3000;           // cambio de diapositiva / respuesta: se guarda en ≤3 s
+    programar(rapido);
   }
-  var venceEn = 0;
+  var venceEn = 0, ultEnvio = 0;
   function programar(ms) {
     if (fin) return;
-    var espera = ms || 15000, vence = Date.now() + espera;
+    var espera = ms || 12000, vence = Math.max(Date.now() + espera, ultEnvio + 4000);
     if (timer && venceEn <= vence) return;            // ya hay un envío programado que llega antes
     clearTimeout(timer); venceEn = vence;
     timer = setTimeout(function () { timer = null; venceEn = 0; empujar(false); }, espera);
@@ -154,7 +155,29 @@
   }
   function esRed(e) { return !(e && e.codigo) || e.codigo === 'ocupado' || e.codigo === 'servidor'; }
 
+  /* Al cerrar o esconder la página: envío de «última hora». Ignora si hay otro envío en curso (podría no terminar)
+     y usa sendBeacon, que el navegador completa aunque la pestaña se cierre. Las claves siguen marcadas hasta
+     que un envío normal lo confirme: repetirlo no hace daño (el servidor fusiona). */
+  function salida() {
+    if (hidratando || fin || bloqueado || sinHidratar) return;
+    var claves = sucias(); if (!claves.length) return;
+    var sx = ses(); if (!sx) return;
+    var resumen = null; try { if (typeof window.AULA_RESUMEN === 'function') resumen = window.AULA_RESUMEN() || null; } catch (e) {}
+    var vals = {}, ki = {};
+    claves.forEach(function (x) { var v = leer(x); if (v !== null && v.length <= 30000) { vals[x] = v; if (/_(data|resumen)$/.test(x)) ki[x] = v; } });
+    var gs = grupos(vals); if (!gs.length) return;
+    var items = [{ clave: claveL, datos: JSON.stringify({ n: nombreReal(), k: gs[0] }), merge: true }];
+    if (resumen) items[0].resumen = resumen;
+    if (Object.keys(ki).length) items.push({ clave: claveI, datos: JSON.stringify({ n: nombreReal(), k: ki }), merge: true });
+    var cuerpo = JSON.stringify({ accion: 'estadoGuardarLote', token: sx.token, items: items });
+    if (cuerpo.length > 59000) return;
+    var ok = false;
+    try { if (navigator.sendBeacon) ok = navigator.sendBeacon(sx.api, new Blob([cuerpo], { type: 'text/plain;charset=utf-8' })); } catch (e) {}
+    if (!ok) { try { fetch(sx.api, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: cuerpo }).catch(function () {}); } catch (e) {} }
+  }
+
   function empujar(urgente) {
+    if (urgente === 'salida') { salida(); return Promise.resolve(); }
     if (hidratando || fin || bloqueado) return Promise.resolve();
     if (sinHidratar) return reintentar();
     if (enVuelo) { programar(2000); return Promise.resolve(); }
@@ -167,7 +190,7 @@
     var ki = {};
     Object.keys(vals).forEach(function (x) { if (/_(data|resumen)$/.test(x)) ki[x] = vals[x]; });
     var gs = grupos(vals); if (!gs.length) gs = [{}];
-    enVuelo = true; pendiente(true); aviso('☁️ Guardando…', 'info');
+    enVuelo = true; ultEnvio = Date.now(); pendiente(true); aviso('☁️ Guardando…', 'info');
     var xpTotal = 0, notaSrv = null, sinCabida = false;
 
     function enviar(idx) {
@@ -205,7 +228,7 @@
     }).catch(function (e) {
       fallos++; ultimoError = (e && (e.codigo || e.message)) || 'error';
       if (e && e.codigo === 'sesion') { fin = true; aviso('⚠️ Tu sesión venció: entra de nuevo por la portada', 'mal'); }
-      else if (esRed(e)) aviso('⚠️ Sin conexión · se guardará al volver', 'mal', 4000);
+      else if (esRed(e)) aviso('⚠️ Sin conexión · tu avance está a salvo en este equipo y se enviará al volver', 'mal');
       else aviso('⚠️ No se pudo guardar (' + ultimoError + '). Avísale al profe', 'mal', 6000);
     }).then(function () {
       enVuelo = false; pendiente(false);
@@ -244,8 +267,9 @@
       if (!j.datos) { sinHidratar = false; return empujar(false); }                       // no había nada guardado: ya puedo subir
       var rec = JSON.parse(j.datos);
       if (String(rec.t) === leer('aula_t:' + claveL)) { sinHidratar = false; return empujar(false); }
+      if (sucias().length) { sinHidratar = false; return empujar(false); }          // mi avance sin enviar se fusiona con lo que ya hay en línea
       aviso('⚠️ Tu avance anterior está en línea: recarga la página para recuperarlo', 'mal');
-    }).catch(function () { aviso('⚠️ Sin conexión · tu avance de hoy se guardará al volver', 'mal', 4000); programar(); });
+    }).catch(function () { aviso('⚠️ Sin conexión · tu avance está a salvo en este equipo y se enviará al volver', 'mal'); programar(8000); });
   }
   function terminar(cambio, flag, fallo) {
     hidratando = false;
@@ -254,7 +278,7 @@
     try { SS.removeItem(flag); } catch (e) {}
     veloOff();
     var a = sucias(); Object.keys(duranteHidratacion).forEach(function (x) { if (a.indexOf(x) < 0) a.push(x); }); duranteHidratacion = {};
-    if (a.length) { guardarSucias(a); programar(); }
+    if (a.length) { guardarSucias(a); programar(2500); }
   }
 
   /* ---------- lecciones: cargar el avance antes de arrancar (máx. 5 s de espera) ---------- */
@@ -322,9 +346,10 @@
   }
 
   /* ---------- guardar al salir o al cambiar de pestaña ---------- */
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') empujar(true); });
-  window.addEventListener('pagehide', function () { empujar(true); });
-  window.addEventListener('online', function () { if (sucias().length) empujar(false); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') empujar('salida'); });
+  window.addEventListener('pagehide', function () { empujar('salida'); });
+  window.addEventListener('beforeunload', function () { empujar('salida'); });
+  window.addEventListener('online', function () { if (sucias().length) { aviso('☁️ Conexión recuperada · enviando tu avance…', 'info'); clearTimeout(timer); timer = null; venceEn = 0; fallos = 0; ultEnvio = 0; empujar(false); } });
   window.AulaSync.empujar = function () { return empujar(false); };
   /* envío inmediato (p. ej. al terminar el reto final) y estado para mostrar «pendiente» */
   window.AulaSync.empujarYa = function () { clearTimeout(timer); timer = null; venceEn = 0; return empujar(true); };

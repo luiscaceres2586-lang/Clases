@@ -25,7 +25,7 @@
   function fila(o) {
     if (!o || typeof o !== 'object') return null;
     var p = o.porcentajeAvance != null ? o.porcentajeAvance : o.porcentaje, av = Math.max(0, Math.min(100, parseInt(p, 10) || 0));
-    var nota = Math.max(0, Math.min(5, parseFloat(o.nota) || 0));
+    var nota = Math.max(0, Math.min(5, parseFloat(String(o.nota == null ? '' : o.nota).replace(',', '.')) || 0));      // «4,5» también vale
     if (!nota && !av && !o.completada) return null;
     return { nota: nota, avance: o.completada ? 100 : av };
   }
@@ -114,5 +114,5 @@
   window.addEventListener('aula-sync-actualizado', function () { avisar(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { avisar(); traer({ min: 30000 }); } });
   window.addEventListener('pageshow', function () { avisar(); });
-  window.AulaNotas = { semanas: semanas, resumen: resumen, traer: traer, escuchar: escuchar, version: 1 };
+  window.AulaNotas = { semanas: semanas, resumen: resumen, traer: traer, escuchar: escuchar, version: 2 };
 })();

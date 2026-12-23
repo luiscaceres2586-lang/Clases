@@ -266,7 +266,7 @@
       var v = j.vivo;
       h += '<div class="pc-vc"><b>' + esc(j.nombre || j.apodo) + '</b> <span class="gris">· ' + esc(j.grupo) + '</span>';
       if (v) {
-        h += '<div class="pc-vm">' + esc(v.m || 'Clase') + (v.s ? ' · Semana ' + v.s : '') + '</div>' +
+        h += '<div class="pc-vm">' + esc(v.m || 'Clase') + (v.s ? ' · Semana ' + v.s : '') + '</div>' + (v.tt ? '<div class="pc-vs">📍 Diapositiva ' + ((v.sl || 0) + 1) + ' de ' + v.tt + '</div>' : '') +
           '<div class="pc-vb"><span class="pc-bar" style="width:100%"><i style="width:' + (v.a || 0) + '%"></i></span><b>' + (v.a || 0) + '%</b></div>' +
           '<div class="pc-vn"><span class="n ' + nc(v.n) + '">⭐ ' + fmt(v.n) + '</span>' + (v.p ? ' <span class="gris">' + v.ac + '/' + v.p + ' aciertos</span>' : '') + '</div>';
       } else h += '<div class="pc-vm gris">En la plataforma (sin clase abierta)</div>';

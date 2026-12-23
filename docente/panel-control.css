@@ -42,6 +42,7 @@
   .pc-print{display:block;margin:0 0 6px;font-size:11px;color:#0b1a5c}.pc-print.firma{margin-top:18px;font-size:12px;font-weight:700}
   .pc-t{font-size:9px}.pc-t th,.pc-t td{padding:2px 3px}.pc-t td.nm,.pc-t th.nm{position:static;min-width:0}.pc-t th{position:static}
   .pc-bar{width:34px}.n{min-width:24px}
+  .pc-t thead{display:table-header-group}.pc-t tr{page-break-inside:avoid;break-inside:avoid}.pc-t td.nm .pc-ch{display:none}
 }
 
 /* en vivo */
@@ -49,3 +50,5 @@
 .pc-vivo{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:8px 14px 14px}
 .pc-vc{background:#f4fbf6;border:2px solid #bbf7d0;border-radius:16px;padding:10px 12px;font-size:.84rem}
 .pc-vm{font-weight:700;color:#334155;margin:3px 0}.pc-vb{display:flex;align-items:center;gap:8px}.pc-vb .pc-bar{flex:1;width:auto}.pc-vn{margin-top:5px}
+
+.pc-vs{font-size:.8rem;font-weight:800;color:#1d4fd8;margin-bottom:3px}

@@ -629,7 +629,7 @@ function accionEstadoGuardarLote(req) {
       }
       if (it.resumen) {
         var rn = {}; xp += _upsertNota(j, _claveEstado(it.clave), it.resumen, rn); notas.push(rn);
-        try { cache().put('vv:' + String(j.p[P.ID]), JSON.stringify({ c: String(it.clave).slice(0, 60), m: _txt(it.resumen.materia, 40), s: Math.round(_num(it.resumen.semana, 0, 99)), a: rn.avance, n: rn.nota, ac: Math.round(_num(it.resumen.aciertos, 0, 999)), p: Math.round(_num(it.resumen.preguntas, 0, 999)), t: ahora() }), 1800); } catch (eV) {}
+        try { cache().put('vv:' + String(j.p[P.ID]), JSON.stringify({ c: String(it.clave).slice(0, 60), m: _txt(it.resumen.materia, 40), s: Math.round(_num(it.resumen.semana, 0, 99)), a: rn.avance, n: rn.nota, ac: Math.round(_num(it.resumen.aciertos, 0, 999)), p: Math.round(_num(it.resumen.preguntas, 0, 999)), sl: Math.round(_num(it.resumen.slide, 0, 999)), tt: Math.round(_num(it.resumen.total, 0, 999)), t: ahora() }), 1800); } catch (eV) {}
       }
     });
     if (xp > 0 || j._dirty) guardarJugador(j);
@@ -645,7 +645,7 @@ function accionNotasPropias(req) {
     var ids = h.getRange(2, N.ID + 1, n - 1, 1).getValues(), filas = [], i;
     for (i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) filas.push(i + 2);
     filas.forEach(function (f) {
-      var r = h.getRange(f, 1, 1, NC_N).getValues()[0], fin = r[N.FINAL] !== '' && r[N.FINAL] != null ? Number(r[N.FINAL]) : Number(r[N.NOTA]);
+      var r = h.getRange(f, 1, 1, NC_N).getValues()[0], fin = (r[N.DOCENTE] !== '' && r[N.DOCENTE] != null && isFinite(Number(r[N.DOCENTE]))) ? Number(r[N.DOCENTE]) : Number(r[N.NOTA]);   // la nota del docente manda; si no, la de la clase
       out.push({ clave: String(r[N.CLAVE]), materia: String(r[N.MATERIA]), semana: Number(r[N.SEMANA]) || 0, avance: Number(r[N.AVANCE]) || 0,
                  aciertos: Number(r[N.ACIERTOS]) || 0, preguntas: Number(r[N.PREG]) || 0, nota: Number(r[N.NOTA]) || 0,
                  docente: r[N.DOCENTE] === '' ? null : Number(r[N.DOCENTE]), final: isFinite(fin) ? fin : 0, ult: String(r[N.ULT]) });

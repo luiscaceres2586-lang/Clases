@@ -127,12 +127,15 @@
     var a = sucias(); if (a.indexOf(k) < 0) { a.push(k); guardarSucias(a); }
     var rapido = false;
     if (/_(data|resumen)$/.test(k)) { var f = firma(leer(k)); if (f && f !== ultFirma[k]) { ultFirma[k] = f; rapido = true; } }
-    programar(rapido ? 1500 : 0);
+    programar(rapido ? 1200 : 2000);      // cada cambio de diapositiva se guarda en ~2 s (antes hasta 15 s)
   }
   var venceEn = 0;
+  var ultEnvio = 0, GAP = 5000;          // como mínimo 5 s entre dos envíos (muchos estudiantes a la vez)
   function programar(ms) {
     if (fin) return;
-    var espera = ms || 15000, vence = Date.now() + espera;
+    var espera = ms || 15000;
+    if (espera < 5000) espera = Math.max(espera, ultEnvio + GAP - Date.now());   // respeta la pausa mínima desde el último envío
+    var vence = Date.now() + espera;
     if (timer && venceEn <= vence) return;            // ya hay un envío programado que llega antes
     clearTimeout(timer); venceEn = vence;
     timer = setTimeout(function () { timer = null; venceEn = 0; empujar(false); }, espera);
@@ -166,8 +169,18 @@
     claves.forEach(function (x) { var v = leer(x); if (v !== null && v.length <= 30000) { vals[x] = v; enviados[x] = v; } });
     var ki = {};
     Object.keys(vals).forEach(function (x) { if (/_(data|resumen)$/.test(x)) ki[x] = vals[x]; });
+    /* diapositiva actual y total (para la vista «en vivo» del docente); sale de lo que la clase ya guarda */
+    if (resumen) {
+      try {
+        Object.keys(ki).forEach(function (x) {
+          if (resumen.total) return; var o = JSON.parse(ki[x]), q = (o && o.slideActual != null) ? o : null;
+          if (!q && o && typeof o === 'object') Object.keys(o).forEach(function (u) { if (!q && o[u] && typeof o[u] === 'object' && o[u].slideActual != null) q = o[u]; });
+          if (q && q.totalSlides > 0) resumen = Object.assign({}, resumen, { slide: parseInt(q.slideActual, 10) || 0, total: parseInt(q.totalSlides, 10) || 0 });
+        });
+      } catch (e) {}
+    }
     var gs = grupos(vals); if (!gs.length) gs = [{}];
-    enVuelo = true; pendiente(true); aviso('☁️ Guardando…', 'info');
+    enVuelo = true; ultEnvio = Date.now(); pendiente(true); aviso('☁️ Guardando…', 'info');
     var xpTotal = 0, notaSrv = null, sinCabida = false;
 
     function enviar(idx) {
@@ -205,7 +218,7 @@
     }).catch(function (e) {
       fallos++; ultimoError = (e && (e.codigo || e.message)) || 'error';
       if (e && e.codigo === 'sesion') { fin = true; aviso('⚠️ Tu sesión venció: entra de nuevo por la portada', 'mal'); }
-      else if (esRed(e)) aviso('⚠️ Sin conexión · se guardará al volver', 'mal', 4000);
+      else if (esRed(e)) aviso('⚠️ Sin conexión · tu avance está a salvo en este equipo y se guardará al volver', 'mal');
       else aviso('⚠️ No se pudo guardar (' + ultimoError + '). Avísale al profe', 'mal', 6000);
     }).then(function () {
       enVuelo = false; pendiente(false);
@@ -322,11 +335,66 @@
   }
 
   /* ---------- guardar al salir o al cambiar de pestaña ---------- */
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') empujar(true); });
-  window.addEventListener('pagehide', function () { empujar(true); });
-  window.addEventListener('online', function () { if (sucias().length) empujar(false); });
+  function salidaSegura() { clearTimeout(timer); timer = null; venceEn = 0; empujar(true); }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') salidaSegura(); });
+  window.addEventListener('pagehide', salidaSegura);
+  document.addEventListener('freeze', salidaSegura);
+  window.addEventListener('beforeunload', function (e) {
+    salidaSegura();
+    /* solo molesta si de verdad quedan cambios sin enviar y el envío ya venía fallando (sin internet) */
+    if (rol === 'leccion' && !fin && sucias().length && (fallos > 0 || sinHidratar || navigator.onLine === false)) { e.preventDefault(); e.returnValue = ''; return ''; }
+  });
+  window.addEventListener('online', function () { if (sucias().length) empujar(false); vaciarOtras(); });
+  /* ---------- pendientes de otras clases: si el estudiante salió sin internet y no volvió a abrir esa clase,
+     su avance y su nota igual llegan al servidor desde la portada, un índice u otra clase ---------- */
+  var otrasBusy = false;
+  function pendientesOtras() {
+    var out = [];
+    try {
+      for (var i = 0; i < LS.length; i++) {
+        var k = LS.key(i), m = k && /^aula_dirty:(l\.[A-Za-z0-9_.-]+)$/.exec(k);
+        if (!m || m[1] === claveL) continue;
+        var a = JSON.parse(leer(k) || '[]'); if (Array.isArray(a) && a.length) out.push({ clave: m[1], kd: k, claves: a });
+      }
+    } catch (e) {}
+    return out;
+  }
+  function resumenDeLocal(claves) {          // arma el resumen de la nota con lo que la clase dejó guardado en este equipo
+    var kd = null, i;
+    for (i = 0; i < claves.length; i++) if (/_data$/.test(claves[i])) { kd = claves[i]; break; }
+    if (!kd) return null;
+    try {
+      var m = /^(mat|tec)_(\d)_.*_p\d_s(\d+)_/.exec(kd), o = JSON.parse(leer(kd));
+      if (!m || !o) return null;
+      return { materia: (m[1] === 'mat' ? 'Aritmética ' : 'Tecnología ') + m[2] + '°', semana: +m[3] || +o.semana || 0,
+        avance: o.completada ? 100 : Math.max(0, Math.min(100, parseInt(o.porcentajeAvance != null ? o.porcentajeAvance : o.porcentaje, 10) || 0)),
+        aciertos: parseInt(o.aciertos, 10) || 0, preguntas: parseInt(o.totalPregs, 10) || 0, nota: Math.max(0, Math.min(5, parseFloat(o.nota) || 0)) };
+    } catch (e) { return null; }
+  }
+  function vaciarOtras() {
+    if (otrasBusy || fin || !ses() || navigator.onLine === false) return;
+    var lista = pendientesOtras(); if (!lista.length) return;
+    var p = lista[0], vals = {}, env = {}, ki = {};
+    p.claves.forEach(function (x) { var v = leer(x); if (v !== null && v.length <= 30000) { vals[x] = v; env[x] = v; if (/_(data|resumen)$/.test(x)) ki[x] = v; } });
+    var gs = grupos(vals), resumen = resumenDeLocal(p.claves), stemO = p.clave.slice(2); otrasBusy = true;
+    function enviar(idx) {
+      if (idx >= gs.length) return Promise.resolve();
+      var items = [{ clave: p.clave, datos: JSON.stringify({ n: nombreReal(), k: gs[idx] }), merge: true }];
+      if (idx === 0) { if (resumen) items[0].resumen = resumen; if (Object.keys(ki).length) items.push({ clave: 'i.' + stemO, datos: JSON.stringify({ n: nombreReal(), k: ki }), merge: true }); }
+      return llamar('estadoGuardarLote', { items: items }, { timeout: 20000 }).then(function (j) { if (j.t && j.t[0]) escribir('aula_t:' + p.clave, String(j.t[0])); return enviar(idx + 1); });
+    }
+    (gs.length ? enviar(0) : Promise.resolve()).then(function () {
+      /* se limpia solo lo que no cambió mientras tanto */
+      var quedan = p.claves.filter(function (x) { return !(x in env) ? true : leer(x) !== env[x]; });
+      try { if (quedan.length) escribir(p.kd, JSON.stringify(quedan)); else quitar(p.kd); } catch (e) {}
+    }).catch(function (e) { if (e && e.codigo === 'sesion') fin = true; })
+      .then(function () { otrasBusy = false; if (!fin && pendientesOtras().some(function (x) { return x.clave !== p.clave; })) setTimeout(vaciarOtras, 1500); });
+  }
+  setTimeout(vaciarOtras, 3500);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') setTimeout(vaciarOtras, 1200); });
+  window.AulaSync.vaciarOtras = vaciarOtras;
   window.AulaSync.empujar = function () { return empujar(false); };
   /* envío inmediato (p. ej. al terminar el reto final) y estado para mostrar «pendiente» */
   window.AulaSync.empujarYa = function () { clearTimeout(timer); timer = null; venceEn = 0; return empujar(true); };
-  window.AulaSync.estado = function () { return { activo: true, pendientes: sucias().length, enVuelo: enVuelo, fallos: fallos, ultimoOk: ultimoOk, ultimoError: ultimoError, hidratando: hidratando, sinHidratar: sinHidratar }; };
+  window.AulaSync.estado = function () { return { activo: true, pendientes: sucias().length, otras: pendientesOtras().length, enVuelo: enVuelo, fallos: fallos, ultimoOk: ultimoOk, ultimoError: ultimoError, hidratando: hidratando, sinHidratar: sinHidratar }; };
 })();

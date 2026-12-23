@@ -628,7 +628,7 @@ function accionEstadoGuardarLote(req) {
       }
       if (it.resumen) {
         var rn = {}; xp += _upsertNota(j, _claveEstado(it.clave), it.resumen, rn); notas.push(rn);
-        try { cache().put('vv:' + String(j.p[P.ID]), JSON.stringify({ c: String(it.clave).slice(0, 60), m: _txt(it.resumen.materia, 40), s: Math.round(_num(it.resumen.semana, 0, 99)), a: rn.avance, n: rn.nota, ac: Math.round(_num(it.resumen.aciertos, 0, 999)), p: Math.round(_num(it.resumen.preguntas, 0, 999)), t: ahora() }), 1800); } catch (eV) {}
+        try { cache().put('vv:' + String(j.p[P.ID]), JSON.stringify({ c: String(it.clave).slice(0, 60), m: _txt(it.resumen.materia, 40), s: Math.round(_num(it.resumen.semana, 0, 99)), a: rn.avance, n: rn.nota, ac: Math.round(_num(it.resumen.aciertos, 0, 999)), p: Math.round(_num(it.resumen.preguntas, 0, 999)), sl: Math.round(_num(it.resumen.slide, 0, 999)), tt: Math.round(_num(it.resumen.total, 0, 999)), t: ahora() }), 1800); } catch (eV) {}
       }
     });
     if (xp > 0 || j._dirty) guardarJugador(j);

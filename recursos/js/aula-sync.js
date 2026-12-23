@@ -169,6 +169,16 @@
     claves.forEach(function (x) { var v = leer(x); if (v !== null && v.length <= 30000) { vals[x] = v; enviados[x] = v; } });
     var ki = {};
     Object.keys(vals).forEach(function (x) { if (/_(data|resumen)$/.test(x)) ki[x] = vals[x]; });
+    /* diapositiva actual y total (para la vista «en vivo» del docente); sale de lo que la clase ya guarda */
+    if (resumen) {
+      try {
+        Object.keys(ki).forEach(function (x) {
+          if (resumen.total) return; var o = JSON.parse(ki[x]), q = (o && o.slideActual != null) ? o : null;
+          if (!q && o && typeof o === 'object') Object.keys(o).forEach(function (u) { if (!q && o[u] && typeof o[u] === 'object' && o[u].slideActual != null) q = o[u]; });
+          if (q && q.totalSlides > 0) resumen = Object.assign({}, resumen, { slide: parseInt(q.slideActual, 10) || 0, total: parseInt(q.totalSlides, 10) || 0 });
+        });
+      } catch (e) {}
+    }
     var gs = grupos(vals); if (!gs.length) gs = [{}];
     enVuelo = true; ultEnvio = Date.now(); pendiente(true); aviso('☁️ Guardando…', 'info');
     var xpTotal = 0, notaSrv = null, sinCabida = false;

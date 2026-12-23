@@ -910,6 +910,7 @@ function aplicarPerfil(p,silencioso){
   var antes=YO?YO.nivel:null;YO=p;if(SES&&p.nombre!==undefined&&SES.nombre!==p.nombre){SES.nombre=p.nombre;guardarSes(SES)}
   if(!silencioso&&antes!==null&&p.nivel>antes){toast('🎉 ¡Subiste al nivel '+p.nivel+'!');confeti(innerWidth/2,innerHeight/3,90);decir('aria_genial','¡Nivel '+p.nivel+'! Eres '+tituloNivel(p.nivel)+'.',6000)}
   pintarHUD();pintarMundos();
+  if(p.mascota===false&&SES)setTimeout(pedirMascota,900);
 }
 
 /* ---- carpetas de clase ---- */
@@ -1196,7 +1197,7 @@ function loginPerfil(p){
   abrirPin({titulo:'PIN de '+p.apodo,sub:'Escribe tus 4 números secretos',avatar:p.avatar,cb:function(pin){
     return llamar('entrar',{id:p.id,pin:pin},{reintentos:2}).then(function(j){
       if(j.pendiente){ACT={token:j.token,nombre:j.nombre,apodo:j.apodo,avatar:j.avatar};mostrarAct()}
-      else iniciar(j,'¡Hola de nuevo, ')})}});
+      else iniciar(j,'¡Hola de nuevo, ')}).catch(function(e){if(e.codigo!=='olvido')throw e;cerrarPin();recuperarClave(p)})}});
 }
 function cargarNombres(){
   var box=$('nNombresBox'),lst=$('nNombres'),g=reg.grupo;
@@ -1239,6 +1240,58 @@ function pinFacil(p){
   return sube||baja;
 }
 
+/* ============ mascota secreta ============ */
+var MASCOTAS=['Gato','Perrito','Conejo','Panda','Pingüino','Rana','Zorro','Pollito','Unicornio','Dragón'];
+function cerrarMascotas(){var v=$('mascw');if(v)v.remove()}
+/* o: titulo, sub, cb(numero) -> Promise, salir (si se puede cerrar) */
+function abrirMascotas(o){
+  cerrarMascotas();
+  var v=el('div');v.id='mascw';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',o.titulo);
+  v.style.cssText='position:fixed;inset:0;z-index:9999;overflow:auto;background:rgba(8,10,40,.97);color:#fff;text-align:center;padding:18px 10px;font-family:Nunito,system-ui,sans-serif';
+  var caja=el('div');caja.style.cssText='max-width:760px;margin:0 auto';v.appendChild(caja);
+  var h=el('h2','',o.titulo);h.style.cssText='margin:0 0 6px;font-size:1.5rem';var s=el('p','',o.sub);s.style.cssText='margin:0 0 14px';
+  var rej=el('div');rej.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,29vw),1fr));gap:10px';
+  var pie=el('div');pie.setAttribute('aria-live','polite');pie.style.cssText='position:sticky;bottom:0;background:#0b0f33;border-radius:16px;margin-top:12px;padding:8px;min-height:24px';
+  var elegida=0,ocupada=false;
+  function boton(txt,color,f){var b=el('button','',txt);b.type='button';b.style.cssText='margin:6px;padding:12px 20px;border:0;border-radius:14px;font:900 1.05rem Nunito,system-ui,sans-serif;cursor:pointer;color:#10143a;background:'+color;b.addEventListener('click',f);return b}
+  MASCOTAS.forEach(function(nombre,i){
+    var b=el('button');b.type='button';b.setAttribute('aria-label',nombre);b.setAttribute('aria-pressed','false');
+    b.style.cssText='background:none;border:4px solid transparent;border-radius:20px;padding:2px;cursor:pointer';
+    var im=el('img');im.src='recursos/imagenes/mascotas/'+(i+1)+'.webp';im.alt=nombre;im.style.cssText='width:100%;display:block';b.appendChild(im);
+    b.addEventListener('click',function(){
+      if(ocupada)return;elegida=i+1;
+      rej.querySelectorAll('button').forEach(function(x){x.style.borderColor='transparent';x.setAttribute('aria-pressed','false')});
+      b.style.borderColor='#ffd23f';b.setAttribute('aria-pressed','true');
+      pie.textContent='';pie.appendChild(el('div','','Elegiste: '+nombre));
+      pie.appendChild(boton('✅ ¡Sí, es esta!','#ffd23f',function(){
+        if(ocupada)return;ocupada=true;var n=elegida;pie.textContent='Un momento…';
+        o.cb(n).catch(function(e){ocupada=false;pie.textContent='';pie.appendChild(el('div','',(e&&e.message)||'Algo salió mal.'));pie.appendChild(boton('Cerrar','#cfd6ff',cerrarMascotas))});
+      }));
+    });
+    rej.appendChild(b);
+  });
+  caja.appendChild(h);caja.appendChild(s);caja.appendChild(rej);caja.appendChild(pie);
+  if(o.salir)caja.appendChild(boton('Volver','#cfd6ff',cerrarMascotas));
+  document.body.appendChild(v);
+}
+function pedirMascota(){
+  if($('mascw')||!SES)return;
+  abrirMascotas({titulo:'🐾 Elige tu mascota secreta',sub:'Si olvidas tu clave, la recuperas tocando esta mascota. Recuérdala y no se la digas a nadie.',cb:function(n){
+    return llamar('guardarMascota',{token:SES.token,mascota:n}).then(function(){cerrarMascotas();toast('🐾 Tu mascota secreta es: '+MASCOTAS[n-1])})}});
+}
+function recuperarClave(p){
+  abrirMascotas({titulo:'¿Olvidaste tu clave, '+p.apodo+'?',sub:'Toca tu mascota secreta. Tienes un solo intento hoy.',salir:true,cb:function(n){
+    return llamar('recuperarMascota',{id:p.id,mascota:n}).then(function(r){cerrarMascotas();claveNueva(p,r.pase)})}});
+}
+function claveNueva(p,pase){
+  abrirPin({titulo:'Crea tu clave nueva',sub:'Elige 4 números. Evita 1111, 0000 o 1234.',avatar:p.avatar,cb:function(p1){
+    if(pinFacil(p1))return Promise.reject(mkErr(MSG_PIN_FACIL,'pin'));
+    setTimeout(function(){abrirPin({titulo:'Repite tu clave',sub:'Escríbela otra vez',avatar:p.avatar,cb:function(p2){
+      if(p2!==p1){setTimeout(function(){claveNueva(p,pase);$('pinM').textContent='No eran iguales. Empieza de nuevo.'},260);return Promise.resolve()}
+      return llamar('recuperarPin',{pase:pase,pinNuevo:p2}).then(function(j){iniciar(j,'¡Clave nueva lista, ')})}})},260);
+    return Promise.resolve()}});
+}
+
 /* ============ mi jugador ============ */
 function abrirMp(){
   if(!YO&&!SES){abrirGate('menu');return}
@@ -1262,7 +1315,7 @@ $('mpPin').addEventListener('click',function(){
         if(p2!==p1)return Promise.reject(mkErr('Los PIN no son iguales.','pin'));
         return llamar('cambiarPin',{token:SES.token,pinActual:actual,pinNuevo:p2}).then(function(j){SES.token=j.token;guardarSes(SES);toast('🔑 ¡PIN cambiado!')})}})},260);return Promise.resolve()}})},260);return Promise.resolve()}});
 });
-function cerrarSesionLocal(){borrarSes();SES=null;YO=null;INV=false;saludoLiga=false;pintarHUD();pintarMundos();insigniasVacias();pintarLiga()}
+function cerrarSesionLocal(){borrarSes();cerrarMascotas();SES=null;YO=null;INV=false;saludoLiga=false;pintarHUD();pintarMundos();insigniasVacias();pintarLiga()}
 function insigniasVacias(){pintarHUD()}
 $('playerBtn').addEventListener('click',abrirMp);$('miJugador').addEventListener('click',abrirMp);
 

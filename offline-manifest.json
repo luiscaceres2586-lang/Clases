@@ -2429,43 +2429,51 @@
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
-"s": 4393188
+"s": 446310
 },
 {
 "u": "periodo-1/tecnologia-4/semana2_tec4_p1.html",
-"s": 4504464
+"s": 442218
 },
 {
 "u": "periodo-1/tecnologia-4/semana3_tec4_p1.html",
-"s": 4323390
+"s": 440256
 },
 {
 "u": "periodo-1/tecnologia-4/semana4_tec4_p1.html",
-"s": 4467710
+"s": 441212
 },
 {
 "u": "periodo-1/tecnologia-4/semana5_tec4_p1.html",
-"s": 4486232
+"s": 441606
 },
 {
 "u": "periodo-1/tecnologia-4/semana6_tec4_p1.html",
-"s": 4438526
+"s": 440716
 },
 {
 "u": "periodo-1/tecnologia-4/semana7_tec4_p1.html",
-"s": 4534085
+"s": 439979
 },
 {
 "u": "periodo-1/tecnologia-4/semana8_tec4_p1.html",
-"s": 4428941
+"s": 439923
 },
 {
 "u": "periodo-1/tecnologia-4/semana9_tec4_p1.html",
-"s": 4355222
+"s": 440564
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",
 "s": 69704
+},
+{
+"u": "recursos/imagenes/incrustadas/01fc197d92813d.webp",
+"s": 363494
+},
+{
+"u": "recursos/imagenes/incrustadas/0613dc3925981e.webp",
+"s": 401688
 },
 {
 "u": "recursos/imagenes/incrustadas/06aebc56809c17.webp",
@@ -2474,6 +2482,18 @@
 {
 "u": "recursos/imagenes/incrustadas/077d6ceb41c906.webp",
 "s": 5764
+},
+{
+"u": "recursos/imagenes/incrustadas/0aac2048332782.webp",
+"s": 383384
+},
+{
+"u": "recursos/imagenes/incrustadas/0ba0563123d6ef.webp",
+"s": 420974
+},
+{
+"u": "recursos/imagenes/incrustadas/0f896106bade04.webp",
+"s": 451918
 },
 {
 "u": "recursos/imagenes/incrustadas/1147c9a3e16306.webp",
@@ -2492,8 +2512,16 @@
 "s": 52946
 },
 {
+"u": "recursos/imagenes/incrustadas/1e21d324ee0fa0.webp",
+"s": 376468
+},
+{
 "u": "recursos/imagenes/incrustadas/1f142e864e9824.webp",
 "s": 15400
+},
+{
+"u": "recursos/imagenes/incrustadas/20e695f28cdba2.webp",
+"s": 407764
 },
 {
 "u": "recursos/imagenes/incrustadas/223ea1dae4e4b1.webp",
@@ -2516,8 +2544,24 @@
 "s": 20544
 },
 {
+"u": "recursos/imagenes/incrustadas/2cfdf931409554.webp",
+"s": 394132
+},
+{
 "u": "recursos/imagenes/incrustadas/2d1c6794d19eac.webp",
 "s": 129602
+},
+{
+"u": "recursos/imagenes/incrustadas/2d203e8630ffac.webp",
+"s": 423702
+},
+{
+"u": "recursos/imagenes/incrustadas/2dfbde9252a967.webp",
+"s": 394172
+},
+{
+"u": "recursos/imagenes/incrustadas/2f73f672fa6df7.webp",
+"s": 422230
 },
 {
 "u": "recursos/imagenes/incrustadas/2f9310ebf1a257.webp",
@@ -2556,12 +2600,40 @@
 "s": 21788
 },
 {
+"u": "recursos/imagenes/incrustadas/42e676bb1e4381.webp",
+"s": 353608
+},
+{
+"u": "recursos/imagenes/incrustadas/45a6caac5e5764.webp",
+"s": 389428
+},
+{
+"u": "recursos/imagenes/incrustadas/4b789b0871f443.webp",
+"s": 343910
+},
+{
+"u": "recursos/imagenes/incrustadas/4ce2ce1146f985.webp",
+"s": 337454
+},
+{
 "u": "recursos/imagenes/incrustadas/51de167827df63.webp",
 "s": 39464
 },
 {
 "u": "recursos/imagenes/incrustadas/51f880943c4088.webp",
 "s": 39924
+},
+{
+"u": "recursos/imagenes/incrustadas/5357ea0ac8e0db.webp",
+"s": 414132
+},
+{
+"u": "recursos/imagenes/incrustadas/56e6bd4897bb01.webp",
+"s": 350528
+},
+{
+"u": "recursos/imagenes/incrustadas/590b2b18473c05.webp",
+"s": 404312
 },
 {
 "u": "recursos/imagenes/incrustadas/5cadaf31096496.webp",
@@ -2576,8 +2648,24 @@
 "s": 34738
 },
 {
+"u": "recursos/imagenes/incrustadas/5fcdecf87c20f2.webp",
+"s": 365056
+},
+{
+"u": "recursos/imagenes/incrustadas/65eccb1dee9c6f.webp",
+"s": 397062
+},
+{
+"u": "recursos/imagenes/incrustadas/673931a4f6907e.webp",
+"s": 408342
+},
+{
 "u": "recursos/imagenes/incrustadas/674286ee9f028a.webp",
 "s": 43054
+},
+{
+"u": "recursos/imagenes/incrustadas/6788a5dd8b4e54.webp",
+"s": 393090
 },
 {
 "u": "recursos/imagenes/incrustadas/685cc841708554.webp",
@@ -2590,6 +2678,10 @@
 {
 "u": "recursos/imagenes/incrustadas/6ad7fb98793e8b.webp",
 "s": 17368
+},
+{
+"u": "recursos/imagenes/incrustadas/6cd1012ab5d615.webp",
+"s": 393970
 },
 {
 "u": "recursos/imagenes/incrustadas/6ddea362d4f072.webp",
@@ -2608,12 +2700,24 @@
 "s": 41828
 },
 {
+"u": "recursos/imagenes/incrustadas/772457f303251a.webp",
+"s": 419420
+},
+{
 "u": "recursos/imagenes/incrustadas/777199803b60de.webp",
 "s": 44078
 },
 {
 "u": "recursos/imagenes/incrustadas/77e8eac6458326.webp",
 "s": 22770
+},
+{
+"u": "recursos/imagenes/incrustadas/79c1f44b4dd168.webp",
+"s": 405320
+},
+{
+"u": "recursos/imagenes/incrustadas/7aabadec29454b.webp",
+"s": 381296
 },
 {
 "u": "recursos/imagenes/incrustadas/7d6292af38c2aa.webp",
@@ -2632,8 +2736,16 @@
 "s": 23056
 },
 {
+"u": "recursos/imagenes/incrustadas/86b3d8471c0ff0.webp",
+"s": 416882
+},
+{
 "u": "recursos/imagenes/incrustadas/873636bc7f5b07.webp",
 "s": 25038
+},
+{
+"u": "recursos/imagenes/incrustadas/87ded50cf01f0a.webp",
+"s": 396456
 },
 {
 "u": "recursos/imagenes/incrustadas/8a4d5eea2c3cdf.webp",
@@ -2644,12 +2756,28 @@
 "s": 41700
 },
 {
+"u": "recursos/imagenes/incrustadas/8d005e0bdf1c6d.webp",
+"s": 388676
+},
+{
+"u": "recursos/imagenes/incrustadas/8d15aac2cd17f0.webp",
+"s": 327664
+},
+{
 "u": "recursos/imagenes/incrustadas/8d5cf2aea3a385.webp",
 "s": 25848
 },
 {
 "u": "recursos/imagenes/incrustadas/90387ed1540275.webp",
 "s": 24356
+},
+{
+"u": "recursos/imagenes/incrustadas/9167b168bd40a5.webp",
+"s": 399214
+},
+{
+"u": "recursos/imagenes/incrustadas/92935fdcc8de4c.webp",
+"s": 389894
 },
 {
 "u": "recursos/imagenes/incrustadas/93d3309c42603b.webp",
@@ -2664,6 +2792,10 @@
 "s": 42492
 },
 {
+"u": "recursos/imagenes/incrustadas/988d06851f5fa5.webp",
+"s": 399780
+},
+{
 "u": "recursos/imagenes/incrustadas/9ce58a999c709c.webp",
 "s": 23250
 },
@@ -2676,12 +2808,36 @@
 "s": 17646
 },
 {
+"u": "recursos/imagenes/incrustadas/a9c1690d45e95d.webp",
+"s": 405444
+},
+{
+"u": "recursos/imagenes/incrustadas/aecf977cc8c873.webp",
+"s": 406196
+},
+{
 "u": "recursos/imagenes/incrustadas/af78441c4f526b.webp",
 "s": 41650
 },
 {
+"u": "recursos/imagenes/incrustadas/b0cda9a3d537b8.webp",
+"s": 379212
+},
+{
+"u": "recursos/imagenes/incrustadas/b23a9420c688ff.webp",
+"s": 360790
+},
+{
+"u": "recursos/imagenes/incrustadas/b266a9f1146a20.webp",
+"s": 368056
+},
+{
 "u": "recursos/imagenes/incrustadas/b2fa17dfc84b2c.webp",
 "s": 19930
+},
+{
+"u": "recursos/imagenes/incrustadas/b6f08427115016.webp",
+"s": 429956
 },
 {
 "u": "recursos/imagenes/incrustadas/b8d7ca20fa76d1.webp",
@@ -2692,8 +2848,16 @@
 "s": 24062
 },
 {
+"u": "recursos/imagenes/incrustadas/ba81057a9926f7.webp",
+"s": 376336
+},
+{
 "u": "recursos/imagenes/incrustadas/bc6604f495655f.webp",
 "s": 44396
+},
+{
+"u": "recursos/imagenes/incrustadas/bcbbdabedba21a.webp",
+"s": 365454
 },
 {
 "u": "recursos/imagenes/incrustadas/bde84d6aba7bc7.webp",
@@ -2712,12 +2876,20 @@
 "s": 22076
 },
 {
+"u": "recursos/imagenes/incrustadas/c49c5eabe5e0bf.webp",
+"s": 346548
+},
+{
 "u": "recursos/imagenes/incrustadas/c4bab3fbf5160e.webp",
 "s": 43334
 },
 {
 "u": "recursos/imagenes/incrustadas/c51124f44830db.webp",
 "s": 5728
+},
+{
+"u": "recursos/imagenes/incrustadas/c6c96f9ad5bd10.webp",
+"s": 399268
 },
 {
 "u": "recursos/imagenes/incrustadas/c6cbcd367f9e69.webp",
@@ -2732,6 +2904,18 @@
 "s": 124608
 },
 {
+"u": "recursos/imagenes/incrustadas/ca0f032eafa0e8.webp",
+"s": 419922
+},
+{
+"u": "recursos/imagenes/incrustadas/d8bf26a25a74d6.webp",
+"s": 345970
+},
+{
+"u": "recursos/imagenes/incrustadas/da3e4a6a839534.webp",
+"s": 425582
+},
+{
 "u": "recursos/imagenes/incrustadas/dbb392a6be1a1e.webp",
 "s": 24876
 },
@@ -2740,12 +2924,32 @@
 "s": 45790
 },
 {
+"u": "recursos/imagenes/incrustadas/dd3251d910bd5f.webp",
+"s": 402144
+},
+{
 "u": "recursos/imagenes/incrustadas/dd47a826916133.webp",
 "s": 67948
 },
 {
+"u": "recursos/imagenes/incrustadas/dd857415aebc30.webp",
+"s": 374888
+},
+{
+"u": "recursos/imagenes/incrustadas/e0517a993f90db.webp",
+"s": 336660
+},
+{
+"u": "recursos/imagenes/incrustadas/e8abf0b7294c9f.webp",
+"s": 395784
+},
+{
 "u": "recursos/imagenes/incrustadas/eb2299aedd4bfb.webp",
 "s": 22990
+},
+{
+"u": "recursos/imagenes/incrustadas/ec52103bfb2077.webp",
+"s": 372248
 },
 {
 "u": "recursos/imagenes/incrustadas/ec799518586957.webp",
@@ -2760,6 +2964,14 @@
 "s": 6934
 },
 {
+"u": "recursos/imagenes/incrustadas/f0e1e2b6748d62.webp",
+"s": 410658
+},
+{
+"u": "recursos/imagenes/incrustadas/f271d67d05373b.webp",
+"s": 392644
+},
+{
 "u": "recursos/imagenes/incrustadas/fb492ce8cd5fa9.webp",
 "s": 24718
 },
@@ -2770,6 +2982,10 @@
 {
 "u": "recursos/imagenes/incrustadas/fdadb7ef3f82d9.webp",
 "s": 23838
+},
+{
+"u": "recursos/imagenes/incrustadas/ff530f4d1780b6.webp",
+"s": 370618
 }
 ],
 "1-tecnologia-5": [

@@ -644,7 +644,7 @@ function accionNotasPropias(req) {
     var ids = h.getRange(2, N.ID + 1, n - 1, 1).getValues(), filas = [], i;
     for (i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) filas.push(i + 2);
     filas.forEach(function (f) {
-      var r = h.getRange(f, 1, 1, NC_N).getValues()[0], fin = r[N.FINAL] !== '' && r[N.FINAL] != null ? Number(r[N.FINAL]) : Number(r[N.NOTA]);
+      var r = h.getRange(f, 1, 1, NC_N).getValues()[0], fin = (r[N.DOCENTE] !== '' && r[N.DOCENTE] != null && isFinite(Number(r[N.DOCENTE]))) ? Number(r[N.DOCENTE]) : Number(r[N.NOTA]);   // la nota del docente manda; si no, la de la clase
       out.push({ clave: String(r[N.CLAVE]), materia: String(r[N.MATERIA]), semana: Number(r[N.SEMANA]) || 0, avance: Number(r[N.AVANCE]) || 0,
                  aciertos: Number(r[N.ACIERTOS]) || 0, preguntas: Number(r[N.PREG]) || 0, nota: Number(r[N.NOTA]) || 0,
                  docente: r[N.DOCENTE] === '' ? null : Number(r[N.DOCENTE]), final: isFinite(fin) ? fin : 0, ult: String(r[N.ULT]) });

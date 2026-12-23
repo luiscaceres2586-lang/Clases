@@ -9,7 +9,7 @@
  *   3) que un cambio correcto deje los contadores en cero.
  */
 const vm = require('vm'), fs = require('fs'), path = require('path');
-const codigo = fs.readFileSync(path.join(__dirname, '..', 'servidor', 'Code.gs'), 'utf8');
+const codigo = ['Code.gs', 'Planilla.gs'].map(f => fs.readFileSync(path.join(__dirname, '..', 'servidor', f), 'utf8')).join('\n');
 
 const ctx = { console, Utilities: { getUuid: () => require('crypto').randomUUID() }, PropertiesService: {}, CacheService: {}, LockService: {}, SpreadsheetApp: {}, ContentService: {} };
 vm.createContext(ctx);

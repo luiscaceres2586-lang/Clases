@@ -1469,7 +1469,7 @@ function estadoEnCero() { return { slide: 0, seen: new Set(), acts: {}, aciertos
 let st = estadoEnCero();
 const totalPreguntasReales = () => SL.filter(s => TIPOS_EVALUABLES.includes(s.type)).reduce((a, s) => a + (s.preguntas ? s.preguntas.length : 0), 0);
 function recalcularAciertosDesdeContadores() { let n = 0; Object.keys(st.acts).forEach(k => { if (k.startsWith('quiz_resps_')) (st.acts[k] || []).forEach(r => { if (r.correcta) n++; }); }); st.aciertos = n; }
-function calcTotal() { const t = totalPreguntasReales(); recalcularAciertosDesdeContadores(); return t ? Math.min(5, Math.max(0, (st.aciertos / t) * 5)) : 0; }
+function calcTotal() { const t = totalPreguntasReales(); recalcularAciertosDesdeContadores(); return t ? Math.min(5, Math.max(0, Math.round((st.aciertos / t) * 50) / 10)) : 0; }
 function actualizarMejorNota() { const a = calcTotal(); if (a > (st.mejorNota || 0) + 1e-9) { st.mejorNota = a; st.mejorAciertos = st.aciertos; st.mejorIntento = st.intentos; } }
 function notaOficial() { return Math.max(calcTotal(), st.mejorNota || 0); }
 function calcularSemaforoParticipacion() { const n = Object.keys(st.acts).filter(k => /_done_|completado_|ws_min_/.test(k)).length; return n >= 3 ? 'verde' : n >= 1 ? 'amarillo' : 'rojo'; }

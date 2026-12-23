@@ -594,7 +594,8 @@ function _upsertNota(j, clave, r, salida) {
     /* Un equipo atrasado (pestaña vieja, otro celular) no puede bajar la nota ni el avance ya guardados:
        las reglas del Aula conservan siempre la mejor nota. El reinicio del docente borra la fila, así que no estorba. */
     var pNota = Number(previa[3]) || 0;
-    if (avance < previoAvance || (avance === previoAvance && nota < pNota)) { avance = Math.max(avance, previoAvance); if (nota < pNota) { nota = pNota; aciertos = Number(previa[1]) || aciertos; preg = Number(previa[2]) || preg; } }
+    avance = Math.max(avance, previoAvance);
+    if (nota < pNota) { nota = pNota; aciertos = Number(previa[1]) || aciertos; preg = Number(previa[2]) || preg; }
     salida.nota = nota; salida.avance = avance;
     h.getRange(fila, 1, 1, 8).setValues([[grupo, nombre, materia, semana, avance, aciertos, preg, nota]]);
     h.getRange(fila, N.ULT + 1, 1, 2).setValues([[horaStr(), apodo]]);

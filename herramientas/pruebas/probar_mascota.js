@@ -1,0 +1,16 @@
+const { crear } = require('./servidor_simulado.js'); const assert = require('assert');
+const s = crear(), c = s.ctx; s.agregarEstudiante('u1', 'Gómez Ana', 'AnaLuz', 5, '501', '4821');
+const ll = o => s.llamar(o), entrar = pin => ll({ accion: 'entrar', id: 'u1', pin });
+let r = entrar('4821'); assert.ok(r.ok, JSON.stringify(r)); assert.strictEqual(r.perfil.mascota, false);
+assert.ok(ll({ accion: 'guardarMascota', token: r.token, mascota: 4 }).ok);
+assert.strictEqual(ll({ accion: 'guardarMascota', token: r.token, mascota: 5 }).codigo, 'ya_tiene');
+for (let i = 0; i < 3; i++) assert.strictEqual(entrar('9999').codigo, 'pin_incorrecto');
+assert.strictEqual(entrar('9999').codigo, 'olvido');
+const m = ll({ accion: 'recuperarMascota', id: 'u1', mascota: 4 }); assert.ok(m.ok, JSON.stringify(m));
+assert.ok(!ll({ accion: 'sincronizar', token: m.pase }).perfil, 'el pase no sirve como sesión');
+const n = ll({ accion: 'recuperarPin', pase: m.pase, pinNuevo: '7395' }); assert.ok(n.ok && n.token, JSON.stringify(n));
+assert.strictEqual(ll({ accion: 'recuperarPin', pase: m.pase, pinNuevo: '6284' }).codigo, 'pase');
+assert.ok(entrar('7395').ok);
+assert.strictEqual(ll({ accion: 'recuperarMascota', id: 'u1', mascota: 1 }).codigo, 'mascota_mal');
+assert.strictEqual(ll({ accion: 'recuperarMascota', id: 'u1', mascota: 4 }).codigo, 'mascota_limite');
+console.log('MASCOTA SECRETA: TODO PASÓ');

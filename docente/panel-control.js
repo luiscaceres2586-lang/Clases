@@ -257,11 +257,26 @@
     var box = g('vivo'); if (!box) return;
     var Dd = window.D; if (!Dd || !Dd.jugadores) return;
     var en = Dd.jugadores.filter(function (j) { return j.enLinea || (j.vivo && Dd.ahora && Dd.ahora - j.vivo.t < 300000); });
-    var sg = JSON.stringify(en.map(function (j) { return [j.id, j.enLinea, j.vivo && [j.vivo.c, j.vivo.a, j.vivo.n, j.vivo.t]]; }));
+    /* ¿a quién le falta guardar? (sale del «latido» que cada clase manda al servidor cada ~40 s) */
+    var ahoraS = Dd.ahora || Date.now(), prob = [];
+    Dd.jugadores.forEach(function (x) {
+      var p = x.pd; if (!p || !p.c || p.s) return;               // sin latido, o salió bien de la clase
+      var edad = ahoraS - p.t, m = null;
+      if (edad > 150000 && edad < 7200000) m = 'Sin señal: dejó de reportar sin avisar que salió (¿se quedó sin internet?)';
+      else if (p.n > 0 && edad <= 150000) m = p.n + ' cambio' + (p.n === 1 ? '' : 's') + ' sin enviar (falló el último guardado)';
+      if (m) prob.push({ j: x, m: m });
+    });
+    var sg = JSON.stringify([en.map(function (j) { return [j.id, j.enLinea, j.vivo && [j.vivo.c, j.vivo.a, j.vivo.n, j.vivo.t, j.vivo.sl]]; }), prob.map(function (q) { return [q.j.id, q.m]; })]);
     if (sg === sigVivo) return; sigVivo = sg;
-    if (!en.length) { box.style.display = 'none'; return; }
+    if (!en.length && !prob.length) { box.style.display = 'none'; return; }
     box.style.display = '';
-    var h = '<h2 class="pc-vh">🟢 En vivo ahora <span class="pc-ch e">' + en.length + '</span><small>lo que hacen tus estudiantes en este momento</small></h2><div class="pc-vivo">';
+    var h = '';
+    if (prob.length) {
+      h += '<h2 class="pc-vh pc-vp">⚠️ Revisar guardado <span class="pc-ch f">' + prob.length + '</span><small>su avance podría no haber llegado al servidor</small></h2><div class="pc-prob">';
+      prob.forEach(function (q) { h += '<div><b>' + esc(q.j.nombre || q.j.apodo) + '</b> <span class="gris">· ' + esc(q.j.grupo) + '</span><span>' + esc(q.m) + '</span></div>'; });
+      h += '<p class="gris">No se pierde: queda guardado en su equipo y se envía solo cuando vuelva la conexión (al abrir su clase o el índice del curso).</p></div>';
+    }
+    if (en.length) h += '<h2 class="pc-vh">🟢 En vivo ahora <span class="pc-ch e">' + en.length + '</span><small>lo que hacen tus estudiantes en este momento</small></h2><div class="pc-vivo">';
     en.sort(function (a, b) { return (b.vivo ? b.vivo.t : 0) - (a.vivo ? a.vivo.t : 0); }).forEach(function (j) {
       var v = j.vivo;
       h += '<div class="pc-vc"><b>' + esc(j.nombre || j.apodo) + '</b> <span class="gris">· ' + esc(j.grupo) + '</span>';
@@ -272,7 +287,7 @@
       } else h += '<div class="pc-vm gris">En la plataforma (sin clase abierta)</div>';
       h += '</div>';
     });
-    box.innerHTML = h + '</div>';
+    box.innerHTML = en.length ? h + '</div>' : h;
   }
   setInterval(function () { try { pintarVivo(); } catch (e) {} }, 2000);
   var ref = g('ref'); if (ref) ref.addEventListener('click', function () { if (MIS[tabAct]) PC.recargar(); });

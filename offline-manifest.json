@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 144000
+"s": 148382
 },
 {
 "u": "listas/lista.js",
@@ -903,6 +903,46 @@
 {
 "u": "recursos/imagenes/login/login_pin-cuatro-puntos.png",
 "s": 72526
+},
+{
+"u": "recursos/imagenes/mascotas/1.webp",
+"s": 27324
+},
+{
+"u": "recursos/imagenes/mascotas/10.webp",
+"s": 26706
+},
+{
+"u": "recursos/imagenes/mascotas/2.webp",
+"s": 27914
+},
+{
+"u": "recursos/imagenes/mascotas/3.webp",
+"s": 23744
+},
+{
+"u": "recursos/imagenes/mascotas/4.webp",
+"s": 27510
+},
+{
+"u": "recursos/imagenes/mascotas/5.webp",
+"s": 27638
+},
+{
+"u": "recursos/imagenes/mascotas/6.webp",
+"s": 24976
+},
+{
+"u": "recursos/imagenes/mascotas/7.webp",
+"s": 25700
+},
+{
+"u": "recursos/imagenes/mascotas/8.webp",
+"s": 23428
+},
+{
+"u": "recursos/imagenes/mascotas/9.webp",
+"s": 28460
 },
 {
 "u": "recursos/imagenes/mat4-p1/mat4p1_comparar.svg",
@@ -1894,7 +1934,7 @@
 },
 {
 "u": "recursos/js/aula-sync.js",
-"s": 28118
+"s": 31484
 },
 {
 "u": "recursos/js/aula-telemetria.js",

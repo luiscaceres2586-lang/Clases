@@ -689,3 +689,14 @@ function accionDocPeriodoGuardar(req) {
   props().setProperty('PERIODO_PLANILLA', String(act));
   return { ok: true, periodos: _periodosPublicos(), mensaje: 'Período activo: ' + act + ' · abiertos: ' + ab.join(', ') + '.' };
 }
+
+/* ---- Latido de la clase: el estudiante avisa cuántos cambios tiene sin enviar; el docente lo ve en el panel ---- */
+function accionLatido(req) {
+  var t = leerToken(req.token);                    // solo valida la firma de la sesión: no lee hojas, es muy liviano
+  var n = Math.max(0, Math.min(999, Math.floor(Number(req.n) || 0)));
+  try {
+    cache().put('pd:' + t.id, JSON.stringify({ n: n, s: req.salio ? 1 : 0, c: String(req.clave || '').slice(0, 60), t: ahora() }), 7200);
+    marcarEnLinea(t.id);
+  } catch (e) {}
+  return { ok: true };
+}

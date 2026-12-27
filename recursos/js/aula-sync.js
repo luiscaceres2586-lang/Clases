@@ -399,6 +399,55 @@
   }
 
   /* ---------- guardar al salir o al cambiar de pestaña ---------- */
+  /* ---------- tiempo de trabajo en la clase (con o sin internet) ----------
+     Cuenta solo mientras la pestaña está visible y hay actividad reciente (clic, teclado, toque o desplazamiento).
+     Se guarda en este equipo y se reporta al servidor cuando hay conexión (aunque la clase ya se haya cerrado). */
+  var KTP = 'aula_tiempo:';
+  function hoyLocal() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
+  function dispositivo() { var d = leer('aula_disp'); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 10); escribir('aula_disp', d); } return d; }
+  function leerT(k) { try { var o = JSON.parse(leer(k) || '{}'); if (!o || typeof o !== 'object') o = {}; o.dias = o.dias || {}; o.rep = o.rep || {}; return o; } catch (e) { return { dias: {}, rep: {} }; } }
+  var tenviando = false;
+  function enviarTiempos(urgente) {
+    if (fin || tenviando || !ses() || navigator.onLine === false) return Promise.resolve();
+    var recs = [], refs = [], disp = dispositivo();
+    try {
+      for (var i = 0; i < LS.length && recs.length < 12; i++) {
+        var k = LS.key(i); if (!k || k.indexOf(KTP) !== 0) continue;
+        var o = leerT(k), cl = k.slice(KTP.length);
+        Object.keys(o.dias).sort().forEach(function (d) {
+          var nuevo = o.dias[d] - (o.rep[d] || 0);
+          if (recs.length < 12 && nuevo >= (urgente ? 1 : 90)) { recs.push({ c: cl, d: d, p: disp, s: o.dias[d] }); refs.push({ k: k, d: d, s: o.dias[d] }); }
+        });
+      }
+    } catch (e) {}
+    if (!recs.length) return Promise.resolve();
+    tenviando = true;
+    return llamar('tiempo', { r: recs }, { timeout: 15000, keepalive: !!urgente }).then(function () {
+      refs.forEach(function (x) { var o = leerT(x.k); o.rep[x.d] = Math.max(o.rep[x.d] || 0, x.s); escribir(x.k, JSON.stringify(o)); });
+    }).catch(function (e) { if (e && e.codigo === 'sesion') fin = true; }).then(function () { tenviando = false; });
+  }
+  var delta = {}, ultAct = Date.now(), KT = null;
+  function volcarTiempo() {
+    if (!KT) return;
+    var d = Object.keys(delta); if (!d.length) return;
+    var o = leerT(KT); d.forEach(function (x) { o.dias[x] = (o.dias[x] || 0) + delta[x]; }); delta = {};
+    escribir(KT, JSON.stringify(o));
+  }
+  if (rol === 'leccion') {
+    KT = KTP + claveL;
+    ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(function (ev) { window.addEventListener(ev, function () { ultAct = Date.now(); }, { passive: true, capture: true }); });
+    window.addEventListener('mousemove', function () { if (Date.now() - ultAct > 1500) ultAct = Date.now(); }, { passive: true });
+    var tickN = 0;
+    setInterval(function () {
+      if (document.visibilityState !== 'visible' || Date.now() - ultAct > 90000) return;
+      var d = hoyLocal(); delta[d] = (delta[d] || 0) + 5;
+      if (++tickN % 3 === 0) volcarTiempo();                                   // se guarda en el equipo cada ~15 s
+    }, 5000);
+    setInterval(function () { volcarTiempo(); enviarTiempos(false); }, 40000);
+    setTimeout(function () { enviarTiempos(false); }, 8000);                  // al abrir: por si quedó tiempo sin reportar
+  }
+  window.addEventListener('online', function () { setTimeout(function () { enviarTiempos(false); }, 1500); });
+
   /* latido: avisa al servidor cada ~40 s cuántos cambios tiene sin enviar (y cuándo sale de la clase).
      Si deja de latir sin avisar que salió, el docente ve «sin señal» (probablemente sin internet). */
   function latido(salio) {
@@ -407,7 +456,7 @@
     llamar('latido', { clave: claveL, n: (fallos > 0 ? sucias().length : 0), salio: salio ? 1 : 0 }, { timeout: 8000, keepalive: !!salio }).catch(function (e) { if (e && e.codigo === 'sesion') fin = true; });
   }
   if (rol === 'leccion') { setTimeout(function () { latido(false); }, 5000); setInterval(function () { latido(false); }, 40000); }
-  function salidaSegura() { clearTimeout(timer); timer = null; venceEn = 0; salida(); empujar(true); latido(true); }
+  function salidaSegura() { clearTimeout(timer); timer = null; venceEn = 0; volcarTiempo(); salida(); empujar(true); latido(true); enviarTiempos(true); }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') salidaSegura(); });
   window.addEventListener('pagehide', salidaSegura);
   document.addEventListener('freeze', salidaSegura);
@@ -462,7 +511,7 @@
     }).catch(function (e) { if (e && e.codigo === 'sesion') fin = true; })
       .then(function () { otrasBusy = false; if (!fin && pendientesOtras().some(function (x) { return x.clave !== p.clave; })) setTimeout(vaciarOtras, 1500); });
   }
-  setTimeout(vaciarOtras, 3500);
+  setTimeout(function () { vaciarOtras(); enviarTiempos(false); }, 3500);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') setTimeout(vaciarOtras, 1200); });
   window.AulaSync.vaciarOtras = vaciarOtras;
   window.AulaSync.empujar = function () { return empujar(false); };

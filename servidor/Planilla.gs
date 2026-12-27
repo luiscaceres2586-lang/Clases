@@ -27,6 +27,14 @@ function PASO_2_DESBLOQUEAR_DOCENTE() {
   Logger.log('Acceso docente desbloqueado.');
 }
 
+var ASIS = {
+  HOJA_T: 'Tiempo', HOJA_A: 'Asistencia', HOJA_S: 'Sesiones', NC_T: 7, NC_A: 12, NC_S: 10,
+  MIN_EN_LINEA: 10,      // «más de 10 estudiantes del grupo en línea en esa clase» = hubo clase (en grupos de 10 o menos: la mitad)
+  MIN_ASISTE: 30,        // minutos trabajando ese día en esa materia para contar como asistencia
+  VENTANA_MS: 240000,    // un estudiante cuenta «en línea» si su clase latió hace menos de 4 minutos
+  CIERRE_MIN: 45,        // la sesión se da por terminada cuando nadie del grupo está en línea hace 45 minutos
+  DIAS_REVISION: 7       // se recalcula hasta 7 días atrás (el tiempo trabajado sin internet llega después)
+};
 var PL = {
   HOJA_ANOT: 'Anotaciones', HOJA_PANEL: 'Panel docente', PRE: 'Grupo ',
   FILA_CAB: 5, FILA1: 6, SEMANAS: 9, MAX_SEMANAS: 14, MAX_MSG: 400, MAX_DIAS_CLAVES: 300,
@@ -225,10 +233,15 @@ function activarPlanillas() {
   h.setColumnWidth(11, 520);
   var instalado = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'alEditar'; });
   if (!instalado) ScriptApp.newTrigger('alEditar').forSpreadsheet(ss).onEdit().create();
+  _prepararHojasAsistencia(ss);
+  var extra = '';
+  try { _instalarTriggers(); } catch (eT) { extra += '• No pude crear las tareas automáticas (' + eT + ').\n'; }
+  try { respaldoDiario(); } catch (eR) { extra += '• La copia de seguridad en Drive necesita permiso: vuelve a ejecutar y acepta el acceso a Drive.\n'; }
   actualizarPlanillas();
   actualizarPanel();
   return 'Listo ✅\n\n• Se crearon las hojas "Grupo …" (una por grupo), "' + PL.HOJA_ANOT + '" y "' + PL.HOJA_PANEL + '".\n' +
     '• Para escribirle a un estudiante: en su fila elige el Tipo y escribe el mensaje en "' + PL.T_MENSAJE + '". Se envía solo.\n' +
+    '• Asistencia automática y horas en línea activadas (revisa cada 10 minutos). Copia de seguridad diaria en Drive.\n' + extra +
     (instalado ? '' : '• La primera vez Google te pidió permisos: es normal.\n');
 }
 function menuActivarPlanillas() { _seguro(activarPlanillas); }
@@ -260,7 +273,24 @@ function _datosBase() {
       if (ci.sem) { var ks = k + '|' + Number(ci.sem); diasSem[ks] = (diasSem[ks] || 0) + n; }
     });
   });
-  return { per: per, prog: prog, agr: agr, dias: dias, diasSem: diasSem, maxSem: maxSem, anot: _leerAnot() };
+  /* tiempo de trabajo (hoja Tiempo) y asistencia (hoja Asistencia) */
+  var tm = {}, tmd = {}, asis = {}, asRows = [], sesRows = [], hT = libro().getSheetByName(ASIS.HOJA_T), hA2 = libro().getSheetByName(ASIS.HOJA_A), hS2 = libro().getSheetByName(ASIS.HOJA_S);
+  if (hT && hT.getLastRow() >= 2) hT.getRange(2, 1, hT.getLastRow() - 1, 7).getValues().forEach(function (f) {
+    var m = /_(mat|tec)(\d)_/.exec(String(f[2])); if (!m) return;
+    var seg = Number(f[5]) || 0, id = String(f[1]), mat = m[1] + m[2], k1 = id + '|' + mat + '|' + _periodoDe(f[2]), k2 = id + '|' + mat + '|' + _txtF(f[3]).slice(0, 10);
+    tm[k1] = (tm[k1] || 0) + seg; tmd[k2] = (tmd[k2] || 0) + seg;
+  });
+  if (hA2 && hA2.getLastRow() >= 2) hA2.getRange(2, 1, hA2.getLastRow() - 1, ASIS.NC_A).getValues().forEach(function (f) {
+    var id = String(f[11]); if (!id) return;
+    var man = String(f[9] || '').trim(), est = man || String(f[7]), pr = Number(f[6]) || 0, k = id + '|' + pr;
+    asRows.push({ id: id, fecha: _txtF(f[1]).slice(0, 10), grupo: String(f[2]), mat: String(f[5]), per: pr, estado: est, min: Number(f[8]) || 0, manual: !!man });
+    var a = asis[k] = asis[k] || { a: 0, f: 0, p: 0, e: 0 };
+    if (/^Asisti/.test(est)) a.a++; else if (/^Falla/.test(est)) a.f++; else if (/^Parcial/.test(est)) a.p++; else if (/^Excus/.test(est)) a.e++;
+  });
+  if (hS2 && hS2.getLastRow() >= 2) hS2.getRange(2, 1, hS2.getLastRow() - 1, ASIS.NC_S).getValues().forEach(function (f) {
+    sesRows.push([_txtF(f[1]).slice(0, 10), String(f[2]), String(f[3]), Number(f[4]) || 0, _txtF(f[5]).slice(11, 16), _txtF(f[6]).slice(11, 16), Number(f[7]) || 0]);
+  });
+  return { per: per, prog: prog, agr: agr, dias: dias, diasSem: diasSem, maxSem: maxSem, anot: _leerAnot(), tm: tm, tmd: tmd, asis: asis, asRows: asRows, sesRows: sesRows };
 }
 function _materiasDe(grado) {
   return [{ k: 'mat' + grado, t: '🔢 Aritmética ' + grado + '°', c: '#1d4fd8' }, { k: 'tec' + grado, t: '💻 Tecnología ' + grado + '°', c: '#7c3aed' }];
@@ -291,6 +321,8 @@ function _planilla(ss, g, periodo, D, cont) {
   });
   var iGlob = cols.length + 1;
   col('Nivel', 46, '0'); col('XP', 52, '0'); col('Racha', 48, '0'); col('Último ingreso', 100);
+  var iAs = cols.length + 1;
+  col('Asistió', 52, '0'); col('Faltas', 50, '0', 'veces'); col('Horas', 52, '0.0', 'veces');
   var iCont = cols.length + 1;
   CONTADORES.forEach(function (c) { col(c, 56, '0', 'cont'); });
   var cUlt = col(PL.T_ULTIMO, 270), cTipo = col(PL.T_TIPO, 140), cMsg = col(PL.T_MENSAJE, 340);
@@ -308,6 +340,8 @@ function _planilla(ss, g, periodo, D, cont) {
       r.push(_prom(notas)); r.push(Math.round(suma / b.W)); r.push(D.dias[id + '|' + b.m.k + '|' + periodo] || 0);
     });
     r.push(Number(f[P.NIVEL]) || 1, Number(f[P.XP]) || 0, Number(f[P.RACHA]) || 0, _txtF(f[P.ULT]).slice(0, 16));
+    var as1 = D.asis[id + '|' + periodo] || { a: 0, f: 0 }, seg1 = 0; mats.forEach(function (mm) { seg1 += D.tm[id + '|' + mm.k + '|' + periodo] || 0; });
+    r.push(as1.a, as1.f, Math.round(seg1 / 360) / 10);
     CONTADORES.forEach(function (c) { r.push((cont[id] && cont[id][c]) || 0); });
     r.push(_ultimoMensaje(D.anot, id), '', '');
     return r;
@@ -341,6 +375,8 @@ function _planilla(ss, g, periodo, D, cont) {
   });
   sh.getRange(4, iGlob, 1, 4).merge().setValue('👤 Perfil en el aula').setBackground('#334155').setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
   sh.getRange(PL.FILA_CAB, iGlob, 1, 4).setBackground('#334155');
+  sh.getRange(4, iAs, 1, 3).merge().setValue('⏱️ Asistencia y tiempo').setBackground('#0f766e').setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange(PL.FILA_CAB, iAs, 1, 3).setBackground('#0f766e');
   sh.getRange(4, iCont, 1, CONTADORES.length).merge().setValue('📝 Anotaciones').setBackground('#b91c1c').setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
   sh.getRange(PL.FILA_CAB, iCont, 1, CONTADORES.length).setBackground('#b91c1c');
   sh.getRange(4, cUlt, 1, 1).setValue('Buzón').setBackground('#334155').setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
@@ -395,6 +431,7 @@ function _planilla(ss, g, periodo, D, cont) {
     reglas.push(SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(0).setBackground('#fed7aa').setRanges([rF]).build());
     reglas.push(SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(0).setBackground('#fed7aa').setRanges([sh.getRange(PL.FILA1, iCont + 2, nf, 2)]).build());
     reglas.push(SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(0).setBackground('#bbf7d0').setRanges([sh.getRange(PL.FILA1, iCont + 4, nf, 1)]).build());
+    reglas.push(SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(0).setBackground('#fecaca').setFontColor('#991b1b').setBold(true).setRanges([sh.getRange(PL.FILA1, iAs + 1, nf, 1)]).build());
     reglas.push(SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Sin activar').setFontColor('#94a3b8').setRanges([sh.getRange(PL.FILA1, 5, nf, 1)]).build());
     reglas.push(SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Bloqueado').setBackground('#fecaca').setRanges([sh.getRange(PL.FILA1, 5, nf, 1)]).build());
     sh.setConditionalFormatRules(reglas);
@@ -572,6 +609,9 @@ function agregarMenuPlanillas(ui) {
     .addItem('🗑️ Eliminar un estudiante (grupo y N° de lista)', 'menuEliminarEstudiante')
     .addItem('📢 Enviar un aviso a todo un grupo', 'menuAvisoGrupo')
     .addSeparator()
+    .addItem('⏱️ Revisar la asistencia ahora', 'menuRevisarAsistencia')
+    .addItem('💾 Hacer una copia de seguridad ahora', 'menuRespaldo')
+    .addSeparator()
     .addItem('🔓 Desbloquear el acceso del docente', 'menuDesbloquearDocente');
 }
 
@@ -594,8 +634,9 @@ function accionDocResumen(req) {
   var anot = D.anot.filter(function (f) { return String(f[A.ESTADO]) !== 'Oculta'; }).slice(-300).reverse().map(function (f) {
     return { idn: String(f[A.IDN]), fecha: _txtF(f[A.FECHA]), grupo: String(f[A.GRUPO]), lista: Number(f[A.LISTA]) || 0, nombre: String(f[A.NOMBRE]), tipo: String(f[A.TIPO]), mensaje: String(f[A.MENSAJE]), estado: String(f[A.ESTADO]), id: String(f[A.ID]) };
   });
+  var tmL = Object.keys(D.tm).map(function (k) { var p = k.split('|'); return [p[0], p[1], Number(p[2]), D.tm[k]]; });
   var pp = _periodosPublicos();
-  return { ok: true, hora: horaStr(), hoy: hoyStr(), periodo: pp ? pp.activo : _periodoPlanilla(), periodos: pp, grupos: CFG.GRUPOS, jugadores: jug, sem: sem, dias: dias, ds: ds, anot: anot };
+  return { tm: tmL, as: D.asRows.slice(-4000), ses: D.sesRows, ok: true, hora: horaStr(), hoy: hoyStr(), periodo: pp ? pp.activo : _periodoPlanilla(), periodos: pp, grupos: CFG.GRUPOS, jugadores: jug, sem: sem, dias: dias, ds: ds, anot: anot };
 }
 
 /* ============ ENVÍO MASIVO · PERÍODOS ACTIVOS · CONTROL DESDE EL PANEL DOCENTE ============ */
@@ -699,4 +740,149 @@ function accionLatido(req) {
     marcarEnLinea(t.id);
   } catch (e) {}
   return { ok: true };
+}
+
+/* =============== TIEMPO EN CLASE · ASISTENCIA AUTOMÁTICA · COPIAS DE SEGURIDAD =============== */
+function _hojaAsis(ss, nombre, cab, textoHasta, oculta) {
+  var h = ss.getSheetByName(nombre) || ss.insertSheet(nombre);
+  if (h.getLastRow() < 1) h.getRange(1, 1, 1, cab.length).setValues([cab]);
+  var c = h.getRange(1, 1, 1, cab.length); c.setFontWeight('bold'); c.setBackground(PL.AZUL); c.setFontColor('#ffffff'); h.setFrozenRows(1);
+  if (h.getMaxRows() < 5000) h.insertRowsAfter(h.getMaxRows(), 5000 - h.getMaxRows());
+  textoHasta.forEach(function (col) { h.getRange(2, col, h.getMaxRows() - 1, 1).setNumberFormat('@'); });
+  if (oculta) h.hideColumns(1);
+  return h;
+}
+function _prepararHojasAsistencia(ss) {
+  _hojaAsis(ss, ASIS.HOJA_T, ['Llave', 'ID', 'Clase', 'Día', 'Dispositivo', 'Segundos', 'Actualizado'], [1, 2, 3, 4, 5, 7], true);
+  _hojaAsis(ss, ASIS.HOJA_S, ['Llave', 'Fecha', 'Grupo', 'Materia', 'Período', 'Inicio', 'Fin', 'Pico en línea', 'InicioMs', 'FinMs'], [1, 2, 3, 4, 6, 7], true);
+  var ha = _hojaAsis(ss, ASIS.HOJA_A, ['Llave', 'Fecha', 'Grupo', 'N°', 'Estudiante', 'Materia', 'Período', 'Estado', 'Minutos', 'Estado manual (escribe aquí)', 'Actualizado', 'ID'], [1, 2, 3, 5, 6, 8, 10, 11, 12], true);
+  ha.getRange(2, 10, ha.getMaxRows() - 1, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Asistió', 'Excusa', 'Falla', 'Parcial'], true).setAllowInvalid(false).build());
+  ha.getRange(1, 10).setBackground(PL.NARANJA); ha.setColumnWidth(5, 240); ha.setColumnWidth(10, 190); ha.hideColumns(12);
+  ha.getRange(1, 14).setValue('CÓMO FUNCIONA: se llena sola. Estado = Asistió (30+ min ese día), Parcial (menos de 30) o Falla (no inició). Para corregir, elige una opción en «Estado manual»; esa manda sobre la automática.').setWrap(true);
+  ha.setColumnWidth(14, 520);
+}
+function _instalarTriggers() {
+  var ex = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
+  if (ex.indexOf('alEditar') < 0) ScriptApp.newTrigger('alEditar').forSpreadsheet(libro()).onEdit().create();
+  if (ex.indexOf('tareaAsistencia') < 0) ScriptApp.newTrigger('tareaAsistencia').timeBased().everyMinutes(10).create();
+  if (ex.indexOf('respaldoDiario') < 0) ScriptApp.newTrigger('respaldoDiario').timeBased().everyDays(1).atHour(2).create();
+}
+function tareaAsistencia() { try { revisarAsistencia(); } catch (e) { try { console.error(String(e)); } catch (x) {} } }
+
+/* Recibe del estudiante los segundos que trabajó cada clase (también lo hecho sin internet). Idempotente: guarda el MÁXIMO por día y equipo. */
+function accionTiempo(req) {
+  var t = leerToken(req.token), recs = Array.isArray(req.r) ? req.r.slice(0, 12) : [], ok = [];
+  recs.forEach(function (x) {
+    var cl = String(x.c || ''), dia = String(x.d || ''), dp = String(x.p || ''), seg = Math.round(Number(x.s) || 0);
+    if (/^l\.[A-Za-z0-9_.-]{3,70}$/.test(cl) && /^\d{4}-\d{2}-\d{2}$/.test(dia) && /^[A-Za-z0-9]{3,16}$/.test(dp) && seg > 0 && seg <= 43200) ok.push([cl, dia, dp, seg]);
+  });
+  if (!ok.length) return { ok: true, n: 0 };
+  return conLock(function () {
+    var h = libro().getSheetByName(ASIS.HOJA_T); if (!h) throw new ErrorApi('Falta activar la asistencia (menú → Planillas y buzón → Activar).', 'config');
+    var n = h.getLastRow(), keys = n >= 2 ? h.getRange(2, 1, n - 1, 1).getValues() : [], ix = {}, nuevas = [], hora = horaStr();
+    keys.forEach(function (k, i) { ix[String(k[0])] = i + 2; });
+    ok.forEach(function (r) {
+      var k = t.id + '|' + r[0] + '|' + r[1] + '|' + r[2], fila = ix[k];
+      if (fila) { var cur = Number(h.getRange(fila, 6).getValue()) || 0; if (r[3] > cur) h.getRange(fila, 6, 1, 2).setValues([[r[3], hora]]); }
+      else nuevas.push([k, t.id, r[0], r[1], r[2], r[3], hora]);
+    });
+    if (nuevas.length) h.getRange(h.getLastRow() + 1, 1, nuevas.length, ASIS.NC_T).setValues(nuevas);
+    return { ok: true, n: ok.length };
+  });
+}
+function _restarDias(fecha, d) { var t = Date.UTC(+fecha.slice(0, 4), +fecha.slice(5, 7) - 1, +fecha.slice(8, 10)) - d * 86400000; return Utilities.formatDate(new Date(t), 'UTC', 'yyyy-MM-dd'); }
+
+/* Cada 10 minutos: detecta las clases (más de 10 estudiantes de un grupo en línea en la misma materia),
+   y marca asistencia (30+ min trabajando ese día), parcial (menos) o falla (no inició). */
+function revisarAsistencia() {
+  var ss = libro(), hS = ss.getSheetByName(ASIS.HOJA_S), hA = ss.getSheetByName(ASIS.HOJA_A), hT = ss.getSheetByName(ASIS.HOJA_T);
+  if (!hS || !hA || !hT) return 'Falta activar (menú → Planillas y buzón → Activar).';
+  return conLock(function () {
+    var per = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P).filter(function (f) { return f[P.ID] && f[P.ESTADO] !== 'Bloqueado'; }), hoy = hoyStr(), t0 = ahora(), grupo = {}, porId = {}, i, k;
+    per.forEach(function (f) { var g = String(f[P.GRUPO]); (grupo[g] = grupo[g] || []).push(String(f[P.ID])); porId[String(f[P.ID])] = f; });
+    /* 1) ¿quién está en línea ahora, en qué grupo y en qué materia? (latido de cada clase) */
+    var keys = per.map(function (f) { return 'pd:' + f[P.ID]; }), pd = {};
+    for (i = 0; i < keys.length; i += 90) { var got = cache().getAll(keys.slice(i, i + 90)); for (k in got) if (got[k]) { try { pd[k.slice(3)] = JSON.parse(got[k]); } catch (e) {} } }
+    var cuenta = {};
+    per.forEach(function (f) {
+      var id = String(f[P.ID]), p = pd[id]; if (!p || p.s || !p.c || t0 - p.t > ASIS.VENTANA_MS) return;
+      var m = /_(mat|tec)(\d)_/.exec(p.c); if (!m) return;
+      var kk = String(f[P.GRUPO]) + '|' + m[1] + m[2], c = cuenta[kk] = cuenta[kk] || { n: 0, pr: {} }, pr = _periodoDe(p.c);
+      c.n++; c.pr[pr] = (c.pr[pr] || 0) + 1;
+    });
+    /* 2) sesiones del día */
+    var nS = hS.getLastRow(), filasS = nS >= 2 ? hS.getRange(2, 1, nS - 1, ASIS.NC_S).getValues() : [], ixS = {}, nuevasS = [], tocS = false, ahoraTxt = horaStr();
+    filasS.forEach(function (f, j) { ixS[String(f[0])] = j; });
+    Object.keys(cuenta).forEach(function (kk) {
+      var g = kk.split('|')[0], mat = kk.split('|')[1], tam = (grupo[g] || []).length, umbral = Math.min(ASIS.MIN_EN_LINEA, Math.floor(tam / 2)), c = cuenta[kk];
+      if (!(c.n > umbral)) return;
+      var pr = Number(Object.keys(c.pr).sort(function (a, b) { return c.pr[b] - c.pr[a]; })[0]) || 0, key = hoy + '|' + kk, ix = ixS[key];
+      if (ix === undefined) nuevasS.push([key, hoy, g, mat, pr, ahoraTxt, ahoraTxt, c.n, t0, t0]);
+      else { var f = filasS[ix]; f[6] = ahoraTxt; f[7] = Math.max(Number(f[7]) || 0, c.n); f[9] = t0; if (pr) f[4] = pr; tocS = true; }
+    });
+    if (tocS) hS.getRange(2, 1, filasS.length, ASIS.NC_S).setValues(filasS);
+    if (nuevasS.length) { hS.getRange(hS.getLastRow() + 1, 1, nuevasS.length, ASIS.NC_S).setValues(nuevasS); filasS = filasS.concat(nuevasS); }
+    /* 3) asistencia de las sesiones recientes con el tiempo trabajado por cada estudiante ese día en esa materia */
+    var desde = _restarDias(hoy, ASIS.DIAS_REVISION), tmd = {}, nT = hT.getLastRow();
+    if (nT >= 2) hT.getRange(2, 1, nT - 1, ASIS.NC_T).getValues().forEach(function (f) {
+      var m = /_(mat|tec)(\d)_/.exec(String(f[2])); if (!m) return;
+      var kk = String(f[1]) + '|' + m[1] + m[2] + '|' + _txtF(f[3]).slice(0, 10); tmd[kk] = (tmd[kk] || 0) + (Number(f[5]) || 0);
+    });
+    var nA = hA.getLastRow(), filasA = nA >= 2 ? hA.getRange(2, 1, nA - 1, ASIS.NC_A).getValues() : [], ixA = {}, nuevasA = [], cambios = false;
+    filasA.forEach(function (f, j) { ixA[String(f[0])] = j; });
+    filasS.forEach(function (sf) {
+      var fecha = _txtF(sf[1]).slice(0, 10); if (fecha < desde) return;
+      var g = String(sf[2]), mat = String(sf[3]), pr = Number(sf[4]) || 0, cerrada = fecha < hoy || (t0 - (Number(sf[9]) || 0)) > ASIS.CIERRE_MIN * 60000;
+      (grupo[g] || []).forEach(function (id) {
+        var f = porId[id], min = Math.round((tmd[id + '|' + mat + '|' + fecha] || 0) / 60), est = min >= ASIS.MIN_ASISTE ? 'Asistió' : (min > 0 ? 'Parcial' : 'Falla');
+        if (!cerrada && est !== 'Asistió') return;                      // mientras la clase sigue, no se marca falla todavía
+        var key = id + '|' + fecha + '|' + mat, ix = ixA[key];
+        if (ix === undefined) nuevasA.push([key, fecha, g, Number(f[P.LISTA]) || '', String(f[P.NOMBRE] || f[P.APODO] || ''), mat, pr, est, min, '', ahoraTxt, id]);
+        else { var fa = filasA[ix]; if (String(fa[7]) !== est || Number(fa[8]) !== min) { fa[7] = est; fa[8] = min; fa[10] = ahoraTxt; cambios = true; } }
+      });
+    });
+    if (cambios) {
+      hA.getRange(2, 8, filasA.length, 2).setValues(filasA.map(function (f) { return [f[7], f[8]]; }));
+      hA.getRange(2, 11, filasA.length, 1).setValues(filasA.map(function (f) { return [f[10]]; }));
+    }
+    if (nuevasA.length) hA.getRange(hA.getLastRow() + 1, 1, nuevasA.length, ASIS.NC_A).setValues(nuevasA);
+    return 'Sesiones hoy: ' + filasS.filter(function (f) { return _txtF(f[1]).slice(0, 10) === hoy; }).length + ' · asistencias nuevas: ' + nuevasA.length;
+  });
+}
+function menuRevisarAsistencia() { _seguro(function () { return revisarAsistencia(); }); }
+
+/* El docente corrige a mano: estado '' = volver a la automática */
+function accionDocAsistenciaManual(req) {
+  _leerTokenDoc(req.token);
+  var est = String(req.estado || ''), fecha = String(req.fecha || ''), mat = String(req.mat || ''), id = String(req.id || '');
+  if (['', 'Asistió', 'Excusa', 'Falla', 'Parcial'].indexOf(est) < 0 || !/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !/^(mat|tec)\d$/.test(mat) || !id) throw new ErrorApi('Datos inválidos.', 'dato');
+  return conLock(function () {
+    var h = libro().getSheetByName(ASIS.HOJA_A); if (!h) throw new ErrorApi('Falta activar la asistencia.', 'config');
+    var n = h.getLastRow(), keys = n >= 2 ? h.getRange(2, 1, n - 1, 1).getValues() : [], key = id + '|' + fecha + '|' + mat, fila = 0;
+    for (var i = 0; i < keys.length; i++) if (String(keys[i][0]) === key) { fila = i + 2; break; }
+    if (fila) h.getRange(fila, 10).setValue(est);
+    else if (est) {
+      var j = cargarJugador(id); if (!j) throw new ErrorApi('No existe ese estudiante.', 'no_existe');
+      h.appendRow([key, fecha, String(j.p[P.GRUPO]), Number(j.p[P.LISTA]) || '', String(j.p[P.NOMBRE] || j.p[P.APODO] || ''), mat, _periodoPlanilla(), '', 0, est, horaStr(), id]);
+    }
+    return { ok: true, mensaje: est ? 'Asistencia marcada: ' + est + '.' : 'Vuelve a ser automática.' };
+  });
+}
+
+/* ---- Copia de seguridad diaria en Drive (se conservan las últimas 30) ---- */
+function respaldoDiario() {
+  var ss = libro(), it = DriveApp.getFoldersByName('Respaldos Aula Gamificada'), carpeta = it.hasNext() ? it.next() : DriveApp.createFolder('Respaldos Aula Gamificada');
+  var nombre = 'Respaldo Aula · ' + hoyStr(), ya = carpeta.getFilesByName(nombre);
+  if (!ya.hasNext()) DriveApp.getFileById(ss.getId()).makeCopy(nombre, carpeta);
+  var arr = [], fs = carpeta.getFiles();
+  while (fs.hasNext()) { var f = fs.next(); if (/^Respaldo Aula · /.test(f.getName())) arr.push(f); }
+  arr.sort(function (a, b) { return a.getName() < b.getName() ? 1 : -1; });
+  arr.slice(30).forEach(function (f) { f.setTrashed(true); });
+  return 'Copia lista en la carpeta «Respaldos Aula Gamificada» de tu Drive (' + Math.min(arr.length, 30) + ' guardadas).';
+}
+function menuRespaldo() { _seguro(respaldoDiario); }
+
+function accionDocRevisarAsistencia(req) {
+  _leerTokenDoc(req.token);
+  return { ok: true, mensaje: String(revisarAsistencia()) };
 }

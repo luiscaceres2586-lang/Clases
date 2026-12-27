@@ -9,7 +9,7 @@
   var IMG = '../recursos/imagenes/';
   var TIPOS = [['Aviso', '📢'], ['Falla', '📅'], ['Disciplina', '🚫'], ['Sin tarea', '📚'], ['No trabaja', '😴'], ['Felicitación', '🌟'], ['Nota privada', '🔒']];
   var CONT = ['Fallas', 'Reportes', 'Sin tarea', 'No trabaja', '⭐'], CCLS = ['f', 'r', 't', 's', 'e'];
-  var MIS = { pla: 1, cla: 1, men: 1, per: 1 };
+  var MIS = { pla: 1, cla: 1, men: 1, per: 1, asi: 1, cua: 1 };
   function g(i) { return document.getElementById(i); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function opts(arr, sel) { return arr.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(sel) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
@@ -32,6 +32,8 @@
     R.sem.forEach(function (x) { IX.s[x[0] + '|' + x[1] + '|' + x[2] + '|' + x[3]] = x; var k = x[1] + '|' + x[2]; IX.max[k] = Math.max(IX.max[k] || 0, x[3]); });
     R.dias.forEach(function (x) { IX.d[x[0] + '|' + x[1] + '|' + x[2]] = x[3]; });
     (R.ds || []).forEach(function (x) { IX.ds[x[0] + '|' + x[1] + '|' + x[2] + '|' + x[3]] = x[4]; });
+    IX.tm = {}; (R.tm || []).forEach(function (x) { IX.tm[x[0] + '|' + x[1] + '|' + x[2]] = x[3]; });
+    IX.as = {}; (R.as || []).forEach(function (a) { var k = a.id + '|' + a.per; var o = IX.as[k] = IX.as[k] || { a: 0, f: 0, p: 0, e: 0 }; if (/^Asisti/.test(a.estado)) o.a++; else if (/^Falla/.test(a.estado)) o.f++; else if (/^Parcial/.test(a.estado)) o.p++; else if (/^Excus/.test(a.estado)) o.e++; });
   }
   function mats(gr) { var n = gr.charAt(0); return [{ k: 'mat' + n, t: 'Aritmética ' + n + '°', i: '🔢', c: '#1d4fd8' }, { k: 'tec' + n, t: 'Tecnología ' + n + '°', i: '💻', c: '#7c3aed' }]; }
   function alumnos(gr) { return R.jugadores.filter(function (p) { return p.grupo === gr; }).sort(function (a, b) { return (a.lista || 999) - (b.lista || 999); }); }
@@ -88,9 +90,9 @@
     h += '<div class="pc-print"><b>COLEGIO INTEGRADO SIMÓN BOLÍVAR · SEDE SAN MARTÍN · CÚCUTA</b><br>Planilla de notas y avance · Curso ' + esc(grp) + ' · Período ' + per + ' · Docente: Profe Luis · Corte: ' + esc(R.hora) + '</div>';
     h += '<div class="pc-scroll"><table class="pc-t"><thead><tr><th class="nm" rowspan="2">Estudiante</th><th rowspan="2">Estado</th>';
     ms.forEach(function (m, i) { h += '<th class="band" style="background:' + m.c + '" colspan="' + (Ws[i] + 3) + '">' + m.i + ' ' + m.t + '</th>'; });
-    h += '<th rowspan="2">XP</th><th class="band" style="background:#b91c1c" colspan="5">Anotaciones</th><th rowspan="2" class="noprint">✉️</th></tr><tr>';
+    h += '<th rowspan="2">XP</th><th class="band" style="background:#0f766e" colspan="3">⏱️ Asistencia</th><th class="band" style="background:#b91c1c" colspan="5">Anotaciones</th><th rowspan="2" class="noprint">✉️</th></tr><tr>';
     ms.forEach(function (m, i) { for (var s = 1; s <= Ws[i]; s++) h += '<th>S' + s + '</th>'; h += '<th>Prom</th><th>Avance</th><th>Veces</th>'; });
-    CONT.forEach(function (x) { h += '<th>' + esc(x) + '</th>'; }); h += '</tr></thead><tbody>';
+    h += '<th>Asistió</th><th>Faltas</th><th>Horas</th>'; CONT.forEach(function (x) { h += '<th>' + esc(x) + '</th>'; }); h += '</tr></thead><tbody>';
     var sum = ms.map(function () { return { p: [], a: [], v: [], w: [] }; });
     al.forEach(function (p) {
       var rs = ms.map(function (m) { return resumenMat(p.id, m); }), est = p.estado === 'Pendiente' ? ['p', 'Sin activar'] : (p.estado === 'Bloqueado' ? ['b', 'Bloqueado'] : ['a', 'Activo']);
@@ -102,6 +104,8 @@
         r.w.forEach(function (v, k) { sum[i].w[k] = sum[i].w[k] || []; if (v !== null && v > 0) sum[i].w[k].push(v); });
       });
       h += '<td><b>' + p.xp + '</b></td>';
+      var as1 = IX.as[p.id + '|' + per] || { a: 0, f: 0 }, seg1 = 0; ms.forEach(function (mm) { seg1 += IX.tm[p.id + '|' + mm.k + '|' + per] || 0; });
+      h += '<td><b>' + as1.a + '</b></td><td>' + (as1.f ? '<span class="pc-ch f">' + as1.f + '</span>' : '<span class="gris">0</span>') + '</td><td><b>' + (Math.round(seg1 / 360) / 10).toFixed(1) + '</b></td>';
       CONT.forEach(function (x, i) { var v = (p.cont || {})[x] || 0; h += '<td>' + (v ? '<span class="pc-ch ' + CCLS[i] + '">' + v + '</span>' : '<span class="gris">0</span>') + '</td>'; });
       h += '<td class="noprint"><button class="b p mini" data-m="' + esc(p.id) + '">✉️</button></td></tr>';
     });
@@ -109,7 +113,7 @@
     if (al.length) {
       h += '<tr class="pie"><td class="nm">PROMEDIO DEL CURSO</td><td></td>';
       ms.forEach(function (m, i) { for (var s = 0; s < Ws[i]; s++) h += '<td>' + fmt(pr(sum[i].w[s] || [])) + '</td>'; h += '<td>' + fmt(pr(sum[i].p)) + '</td><td>' + Math.round(pr(sum[i].a) || 0) + '%</td><td>' + (pr(sum[i].v) || 0) + '</td>'; });
-      h += '<td colspan="7"></td></tr>';
+      h += '<td colspan="10"></td></tr>';
     } else h += '<tr><td colspan="40" class="vacio">No hay estudiantes para mostrar.</td></tr>';
     h += '</tbody></table></div><div class="pc-print firma">Firma del docente: ______________________________ &nbsp;&nbsp; Fecha: ____ / ____ / ________</div>';
     c.innerHTML = h; ligarGP(pPlanilla);
@@ -230,6 +234,97 @@
     };
   }
 
+  /* ---------- ASISTENCIA AUTOMÁTICA Y HORAS EN LÍNEA ---------- */
+  function mediana(a) { a = a.slice().sort(function (x, y) { return x - y; }); var n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : 0; }
+  function pAsistencia() {
+    var c = g('t-asi'), ms = mats(grp); if (!mat || !ms.some(function (m) { return m.k === mat; })) mat = ms[0].k;
+    var m = ms.filter(function (x) { return x.k === mat; })[0], al = alumnos(grp).filter(function (p) { return p.estado !== 'Bloqueado'; });
+    var ses = (R.ses || []).filter(function (x) { return x[1] === grp && x[2] === mat && x[3] === per; }).sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    var A = {}; (R.as || []).forEach(function (a) { if (a.grupo === grp && a.mat === mat && a.per === per) A[a.id + '|' + a.fecha] = a; });
+    var filas = al.map(function (p) {
+      var a = 0, f = 0, pa = 0, e = 0; ses.forEach(function (s) { var x = A[p.id + '|' + s[0]]; if (!x) return; if (/^Asisti/.test(x.estado)) a++; else if (/^Falla/.test(x.estado)) f++; else if (/^Parcial/.test(x.estado)) pa++; else if (/^Excus/.test(x.estado)) e++; });
+      var hrs = (IX.tm[p.id + '|' + mat + '|' + per] || 0) / 3600, av = resumenMat(p.id, m).av;
+      return { p: p, a: a, f: f, pa: pa, e: e, hrs: hrs, av: av, pct: (ses.length - e) > 0 ? Math.round(a / (ses.length - e) * 100) : null };
+    });
+    var medH = mediana(filas.filter(function (x) { return x.hrs > 0; }).map(function (x) { return x.hrs; })), medA = mediana(filas.filter(function (x) { return x.av > 0; }).map(function (x) { return x.av; }));
+    filas.forEach(function (x) {
+      x.ind = (x.hrs === 0 && x.av === 0) ? ['n', '💤 Sin actividad'] :
+        (medH && x.hrs < .4 * medH && x.av >= medA && x.av > 0) ? ['w', '⚡ Avanza con muy poco tiempo (revisar)'] :
+        (medH && x.hrs > 1.6 * medH && x.av < .7 * medA) ? ['w', '🐢 Mucho tiempo y poco avance'] : ['o', '✅ Acorde'];
+    });
+    var totSes = ses.length, pcts = filas.filter(function (x) { return x.pct !== null; }).map(function (x) { return x.pct; }), hp = filas.length ? filas.reduce(function (s, x) { return s + x.hrs; }, 0) / filas.length : 0;
+    var h = '<div class="pc-ctl noprint">' + selectGP() + '<select id="pc-m" class="pc-sel">' + opts(ms.map(function (x) { return [x.k, x.i + ' ' + x.t]; }), mat) + '</select><span class="sp"></span><button class="b" id="pc-rev">🔄 Revisar asistencia ahora</button><button class="b" id="pc-csva">⬇ Excel (CSV)</button><button class="b p" id="pc-pra">🖨️ Imprimir</button></div>';
+    h += '<div class="pc-print"><b>COLEGIO INTEGRADO SIMÓN BOLÍVAR · SEDE SAN MARTÍN · CÚCUTA</b><br>Asistencia y horas en línea · ' + esc(m.t) + ' · Curso ' + esc(grp) + ' · Período ' + per + ' · Corte: ' + esc(R.hora) + '</div>';
+    h += '<div class="pc-kp"><div><b>' + totSes + '</b><span>📅 Clases detectadas</span></div><div class="v"><b>' + (pcts.length ? Math.round(pcts.reduce(function (a, b) { return a + b; }, 0) / pcts.length) + '%' : '—') + '</b><span>✅ Asistencia media</span></div><div><b>' + hp.toFixed(1) + ' h</b><span>⏱️ Horas por estudiante</span></div><div class="r"><b>' + filas.filter(function (x) { return x.ind[0] === 'n'; }).length + '</b><span>💤 Sin actividad</span></div></div>';
+    h += '<p class="pc-nota noprint">Una clase se detecta cuando <b>más de 10 estudiantes</b> del curso están en línea en la misma materia. Cuenta como <b>asistencia</b> quien trabaja <b>30 min o más</b> ese día (con o sin internet; el tiempo sin conexión llega cuando vuelve a conectarse). Quien no inició queda con <b>falla</b>. Toca una casilla para corregirla a mano.</p>';
+    h += '<div class="pc-scroll"><table class="pc-t"><thead><tr><th class="nm">Estudiante</th>' + ses.map(function (s) { return '<th title="' + esc(s[0]) + ' · ' + esc(s[4]) + ' a ' + esc(s[5]) + ' · pico ' + s[6] + ' en línea">' + esc(s[0].slice(8, 10) + '/' + s[0].slice(5, 7)) + '</th>'; }).join('') + '<th>✅</th><th>🟡</th><th>❌</th><th>%</th><th>Horas</th><th>Avance</th><th>Min/1%</th><th>¿Acorde?</th></tr></thead><tbody>';
+    if (!ses.length) h += '<tr><td colspan="30" class="vacio">Aún no se ha detectado ninguna clase de ' + esc(m.t) + ' en el curso ' + esc(grp) + ' (período ' + per + '). Se detecta sola cuando más de 10 estudiantes están en línea a la vez.</td></tr>';
+    filas.forEach(function (x) {
+      h += '<tr><td class="nm">' + (x.p.lista ? '<span class="gris">' + x.p.lista + '.</span> ' : '') + esc(x.p.nombre || x.p.apodo) + '</td>';
+      ses.forEach(function (s) {
+        var a = A[x.p.id + '|' + s[0]], ic = '<span class="gris">·</span>', cl = '';
+        if (a) { var e = a.estado; ic = /^Asisti/.test(e) ? '✅' : (/^Falla/.test(e) ? '❌' : (/^Parcial/.test(e) ? '🟡' : (/^Excus/.test(e) ? '🟣' : '·'))); if (a.manual) ic += '<sup>✎</sup>'; if (a.min && !/^Asisti/.test(e)) ic += '<small class="gris"> ' + a.min + 'm</small>'; }
+        h += '<td class="pc-ca" data-id="' + esc(x.p.id) + '" data-f="' + esc(s[0]) + '" title="' + (a ? esc(a.estado) + ' · ' + a.min + ' min' : 'Sin registro todavía') + '">' + ic + '</td>';
+      });
+      h += '<td><b>' + x.a + '</b></td><td>' + x.pa + '</td><td>' + (x.f ? '<span class="pc-ch f">' + x.f + '</span>' : '0') + '</td><td>' + (x.pct === null ? '—' : x.pct + '%') + '</td><td><b>' + x.hrs.toFixed(1) + '</b></td><td><span class="pc-bar"><i style="width:' + x.av + '%"></i></span> <b class="mini">' + x.av + '%</b></td><td>' + (x.av > 0 && x.hrs > 0 ? Math.round(x.hrs * 60 / x.av) : '—') + '</td><td class="ind-' + x.ind[0] + '">' + x.ind[1] + '</td></tr>';
+    });
+    h += '</tbody></table></div><div class="pc-print firma">Firma del docente: ______________________________ &nbsp;&nbsp; Fecha: ____ / ____ / ________</div>';
+    c.innerHTML = h; ligarGP(pAsistencia);
+    g('pc-m').onchange = function () { mat = this.value; pAsistencia(); };
+    g('pc-pra').onclick = function () { window.print(); };
+    g('pc-rev').onclick = function () { var b = g('pc-rev'); b.disabled = true; b.textContent = 'Revisando…'; api('docRevisarAsistencia').then(function (j) { msg('✅ ' + j.mensaje); return cargar(true).then(function () { pAsistencia(); }); }).catch(function (e) { msg('❌ ' + e.message); b.disabled = false; b.textContent = '🔄 Revisar asistencia ahora'; }); };
+    g('pc-csva').onclick = function () {
+      var rows = [['N°', 'Estudiante'].concat(ses.map(function (s) { return s[0]; }), ['Asistió', 'Parcial', 'Faltas', '% asistencia', 'Horas', 'Avance %', 'Min por 1% avance', 'Observación'])];
+      filas.forEach(function (x) { rows.push([x.p.lista, x.p.nombre || x.p.apodo].concat(ses.map(function (s) { var a = A[x.p.id + '|' + s[0]]; return a ? a.estado : ''; }), [x.a, x.pa, x.f, x.pct === null ? '' : x.pct, x.hrs.toFixed(2), x.av, x.av > 0 && x.hrs > 0 ? Math.round(x.hrs * 60 / x.av) : '', x.ind[1]])); });
+      var t = '\ufeff' + rows.map(function (r) { return r.map(function (v) { v = String(v == null ? '' : v); return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';'); }).join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv;charset=utf-8' })); a.download = 'asistencia_' + grp + '_' + mat + '_p' + per + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+    };
+    [].forEach.call(c.querySelectorAll('.pc-ca'), function (td) {
+      td.onclick = function () {
+        var id = td.getAttribute('data-id'), f = td.getAttribute('data-f'), p = R.jugadores.filter(function (z) { return z.id === id; })[0], mo = modal();
+        mo.innerHTML = '<div class="pc-mb"><h3>📋 Asistencia · ' + esc(p.nombre || p.apodo) + '</h3><p class="pc-sub">' + esc(f) + ' · ' + esc(m.t) + '</p><select id="pc-ae" class="pc-sel" style="width:100%"><option value="">🤖 Automática (la que calcula el sistema)</option><option>Asistió</option><option>Excusa</option><option>Falla</option><option>Parcial</option></select><div class="pc-fila" style="margin-top:12px"><button class="b" id="pc-ac">Cancelar</button><button class="b p" id="pc-ag">Guardar</button></div></div>';
+        mo.style.display = 'grid'; g('pc-ac').onclick = function () { mo.style.display = 'none'; };
+        g('pc-ag').onclick = function () { var b = g('pc-ag'); b.disabled = true; api('docAsistenciaManual', { id: id, fecha: f, mat: mat, estado: g('pc-ae').value }).then(function (j) { msg('✅ ' + j.mensaje); mo.style.display = 'none'; return cargar(true).then(function () { pAsistencia(); }); }).catch(function (e) { msg('❌ ' + e.message); b.disabled = false; }); };
+      };
+    });
+  }
+
+  /* ---------- CUADERNOS (teoría y taller en PDF) ---------- */
+  var CQ = null;
+  function urlAbs(r) { return new URL('../' + r, location.href).href; }
+  function pCuadernos() {
+    var c = g('t-cua');
+    function pintar() {
+      var h = '<div class="pc-aviso">📚 Cuadernos listos para enviar por WhatsApp: <b>teoría</b> y <b>taller</b> de cada período, o una <b>semana</b> suelta. No necesitas entrar a ninguna clase. Toca <b>⬇</b> para descargar el PDF, <b>📤</b> para compartirlo directo (celular) o <b>📲</b> para mandar el enlace por WhatsApp.</div>';
+      CQ.cuadernos.forEach(function (q) {
+        h += '<div class="pc-cq" style="--cq:' + q.color + '"><div class="pc-cqh"><span>' + q.icono + '</span><b>' + esc(q.titulo) + '</b><em>Período ' + q.periodo + '</em><small>' + q.semanas.length + ' semanas</small></div>';
+        [['teoria', '📖 Cuaderno de Teoría'], ['taller', '✏️ Cuaderno de Taller']].forEach(function (t) {
+          h += '<div class="pc-cqr"><b>' + t[1] + '</b><small class="gris">período completo · ' + q[t[0] + '_kb'] + ' KB</small>' + botones(q[t[0]], t[1] + ' · ' + q.titulo + ' · Período ' + q.periodo) + '</div>';
+        });
+        h += '<details><summary>📅 Ver las semanas (teoría + taller de cada una)</summary>';
+        q.semanas.forEach(function (s) { h += '<div class="pc-cqr pc-cqs"><b>Semana ' + s.n + '</b><span>' + esc(s.tema) + '</span><small class="gris">' + s.kb + ' KB</small>' + botones(s.pdf, 'Semana ' + s.n + ' · ' + s.tema + ' · ' + q.titulo + ' · Período ' + q.periodo) + '</div>'; });
+        h += '</details></div>';
+      });
+      c.innerHTML = h;
+      [].forEach.call(c.querySelectorAll('[data-sh]'), function (b) { b.onclick = function () { compartir(b.getAttribute('data-sh'), b.getAttribute('data-t')); }; });
+    }
+    function botones(ruta, titulo) {
+      var u = urlAbs(ruta), wa = 'https://wa.me/?text=' + encodeURIComponent('📚 ' + titulo + '\n' + u);
+      return '<span class="pc-bt"><a class="b p mini" href="' + esc(u) + '" download target="_blank" rel="noopener" title="Descargar">⬇ PDF</a>' + (navigator.share ? '<button class="b mini" data-sh="' + esc(u) + '" data-t="' + esc(titulo) + '" title="Compartir el archivo">📤</button>' : '') + '<a class="b mini" href="' + wa + '" target="_blank" rel="noopener" title="Enviar el enlace por WhatsApp">📲</a></span>';
+    }
+    function compartir(u, t) {
+      fetch(u).then(function (r) { return r.blob(); }).then(function (b) {
+        var f = new File([b], t.replace(/[^\wáéíóúñÁÉÍÓÚÑ ._-]/g, '').trim().replace(/\s+/g, '_') + '.pdf', { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: t, text: t });
+        return navigator.share({ title: t, text: t, url: u });
+      }).catch(function (e) { if (e && e.name !== 'AbortError') msg('No se pudo compartir; usa ⬇ PDF o 📲.'); });
+    }
+    if (CQ) { pintar(); return; }
+    c.innerHTML = '<div class="vacio">Cargando los cuadernos…</div>';
+    fetch('../cuadernos/indice.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { CQ = j; pintar(); })
+      .catch(function () { c.innerHTML = '<div class="pc-aviso">No encontré los cuadernos. Ejecuta <b>python3 herramientas/generar_cuadernos_pdf.py</b> y sube la carpeta <b>cuadernos/</b> al repositorio.</div>'; });
+  }
+
   /* ---------- enlace con el panel principal ---------- */
   function mostrar(t) {
     tabAct = t; var b = document.querySelector('.barra'); if (b) b.classList.toggle('hid', !!MIS[t]);
@@ -237,7 +332,7 @@
     var c = g('t-' + t); if (!R) c.innerHTML = '<div class="vacio">Cargando…</div>';
     cargar(false).then(function () {
       if (tabAct !== t) return;
-      ({ pla: pPlanilla, cla: pClase, men: pMensajes, per: pPeriodos })[t]();
+      ({ pla: pPlanilla, cla: pClase, men: pMensajes, per: pPeriodos, asi: pAsistencia, cua: pCuadernos })[t]();
     }).catch(function (e) {
       var m = String((e && e.message) || '');
       c.innerHTML = /desconocida/i.test(m)

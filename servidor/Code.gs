@@ -857,7 +857,7 @@ var RUTAS = {
   docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado,
   buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen,
   diagGuardar: accionDiagGuardar, docDiagnostico: accionDocDiagnostico,
-  latido: accionLatido, docAviso: accionDocAviso, docAnotEstado: accionDocAnotEstado, docPeriodos: accionDocPeriodos, docPeriodoGuardar: accionDocPeriodoGuardar,
+  latido: accionLatido, tiempo: accionTiempo, docAsistenciaManual: accionDocAsistenciaManual, docRevisarAsistencia: accionDocRevisarAsistencia, docAviso: accionDocAviso, docAnotEstado: accionDocAnotEstado, docPeriodos: accionDocPeriodos, docPeriodoGuardar: accionDocPeriodoGuardar,
   config: accionConfig, docConfig: accionDocConfig, docTele: accionDocTele, docVidas: accionDocVidas, docAvatar: accionDocAvatar, docXP: accionDocXP, docPerfil: accionDocPerfil
 };
 

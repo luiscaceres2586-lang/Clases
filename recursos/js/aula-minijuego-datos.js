@@ -7,6 +7,15 @@
    - canon:     rondas:[{q, ops:[..], ok:índice_correcto}] */
 window.AULA_MINIJUEGOS = {
 
+  /* ================= ARITMÉTICA 5° · PERÍODO 1 ================= */
+  'mat5_p1_s1': { juego: 'atrapa', titulo: 'Atrapa el producto',
+    instr: 'Caen productos de las tablas. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!',
+    rondas: [
+      { q: 'Atrapa los productos de la TABLA DEL 5', buenas: ['35', '40', '55', '70'], malas: ['42', '63', '38', '72'] },
+      { q: 'Atrapa los NÚMEROS CUADRADOS perfectos', buenas: ['16', '25', '49', '81'], malas: ['18', '27', '48', '72'] },
+      { q: 'Atrapa los productos de la TABLA DEL 9 (sus dígitos suman 9)', buenas: ['54', '63', '72', '81'], malas: ['56', '64', '48', '45'] }
+    ] },
+
   /* ================= ARITMÉTICA 4° · PERÍODO 1 ================= */
   'mat4_p1_s1': { juego: 'atrapa', titulo: 'Atrapa el número', despues: 't08',
     instr: 'Caen números de varias cifras. Atrapa con la cesta SOLO los que cumplen la regla. ¡Cuidado con los intrusos!',

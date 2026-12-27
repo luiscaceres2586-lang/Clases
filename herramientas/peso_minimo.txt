@@ -3,3 +3,4 @@
 MINIMO_MB = 2
 periodo-1/aritmetica-4/semana*_mat4_p1.html
 periodo-1/tecnologia-4/semana*_tec4_p1.html
+periodo-1/aritmetica-5/semana*_mat5_p1.html

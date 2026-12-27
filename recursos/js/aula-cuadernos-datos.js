@@ -1,6 +1,25 @@
 /* Contenido de los dos cuadernos de cada clase (se copian a mano en el cuaderno físico; nada se escribe en el PC).
    Clave: area+grado_pPERIODO_sSEMANA. Reglas: docs/REGLAS_DE_CLASE.md §6. teoria: 2-4 líneas · formulas: 0-2 · ejemplo: 1 · taller: EXACTAMENTE 5. **x** = resaltado. */
 window.AULA_CUADERNOS = {
+ "mat5_p1_s1": {
+  "tema": "Tablas y patrones multiplicativos",
+  "teoria": [
+   "La **tabla pitagórica** reúne las tablas del 1 al 10: el producto está donde se cruzan fila y columna (7 × 8 = **56**).",
+   "Es **simétrica**: a × b = b × a (propiedad conmutativa). En la diagonal están los **cuadrados**: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.",
+   "Patrones: la tabla del **5** termina en 0 o 5; en la del **9** los dígitos suman 9; **múltiplos** = productos de un número; **factores** = lo que lo divide exacto."
+  ],
+  "formulas": [
+   "a × b = b × a   ·   7 × 8 = 5 × 8 + 2 × 8"
+  ],
+  "ejemplo": "7 × 8 = (5 + 2) × 8 = 5 × 8 + 2 × 8 = 40 + 16 = 56",
+  "taller": [
+   "Completa en tu cuaderno la fila del 7 y la del 8 de la tabla pitagórica (del 1 al 10).",
+   "Escribe 5 cuadrados perfectos y la tabla del 9 con la suma de dígitos de cada producto.",
+   "Calcula con dobles o descomponiendo: a) 6 × 8   b) 14 × 5   c) 9 × 7.",
+   "Escribe los múltiplos de 7 hasta 70 y los factores de 36.",
+   "Resuelve: 12 bandejas con 25 galletas cada una. ¿Cuántas galletas hay en total?"
+  ]
+ },
  "mat4_p4_s1": {
   "tema": "El número decimal",
   "teoria": [

@@ -48,3 +48,21 @@ window.addEventListener('keydown',e=>{const d=/^(?:Digit|Numpad)(\d)$/.exec(e.co
  const t=Date.now();marcas=marcas.filter(m=>t-m.t<5000).concat({t,d:d[1]}).slice(-9);
  if(marcas.map(m=>m.d).join('')==='581364525'){marcas=[];e.preventDefault();openPanelDoc()}},true);
 })();
+/* Aviso visible del modo admin: barra de neón, cuenta regresiva y apagado automático al minuto */
+(()=>{const DURA=60000;
+document.head.insertAdjacentHTML('beforeend',`<style>
+body.adm .am-strip{background:linear-gradient(90deg,#00f5a0,#00c2ff,#b04bff,#00f5a0)!important;background-size:300% 100%!important;animation:admLuz 2.5s linear infinite!important;box-shadow:0 0 14px 4px #00f5d4,0 0 30px 6px #00c2ff99!important}
+@keyframes admLuz{to{background-position:300% 0}}
+#adm{display:none;align-items:center;justify-content:center;gap:8px;flex:none;padding:6px;background:#04121f;color:#00ffd0;font:700 .9rem B,sans-serif;border-bottom:3px solid #00ffd0;text-shadow:0 0 8px #00ffd0}
+body.adm #adm{display:flex}#adm button{border:0;border-radius:9px;padding:6px 11px;font:700 .8rem B,sans-serif;cursor:pointer;background:#fff;color:#04121f}#adm button[data-a=off]{background:#ff6b81;color:#fff}
+@media(prefers-reduced-motion:reduce){body.adm .am-strip{animation:none!important}}</style>`);
+const barra=document.createElement('div');barra.id='adm';barra.innerHTML='<span>⚡ MODO ADMIN <b></b></span><button data-a="mas">+1 min</button><button data-a="off">Apagar</button>';
+document.getElementById('stage-inner')?.before(barra);
+const apagar=aviso=>{st.modoAdmin=false;delete st.adminHasta;save();document.body.classList.remove('adm');render();if(aviso)showToast(aviso)};
+barra.onclick=e=>{const a=e.target.dataset.a;if(a==='off')apagar('🔒 Modo admin apagado');if(a==='mas'){st.adminHasta=Math.max(st.adminHasta||0,Date.now())+DURA;save();tic()}};
+function tic(){if(typeof st==='undefined')return;
+ if(!st.modoAdmin){delete st.adminHasta;document.body.classList.remove('adm');return}
+ if(!st.adminHasta){st.adminHasta=Date.now()+DURA;save()}
+ const s=Math.ceil((st.adminHasta-Date.now())/1000);if(s<=0)return apagar('⏱️ El modo admin se apagó solo');
+ document.body.classList.add('adm');barra.querySelector('b').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+setInterval(tic,500);tic();})();

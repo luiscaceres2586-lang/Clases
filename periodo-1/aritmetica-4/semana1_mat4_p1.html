@@ -6756,12 +6756,13 @@ document.head.insertAdjacentHTML('beforeend',`<style>#mapa{display:grid;gap:8px;
 let abierta=false;
 const ir=i=>{if(st.modoAdmin){st.slide=i;save();render()}}; /* 0-G: el estudiante no salta evaluables */
 const pinta=()=>{st.v2max=Math.max(st.v2max||0,st.slide);
-const hechas=E.filter((x,k)=>st.v2max>(E[k+1]?.[2]??SL.length)-1).length;if(hechas>(st.v2pag||0)){st.monedas=(st.monedas||0)+10*(hechas-(st.v2pag||0));st.v2pag=hechas;save()}
+const hechas=E.filter((x,k)=>st.v2max>=(E[k+1]?.[2]??SL.length-1)).length;if(hechas>(st.v2pag||0)){st.monedas=(st.monedas||0)+10*(hechas-(st.v2pag||0));st.v2pag=hechas;save()}
 m.innerHTML=`<button>🪙 ${st.monedas||0} monedas ninja<small>Sirven para comodines en los minirretos</small></button>`+E.map(([ico,n,a],k)=>{const b=(E[k+1]?.[2]??SL.length)-1,aqui=st.slide>=a&&st.slide<=b,t=st.v2max>b?'✅ Completado':aqui?`Estás aquí: paso ${st.slide-a+1} de ${b-a+1}`:'Por recorrer';return `<button data-i="${a}" class="${aqui?'aqui':''}">${ico} ${n}<small>${t}</small></button>`}).join('')+`<button data-i="todo">${abierta?'Ocultar':'Ver'} todas las pantallas</button>`;
 lista.classList.toggle('cerrada',!abierta&&!st.modoAdmin)};
 m.onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i===undefined)return;if(i==='todo'){abierta=!abierta;pinta()}else ir(+i)};
 new MutationObserver(pinta).observe(document.getElementById('slide-content'),{childList:true});pinta();
 })();
 </script>
+<script src="../../recursos/js/album-villanos.js"></script>
 </body>
 </html>

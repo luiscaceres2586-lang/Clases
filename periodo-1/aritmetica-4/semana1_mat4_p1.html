@@ -6741,5 +6741,18 @@ const nueva=()=>{let ops;if(tipo){const a=n(),b=a+(Math.random()<.5?-1:1)*[10,10
 const fin=()=>{clearInterval(c);o.remove()};const c=setInterval(()=>{$('rt').textContent=--t;if(t<=0){clearInterval(c);$('rq').textContent=`Fin: ${pts} puntos`;$('ro').innerHTML=''}},1000);$('rt').textContent=t;$('rx').onclick=fin;$('ro').onclick=e=>{if(!e.target.matches('.op'))return;if(e.target.textContent===ok)$('rp').textContent=++pts;nueva()};nueva()};
 if(document.getElementById('slide-content').innerHTML.trim())render();
 </script>
+<script id="v3menu">
+(()=>{const E=[['🧭','Descubre',0],['✏️','Practica',8],['🗺️','Repasa',14],['🏆','Gran reto',19]];
+const lista=document.getElementById('slide-list'),m=document.createElement('div');m.id='mapa';lista.before(m);
+document.head.insertAdjacentHTML('beforeend',`<style>#mapa{display:grid;gap:8px;padding:8px}#mapa button{font:400 1rem T,sans-serif;text-align:left;border:0;border-radius:14px;padding:10px 12px;background:#fff;color:#182653;cursor:pointer;box-shadow:0 4px 0 #0006}#mapa .aqui{background:#ffd84d}#mapa small{display:block;font:600 .72rem B,sans-serif}#mapa .sig{background:#23a26d;color:#fff}#slide-list.cerrada{display:none}</style>`);
+let abierta=false;
+const ir=i=>{if(st.modoAdmin){st.slide=i;save();render()}}; /* 0-G: el estudiante no salta evaluables */
+const pinta=()=>{st.v2max=Math.max(st.v2max||0,st.slide);
+m.innerHTML=E.map(([ico,n,a],k)=>{const b=(E[k+1]?.[2]??SL.length)-1,aqui=st.slide>=a&&st.slide<=b,t=st.v2max>b?'✅ Completado':aqui?`Estás aquí: paso ${st.slide-a+1} de ${b-a+1}`:'Por recorrer';return `<button data-i="${a}" class="${aqui?'aqui':''}">${ico} ${n}<small>${t}</small></button>`}).join('')+`<button data-i="todo">${abierta?'Ocultar':'Ver'} todas las pantallas</button>`;
+lista.classList.toggle('cerrada',!abierta&&!st.modoAdmin)};
+m.onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i===undefined)return;if(i==='todo'){abierta=!abierta;pinta()}else ir(+i)};
+new MutationObserver(pinta).observe(document.getElementById('slide-content'),{childList:true});pinta();
+})();
+</script>
 </body>
 </html>

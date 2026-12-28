@@ -61,6 +61,42 @@
 "s": 26512
 },
 {
+"u": "recursos/imagenes/album/villano1.webp",
+"s": 18266
+},
+{
+"u": "recursos/imagenes/album/villano2.webp",
+"s": 32580
+},
+{
+"u": "recursos/imagenes/album/villano3.webp",
+"s": 32450
+},
+{
+"u": "recursos/imagenes/album/villano4.webp",
+"s": 15430
+},
+{
+"u": "recursos/imagenes/album/villano5.webp",
+"s": 263850
+},
+{
+"u": "recursos/imagenes/album/villano6.webp",
+"s": 249188
+},
+{
+"u": "recursos/imagenes/album/villano7.webp",
+"s": 235656
+},
+{
+"u": "recursos/imagenes/album/villano8.webp",
+"s": 27496
+},
+{
+"u": "recursos/imagenes/album/villano9.webp",
+"s": 28680
+},
+{
 "u": "recursos/imagenes/areas/aritmetica/aritmetica_abaco.png",
 "s": 151836
 },
@@ -1433,6 +1469,18 @@
 "s": 103967
 },
 {
+"u": "recursos/imagenes/quiz/desert.webp",
+"s": 81840
+},
+{
+"u": "recursos/imagenes/quiz/jungle.webp",
+"s": 79144
+},
+{
+"u": "recursos/imagenes/quiz/night.webp",
+"s": 56286
+},
+{
 "u": "recursos/imagenes/tec4-p1/w1-apagar.svg",
 "s": 3728
 },
@@ -1641,6 +1689,38 @@
 "s": 2388
 },
 {
+"u": "recursos/imagenes/ui/divisor.webp",
+"s": 17966
+},
+{
+"u": "recursos/imagenes/ui/emblema_sakura.webp",
+"s": 43566
+},
+{
+"u": "recursos/imagenes/ui/icono_medalla.webp",
+"s": 24104
+},
+{
+"u": "recursos/imagenes/ui/icono_pergamino.webp",
+"s": 22756
+},
+{
+"u": "recursos/imagenes/ui/panel_azul_cristal.webp",
+"s": 25682
+},
+{
+"u": "recursos/imagenes/ui/placa_dorada_fina.webp",
+"s": 22912
+},
+{
+"u": "recursos/imagenes/ui/placa_violeta_fina.webp",
+"s": 20882
+},
+{
+"u": "recursos/js/album-villanos.js",
+"s": 5410
+},
+{
 "u": "recursos/js/aula-acceso.js",
 "s": 4758
 },
@@ -1718,7 +1798,7 @@
 },
 {
 "u": "recursos/js/aula-sync.js",
-"s": 31484
+"s": 34898
 },
 {
 "u": "recursos/js/aula-telemetria.js",
@@ -1727,6 +1807,18 @@
 {
 "u": "recursos/js/aula-v50.js",
 "s": 9323
+},
+{
+"u": "recursos/js/aula-v51.js",
+"s": 7388
+},
+{
+"u": "recursos/js/aula-v52.js",
+"s": 6626
+},
+{
+"u": "recursos/js/aula-v53.js",
+"s": 2576
 },
 {
 "u": "recursos/js/aula-visual.js",
@@ -1739,6 +1831,10 @@
 {
 "u": "recursos/js/confetti.browser.js",
 "s": 17469
+},
+{
+"u": "recursos/js/dojo.js",
+"s": 4695
 },
 {
 "u": "recursos/js/indice-directo.js",
@@ -1757,8 +1853,16 @@
 "s": 2343
 },
 {
+"u": "recursos/js/quiz-juegos.js",
+"s": 5090
+},
+{
 "u": "recursos/js/selector-niveles.js",
 "s": 7899
+},
+{
+"u": "recursos/js/ui-semana1.js",
+"s": 12034
 },
 {
 "u": "recursos/js/xlsx-mini.js",
@@ -1785,11 +1889,11 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 4793318
+"s": 1618012
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 4943567
+"s": 1435621
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_historia.html",
@@ -1801,27 +1905,27 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",
-"s": 4711938
+"s": 1379968
 },
 {
 "u": "periodo-1/aritmetica-4/semana4_mat4_p1.html",
-"s": 4941014
+"s": 1419024
 },
 {
 "u": "periodo-1/aritmetica-4/semana5_mat4_p1.html",
-"s": 4763913
+"s": 1403887
 },
 {
 "u": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
-"s": 4636128
+"s": 1343945
 },
 {
 "u": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
-"s": 4707091
+"s": 1373182
 },
 {
 "u": "periodo-1/aritmetica-4/semana8_mat4_p1.html",
-"s": 4764402
+"s": 1383604
 },
 {
 "u": "recursos/imagenes/incrustadas/01189c22eec7d0.webp",
@@ -2423,7 +2527,7 @@
 },
 {
 "u": "periodo-1/aritmetica-5/semana1_mat5_p1.html",
-"s": 7945912
+"s": 2166648
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",

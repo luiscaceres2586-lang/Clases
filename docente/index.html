@@ -186,12 +186,12 @@ $('csv').onclick=function(){if(!D)return;var f=filtros(),L=[['Curso','Nombre','A
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='notas-aula-gamificada.csv';document.body.appendChild(a);a.click();a.remove()};
 if(sessionStorage.getItem(TK))entrar();
 </script>
-<script src="panel-control.js?v=1"></script><script>
+<script src="panel-control.js?v=1"></script><script src="cargar-lista.js?v=1"></script><script>
 (function(){var b=document.createElement('button');b.type='button';b.textContent='🔒 Cerrar todas las sesiones';
-b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:#b42318;color:#fff;border:2px solid #fff;border-radius:30px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #0006';
+b.className='b s';
 b.onclick=function(){if(!sessionStorage.getItem(TK)){alert('Primero entra al panel.');return}
 if(!confirm('¿Cerrar la sesión de TODOS los estudiantes? Tendrán que volver a entrar con su PIN.'))return;
 api('docCerrarSesiones').then(function(j){alert(j&&j.ok===false?'No se pudo: '+(j.error||'')+'. Revisa que el servidor esté actualizado.':'Listo. En menos de un minuto se cerrarán las sesiones abiertas.')}).catch(function(e){alert('No se pudo cerrar: '+(e.message||'sin conexión')+'. Revisa que el servidor esté actualizado.')})};
-document.body.appendChild(b)})();
+$('ctl').insertBefore(b,$('sal'));b.style.marginRight='4px'})();
 </script>
 </body></html>

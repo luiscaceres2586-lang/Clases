@@ -855,6 +855,47 @@ function accionDocPerfil(req) {
   });
 }
 
+// Carga una lista pegada en el panel docente: solo grupo y nombres completos (el N° de lista se asigna solo)
+function accionDocCargarLista(req) {
+  _leerTokenDoc(req.token);
+  var g = String(req.grupo || '').trim();
+  if (CFG.GRUPOS.indexOf(g) < 0) throw new ErrorApi('Elige un curso válido.', 'grupo');
+  var nombres = (Array.isArray(req.nombres) ? req.nombres : []).map(function (n) {
+    return String(n).replace(/[<>]/g, '').replace(/\s+/g, ' ').replace(/^[\s\d.\-)=+@]+/, '').trim().slice(0, 120);
+  }).filter(function (n) { return n.length >= 3; });
+  if (!nombres.length) throw new ErrorApi('Pega al menos un nombre.', 'lista');
+  function llave(n) { return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  var res = conLock(function () {
+    var hp = hoja(CFG.HOJA_PERFILES), hs = hoja(CFG.HOJA_SEG), vistos = {}, usados = {}, ids = {}, nuevosP = [], nuevosS = [], repetidos = 0, sinCupo = 0, num = 1;
+    leerTabla(hp, NC_P).forEach(function (f) {
+      ids[String(f[P.ID])] = true;
+      if (String(f[P.GRUPO]) === g) { vistos[llave(f[P.NOMBRE])] = true; usados[Number(f[P.LISTA])] = true; }
+    });
+    nombres.forEach(function (nom) {
+      var k = llave(nom);
+      if (vistos[k]) { repetidos++; return; }
+      while (usados[num]) num++;
+      if (num > 99) { sinCupo++; return; }
+      vistos[k] = true; usados[num] = true;
+      var id; do { id = 'u' + aleatorio(8); } while (ids[id]); ids[id] = true;
+      var sal = 's' + aleatorio(16);
+      nuevosP.push([id, nom, num, '', 1, Number(g.charAt(0)), g, 1, 0, 0, 0, '', horaStr(), 'Pendiente']);
+      nuevosS.push([id, hashPin(CFG.PIN_INICIAL, sal), sal, 1, 0, 0, '{}']);
+    });
+    if (nuevosP.length) {
+      hp.getRange(hp.getLastRow() + 1, 1, nuevosP.length, NC_P).setValues(nuevosP);
+      hs.getRange(hs.getLastRow() + 1, 1, nuevosS.length, NC_S).setValues(nuevosS);
+      cache().remove('rk'); cache().remove('lpi:' + g);
+    }
+    return { nuevos: nuevosP.length, repetidos: repetidos, sinCupo: sinCupo };
+  });
+  if (res.nuevos) {
+    try { actualizarResumen(libro()); } catch (e1) {}
+    try { actualizarPlanillas(); } catch (e2) {}
+  }
+  return { ok: true, nuevos: res.nuevos, repetidos: res.repetidos, sinCupo: res.sinCupo, pin: CFG.PIN_INICIAL, abierto: props().getProperty('PRIMER_INGRESO') !== 'cerrado' };
+}
+
 var RUTAS = {
   estado: accionEstado, ranking: accionRanking, registrar: accionRegistrar, entrar: accionEntrar,
   sincronizar: accionSincronizar, visitar: accionVisitar, actividad: accionActividad,
@@ -868,7 +909,7 @@ var RUTAS = {
   buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen,
   diagGuardar: accionDiagGuardar, docDiagnostico: accionDocDiagnostico,
   latido: accionLatido, tiempo: accionTiempo, docAsistenciaManual: accionDocAsistenciaManual, docRevisarAsistencia: accionDocRevisarAsistencia, docAviso: accionDocAviso, docAnotEstado: accionDocAnotEstado, docPeriodos: accionDocPeriodos, docPeriodoGuardar: accionDocPeriodoGuardar,
-  config: accionConfig, docConfig: accionDocConfig, docTele: accionDocTele, docVidas: accionDocVidas, docAvatar: accionDocAvatar, docXP: accionDocXP, docPerfil: accionDocPerfil
+  config: accionConfig, docConfig: accionDocConfig, docTele: accionDocTele, docVidas: accionDocVidas, docAvatar: accionDocAvatar, docXP: accionDocXP, docPerfil: accionDocPerfil, docCargarLista: accionDocCargarLista
 };
 
 /* ============================ PUNTOS DE ENTRADA ========================== */

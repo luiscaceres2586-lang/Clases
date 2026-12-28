@@ -6775,5 +6775,15 @@ let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{const s=SL[st.
 if(!s||!X[s.id]||d.querySelector(':scope>.v6x'))return;
 d.insertAdjacentHTML('beforeend',`<div class="v6x n" data-s="${s.id}" style="margin-top:16px">${X[s.id]()}</div>`)},400)}).observe(document.getElementById('stage-inner'),{childList:true,subtree:true});})();
 </script>
+<style id="v7css">#guia7{display:flex;gap:10px;align-items:center;background:#182653;color:#fff;padding:7px 12px;font:600 .85rem B,sans-serif;flex:none}#guia7 b{font:400 1rem T,sans-serif;color:#ffd84d;white-space:nowrap}#guia7 i{display:flex;gap:4px;margin-left:auto}#guia7 i s{width:18px;height:7px;border-radius:4px;background:#fff4}#guia7 i s.on{background:#ffd84d}
+img[src$="jefe/villano.webp"]{width:220px!important;height:220px!important;max-width:100%;object-fit:cover;object-position:left}
+@media(max-width:600px){#stage{display:flex!important;flex-direction:column;padding-bottom:64px!important;box-sizing:border-box}#stage-inner{flex:1 1 0!important;height:auto!important;min-height:0!important}#aria-fab{transform:scale(.55);transform-origin:bottom left;left:6px!important;right:auto!important;bottom:58px!important}#cq-dock,button.v-f{bottom:62px!important}}</style>
+<script id="v7guia">
+(()=>{const F=['Descubre','Practica','Repasa','Gran reto'];
+const Q={intro:'Mira lo que vas a aprender.',info:'Lee, observa el dibujo y avanza.',interactive:'Toca cada botón para descubrirlo.',quiz:'Lee la pregunta y juega tu respuesta.',drag:'Arrastra cada número a su caja.',fill:'Escribe y verifica cada respuesta.',match:'Une cada idea con su significado.',repaso:'Repasa en casa con un adulto.',repaso2:'Recorre el mapa de lo aprendido.',wordsearch:'Busca las palabras escondidas.',slot:'Juega y repasa.',final:'Demuestra todo lo que aprendiste.'};
+const g=document.createElement('div');g.id='guia7';const si=document.getElementById('stage-inner');si.before(g);
+let u;const p=()=>{const i=st.slide;if(i===u||!SL[i])return;u=i;const f=i<8?0:i<14?1:i<19?2:3;g.innerHTML=`<b>${f+1}. ${F[f]}</b><span>${Q[SL[i].type]||''}</span><i>${F.map((_,k)=>`<s class="${k<=f?'on':''}"></s>`).join('')}</i>`};
+new MutationObserver(p).observe(si,{childList:true,subtree:true});p();})();
+</script>
 </body>
 </html>

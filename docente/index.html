@@ -95,7 +95,7 @@ function manejar(e){if(e&&e.codigo==='sesion'){sesionVencida();$('le').textConte
 $('fl').addEventListener('submit',function(ev){ev.preventDefault();$('le').textContent='';
   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'docLogin',usuario:$('u').value,clave:$('c').value})}).then(function(r){return r.json()}).then(function(j){
     if(!j.ok)throw new Error(j.error||'No pude entrar.');$('c').value='';sessionStorage.setItem(TK,j.token);entrar()}).catch(function(e){$('le').textContent=e.message||'No pude conectar con el servidor.'})});
-function entrar(){if(window.PC)PC.entrar();$('login').classList.add('hid');$('app').classList.remove('hid');$('ctl').classList.remove('hid');cargar();clearInterval(timer);timer=setInterval(function(){if($('auto').checked&&!document.hidden&&!$('dw').matches(':hover'))cargar(true)},20000)}
+function entrar(){if(window.PC)PC.entrar();$('login').classList.add('hid');$('app').classList.remove('hid');$('ctl').classList.remove('hid');cargar();clearInterval(timer);timer=setInterval(function(){if($('auto').checked&&!document.hidden&&!$('dw').matches(':hover'))cargar(true)},10000)}
 $('ojo').onclick=function(){var c=$('c');c.type=c.type==='password'?'text':'password'};
 $('sal').onclick=sesionVencida;$('ref').onclick=function(){cargar()};
 function cargar(silencio){return api('docDatos').then(function(j){D=j;$('hora').textContent='· actualizado '+j.hora.slice(11);prepararFiltros();pintar();if(sel)ficha(sel,true)}).catch(function(e){if(!silencio)manejar(e);else if(e&&e.codigo==='sesion')manejar(e)})}

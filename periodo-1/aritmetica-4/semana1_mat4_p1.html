@@ -6515,7 +6515,9 @@ function pdTabFoco(){
 function pdResetCompleto(){
   if(!confirm('¿Borrar TODO el progreso? No se puede deshacer.')) return;
   st.aciertos=0; st.seen=new Set(); st.acts={}; st.quizActs={}; st.badges=[]; st.xp=0; st.slide=0; st.vidasUsadas=0; st.intentos=1; st.notaAjustada=null;
-  save(); closePanelDoc(); render(); showToast('♻️ Reset completo realizado');
+  st.monedas=0; st.dojo=null; st.v2max=0; st.v2pag=0; st.v2seg={}; st.v2hoy=0; try{localStorage.removeItem('album_mat4p1_'+(localStorage.getItem('mat4p1_current_student')||'sin_nombre'))}catch(e){}
+  save(); closePanelDoc(); render(); showToast('♻️ Reset de este equipo realizado');
+  alert('Este reset solo borra lo guardado en ESTE equipo.\n\nPara borrar también la nota del panel docente:\n1. Cierra la clase del estudiante.\n2. En el Panel docente, toca su nombre.\n3. En la fila de la semana, pulsa ↺ (Reiniciar esta clase).');
 }
 function pdResetQuizzes(){
   if(!confirm('¿Resetear quizzes? Consumirá 1 vida.')) return;

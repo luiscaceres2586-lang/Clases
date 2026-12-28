@@ -61,3 +61,14 @@ setInterval(()=>{resumen();ayudas();dock=document.getElementById('cq-dock')||doc
  const l=document.getElementById('lec'),j=document.getElementById('jf-intro');if(l&&j&&(l.compareDocumentPosition(j)&4))document.body.append(l);
  const i=st.slide;if(!L[i])return;if(!vistas.has(i)&&!document.getElementById('lec')){vistas.add(i);leccion(i)}},500);
 })();
+/* ARIA solo se abre desde el menú y siempre con botón de cerrar visible; el buzón también va al menú */
+(()=>{const p=document.getElementById('aria-panel');if(!p)return;let toque=0;
+['pointerdown','pointerup','click','keydown'].forEach(t=>window.addEventListener(t,e=>{if(e.target.closest?.('#aria-fab'))toque=Date.now()},true));
+const vigila=()=>{if(p.classList.contains('aria-abierto')&&!p.dataset.pedida){if(Date.now()-toque<1500)p.dataset.pedida=1;else p.classList.remove('aria-abierto')}else if(!p.classList.contains('aria-abierto'))delete p.dataset.pedida};
+new MutationObserver(vigila).observe(p,{attributes:true,attributeFilter:['class']});vigila();
+document.head.insertAdjacentHTML('beforeend',`<style>#aria-panel{z-index:100000!important;top:56px!important;bottom:8px!important;max-height:none!important;overflow-y:auto!important}
+#aria-panel .aria-panel-header{position:sticky;top:-14px;background:#fff;z-index:3;flex:none}#aria-panel #aria-avatar-img{max-height:72px;width:auto}
+#aria-panel #aria-cerrar-btn{width:auto!important;height:auto!important;border-radius:12px!important;padding:10px 14px!important;background:#e3505a!important;color:#fff!important;font-weight:700;margin-left:auto;font-size:15px!important}
+#herr7 #ab-btn{width:100%!important;height:52px!important;border-radius:16px!important}#herr7 #ab-btn::after{content:'Buzón del profe';font:700 .9rem B,sans-serif;margin-left:8px}</style>`);
+const x=document.getElementById('aria-cerrar-btn');if(x)x.textContent='✖ Cerrar';
+setInterval(()=>{const b=document.getElementById('ab-btn'),c=document.getElementById('herr7');if(b&&c&&b.parentNode!==c)c.append(b)},800);})();

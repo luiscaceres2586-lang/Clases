@@ -133,7 +133,7 @@
   var ultEnvio = 0, GAP = 5000;          // como mínimo 5 s entre dos envíos (muchos estudiantes a la vez)
   function programar(ms) {
     if (fin) return;
-    var espera = ms || 15000;
+    var espera = ms || 8000;
     if (espera < 5000) espera = Math.max(espera, ultEnvio + GAP - Date.now());   // respeta la pausa mínima desde el último envío
     var vence = Date.now() + espera;
     if (timer && venceEn <= vence) return;            // ya hay un envío programado que llega antes

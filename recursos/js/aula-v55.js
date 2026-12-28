@@ -20,7 +20,6 @@ html body #ab-btn{top:auto!important;left:auto!important;bottom:12px!important;r
 @media(max-width:760px){html body #ab-btn{bottom:74px!important;right:8px!important}}
 .sb-progreso{color:#fff!important}
 @media(prefers-reduced-motion:reduce){html body :is(.conf-box,#modal-box:has(>div>h2+p+button.mbtn))::before,html body .am-quien b{animation:none}}
-html body :is(.conf-box,#modal-box:has(>div>h2+p+button.mbtn)) .conf-name-badge{display:none!important}
 html body :is(.conf-box,#modal-box:has(>div>h2+p+button.mbtn)) button{padding:9px 16px!important;margin-bottom:7px!important}
 </style>`);
 })();

@@ -12,18 +12,22 @@ document.head.insertAdjacentHTML('beforeend',`<style>#pc{position:fixed;inset:0;
 let msg='',lista=null,cargando=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const yo=()=>(localStorage.getItem('mat4p1_current_student')||'').trim().toLowerCase();
+/* Solo el estudiante con sesión iniciada en este equipo */
+const norm=s=>String(s||'').trim().toLowerCase();
+const sesion=()=>{try{return JSON.parse(localStorage.getItem('aula_sesion_v1'))||{}}catch(e){return{}}};
+const esEste=n=>{const s=sesion();if(s.apodo)return norm(n.apodo)===norm(s.apodo);const y=yo();return !!y&&(norm(n.nombre)===y||norm(n.apodo)===y)};
 function localVidas(){st.vidasUsadas=0;st.reintentoActivo=false;st.reintentoPendientes=[];save();render()}
 function localReset(){Object.assign(st,{aciertos:0,seen:new Set(),acts:{},quizActs:{},badges:[],xp:0,slide:0,vidasUsadas:0,intentos:1,notaAjustada:null,monedas:0,dojo:null,v2max:0,v2pag:0,v2seg:{},v2hoy:0});
  try{localStorage.removeItem('album_mat4p1_'+(localStorage.getItem('mat4p1_current_student')||'sin_nombre'))}catch(e){}save();render();updateScoreUI()}
 function cargar(){if(cargando||!sessionStorage.getItem(TK))return;cargando=true;
- llamar('docDatos').then(j=>{lista=j.notas.filter(n=>n.clave.endsWith(STEM)).map(n=>Object.assign(n,{viva:(j.jugadores.find(p=>p.id===n.id)||{}).enLinea}));}).catch(e=>{msg=e.message;lista=[]}).finally(()=>{cargando=false;pintar()})}
+ llamar('docDatos').then(j=>{lista=j.notas.filter(n=>n.clave.endsWith(STEM)&&esEste(n)).map(n=>Object.assign(n,{viva:(j.jugadores.find(p=>p.id===n.id)||{}).enLinea}));}).catch(e=>{msg=e.message;lista=[]}).finally(()=>{cargando=false;pintar()})}
 function pintar(){let o=document.getElementById('pc');if(!o){o=document.createElement('div');o.id='pc';document.body.append(o);o.addEventListener('click',clic)}
  const linea=!sessionStorage.getItem(TK)?`<p>Entra con tu usuario del Panel docente.</p><input id="pcu" placeholder="Usuario" autocomplete="username"><input id="pcc" type="password" placeholder="Contraseña" autocomplete="current-password"><button data-a="login">Conectar</button>`
-  :lista===null?'<p>Cargando estudiantes…</p>':lista.map((n,i)=>`<div class="al f"><span><b>${n.viva?'🟢 ':''}${esc(n.nombre||n.apodo)}</b><small>${esc(n.grupo)} · nota ${n.final} · avance ${n.avance}%</small></span><button data-a="v" data-i="${i}" data-n="1">❤️+1</button><button data-a="v" data-i="${i}" data-n="3">❤️+3</button><button class="r" data-a="r" data-i="${i}" aria-label="Reiniciar clase">↺</button></div>`).join('')||'<p>Nadie ha abierto esta clase todavía.</p>';
+  :lista===null?'<p>Cargando estudiantes…</p>':lista.map((n,i)=>`<div class="al f"><span><b>${n.viva?'🟢 ':''}${esc(n.nombre||n.apodo)}</b><small>${esc(n.grupo)} · nota ${n.final} · avance ${n.avance}%</small></span><button data-a="v" data-i="${i}" data-n="1">❤️+1</button><button data-a="v" data-i="${i}" data-n="3">❤️+3</button><button class="r" data-a="r" data-i="${i}" aria-label="Reiniciar clase">↺</button></div>`).join('')||'<p>No hay un estudiante con sesión iniciada en este equipo que tenga avance en esta clase.</p>';
  o.innerHTML=`<div class="m"><div class="f"><span><h2>🥷 Panel del Sensei</h2></span><button data-a="x">✖</button></div>
  <h3>Modo de clase</h3><button style="width:100%" class="${st.modoAdmin?'on':''}" data-a="admin">${st.modoAdmin?'⚡ Modo admin ACTIVO · tocar para apagar':'🔒 Activar modo admin'}</button>
  <h3>Este equipo</h3><div class="f"><button data-a="lv">❤️ Llenar vidas</button><button class="r" data-a="lr">♻️ Reiniciar clase aquí</button></div>
- <h3>Estudiantes en línea (cambia la nota real)</h3>${linea}<p role="status">${esc(msg)}</p><div class="f">${sessionStorage.getItem(TK)?'<button data-a="act">↻ Actualizar</button>':''}<a class="b" href="../../docente/" target="_blank">Abrir Panel docente</a></div></div>`}
+ <h3>Estudiante de esta sesión (cambia su nota real)</h3>${linea}<p role="status">${esc(msg)}</p><div class="f">${sessionStorage.getItem(TK)?'<button data-a="act">↻ Actualizar</button>':''}<a class="b" href="../../docente/" target="_blank">Abrir Panel docente</a></div></div>`}
 function clic(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,n=lista&&lista[b.dataset.i];msg='';
  if(a==='x')return closePanelDoc();
  if(a==='admin'){st.modoAdmin=!st.modoAdmin;save();if(st.modoAdmin)habilitarBtnNext()}
@@ -32,9 +36,9 @@ function clic(e){const b=e.target.closest('button');if(!b)return;const a=b.datas
  if(a==='login'){const u=document.getElementById('pcu').value,c=document.getElementById('pcc').value;msg='Conectando…';
   llamar('docLogin',{usuario:u,clave:c}).then(j=>{sessionStorage.setItem(TK,j.token);msg='';lista=null;cargar();pintar()}).catch(x=>{msg=x.message;pintar()})}
  if(a==='act'){lista=null;cargar()}
- if(a==='v'){msg='Enviando…';llamar('docVidas',{id:n.id,clave:STEM,cantidad:+b.dataset.n}).then(j=>msg=j.mensaje).catch(x=>msg=x.message).finally(pintar)}
- if(a==='r'){if(!confirm('¿Borrar la nota y el avance en línea de '+(n.nombre||n.apodo)+' en esta clase? No se puede deshacer.'))return;msg='Reiniciando…';
-  llamar('docResetClase',{id:n.id,clave:n.clave}).then(j=>{msg=j.mensaje;if(yo()&&[n.nombre,n.apodo].some(x=>x.trim().toLowerCase()===yo()))localReset();lista=null;cargar()}).catch(x=>msg=x.message).finally(pintar)}
+ if(a==='v'){if(!esEste(n))return;st.vidasUsadas=Math.max(0,(st.vidasUsadas||0)- +b.dataset.n);save();render();msg='Enviando…';llamar('docVidas',{id:n.id,clave:STEM,cantidad:+b.dataset.n}).then(j=>msg=j.mensaje).catch(x=>msg=x.message).finally(pintar)}
+ if(a==='r'){if(!esEste(n))return;if(!confirm('¿Borrar la nota y el avance en línea de '+(n.nombre||n.apodo)+' en esta clase? No se puede deshacer.'))return;msg='Reiniciando…';
+  llamar('docResetClase',{id:n.id,clave:n.clave}).then(j=>{msg=j.mensaje;if(esEste(n))localReset();lista=null;cargar()}).catch(x=>msg=x.message).finally(pintar)}
  pintar()}
 window.openPanelDoc=()=>{msg='';lista=null;pintar();cargar()};
 window.closePanelDoc=()=>{document.getElementById('pc')?.remove();document.getElementById('pd-modal-ov')?.classList.remove('visible')};

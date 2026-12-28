@@ -6748,7 +6748,7 @@ if(k==='quitar'&&(malas.length<1||o.querySelectorAll('.op:not(:disabled)').lengt
 st.monedas-=precio;usada[k]=1;save();saldo();
 if(k==='tiempo'){t+=30;$('rt').textContent=t}else if(k==='quitar'){malas[0].disabled=true;malas[0].style.opacity=.25}else $('rh').textContent=tipo?'Compara cifra por cifra, empezando por la izquierda.':'Cuenta desde la derecha: U, D, C, UM, DM, CM.'};
 const nueva=()=>{usada={};$('rh').textContent='';let ops;if(tipo){const a=n(),b=a+(Math.random()<.5?-1:1)*[10,100,1000,10000][Math.random()*4|0];ok=fm(Math.max(a,b));$('rq').textContent='Toca el mayor';ops=[fm(a),fm(b)]}else{const s=String(n()),k=Math.random()*6|0;ok=s[k];$('rq').textContent=`En ${fm(+s)}, ¿qué cifra está en las ${NOM[k]}?`;ops=[...new Set([ok,...s,'0','9'])].slice(0,4).sort()}$('ro').innerHTML=ops.map(v=>`<button class="op">${v}</button>`).join('')};
-const fin=()=>{clearInterval(c);o.remove()};const c=setInterval(()=>{$('rt').textContent=--t;if(t<=0){clearInterval(c);$('rq').textContent=`Fin: ${pts} puntos`;$('ro').innerHTML=''}},1000);$('rt').textContent=t;$('rx').onclick=fin;$('ro').onclick=e=>{if(!e.target.matches('.op'))return;if(e.target.textContent===ok){$('rp').textContent=++pts;if(gan<10){gan++;st.monedas=(st.monedas||0)+1;save();saldo()}}nueva()};nueva()};
+const fin=()=>{clearInterval(c);o.remove()};const c=setInterval(()=>{$('rt').textContent=--t;if(t<=0){clearInterval(c);$('rq').textContent=`Fin: ${pts} puntos`;$('ro').innerHTML=''}},1000);$('rt').textContent=t;$('rx').onclick=fin;$('ro').onclick=e=>{if(!e.target.matches('.op'))return;if(e.target.textContent===ok){$('rp').textContent=++pts;const hoy=new Date().toDateString();if(st.v2dia!==hoy){st.v2dia=hoy;st.v2hoy=0}if(gan<10&&st.v2hoy<20){gan++;st.v2hoy++;st.monedas=(st.monedas||0)+1;save();saldo()}else $('rh').textContent=st.v2hoy>=20?'Ya ganaste las 20 monedas de hoy. Sigue practicando.':''}nueva()};nueva()};
 if(document.getElementById('slide-content').innerHTML.trim())render();
 </script>
 <script id="v3menu">
@@ -6768,5 +6768,12 @@ new MutationObserver(pinta).observe(document.getElementById('slide-content'),{ch
 <script src="../../recursos/js/album-villanos.js"></script>
 <script src="../../recursos/js/quiz-juegos.js"></script>
 <script src="../../recursos/js/dojo.js"></script>
+<script id="v6extra">
+(()=>{const sc=document.getElementById('slide-content');
+const X={s2:()=>`<div class="card">${abaco()}<b>El ábaco muestra 345.678</b></div>`,s6:()=>btnReto(0),s11:()=>`<div class="card">${recta()}</div>${btnReto(1)}`};
+let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{const s=SL[st.slide],v=document.getElementById('v51'),d=v&&v.offsetHeight?v:sc,old=document.querySelector('.v6x');if(old&&(old.dataset.s!==s?.id||old.parentNode!==d))old.remove();
+if(!s||!X[s.id]||d.querySelector(':scope>.v6x'))return;
+d.insertAdjacentHTML('beforeend',`<div class="v6x n" data-s="${s.id}" style="margin-top:16px">${X[s.id]()}</div>`)},400)}).observe(document.getElementById('stage-inner'),{childList:true,subtree:true});})();
+</script>
 </body>
 </html>

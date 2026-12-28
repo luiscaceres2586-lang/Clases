@@ -1798,7 +1798,7 @@
 },
 {
 "u": "recursos/js/aula-sync.js",
-"s": 34898
+"s": 34897
 },
 {
 "u": "recursos/js/aula-telemetria.js",
@@ -1819,6 +1819,18 @@
 {
 "u": "recursos/js/aula-v53.js",
 "s": 2576
+},
+{
+"u": "recursos/js/aula-v54.js",
+"s": 4464
+},
+{
+"u": "recursos/js/aula-v55.js",
+"s": 3700
+},
+{
+"u": "recursos/js/aula-v56.js",
+"s": 4685
 },
 {
 "u": "recursos/js/aula-visual.js",
@@ -1849,6 +1861,14 @@
 "s": 8566
 },
 {
+"u": "recursos/js/mejoras-semana1.js",
+"s": 5340
+},
+{
+"u": "recursos/js/panel-clase.js",
+"s": 6407
+},
+{
 "u": "recursos/js/progreso-v2.js",
 "s": 2343
 },
@@ -1862,7 +1882,7 @@
 },
 {
 "u": "recursos/js/ui-semana1.js",
-"s": 12034
+"s": 13689
 },
 {
 "u": "recursos/js/xlsx-mini.js",
@@ -1889,7 +1909,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 1618012
+"s": 1618765
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",

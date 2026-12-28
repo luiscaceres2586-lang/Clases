@@ -1,6 +1,6 @@
 /* Herramientas y retos: Semana 1 Aritmética 4° P1. */
 (function(){
-const C=['#c2410c','#a21caf','#6d28d9','#1d4ed8','#047857','#b91c1c'],N=['CM','DM','UM','C','D','U'],f=n=>n.toLocaleString('de-DE');
+const C=['#d6336c','#e8590c','#b08900','#2b8a3e','#1971c2','#7048e8'],N=['CM','DM','UM','C','D','U'],f=n=>n.toLocaleString('de-DE');
 document.head.insertAdjacentHTML('beforeend',`<style>
 .v-arma,.v-pinta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .v-col{background:#fff;border:3px solid;border-radius:14px;padding:6px;width:74px}.v-col strong{display:block;font-size:2.4rem}

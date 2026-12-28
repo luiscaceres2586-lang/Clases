@@ -1,7 +1,7 @@
 /* Orden visual: solo Semana 1 Aritmética 4° P1. Para deshacer, quitar su <script>. */
 (function(){
 window.renderSelectorAvatar=()=>'';
-const C=['#c2410c','#a21caf','#6d28d9','#1d4ed8','#047857','#b91c1c'];
+const C=['#d6336c','#e8590c','#b08900','#2b8a3e','#1971c2','#7048e8'];
 const P=['Centenas de mil','Decenas de mil','Unidades de mil','Centenas','Decenas','Unidades'];
 const V=[100000,10000,1000,100,10,1], f=n=>n.toLocaleString('de-DE');
 const num=(s,m='')=>[...s.replace('.','')].map((d,i)=>`<b style="color:${C[i]}" class="${m.includes(i)?'v-m':''}">${d}</b>`).join('');

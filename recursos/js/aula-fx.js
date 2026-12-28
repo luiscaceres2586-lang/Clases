@@ -217,7 +217,7 @@
       wipe.style.setProperty('--fx-x', x + 'px'); wipe.style.setProperty('--fx-y', y + 'px');
       sessionStorage.setItem('fx_nav', '1'); wipe.className = 'fx-cover';
     } catch (e) { location.href = url; return; }
-    setTimeout(function () { location.href = url; }, 1100);
+    setTimeout(function () { location.href = url; }, 250);
     setTimeout(function () { try { if (wipe) wipe.className = ''; sessionStorage.removeItem('fx_nav'); } catch (e) {} }, 5000);   // por si la navegación no ocurre
   }
 

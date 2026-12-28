@@ -989,7 +989,7 @@ function entrar(ev,a,m){
     var espera=YO&&SES?llamar('visitar',{token:SES.token,mundo:m.id},{timeout:5000}).then(function(j){
       if(j.otorgado>0)toast('⭐ ¡+'+j.otorgado+' XP! Misión iniciada');aplicarPerfil(j.perfil,true)}).catch(function(e){
       if(e.codigo==='sesion'){return}toast('No pude guardar tu XP ahora ('+e.message+')')}):Promise.resolve();
-    return Promise.race([espera,new Promise(function(ok){setTimeout(ok,5200)})]).then(function(){setTimeout(function(){window.AulaFX?AulaFX.ir(url):location.href=url},reduce?50:700)});
+    return Promise.race([espera,new Promise(function(ok){setTimeout(ok,600)})]).then(function(){setTimeout(function(){window.AulaFX?AulaFX.ir(url):location.href=url},50)});
   }).catch(function(){ocupado=false;a.classList.remove('buscando')});
 }
 
@@ -1364,6 +1364,7 @@ function periodos(){var box=$('opsPer');box.innerHTML='';
     b.style.setProperty('--bg',COL[n-1][0]);b.style.setProperty('--sh',COL[n-1][1]);
     var im=el('img');im.alt='';im.src=IM+'periodos/periodos_periodo-'+n+'.png';b.appendChild(im);
     b.appendChild(el('b','','Período '+n));b.appendChild(el('small','',n===ACT&&ok?'⭐ ¡Vamos aquí!':(ok?'':(cerrado?'🔒 Cerrado por ahora':'🚧 Pronto'))));
+    if(ok&&n===ACT){var pf=document.createElement('link');pf.rel='prefetch';pf.href='periodo-'+n+'/'+S.a+'-'+S.g+'/index_'+S.a+S.g+'_p'+n+'.html';document.head.appendChild(pf)}
     b.addEventListener('click',function(){elegir(n,ok,b,cerrado)});box.appendChild(b)})(n)}
 function elegir(n,ok,b,cerrado){
   if(cerrado){toast('🔒 El período '+n+' está cerrado por ahora. Tu profe lo abrirá cuando toque.');decir('aria_duda','Ese período está cerrado por ahora. ¡Vamos en el período '+ACT+'!',6000);return}
@@ -1371,8 +1372,10 @@ function elegir(n,ok,b,cerrado){
   if(n!==ACT&&S.pend!==n){S.pend=n;toast('⚠️ Ahora vamos en el PERÍODO '+ACT+'. Toca otra vez si de verdad quieres el '+n+'.');return}
   var id=(S.a==='aritmetica'?'a':'t')+S.g,url='periodo-'+n+'/'+S.a+'-'+S.g+'/index_'+S.a+S.g+'_p'+n+'.html',r=b.getBoundingClientRect();
   confeti(r.left+r.width/2,r.top+r.height/3,60);decir('aria_vamos','¡Vamos! Entrando a '+AREAS[S.a].n+' '+S.g+'°, período '+n+'…',3000);
-  var espera=(YO&&SES&&n===ACT)?llamar('visitar',{token:SES.token,mundo:id},{timeout:5000}).then(function(j){if(j.otorgado>0)toast('⭐ ¡+'+j.otorgado+' XP! Misión iniciada');aplicarPerfil(j.perfil,true)}).catch(function(){}):Promise.resolve();
-  Promise.race([espera,new Promise(function(ok){setTimeout(ok,4500)})]).then(function(){setTimeout(function(){window.AulaFX?AulaFX.ir(url):location.href=url},reduce?50:600)})}
+  if(YO&&SES&&n===ACT)visitar(id);
+  window.AulaFX?AulaFX.ir(url):location.href=url}
+/* La XP de la visita se envía en segundo plano: entrar a la clase no espera al servidor */
+function visitar(mundo){try{fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'visitar',token:SES.token,mundo:mundo})}).catch(function(){})}catch(e){}}
 /* con perfil iniciado ya se sabe el grado: se salta directo a elegir el área */
 function vuelve(){try{var v=new URLSearchParams(location.search).get('vuelve');if(v&&/^periodo-\d\/[a-z]+-\d\/index_[a-z0-9_]+\.html$/.test(v)){window.AulaFX?AulaFX.ir(v):(location.href=v);return true}}catch(e){}return false}
 function sync(){var s=sesionAula();if(s&&s.grado&&!S.auto&&S.p===0){S.auto=true;if(vuelve())return;ptTuGrado(s.grado)}}

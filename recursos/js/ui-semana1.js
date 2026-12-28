@@ -6,7 +6,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #herr7>*{position:static!important;transform:none!important;inset:auto!important;margin:0!important;display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%}
 #herr7 #aria-fab{width:100%!important;height:64px!important;background:#fff!important;border-radius:16px!important}#herr7 #aria-fab img{width:52px!important;height:52px!important;object-fit:contain}#herr7 #aria-fab::after{content:'Pregúntale a ARIA';font:400 1rem T,sans-serif;color:#182653}
 #app #stage{padding-bottom:0!important}#herr7 #aria-fab{transform:none!important;font-size:1rem}
-:is(${S}) :is(.slide-title,h1,h2){background:${bg('placa_violeta_fina')}!important;border:0!important;box-shadow:none!important;color:#fff!important;text-shadow:0 2px 3px #000a;padding:30px 50px!important;line-height:1.2;text-align:center!important;border-radius:0!important}
+:is(${S}) :is(.slide-title,h1,h2){background:${bg('placa_violeta_fina')}!important;border:0!important;box-shadow:none!important;color:#fff!important;text-shadow:0 2px 3px #000a;padding:30px 62px!important;line-height:1.2;font-size:1.2rem!important;text-align:center!important;border-radius:0!important}
 :is(${S}) :is(.v-btn,.go){background:${bg('placa_dorada_fina')}!important;border:0!important;box-shadow:none!important;color:#3b1d00!important;padding:16px 36px!important;border-radius:0!important}
 :is(${S}) :is(.guia-escena,.card,.key){border:3px solid #d99a1b!important;border-radius:16px!important;box-shadow:0 4px 0 #3b2a6333!important}
 #lec{position:fixed;inset:0;z-index:2147483300;background:#0e1330f2;overflow:auto;padding:12px;font-family:B,sans-serif}
@@ -31,7 +31,22 @@ function leccion(i){const [t,pasos,q]=L[i];let k=0;const o=document.createElemen
   if(b.dataset.j!==undefined){const bien=q[1][b.dataset.j]===q[2],r=o.querySelector('#lr');r.innerHTML=bien?`¡Correcto! ${q[3]}<br><button class="si" data-fin="1">¡A jugar!</button>`:'Casi. Mira otra vez las casas y prueba de nuevo.';return}
   k++;pinta()};pinta()}
 const caja=document.createElement('div');caja.id='herr7';document.getElementById('slide-list')?.before(caja);
-setInterval(()=>{document.querySelectorAll('#aria-fab,#cq-dock,button.v-f').forEach(e=>{if(e.parentNode!==caja&&!e.parentElement.closest('#herr7'))caja.append(e)});
+document.head.insertAdjacentHTML('beforeend',`<style>#app #herr7 #aria-fab{scale:none!important;animation:none!important}
+.am-strip #cq-dock{position:static!important;inset:auto!important;transform:none!important;display:flex!important;flex-direction:row!important;gap:4px;margin:0 0 0 auto!important;flex:none}.am-strip .cq-tab{position:relative;transform:none!important;translate:none!important;animation:none!important;margin:0!important;top:0!important;width:38px!important;height:36px!important;min-width:0!important;padding:1px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center}.am-strip .cq-tab img{width:19px!important;height:19px!important}.am-strip .cq-tab strong{font-size:.5rem!important;line-height:1.1}
+@media(max-width:600px){.am-strip{gap:4px!important}.am-strip .am-quien{max-width:104px;overflow:hidden}.am-strip .am-ctx{display:none!important}}
+.r8{background:#fff;border:3px solid #d99a1b;border-radius:16px;padding:12px;margin:12px 0;color:#182653;text-align:center}.r8 svg{width:100%}.r8+details summary{cursor:pointer;font:400 1.05rem T;background:#ffe08a;border-radius:12px;padding:12px;text-align:center}</style>`);
+const paso=(ic,a,b)=>`<div style="display:flex;gap:12px;align-items:center;text-align:left;margin:8px 0"><img src="${U}${ic}.webp" alt="" style="width:54px"><span><b>${a}</b><br>${b}</span></div>`;
+const t=(x,y,s,f,c='#182653')=>`<text x="${x}" y="${y}" font-family="T" font-size="${f}" fill="${c}">${s}</text>`;
+const RES={2:['Tu misión de hoy',()=>paso('emblema_sakura','1. Descubre','Las 6 casas de un número como 527.304.')+paso('icono_pergamino','2. Practica','Leer, escribir y descomponer.')+paso('icono_medalla','3. Vence el reto','Comparar y ordenar hasta 999.999.')],
+3:['Así marcas tu cuaderno',()=>`<svg viewBox="0 0 320 220" role="img" aria-label="Hoja de cuaderno marcada"><rect x="10" y="5" width="300" height="210" rx="10" fill="#fffdf3" stroke="#8a5a22" stroke-width="3"/>${[60,95,130,165].map(y=>`<path d="M20 ${y}H300" stroke="#9cc3ee"/>`).join('')}<path d="M48 5V215" stroke="#e8456b" stroke-width="2"/>${t(60,55,'SEMANA 1',24)}${t(60,90,'Números de seis cifras',20)}${t(60,125,'Aritmética · 4° período 1',17)}${t(60,160,'Fecha y tu nombre',17,'#667')}${t(200,200,'⭐ 💎 ⚡',26)}</svg>`]};
+function resumen(){const r=RES[st.slide],sc=document.getElementById('slide-content');if(!r||sc.querySelector('.r8'))return;
+ const ti=sc.querySelector('.slide-title,h2');if(!ti)return;const g=ti.nextElementSibling?.matches('.guia-escena,aside')?ti.nextElementSibling:ti;
+ const resto=[];for(let n=g.nextElementSibling;n;n=n.nextElementSibling)resto.push(n);
+ g.insertAdjacentHTML('afterend',`<div class="r8"><h3>${r[0]}</h3>${r[1]()}</div><details><summary>Leer la explicación completa</summary></details>`);
+ g.nextElementSibling.nextElementSibling.append(...resto)}
+let dock;
+setInterval(()=>{resumen();dock=document.getElementById('cq-dock')||dock;const barra=document.querySelector('.am-strip');
+ if(dock&&barra&&dock.parentNode!==barra)barra.insertBefore(dock,barra.querySelector('.am-nota'));document.querySelectorAll('#aria-fab,button.v-f').forEach(e=>{if(e.parentNode!==caja&&!e.parentElement.closest('#herr7'))caja.append(e)});
  const l=document.getElementById('lec'),j=document.getElementById('jf-intro');if(l&&j&&(l.compareDocumentPosition(j)&4))document.body.append(l);
  const i=st.slide;if(!L[i])return;if(!vistas.has(i)&&!document.getElementById('lec')){vistas.add(i);leccion(i)}},500);
 })();

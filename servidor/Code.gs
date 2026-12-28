@@ -146,7 +146,16 @@ function leerToken(token) {
   try { carga = Utilities.newBlob(Utilities.base64DecodeWebSafe(p[0])).getDataAsString().split('.'); } catch (e) { throw malo; }
   if (carga.length !== 3) throw malo;
   if (Number(carga[1]) < Math.floor(ahora() / 1000)) throw malo;
+  // Cierre general del docente: 3 minutos de gracia para que cada equipo envíe su avance.
+  var cierre = Number(props().getProperty('CIERRE') || 0);
+  if (cierre && Number(carga[1]) - CFG.TOKEN_DIAS * 86400 < cierre && Math.floor(ahora() / 1000) > cierre + 180) throw malo;
   return { id: carga[0], ver: carga[2] };
+}
+function accionCierre() { return { ok: true, cierre: Number(props().getProperty('CIERRE') || 0), dias: CFG.TOKEN_DIAS }; }
+function accionDocCerrarSesiones(req) {
+  _leerTokenDoc(req.token);
+  props().setProperty('CIERRE', String(Math.floor(ahora() / 1000)));
+  return { ok: true };
 }
 
 /* ============================== ACCESO A DATOS ============================ */
@@ -853,6 +862,7 @@ var RUTAS = {
   estadoGuardar: accionEstadoGuardar, estadoCargar: accionEstadoCargar,
   estadoGuardarLote: accionEstadoGuardarLote, estadoCargarPrefijo: accionEstadoCargarPrefijo, notasPropias: accionNotasPropias,
   activar: accionActivar, guardarMascota: accionGuardarMascota, recuperarMascota: accionRecuperarMascota, recuperarPin: accionRecuperarPin, listaPrimerIngreso: accionListaPrimerIngreso,
+  cierre: accionCierre, docCerrarSesiones: accionDocCerrarSesiones,
   docLogin: accionDocLogin, docDatos: accionDocDatos, docPin: accionDocPin, docNota: accionDocNota,
   docResetClase: accionDocResetClase, docEliminar: accionDocEliminar, docEstado: accionDocEstado,
   buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen,

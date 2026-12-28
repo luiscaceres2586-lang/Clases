@@ -479,17 +479,7 @@ window.AULA_CUADERNOS = {
  },
  "mat4_p1_s1": {
   "tema": "Números de seis cifras",
-  "teoria": [
-   "Un número de seis cifras va de **100.000 a 999.999**.",
-   "Posiciones (derecha → izquierda): unidades, decenas, centenas, unidades de mil, decenas de mil, centenas de mil.",
-   "El **punto** separa los miles: 345.678.   El **cero** guarda el lugar: 305.020.",
-   "Para comparar, mira las cifras de izquierda a derecha: **la primera cifra distinta decide**."
-  ],
-  "formulas": [
-   "Cada posición vale 10 veces la de su derecha"
-  ],
-  "ejemplo": "345.678 = 300.000 + 40.000 + 5.000 + 600 + 70 + 8",
-  "taller": [
+  "teoria": ["Un número de seis cifras va de **100.000 a 999.999**. Se divide en dos clases: **miles** y **unidades**.", "**Valor posicional:** cada cifra vale según su lugar. En 345.678 el 4 vale **40.000**.", "**Lectura:** lee los miles, di **«mil»** y lee las unidades: «trescientos cuarenta y cinco mil seiscientos setenta y ocho».", "**El cero** indica que un lugar está vacío: en 305.020 no hay decenas de mil.", "**Comparar:** es mayor el que tiene más cifras. Si tienen igual cantidad, decide **la primera cifra distinta** desde la izquierda.", "**Ordenar:** ascendente es de menor a mayor; descendente, de mayor a menor."], "grafico": "<table style=\"border-collapse:collapse;text-align:center;color:#1b1448;margin:4px 0\"><tr><th colspan=\"3\" style=\"border:2px solid #1b1448\">MILES</th><th colspan=\"3\" style=\"border:2px solid #1b1448\">UNIDADES</th></tr><tr><th style=\"background:#b4235a;color:#fff;border:2px solid #1b1448;padding:2px 8px\">CM</th><th style=\"background:#b8450a;color:#fff;border:2px solid #1b1448;padding:2px 8px\">DM</th><th style=\"background:#7a5c00;color:#fff;border:2px solid #1b1448;padding:2px 8px\">UM</th><th style=\"background:#23702f;color:#fff;border:2px solid #1b1448;padding:2px 8px\">C</th><th style=\"background:#155e9c;color:#fff;border:2px solid #1b1448;padding:2px 8px\">D</th><th style=\"background:#5b36c9;color:#fff;border:2px solid #1b1448;padding:2px 8px\">U</th></tr><tr><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">3</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">4</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">5</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">6</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">7</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">8</td></tr></table>", "formulas": ["Cada lugar vale 10 veces el de su derecha"], "ejemplo": "345.678 = 300.000 + 40.000 + 5.000 + 600 + 70 + 8", "taller": [
    "Escribe con cifras: ciento veinte mil trescientos cuarenta.",
    "¿Cuánto vale el 7 en 270.419?",
    "Descompón: a) 640.200   b) 502.040",

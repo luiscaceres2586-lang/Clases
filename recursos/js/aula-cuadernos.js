@@ -80,7 +80,8 @@
     var L = [];
     if (tipo === 'teoria') {
       L.push({ c: 'cq-titulo', e: 'TÍTULO · escríbelo y subráyalo', t: D.tema });
-      D.teoria.forEach(function (x) { L.push({ c: '', e: 'TEORÍA', t: x }); });
+      D.teoria.forEach(function (x) { L.push({ c: '', e: '', t: x }); });
+      if (D.grafico) L.push({ c: '', e: 'COPIA ESTE CUADRO', h: D.grafico, t: '' });
       (D.formulas || []).forEach(function (x) { L.push({ c: 'cq-formula', e: '📐 FÓRMULA / REGLA', t: x }); });
       L.push({ c: 'cq-ejemplo', e: '✏️ EJEMPLO', t: D.ejemplo });
     } else {
@@ -108,7 +109,7 @@
     var ol = el('ol', 'cq-lineas');
     L.forEach(function (l, i) {
       var li = el('li', 'cq-l ' + l.c); li.appendChild(el('span', 'cq-n', (!T && i === 0) ? '★' : String(T ? i + 1 : i))); li.appendChild(el('span', 'cq-etq', l.e));
-      var sp = el('span', 'cq-txt' + (l.ej ? ' cq-ej-txt' : '')); rico(sp, l.t); li.appendChild(sp); ol.appendChild(li);
+      var sp = el('span', 'cq-txt' + (l.ej ? ' cq-ej-txt' : '')); if (l.h) sp.innerHTML = l.h; else rico(sp, l.t); li.appendChild(sp); ol.appendChild(li);
     });
     pa.appendChild(ol); cu.appendChild(pa);
     var pie = el('div', 'cq-pie');

@@ -12,6 +12,13 @@ nav{display:flex;gap:6px;flex-wrap:wrap}nav button{flex:1;width:auto}nav .on{bac
 .n.done i{background:#8ce99a;border-color:#2b8a3e}.n.now i{background:#ffd23f;border-color:#e08a00}.n.help i{background:#ffc9c9;border-color:#c92a2a}
 .cols{display:flex;gap:6px;align-items:flex-end;height:150px;overflow-x:auto}.cols div{min-width:44px;text-align:center;font-size:.75rem}.cols i{display:block;background:#2f6bff;border-radius:8px 8px 0 0}
 .m{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:85%;background:#e5ebfa;white-space:pre-wrap}.m.yo{margin-left:auto;background:#fff0b8}.ok{color:#186a2c}.no{color:#a51d1d}[hidden]{display:none!important}
+#ab-btn,#ab-aviso,#ab-modal{display:none!important}
+.g .k{border-top:8px solid #ffd23f}.g .k:nth-child(1){border-color:#2b8a3e}.g .k:nth-child(2){border-color:#ff8a3d}.g .k:nth-child(3){border-color:#2f6bff}
+nav{position:sticky;top:0;z-index:5;padding:6px 0}.path .n{background:#f1f5ff;border-radius:18px;padding:8px}.path .n:nth-child(even){transform:translateY(16px)}.path{padding-bottom:20px}
+.med{font-size:2.6rem}.lock{filter:grayscale(1);opacity:.45}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:.8rem}.cal span{padding:8px 0;border-radius:10px;background:#e5ebfa}.cal .on{background:#8ce99a;font-weight:800}
+.bar{height:16px;background:#e5ebfa;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f6bff,#8ce99a)}
+label{display:flex;gap:10px;padding:8px 0}label input{width:22px;height:22px;margin:0}.crono{font:3rem 'Fredoka One',sans-serif;text-align:center}
+@media print{body{background:#fff}nav,#salir,#imp,#entrar{display:none!important}.t[hidden]:first-of-type{display:block!important}section,.k{box-shadow:none;break-inside:avoid;border:1px solid #ccc}}
 </style></head><body><div class="w">
 <header><img src="recursos/imagenes/escudo/escudo_simon-bolivar-300.png" alt="Escudo"><div><h1>Aula de familias</h1>Colegio Integrado Simón Bolívar, sede San Martín · Profe Luis</div></header>
 <section id="entrar"><h2>Entrar</h2><select id="gr"><option value="">Grado y grupo…</option><option>401</option><option>402</option><option>403</option><option>501</option><option>502</option></select>
@@ -29,6 +36,25 @@ $('guardar').onclick=async()=>{const n=$('n1').value;if(!/^\d{4}$/.test(n)||n!==
 const prom=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
 const AV=['01-nina-trenzas','02-nino-gafas','03-nina-coletas','04-nino-audifonos','05-nina-diadema','06-nino-gorra','07-nina-afro','08-nino-pecas','09-nina-rizos','10-nino-astronauta'];
 const titulo=s=>s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
+let reloj;
+function extras(d,x){
+ const {S,hechas,fuertes,min,porDia,T,repasar}=x,sec=h=>{const e=document.createElement('section');e.innerHTML=h;return e};
+ const M=[['🚀','Primer paso','Empezar una clase',S.some(s=>s.avance>0)],['✅','Meta cumplida','Terminar una clase',hechas.length>0],['⭐','Gran nota','Sacar 4.0 o más',fuertes.length>0],['🔥','Constancia','Trabajar 3 días',Object.keys(porDia).length>=3],['⏰','Una hora','60 minutos de trabajo',min>=60],['🏆','Explorador','Terminar 5 clases',hechas.length>=5]];
+ const mats=[...new Set(S.map(s=>s.materia))],hoy=new Date(),dias=[...Array(28)].map((_,i)=>{const f=new Date(hoy);f.setDate(f.getDate()-27+i);return f.toLocaleDateString('en-CA')});
+ const logros=document.createElement('div');logros.className='t';logros.hidden=true;
+ logros.innerHTML=`<section><h3>🏅 Medallas</h3><div class="g">${M.map(m=>`<div class="${m[3]?'':'lock'}" style="text-align:center"><div class="med">${m[0]}</div><b>${m[1]}</b><br><small>${m[2]}</small></div>`).join('')}</div></section>
+ <section><h3>📚 Avance por materia</h3>${mats.map(n=>{const a=S.filter(s=>s.materia===n),p=Math.round(prom(a.map(s=>s.avance)));return `<p>${esc(n)}: ${p}% de las clases iniciadas</p><div class="bar"><i style="width:${p}%"></i></div>`}).join('')||'Aún no hay clases iniciadas.'}</section>
+ <section><h3>🗓️ Últimos 28 días</h3><div class="cal">${dias.map(k=>`<span class="${porDia[k]?'on':''}">${+k.slice(8)}</span>`).join('')}</div><small>En verde, los días con trabajo registrado.</small></section>`;
+ $('salir').before(logros);T.push(logros);
+ const clave='plan:'+($('es').value||'demo')+':'+dias[27-(hoy.getDay()+6)%7];let hecho={};try{hecho=JSON.parse(localStorage.getItem(clave))||{}}catch(e){}
+ const plan=['Revisar juntos un cuaderno',repasar[0]?'Que me explique: '+repasar[0].tema:'Que me cuente lo que aprendió','Hacer la práctica sin nota','Felicitar su esfuerzo','Preparar un lugar tranquilo para estudiar'];
+ const p=sec(`<h3>📝 Plan de la semana en casa</h3>${plan.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${hecho[i]?'checked':''}>${esc(t)}</label>`).join('')}<small>Las marcas se guardan en este equipo.</small>`);
+ p.onchange=e=>{hecho[e.target.dataset.i]=e.target.checked;try{localStorage.setItem(clave,JSON.stringify(hecho))}catch(x){}};
+ const c=sec('<h3>⏳ Reloj de estudio</h3><div class="crono">15:00</div><button class="p">Empezar 15 minutos</button>'),b=c.querySelector('button'),n=c.querySelector('.crono');
+ clearInterval(reloj);b.onclick=()=>{clearInterval(reloj);const fin=Date.now()+9e5;b.textContent='Reiniciar';reloj=setInterval(()=>{const r=Math.max(0,Math.round((fin-Date.now())/1000));n.textContent=r?Math.floor(r/60)+':'+String(r%60).padStart(2,'0'):'¡Lo lograron! 🎉';if(!r)clearInterval(reloj)},500)};
+ T[2].prepend(p,c);
+ const imp=document.createElement('button');imp.id='imp';imp.textContent='🖨️ Imprimir o guardar resumen en PDF';imp.onclick=()=>print();T[0].append(imp);
+}
 const ring=(p,c,t)=>`<div class="ring" style="--p:${p};--c:${c}"><span>${t}</span></div>`;
 async function pintar(d){
  let cuad=[];try{cuad=(await(await fetch('cuadernos/indice.json')).json()).cuadernos}catch(e){}
@@ -45,7 +71,7 @@ async function pintar(d){
  const repasar=[...flojas,...curso].slice(0,3);
  $('entrar').hidden=true;
  $('info').innerHTML=`<section class="hero"><img src="recursos/imagenes/avatares/avatares_avatar-${AV[(d.avatar||1)-1]||AV[0]}.png" alt=""><div><h2>${esc(nom)}</h2>Grupo ${esc(d.grupo)}<h3>${estado[0]}</h3>${estado[1]}</div><img src="recursos/imagenes/portada/portada_cohete-despegando.png" alt=""></section>
- <nav>${['Resumen','Camino','En casa','Tiempo','Mensajes'].map((t,i)=>`<button data-t="${i}">${t}</button>`).join('')}</nav>
+ <nav>${['📊 Resumen','🗺️ Camino','🏠 En casa','⏱️ Tiempo','💬 Mensajes','🏅 Logros'].map((t,i)=>`<button data-t="${i}">${t}</button>`).join('')}</nav>
  <div class="t"><div class="g"><div class="k">Clases terminadas${ring(S.length?hechas.length/S.length*100:0,'#2b8a3e',hechas.length)}de ${S.length} iniciadas</div><div class="k">Avance en ellas${ring(av,'#ff8a3d',av+'%')}</div><div class="k">Nota${ring(P*20,'#2f6bff',hechas.length?P.toFixed(1):'⏳')}${hechas.length?'de clases terminadas':'aún en camino'}</div><div class="k">Puesto en el grupo<b>${hechas.length?'🏅 '+d.puesto:'🚀'}</b>${hechas.length?'de '+d.total:'aparece al terminar una clase'}</div></div>
  ${fuertes.length?`<section><h3>⭐ Sus fortalezas</h3><ul>${temas(fuertes)}</ul></section>`:''}${flojas.length?`<section><h3>💪 Para reforzar</h3><ul>${temas(flojas)}</ul></section>`:''}${curso.length?`<section><h3>🛤️ Está trabajando en</h3><ul>${temas(curso)}</ul></section>`:''}</div>
  <div class="t">${camino.map(c=>`<section><h3>${c.icono} ${esc(c.titulo)} · período ${c.periodo}</h3><div class="path">${c.semanas.map(w=>{const s=S.find(s=>area(s)===c.area&&s.periodo===c.periodo&&s.semana===w.n),k=!s||!s.avance?'':s.avance<80?'now':s.nota<3.5?'help':'done';return `<a class="n ${k}" href="${esc(w.pdf)}" target="_blank" rel="noopener"><i>${k==='done'?'✓':w.n}</i>${esc(w.tema)}<br>${s&&s.avance?(s.avance>=80?'Nota '+s.nota:s.avance+'% recorrido'):'Por recorrer'}</a>`}).join('')}</div><small>Toque una semana para abrir su cuaderno. Verde: lograda. Amarillo: en camino. Rojo: repasar.</small></section>`).join('')||'<section>El camino aparece cuando empiece su primera clase.</section>'}</div>
@@ -57,6 +83,7 @@ async function pintar(d){
  const chat=d.chat||[],verChat=()=>$('chat').innerHTML=chat.map(m=>`<div class="m ${m.de==='familia'?'yo':''}"><small>${m.de==='familia'?'Usted':'Profe Luis'} · ${esc(m.fecha)}</small>\n${esc(m.texto)}</div>`).join('');verChat();
  $('env').onclick=async()=>{const texto=$('txt').value.trim();if(!texto||DEMO)return;$('env').disabled=true;try{const r=await api({accion:'padresMensaje',id:$('es').value,codigo:$('co').value,texto});chat.push({de:'familia',texto,fecha:r.fecha});verChat();$('txt').value='';$('em').textContent='Mensaje enviado.'}catch(e){$('em').textContent=e.message}$('env').disabled=false};
  $('salir').onclick=()=>location.reload();
+ extras(d,{S,hechas,fuertes,min,porDia,ir,T,repasar});
  $('quiz').onclick=async()=>{const base=flojas.concat(curso);let qs=[];
   for(const s of (base.length?base:S)){try{const j=await(await fetch('contenido/'+s.clave.replace(/^[lict]\./,'').match(/(semana|diagnostico)\w*_p\d/)[0]+'.json')).json();j.slides.forEach(x=>qs.push(...(x.preguntas||[])))}catch(e){}}
   qs=qs.sort(()=>Math.random()-.5).slice(0,6);

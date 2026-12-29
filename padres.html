@@ -46,8 +46,18 @@ nav button{margin:0;padding:6px 0;min-height:56px;font-size:clamp(.58rem,2.8vw,.
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),DEMO=location.search.includes('demo');
 async function api(o){const r=await(await fetch(AULA_CONFIG.API_URL,{method:'POST',body:JSON.stringify(o)})).json();if(!r.ok)throw Object.assign(Error(r.error),{codigo:r.codigo});return r}
-$('gr').onchange=async()=>{$('msg').textContent='Cargando…';try{const r=await api({accion:'padresLista',grupo:$('gr').value});$('es').innerHTML='<option value="">Estudiante…</option>'+r.estudiantes.map(e=>`<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join('');$('msg').textContent=''}catch(e){$('msg').textContent='No se pudo cargar la lista: '+e.message}};
-async function ver(){if(!$('es').value)return $('msg').textContent='Elija grado, estudiante y escriba la clave.';$('msg').textContent='Cargando…';$('info').innerHTML='';try{await pintar(await api({accion:'padresVer',id:$('es').value,codigo:$('co').value}));$('nueva').hidden=true;$('msg').textContent=''}catch(e){$('nueva').hidden=e.codigo!=='cambiar';$('msg').textContent=e.message}}
+const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},lee=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let pedido=0;
+async function cargarLista(sel){
+ const g=$('gr').value,n=++pedido,opc=l=>{const v=$('es').value||sel;$('es').innerHTML='<option value="">Estudiante…</option>'+l.map(e=>`<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join('');$('es').value=v&&l.some(e=>e.id===v)?v:''};
+ $('es').value='';$('es').innerHTML='<option value="">Estudiante…</option>';$('msg').textContent='';if(!g)return;
+ const antes=lee('lista:'+g);if(antes)opc(antes);else $('msg').textContent='⏳ Cargando la lista…';
+ try{const r=await api({accion:'padresLista',grupo:g});if(n!==pedido)return;guarda('lista:'+g,r.estudiantes);opc(r.estudiantes);if(!antes)$('msg').textContent=''}catch(e){if(n===pedido&&!antes)$('msg').textContent='No se pudo cargar la lista: '+e.message}
+}
+$('gr').onchange=()=>{$('co').value='';$('info').innerHTML='';$('nueva').hidden=true;cargarLista()};
+const ultimo=lee('ultimo');if(ultimo&&!DEMO){$('gr').value=ultimo.g;cargarLista(ultimo.id)}
+$('co').onkeydown=e=>{if(e.key==='Enter')ver()};
+async function ver(){if($('ver').disabled)return;if(!$('es').value)return $('msg').textContent='Elija grado, estudiante y escriba la clave.';$('ver').disabled=true;$('ver').textContent='⏳ Entrando…';$('msg').textContent='Puede tardar unos segundos.';$('info').innerHTML='';try{const d=await api({accion:'padresVer',id:$('es').value,codigo:$('co').value});guarda('ultimo',{g:$('gr').value,id:$('es').value});await pintar(d);$('nueva').hidden=true;$('msg').textContent=''}catch(e){$('nueva').hidden=e.codigo!=='cambiar';$('msg').textContent=e.message}$('ver').disabled=false;$('ver').textContent='Ver avances'}
 $('ver').onclick=ver;
 $('es').onchange=()=>{$('nueva').hidden=true;$('co').value=$('n1').value=$('n2').value='';$('info').innerHTML='';$('msg').textContent=''};
 $('guardar').onclick=async()=>{const n=$('n1').value;if(!/^\d{4}$/.test(n)||n!==$('n2').value)return $('msg').textContent='Escriba 4 números y repítalos igual.';try{await api({accion:'padresCambiar',id:$('es').value,codigo:$('co').value,nuevo:n});$('co').value=n;await ver()}catch(e){$('msg').textContent=e.message}};

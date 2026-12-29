@@ -29,16 +29,19 @@ function accionDocPadrePin(req) {
   return { ok: true, mensaje: 'La clave de la familia volvió a ' + CFG.PIN_INICIAL + '.' };
 }
 function accionPadresLista(req) {
-  var g = String(req.grupo);
-  return { ok: true, estudiantes: leerTabla(hoja(CFG.HOJA_PERFILES), NC_P)
+  var g = String(req.grupo), c = cache(), memo = c.get('plista:' + g);
+  if (memo) return { ok: true, estudiantes: JSON.parse(memo) };   // respuesta rápida: se guarda 10 minutos
+  var lista = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P)
     .filter(function (f) { return f[P.ID] && String(f[P.GRUPO]) === g && f[P.ESTADO] !== 'Bloqueado'; })
     .map(function (f) { return { id: String(f[P.ID]), nombre: String(f[P.NOMBRE] || f[P.APODO]) }; })
-    .sort(function (a, b) { return a.nombre.localeCompare(b.nombre); }) };
+    .sort(function (a, b) { return a.nombre.localeCompare(b.nombre); });
+  try { c.put('plista:' + g, JSON.stringify(lista), 600); } catch (e) {}
+  return { ok: true, estudiantes: lista };
 }
 function accionPadresVer(req) {
   var id = String(req.id || '');
   if (!_claveFamilia(id, req.codigo)) throw new ErrorApi('Cree una clave nueva para continuar.', 'cambiar');
-  var D = _datosBase(), yo = D.per.filter(function (f) { return String(f[P.ID]) === id; })[0];
+  var D = { per: leerTabla(hoja(CFG.HOJA_PERFILES), NC_P), anot: _leerAnot() }, yo = D.per.filter(function (f) { return String(f[P.ID]) === id; })[0];
   if (!yo) throw new ErrorApi('No se encontró el estudiante.', 'dato');
   var grupo = String(yo[P.GRUPO]), porId = {};
   D.per.forEach(function (f) { if (f[P.ID] && String(f[P.GRUPO]) === grupo && f[P.ESTADO] !== 'Bloqueado') porId[f[P.ID]] = { s: 0, n: 0, xp: Number(f[P.XP]) || 0 }; });
@@ -58,7 +61,7 @@ function accionPadresVer(req) {
   var mensajes = D.anot.filter(function (a) { var t = _tipoExacto(a[A.TIPO]); return String(a[A.ID]) === id && t && t.v; })
     .map(function (a) { return { fecha: _txtF(a[A.FECHA]).slice(0, 10), tipo: String(a[A.TIPO]), mensaje: String(a[A.MENSAJE]) }; });
   return { ok: true, nombre: String(yo[P.NOMBRE] || yo[P.APODO]), grupo: grupo, puesto: orden.indexOf(id) + 1, total: orden.length, hora: horaStr(),
-    semanas: semanas, dias: dias, asistencia: D.asRows.filter(function (r) { return r.id === id; }), mensajes: mensajes, avisos: _avisosDe(grupo, id), avatar: Number(yo[P.AVATAR]) || 1, chat: _chat().filter(function (m) { return m.id === id; }) };
+    semanas: semanas, dias: dias, asistencia: _asistenciaDe(id), mensajes: mensajes, avisos: _avisosDe(grupo, id), avatar: Number(yo[P.AVATAR]) || 1, chat: _chat().filter(function (m) { return m.id === id; }) };
 }
 
 /* ---- Mensajes familia ↔ docente ---- */
@@ -147,4 +150,12 @@ function accionDocFamBorrar(req) {
     for (var i = 0; i < filas.length; i++) if (String(filas[i][0]) === String(req.aviso)) { h.deleteRow(i + 2); break; }
     return { ok: true };
   });
+}
+
+// Solo la asistencia de este estudiante (no se leen las demás planillas).
+function _asistenciaDe(id) {
+  var h = libro().getSheetByName(ASIS.HOJA_A);
+  if (!h || h.getLastRow() < 2) return [];
+  return h.getRange(2, 1, h.getLastRow() - 1, ASIS.NC_A).getValues().filter(function (f) { return String(f[11]) === id; })
+    .map(function (f) { return { fecha: _txtF(f[1]).slice(0, 10), estado: String(f[9] || '').trim() || String(f[7]) }; });
 }

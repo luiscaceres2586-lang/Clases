@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27",
+ "generado": "2026-12-29",
  "cuadernos": [
   {
    "id": "mat4_p1",
@@ -20,47 +20,47 @@
      "n": 2,
      "tema": "Los millones",
      "pdf": "cuadernos/semanas/mat4_p1_s2.pdf",
-     "kb": 142
+     "kb": 118
     },
     {
      "n": 3,
      "tema": "Suma y resta de grandes números",
      "pdf": "cuadernos/semanas/mat4_p1_s3.pdf",
-     "kb": 149
+     "kb": 119
     },
     {
      "n": 4,
      "tema": "Propiedades de la multiplicación (1)",
      "pdf": "cuadernos/semanas/mat4_p1_s4.pdf",
-     "kb": 150
+     "kb": 119
     },
     {
      "n": 5,
      "tema": "Propiedad distributiva",
      "pdf": "cuadernos/semanas/mat4_p1_s5.pdf",
-     "kb": 150
+     "kb": 118
     },
     {
      "n": 6,
      "tema": "Multiplicación por 1 cifra y por 10, 100, 1.000",
      "pdf": "cuadernos/semanas/mat4_p1_s6.pdf",
-     "kb": 141
+     "kb": 110
     },
     {
      "n": 7,
      "tema": "Multiplicación por 2 cifras",
      "pdf": "cuadernos/semanas/mat4_p1_s7.pdf",
-     "kb": 145
+     "kb": 118
     },
     {
      "n": 8,
      "tema": "Multiplicación por 3 cifras y problemas",
      "pdf": "cuadernos/semanas/mat4_p1_s8.pdf",
-     "kb": 137
+     "kb": 110
     }
    ],
    "teoria": "cuadernos/mat4_p1_teoria.pdf",
-   "teoria_kb": 918,
+   "teoria_kb": 842,
    "taller": "cuadernos/mat4_p1_taller.pdf",
    "taller_kb": 854
   },
@@ -114,6 +114,27 @@
    "teoria_kb": 856,
    "taller": "cuadernos/mat4_p4_taller.pdf",
    "taller_kb": 820
+  },
+  {
+   "id": "mat5_p1",
+   "area": "mat",
+   "grado": 5,
+   "periodo": 1,
+   "titulo": "Aritmética 5°",
+   "icono": "🔢",
+   "color": "#1d4fd8",
+   "semanas": [
+    {
+     "n": 1,
+     "tema": "Tablas y patrones multiplicativos",
+     "pdf": "cuadernos/semanas/mat5_p1_s1.pdf",
+     "kb": 148
+    }
+   ],
+   "teoria": "cuadernos/mat5_p1_teoria.pdf",
+   "teoria_kb": 736,
+   "taller": "cuadernos/mat5_p1_taller.pdf",
+   "taller_kb": 699
   },
   {
    "id": "mat5_p4",

@@ -478,141 +478,121 @@ window.AULA_CUADERNOS = {
  "mat4_p1_s2": {
   "tema": "Los millones",
   "teoria": [
-   "**Mil miles forman un millón:** 1.000.000 (seis ceros).",
-   "Los puntos separan grupos de tres cifras: **millones · miles · unidades**.",
-   "Para comparar, mira de izquierda a derecha: **la primera cifra distinta decide**."
+   "Son números que tienen siete cifras o más. Se leen en grupos de tres: millones, miles y unidades. Sirven para contar cantidades muy grandes.",
+   "Lo más importante: mil miles forman un millón."
   ],
-  "formulas": [
-   "1.000 × 1.000 = 1.000.000"
-  ],
-  "ejemplo": "4.250.300 → 4 millones, 250 miles y 300 unidades: «cuatro millones doscientos cincuenta mil trescientos».",
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? En los habitantes de un país: Colombia tiene más de 50 millones de personas.",
   "taller": [
    "Escribe con palabras: a) 3.400.000   b) 1.050.000",
    "Escribe con cifras: cinco millones doscientos mil.",
    "Completa: 100 billetes de $10.000 = $ ______________",
    "Compara con <, > o =:   a) 2.450.000 ___ 2.540.000   b) 9.999.999 ___ 10.000.000",
    "Ordena de menor a mayor: 3.200.000 – 2.300.000 – 3.020.000 – 2.030.000"
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"4.250.300: 4 millones, 250 miles y 300 unidades\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">4</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">millones</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">250</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">miles</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">300</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">unidades</text></svg>"
  },
  "mat4_p1_s3": {
   "tema": "Suma y resta de grandes números",
   "teoria": [
-   "**Alinear a la derecha:** unidades con unidades, decenas con decenas.",
-   "**Sumar:** de derecha a izquierda; si una columna pasa de 9, escribo la unidad y **llevo 1**.",
-   "**Restar:** si la cifra de arriba es menor, **pido prestado**; con ceros en medio, los ceros se vuelven **9**.",
-   "**Prueba de la resta:** diferencia + sustraendo = minuendo."
+   "La suma junta cantidades y la resta quita o compara. Con números grandes se escriben uno debajo del otro y se calcula de derecha a izquierda.",
+   "Lo más importante: alinear unidades con unidades antes de calcular."
   ],
-  "formulas": [
-   "diferencia + sustraendo = minuendo"
-  ],
-  "ejemplo": "800.000.000 − 350.500.200 = 449.499.800. Prueba: 449.499.800 + 350.500.200 = 800.000.000.",
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? En la tienda: si compras $12.500 y $8.700, pagas $21.200. Con $50.000 te devuelven $28.800.",
   "taller": [
    "Suma: a) 2.450.300 + 38.750   b) 4.586.300 + 2.739.800",
    "Resta: a) 7.826.450 − 3.419.275   b) 1.000.000 − 5",
    "Una obra cuesta $2.500.000 y otra $3.750.000. ¿Cuánto cuestan juntas?",
    "La alcaldía tiene $600.000.000 y gasta $245.800.000. ¿Cuánto queda? Comprueba con una suma.",
    "Explica con tus palabras por qué los ceros se vuelven 9 al restar 1.000.000 − 5."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"12.500 más 8.700 es 21.200\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">12.500</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">sumando</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">8.700</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">sumando</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">21.200</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">suma</text></svg>"
  },
  "mat4_p1_s4": {
   "tema": "Propiedades de la multiplicación (1)",
   "teoria": [
-   "**Conmutativa:** cambiar el orden de los factores no cambia el producto (a × b = b × a).",
-   "**Asociativa:** cambiar la agrupación no cambia el producto ((a × b) × c = a × (b × c)).",
-   "**Parejas mágicas:** 2 × 5 = 10, 4 × 25 = 100, 8 × 125 = 1.000.",
-   "**La resta no es conmutativa:** 8 − 3 ≠ 3 − 8."
+   "Son reglas de la multiplicación. La conmutativa permite cambiar el orden y la asociativa permite agrupar de otra forma. Sirven para calcular más rápido.",
+   "Lo más importante: el producto no cambia."
   ],
-  "formulas": [
-   "a × b = b × a   ·   (a × b) × c = a × (b × c)"
-  ],
-  "ejemplo": "4 × 7 × 25 = (4 × 25) × 7 = 100 × 7 = 700.",
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? Al contar 7 cajas con 4 paquetes de 25 galletas: primero 4 × 25 = 100 y luego 7 × 100 = 700.",
   "taller": [
    "Completa: a) 8 × 6 = 6 × ___   b) 25 × 4 = ___ × 25",
    "Calcula agrupando: a) 2 × 9 × 5   b) 4 × 7 × 25   c) 5 × 8 × 20",
    "Una caja trae 4 paquetes de 25 galletas. ¿Cuántas galletas hay en 7 cajas? Agrupa para calcular rápido.",
    "Escribe una igualdad que muestre la propiedad asociativa.",
    "Explica por qué 8 − 3 no es igual a 3 − 8."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 120\" style=\"max-width:340px\" role=\"img\" aria-label=\"4 por 7 por 25 es igual a 100 por 7, que es 700\"><rect x=\"13\" y=\"8\" width=\"314\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">4 × 7 × 25</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">operación</text><rect x=\"13\" y=\"64\" width=\"154\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"90\" y=\"87\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">100 × 7</text><text x=\"90\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">agrupo 4 × 25</text><rect x=\"173\" y=\"64\" width=\"154\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"250\" y=\"87\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">700</text><text x=\"250\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">producto</text></svg>"
  },
  "mat4_p1_s5": {
   "tema": "Propiedad distributiva",
   "teoria": [
-   "**Romper el número:** 13 = 10 + 3 · 102 = 100 + 2.",
-   "**Distributiva:** a × (b + c) = a × b + a × c.",
-   "**Esquema de áreas:** rectángulo partido en dos; el área total es la suma.",
-   "**Cuidado:** multiplica TODAS las partes (5 × 12 ≠ 5 × 10 + 2)."
+   "Es una forma de multiplicar partiendo un número en dos partes. Se multiplica cada parte y luego se suman los resultados.",
+   "Lo más importante: hay que multiplicar las dos partes."
   ],
-  "formulas": [
-   "a × (b + c) = a × b + a × c"
-  ],
-  "ejemplo": "6 × 15 = 6 × 10 + 6 × 5 = 60 + 30 = 90.",
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? Al contar 6 cajas de 15 colores: 6 × 10 = 60 y 6 × 5 = 30. En total, 90 colores.",
   "taller": [
    "Rompe y calcula: a) 5 × 12   b) 4 × 13   c) 6 × 15",
    "Dibuja un rectángulo de 3 × 21 partido en 3 × 20 y 3 × 1.",
    "Calcula: a) 7 × 102   b) 8 × 105",
    "Un salón tiene 6 filas de 14 baldosas. ¿Cuántas baldosas hay?",
    "Explica por qué 5 × 12 no es 5 × 10 + 2."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 120\" style=\"max-width:340px\" role=\"img\" aria-label=\"6 por 15 es 60 más 30, igual a 90\"><rect x=\"13\" y=\"8\" width=\"154\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"90\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">6 × 10 = 60</text><text x=\"90\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">parte 1</text><rect x=\"173\" y=\"8\" width=\"154\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"250\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">6 × 5 = 30</text><text x=\"250\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">parte 2</text><rect x=\"13\" y=\"64\" width=\"314\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"170\" y=\"87\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">90</text><text x=\"170\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">total</text></svg>"
  },
  "mat4_p1_s6": {
   "tema": "Multiplicación por 1 cifra y por 10, 100, 1.000",
   "teoria": [
-   "**Cero mágico:** × 10 agrega 1 cero, × 100 agrega 2 y × 1.000 agrega 3.",
-   "**Por una cifra:** de derecha a izquierda, escribo la unidad y llevo el resto.",
-   "**Lo que llevo** vale decenas, centenas o miles según la columna.",
-   "**Estimar:** 345 × 6 ≈ 300 × 6 = 1.800."
+   "Multiplicar por una cifra es sumar varias veces el mismo número. Se empieza por las unidades y se suma lo que se lleva.",
+   "Lo más importante: por 10, 100 o 1.000 se agregan uno, dos o tres ceros a un número natural."
   ],
-  "formulas": [
-   "n × 10 = n0  ·  n × 100 = n00  ·  n × 1.000 = n000"
-  ],
-  "ejemplo": "345 × 6 = 2.070 · 45 × 100 = 4.500.",
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? Al comprar 4 boletas de $15.000 se pagan $60.000.",
   "taller": [
    "Calcula: a) 5 × 100   b) 45 × 100   c) 34 × 1.000   d) 120 × 10",
    "Multiplica: a) 345 × 6   b) 1.234 × 7   c) 4.567 × 8",
    "Una boleta cuesta $15.000. ¿Cuánto cuestan 4 boletas?",
    "Escribe las tablas del 6, 7, 8 y 9.",
    "Explica por qué al multiplicar por 100 se agregan dos ceros."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"45 por 10 es 450, por 100 es 4.500 y por 1.000 es 45.000\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">450</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">45 × 10</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">4.500</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">45 × 100</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">45.000</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">45 × 1.000</text></svg>"
  },
  "mat4_p1_s7": {
   "tema": "Multiplicación por 2 cifras",
   "teoria": [
-   "**Primera fila:** multiplico por las unidades.",
-   "**El escalón:** dejo un cero porque multiplico por decenas (× 10).",
-   "**Segunda fila:** multiplico por las decenas.",
-   "**Suma:** sumo las dos filas para obtener el producto."
+   "Se multiplica primero por las unidades y después por las decenas. Al final se suman las dos filas.",
+   "Lo más importante: la segunda fila vale decenas; por eso lleva un cero."
   ],
-  "formulas": [
-   "23 × 14 = 23 × 4 + 23 × 10"
-  ],
-  "ejemplo": "23 × 14 = 92 + 230 = 322.",
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? En un salón con 23 filas de 14 baldosas hay 322 baldosas.",
   "taller": [
    "Multiplica: a) 23 × 14   b) 12 × 13   c) 31 × 22",
    "Multiplica: a) 45 × 32   b) 36 × 24",
    "Un salón tiene 23 filas de 14 baldosas. ¿Cuántas baldosas hay?",
    "Estima 48 × 21 y luego calcula.",
    "Explica por qué se deja el escalón."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 120\" style=\"max-width:340px\" role=\"img\" aria-label=\"23 por 14 es 92 más 230, igual a 322\"><rect x=\"13\" y=\"8\" width=\"154\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"90\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">92</text><text x=\"90\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">23 × 4</text><rect x=\"173\" y=\"8\" width=\"154\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"250\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">230</text><text x=\"250\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">23 × 10</text><rect x=\"13\" y=\"64\" width=\"314\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"170\" y=\"87\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">322</text><text x=\"170\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">23 × 14</text></svg>"
  },
  "mat4_p1_s8": {
   "tema": "Multiplicación por 3 cifras y problemas",
   "teoria": [
-   "**Tres filas:** unidades, decenas (un espacio) y centenas (dos espacios); luego se suman.",
-   "**Problemas (Polya):** leer y entender, planear, resolver y comprobar.",
-   "**Palabras clave:** «cada uno», «por», «veces» indican multiplicación.",
-   "**Verificar** con la calculadora y buscar el error si no coincide."
+   "Se multiplica por las unidades, las decenas y las centenas. Luego se suman las tres filas.",
+   "Lo más importante: leer, planear, calcular y comprobar."
   ],
-  "formulas": [
-   "234 × 123 = 234 × 3 + 234 × 20 + 234 × 100"
-  ],
-  "ejemplo": "234 × 123 = 702 + 4.680 + 23.400 = 28.782.",
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? En una fábrica que hace 1.250 juguetes al día, en 365 días hace 456.250.",
   "taller": [
    "Multiplica: a) 234 × 123   b) 145 × 112   c) 321 × 105",
    "La fábrica produce 1.250 juguetes al día. ¿Cuántos en 365 días?",
    "Una boleta cuesta $15.000. ¿Cuánto cuestan 12 boletas?",
    "Inventa un problema que requiera multiplicar por 3 cifras y resuélvelo.",
    "Explica por qué la tercera fila lleva dos espacios."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 120\" style=\"max-width:340px\" role=\"img\" aria-label=\"234 por 123 es 702 más 4.680 más 23.400, igual a 28.782\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">702</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">× 3</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">4.680</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">× 20</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">23.400</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">× 100</text><rect x=\"13\" y=\"64\" width=\"314\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"170\" y=\"87\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">28.782</text><text x=\"170\" y=\"103\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">234 × 123</text></svg>"
  },
  "tec4_p1_s1": {
   "tema": "Normas y cuidado de la sala",

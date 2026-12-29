@@ -436,3 +436,42 @@ c('mat5_p1_s1', 'Tablas y patrones multiplicativos',
   '7 × 8 = (5 + 2) × 8 = 5 × 8 + 2 × 8 = 40 + 16 = 56',
   ['Completa en tu cuaderno la fila del 7 y la del 8 de la tabla pitagórica (del 1 al 10).', 'Escribe 5 cuadrados perfectos y la tabla del 9 con la suma de dígitos de cada producto.', 'Calcula con dobles o descomponiendo: a) 6 × 8   b) 14 × 5   c) 9 × 7.', 'Escribe los múltiplos de 7 hasta 70 y los factores de 36.', 'Resuelve: 12 bandejas con 25 galletas cada una. ¿Cuántas galletas hay en total?'],
   ['a × b = b × a   ·   7 × 8 = 5 × 8 + 2 × 8'])
+
+
+# --- Semanas 2 a 8 de 4° P1 con la forma del modelo (docs/PLANTILLA_CUADERNOS.md). El taller no cambia. ---
+def _cajas(etiqueta, *filas):
+    s, y = '', 8
+    for fila in filas:
+        w = 320 / len(fila)
+        for i, (arriba, abajo) in enumerate(fila):
+            x, col = 10 + i * w, '#c92a2a' if i % 2 == 0 else '#1864ab'
+            s += (f'<rect x="{x+3:.0f}" y="{y}" width="{w-6:.0f}" height="46" rx="8" fill="#fff" stroke="{col}" stroke-width="3"/>'
+                  f'<text x="{x+w/2:.0f}" y="{y+23}" text-anchor="middle" font-size="18" font-weight="700" fill="{col}">{arriba}</text>'
+                  f'<text x="{x+w/2:.0f}" y="{y+39}" text-anchor="middle" font-size="11" fill="#1e2a5a">{abajo}</text>')
+        y += 56
+    return f'<svg viewBox="0 0 340 {y}" style="max-width:340px" role="img" aria-label="{etiqueta}">{s}</svg>'
+
+def _v(n, concepto, clave, uso, etiqueta, *filas):
+    D[f'mat4_p1_s{n}'].update(teoria=[concepto, 'Lo más importante: ' + clave], formulas=[], ejemplo='¿Dónde lo usamos? ' + uso, grafico=_cajas(etiqueta, *filas))
+
+_v(2, 'Son números que tienen siete cifras o más. Se leen en grupos de tres: millones, miles y unidades. Sirven para contar cantidades muy grandes.',
+   'mil miles forman un millón.', 'En los habitantes de un país: Colombia tiene más de 50 millones de personas.',
+   '4.250.300: 4 millones, 250 miles y 300 unidades', [('4', 'millones'), ('250', 'miles'), ('300', 'unidades')])
+_v(3, 'La suma junta cantidades y la resta quita o compara. Con números grandes se escriben uno debajo del otro y se calcula de derecha a izquierda.',
+   'alinear unidades con unidades antes de calcular.', 'En la tienda: si compras $12.500 y $8.700, pagas $21.200. Con $50.000 te devuelven $28.800.',
+   '12.500 más 8.700 es 21.200', [('12.500', 'sumando'), ('8.700', 'sumando'), ('21.200', 'suma')])
+_v(4, 'Son reglas de la multiplicación. La conmutativa permite cambiar el orden y la asociativa permite agrupar de otra forma. Sirven para calcular más rápido.',
+   'el producto no cambia.', 'Al contar 7 cajas con 4 paquetes de 25 galletas: primero 4 × 25 = 100 y luego 7 × 100 = 700.',
+   '4 por 7 por 25 es igual a 100 por 7, que es 700', [('4 × 7 × 25', 'operación')], [('100 × 7', 'agrupo 4 × 25'), ('700', 'producto')])
+_v(5, 'Es una forma de multiplicar partiendo un número en dos partes. Se multiplica cada parte y luego se suman los resultados.',
+   'hay que multiplicar las dos partes.', 'Al contar 6 cajas de 15 colores: 6 × 10 = 60 y 6 × 5 = 30. En total, 90 colores.',
+   '6 por 15 es 60 más 30, igual a 90', [('6 × 10 = 60', 'parte 1'), ('6 × 5 = 30', 'parte 2')], [('90', 'total')])
+_v(6, 'Multiplicar por una cifra es sumar varias veces el mismo número. Se empieza por las unidades y se suma lo que se lleva.',
+   'por 10, 100 o 1.000 se agregan uno, dos o tres ceros a un número natural.', 'Al comprar 4 boletas de $15.000 se pagan $60.000.',
+   '45 por 10 es 450, por 100 es 4.500 y por 1.000 es 45.000', [('450', '45 × 10'), ('4.500', '45 × 100'), ('45.000', '45 × 1.000')])
+_v(7, 'Se multiplica primero por las unidades y después por las decenas. Al final se suman las dos filas.',
+   'la segunda fila vale decenas; por eso lleva un cero.', 'En un salón con 23 filas de 14 baldosas hay 322 baldosas.',
+   '23 por 14 es 92 más 230, igual a 322', [('92', '23 × 4'), ('230', '23 × 10')], [('322', '23 × 14')])
+_v(8, 'Se multiplica por las unidades, las decenas y las centenas. Luego se suman las tres filas.',
+   'leer, planear, calcular y comprobar.', 'En una fábrica que hace 1.250 juguetes al día, en 365 días hace 456.250.',
+   '234 por 123 es 702 más 4.680 más 23.400, igual a 28.782', [('702', '× 3'), ('4.680', '× 20'), ('23.400', '× 100')], [('28.782', '234 × 123')])

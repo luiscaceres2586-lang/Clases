@@ -32,9 +32,9 @@ function tienda(){let k=0,puesto=[];const o=document.createElement('div');o.id='
   addEventListener('pointermove',mv);addEventListener('pointerup',fin);addEventListener('pointercancel',fin)});
  o.onclick=e=>{const d=e.target.dataset;if('x'in d)o.remove();if('q'in d){puesto.splice(+d.q,1);ver()}if('l'in d){puesto=[];ver()}if('n'in d){k=(k+1)%P.length;puesto=[];ver()}};
  ver()}
-let u=null;function vig(){const s=SL[st.slide];if(!s)return;const final=s.type==='evalFinal'||SL[st.slide+1]?.type==='evalFinal';
+let u=null;function vig(){const s=SL[st.slide];if(!s)return;const final=s.qKey==='evalFinal';
  document.body.classList.toggle('v-nojefe',!final);
- if(!final)sc.querySelectorAll('img[alt*="reto final" i]').forEach(i=>i.outerHTML='<h3 style="text-align:center">⚡ ¡Siguiente reto!</h3>');
+ if(!final)sc.querySelectorAll('img[alt*="reto final" i]').forEach(i=>i.outerHTML=`<h3 style="text-align:center">⚡ ${s.qKey==='quiz2'?'¡Segundo reto!':'¡Primer reto!'}</h3>`);
  if(u===st.slide)return;u=st.slide;caja.querySelector('.v-tienda')?.remove();
  if(/Descompon/i.test(s.titulo||s.title||'')){const b=document.createElement('button');b.className='tn-ok v-tienda';b.textContent='🏪 Abrir la tienda del cajero ninja';b.onclick=tienda;caja.appendChild(b)}}
 new MutationObserver(vig).observe(sc,{childList:true,subtree:true});vig();

@@ -58,7 +58,7 @@ function accionPadresVer(req) {
   var mensajes = D.anot.filter(function (a) { var t = _tipoExacto(a[A.TIPO]); return String(a[A.ID]) === id && t && t.v; })
     .map(function (a) { return { fecha: _txtF(a[A.FECHA]).slice(0, 10), tipo: String(a[A.TIPO]), mensaje: String(a[A.MENSAJE]) }; });
   return { ok: true, nombre: String(yo[P.NOMBRE] || yo[P.APODO]), grupo: grupo, puesto: orden.indexOf(id) + 1, total: orden.length, hora: horaStr(),
-    semanas: semanas, dias: dias, asistencia: D.asRows.filter(function (r) { return r.id === id; }), mensajes: mensajes, avatar: Number(yo[P.AVATAR]) || 1, chat: _chat().filter(function (m) { return m.id === id; }) };
+    semanas: semanas, dias: dias, asistencia: D.asRows.filter(function (r) { return r.id === id; }), mensajes: mensajes, avisos: _avisosDe(grupo, id), avatar: Number(yo[P.AVATAR]) || 1, chat: _chat().filter(function (m) { return m.id === id; }) };
 }
 
 /* ---- Mensajes familia ↔ docente ---- */
@@ -91,3 +91,60 @@ function accionPadresMensaje(req) {
 }
 function accionDocMensajes(req) { _leerTokenDoc(req.token); return { ok: true, mensajes: _chat() }; }
 function accionDocResponder(req) { _leerTokenDoc(req.token); return _guardarMsg(String(req.id || ''), 'profe', req.texto); }
+
+/* ---- Avisos del docente a las familias y confirmación «Enterado» ---- */
+function _hojaFam(nombre, cab) {
+  var ss = libro(), h = ss.getSheetByName(nombre);
+  if (!h) { h = ss.insertSheet(nombre); h.getRange(1, 1, h.getMaxRows(), cab.length).setNumberFormat('@'); h.appendRow(cab); h.setFrozenRows(1); }
+  return h;
+}
+function _hAvisos() { return _hojaFam('Avisos familias', ['Aviso', 'Publicado', 'Grupo', 'Tipo', 'Texto', 'Para el día']); }
+function _hLecturas() { return _hojaFam('Lecturas familias', ['Aviso', 'ID', 'Fecha']); }
+function _filasDe(h, n) { return h.getLastRow() < 2 ? [] : h.getRange(2, 1, h.getLastRow() - 1, n).getValues(); }
+function _avisos() { return _filasDe(_hAvisos(), 6).map(function (f) { return { aviso: String(f[0]), fecha: _txtF(f[1]), grupo: String(f[2]), tipo: String(f[3]), texto: String(f[4]), dia: _txtF(f[5]).slice(0, 10) }; }); }
+function _avisosDe(grupo, id) {
+  var leidos = {};
+  _filasDe(_hLecturas(), 2).forEach(function (f) { if (String(f[1]) === id) leidos[f[0]] = true; });
+  return _avisos().filter(function (a) { return a.grupo === grupo || a.grupo === 'Todos'; }).map(function (a) { a.leido = !!leidos[a.aviso]; return a; }).reverse();
+}
+function accionPadresEnterado(req) {
+  var id = String(req.id || ''), av = String(req.aviso || '');
+  if (!_claveFamilia(id, req.codigo)) throw new ErrorApi('Cree una clave nueva para continuar.', 'cambiar');
+  return conLock(function () {
+    var grupo = String(cargarJugador(id).p[P.GRUPO]);
+    var mio = _avisosDe(grupo, id).filter(function (a) { return a.aviso === av; })[0];
+    if (!mio) throw new ErrorApi('Ese aviso ya no existe.', 'dato');
+    if (!mio.leido) _hLecturas().appendRow([av, id, horaStr()]);
+    return { ok: true };
+  });
+}
+function accionDocFamAvisos(req) {
+  _leerTokenDoc(req.token);
+  var leyo = {};
+  _filasDe(_hLecturas(), 2).forEach(function (f) { leyo[f[0] + '|' + f[1]] = true; });
+  var est = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P).filter(function (f) { return f[P.ID] && f[P.ESTADO] !== 'Bloqueado'; });
+  return { ok: true, avisos: _avisos().reverse().map(function (a) {
+    a.si = []; a.no = [];
+    est.forEach(function (f) { if (a.grupo === 'Todos' || String(f[P.GRUPO]) === a.grupo) (leyo[a.aviso + '|' + f[P.ID]] ? a.si : a.no).push(String(f[P.NOMBRE] || f[P.APODO])); });
+    return a;
+  }) };
+}
+function accionDocFamPublicar(req) {
+  _leerTokenDoc(req.token);
+  var texto = String(req.texto || '').trim().slice(0, 500).replace(/^[=+\-@]+/, ''), g = String(req.grupo), tipo = String(req.tipo);
+  if (!texto) throw new ErrorApi('Escriba el aviso.', 'dato');
+  if (g !== 'Todos' && CFG.GRUPOS.indexOf(g) < 0) throw new ErrorApi('Grupo inválido.', 'dato');
+  if (['Tarea', 'Evaluación', 'Reunión', 'Aviso'].indexOf(tipo) < 0) tipo = 'Aviso';
+  return conLock(function () {
+    _hAvisos().appendRow(['a' + aleatorio(8), horaStr(), g, tipo, texto, /^\d{4}-\d\d-\d\d$/.test(req.dia) ? req.dia : '']);
+    return { ok: true };
+  });
+}
+function accionDocFamBorrar(req) {
+  _leerTokenDoc(req.token);
+  return conLock(function () {
+    var h = _hAvisos(), filas = _filasDe(h, 1);
+    for (var i = 0; i < filas.length; i++) if (String(filas[i][0]) === String(req.aviso)) { h.deleteRow(i + 2); break; }
+    return { ok: true };
+  });
+}

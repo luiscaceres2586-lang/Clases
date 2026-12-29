@@ -255,7 +255,9 @@
       window.responderQuiz = function (sId, qKey, opId, correcta) {
         var args = arguments, self = this, c = null; try { c = A.ctx(); } catch (e) {}
         if (ocupado || !c || c.id !== sId || c.terminado) return orig.apply(self, args);
-        return combate(c, !!correcta).then(function () { return orig.apply(self, args); });
+        var ok = !!correcta;
+        if (typeof correcta === 'number') { try { ok = !!vistaPreguntaQuiz(SL.find(function (x) { return x.id === sId; }), qKey, correcta).opcs[Number(opId)].correcta; } catch (e) {} }
+        return combate(c, ok).then(function () { return orig.apply(self, args); });
       };
     } else {                                                       // motor nuevo: se intercepta el clic de la opción y se repite al terminar
       var repite = false;

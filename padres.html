@@ -57,7 +57,27 @@ async function cargarLista(sel){
 $('gr').onchange=()=>{$('co').value='';$('info').innerHTML='';$('nueva').hidden=true;cargarLista()};
 const ultimo=lee('ultimo');if(ultimo&&!DEMO){$('gr').value=ultimo.g;cargarLista(ultimo.id)}
 $('co').onkeydown=e=>{if(e.key==='Enter')ver()};
-async function ver(){if($('ver').disabled)return;if(!$('es').value)return $('msg').textContent='Elija grado, estudiante y escriba la clave.';$('ver').disabled=true;$('ver').textContent='⏳ Entrando…';$('msg').textContent='Puede tardar unos segundos.';$('info').innerHTML='';try{const d=await api({accion:'padresVer',id:$('es').value,codigo:$('co').value});guarda('ultimo',{g:$('gr').value,id:$('es').value});await pintar(d);$('nueva').hidden=true;$('msg').textContent=''}catch(e){$('nueva').hidden=e.codigo!=='cambiar';$('msg').textContent=e.message}$('ver').disabled=false;$('ver').textContent='Ver avances'}
+const huella=async t=>{try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return null}};
+const igual=(a,b)=>JSON.stringify({...a,hora:0})===JSON.stringify({...b,hora:0});
+function aviso(t){let e=$('estado');if(!e){e=document.createElement('p');e.id='estado';e.setAttribute('role','status');e.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:30;margin:0;padding:6px 14px;border-radius:20px;background:#ffd23f;font-weight:800;white-space:nowrap';document.body.append(e)}e.textContent=t;e.hidden=!t}
+async function ver(){
+ if($('ver').disabled)return;const id=$('es').value,pin=$('co').value;
+ if(!id||pin.length!==4)return $('msg').textContent='Elija grado, estudiante y escriba la clave de 4 números.';
+ $('ver').disabled=true;$('ver').textContent='⏳ Entrando…';$('msg').textContent='La primera vez puede tardar unos segundos.';
+ const h=await huella(id+'|'+pin),g=lee('panel:'+id),previo=h&&g&&g.h===h?g.d:null;
+ try{
+  if(previo){await pintar(previo);aviso('⏳ Actualizando…')}
+  const d=await api({accion:'padresVer',id,codigo:pin});
+  guarda('ultimo',{g:$('gr').value,id});if(h)guarda('panel:'+id,{h,d});
+  const escribiendo=/TEXTAREA|INPUT/.test(document.activeElement.tagName)&&previo;
+  if(!previo||(!igual(previo,d)&&!escribiendo)){const k=[...document.querySelectorAll('nav button')].findIndex(b=>b.className==='on'),y=scrollY;await pintar(d);if(previo){if(k>0)document.querySelectorAll('nav button')[k].click();scrollTo(0,y)}}
+  $('nueva').hidden=true;$('msg').textContent='';aviso('')
+ }catch(e){
+  if(['pin','cambiar','bloqueado','dato'].includes(e.codigo)){try{localStorage.removeItem('panel:'+id)}catch(x){}$('info').innerHTML='';$('entrar').hidden=false;aviso('')}
+  else if(previo)aviso('Sin conexión: datos de la última visita');
+  $('nueva').hidden=e.codigo!=='cambiar';$('msg').textContent=e.message}
+ $('ver').disabled=false;$('ver').textContent='Ver avances'}
+$('co').oninput=()=>{if($('co').value.length===4&&$('es').value&&$('nueva').hidden)ver()};
 $('ver').onclick=ver;
 $('es').onchange=()=>{$('nueva').hidden=true;$('co').value=$('n1').value=$('n2').value='';$('info').innerHTML='';$('msg').textContent=''};
 $('guardar').onclick=async()=>{const n=$('n1').value;if(!/^\d{4}$/.test(n)||n!==$('n2').value)return $('msg').textContent='Escriba 4 números y repítalos igual.';try{await api({accion:'padresCambiar',id:$('es').value,codigo:$('co').value,nuevo:n});$('co').value=n;await ver()}catch(e){$('msg').textContent=e.message}};

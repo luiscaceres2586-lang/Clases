@@ -10,14 +10,17 @@ button{cursor:pointer}.p{background:#1d4fd8;color:#fff}.g{display:grid;grid-temp
 </style></head><body>
 <h1>Cómo va mi hijo o hija</h1><p>Consulta de solo lectura para familias · Colegio Integrado Simón Bolívar, sede San Martín.</p>
 <section id="entrar"><select id="gr"><option value="">Grado y grupo…</option><option>401</option><option>402</option><option>403</option><option>501</option><option>502</option></select>
-<select id="es"><option value="">Estudiante…</option></select><input id="co" placeholder="Código que entregó el Profe" autocomplete="off"><button class="p" id="ver">Ver avances</button><p id="msg" role="status"></p></section>
+<select id="es"><option value="">Estudiante…</option></select><input id="co" type="password" inputmode="numeric" maxlength="4" placeholder="Clave de 4 números (la primera vez: 1111)"><button class="p" id="ver">Ver avances</button><div id="nueva" hidden><p>Cree su clave: 4 números que solo su familia conozca.</p><input id="n1" type="password" inputmode="numeric" maxlength="4" placeholder="Clave nueva"><input id="n2" type="password" inputmode="numeric" maxlength="4" placeholder="Repita la clave nueva"><button class="p" id="guardar">Guardar clave y entrar</button></div><p id="msg" role="status"></p></section>
 <main id="info"></main>
 <script src="recursos/js/aula-config.js"></script>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),DEMO=location.search.includes('demo');
-async function api(o){const r=await(await fetch(AULA_CONFIG.API_URL,{method:'POST',body:JSON.stringify(o)})).json();if(!r.ok)throw Error(r.error);return r}
+async function api(o){const r=await(await fetch(AULA_CONFIG.API_URL,{method:'POST',body:JSON.stringify(o)})).json();if(!r.ok)throw Object.assign(Error(r.error),{codigo:r.codigo});return r}
 $('gr').onchange=async()=>{$('msg').textContent='Cargando…';try{const r=await api({accion:'padresLista',grupo:$('gr').value});$('es').innerHTML='<option value="">Estudiante…</option>'+r.estudiantes.map(e=>`<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join('');$('msg').textContent=''}catch(e){$('msg').textContent='No se pudo cargar la lista: '+e.message}};
-$('ver').onclick=async()=>{if(!$('es').value)return $('msg').textContent='Elija grado, estudiante y escriba el código.';$('msg').textContent='Cargando…';try{pintar(await api({accion:'padresVer',id:$('es').value,codigo:$('co').value}));$('msg').textContent=''}catch(e){$('msg').textContent=e.message}};
+async function ver(){if(!$('es').value)return $('msg').textContent='Elija grado, estudiante y escriba la clave.';$('msg').textContent='Cargando…';$('info').innerHTML='';try{await pintar(await api({accion:'padresVer',id:$('es').value,codigo:$('co').value}));$('nueva').hidden=true;$('msg').textContent=''}catch(e){$('nueva').hidden=e.codigo!=='cambiar';$('msg').textContent=e.message}}
+$('ver').onclick=ver;
+$('es').onchange=()=>{$('nueva').hidden=true;$('co').value=$('n1').value=$('n2').value='';$('info').innerHTML='';$('msg').textContent=''};
+$('guardar').onclick=async()=>{const n=$('n1').value;if(!/^\d{4}$/.test(n)||n!==$('n2').value)return $('msg').textContent='Escriba 4 números y repítalos igual.';try{await api({accion:'padresCambiar',id:$('es').value,codigo:$('co').value,nuevo:n});$('co').value=n;await ver()}catch(e){$('msg').textContent=e.message}};
 const prom=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,barra=p=>`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`;
 async function pintar(d){
  const S=d.semanas.sort((a,b)=>a.materia.localeCompare(b.materia)||a.periodo-b.periodo||a.semana-b.semana);

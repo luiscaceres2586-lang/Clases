@@ -909,7 +909,7 @@ var RUTAS = {
   buzon: accionBuzon, buzonLeido: accionBuzonLeido, docAnotar: accionDocAnotar, docResumen: accionDocResumen,
   diagGuardar: accionDiagGuardar, docDiagnostico: accionDocDiagnostico,
   latido: accionLatido, tiempo: accionTiempo, docAsistenciaManual: accionDocAsistenciaManual, docRevisarAsistencia: accionDocRevisarAsistencia, docAviso: accionDocAviso, docAnotEstado: accionDocAnotEstado, docPeriodos: accionDocPeriodos, docPeriodoGuardar: accionDocPeriodoGuardar,
-  padresLista: accionPadresLista, padresVer: accionPadresVer,
+  padresLista: accionPadresLista, padresVer: accionPadresVer, padresCambiar: accionPadresCambiar, docPadrePin: accionDocPadrePin,
   config: accionConfig, docConfig: accionDocConfig, docTele: accionDocTele, docVidas: accionDocVidas, docAvatar: accionDocAvatar, docXP: accionDocXP, docPerfil: accionDocPerfil, docCargarLista: accionDocCargarLista
 };
 

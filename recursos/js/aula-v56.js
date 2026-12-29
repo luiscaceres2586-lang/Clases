@@ -39,7 +39,7 @@ function poner(){
  const sb=document.getElementById('sidebar');if(sb&&!sb.querySelector(':scope>.v-salir'))sb.prepend(boton('💾 Guardar y salir',()=>salir(true)));
  const pm=document.querySelector('.am-panel');if(pm&&!pm.querySelector('.v-salir'))pm.prepend(boton('💾 Guardar y salir',()=>salir(true)));
  const n=document.querySelector('.conf-box .conf-name-badge.ok');if(n&&!n.parentNode.querySelector('.v-nosoy'))(n.parentNode.querySelector(".mbtn")||n).after(boton('🚪 No soy yo: cerrar sesión',()=>salir(false),'mbtn v-nosoy'));
- const uno=st.slide===0;document.body.classList.toggle('v-uno',uno);
+ const uno=typeof st!=='undefined'&&st.slide===0&&!!document.getElementById('v51');document.body.classList.toggle('v-uno',uno);
  const v=document.getElementById('v51');if(uno&&v&&!v.querySelector('.v-meta')){const r=v.querySelector('.v-ruta');if(r)r.previousElementSibling.textContent='Los 5 temas de hoy';
   if(/semana1_mat4_p1/.test(location.pathname))v.insertAdjacentHTML('beforeend','<div class="v-meta"><i></i><p>Hoy lograrás leer, escribir y comparar números tan grandes como 999.999. ¡Pulsa «Siguiente»!</p></div>')}
 }

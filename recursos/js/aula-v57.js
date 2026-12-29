@@ -1,6 +1,6 @@
 /* Quiz más interactivo: arrastrar para lanzar, explosión, sacudida y racha. La nota la sigue poniendo la clase. */
 (function(){
-const sc=document.getElementById('slide-content');
+const sc=document.getElementById('slide-content');if(!sc||typeof SL==='undefined'||typeof st==='undefined')return;
 const J={quiz1:['✴️','Arrastra la shuriken hasta tu respuesta'],quiz2:['🥷','Arrastra al ninja hasta el portal'],evalFinal:['🔥','Arrastra la bola de fuego contra tu respuesta']};
 document.head.insertAdjacentHTML('beforeend',`<style>
 html body #alb{z-index:2147483250!important;overflow:auto}

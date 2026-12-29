@@ -3,9 +3,18 @@
 Clase guía: `periodo-1/aritmetica-4/semana1_mat4_p1.html`
 Versión documentada: commit `3e58169` (29/12/2026). **No es la definitiva**: seguirá cambiando.
 
-## Regla
-Las mejoras de forma de la clase guía pasan a todas las clases, áreas, grados y períodos **solo cuando el profe diga «actualiza el repo»**.
-Nunca se cambia la lección (textos, preguntas, respuestas). Cada área conserva su color e íconos.
+## Regla (29/12/2026, reemplaza «solo cuando el profe diga actualiza el repo»)
+Toda mejora de **forma** hecha para la clase guía pasa **automáticamente** a todas las clases semanales.
+El motor es `recursos/js/plantilla-maestra.js`: lo carga `aula-config.js` y este carga los módulos de su lista `FORMA`.
+
+| Cambio | Ejemplos | Dónde va |
+|---|---|---|
+| Forma | menú, botones, colores, letras, ventanas, animaciones, juegos genéricos, sesión | Módulo en `recursos/js/` agregado a `FORMA` |
+| Tema | textos, ejemplos, números, preguntas, teoría, imágenes propias de la lección | Solo en la clase. Nunca en `FORMA` |
+
+Un módulo de `FORMA`: no menciona datos del tema ni claves de una sola clase; comprueba que existan `SL`, `st` y
+`#slide-content` antes de usarlos; no cambia notas ni respuestas; se prueba en todas las clases antes de subir.
+Las mejoras de forma se escriben en módulos, **no** dentro del HTML de la guía (lo incrustado no se propaga).
 
 ## Inventario de la clase guía
 

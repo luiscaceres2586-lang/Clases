@@ -1762,7 +1762,7 @@
 },
 {
 "u": "recursos/js/aula-errores.js",
-"s": 2642
+"s": 2725
 },
 {
 "u": "recursos/js/aula-fx.js",
@@ -1883,6 +1883,10 @@
 {
 "u": "recursos/js/panel-clase.js",
 "s": 8922
+},
+{
+"u": "recursos/js/portada-3d.js",
+"s": 3620
 },
 {
 "u": "recursos/js/progreso-v2.js",

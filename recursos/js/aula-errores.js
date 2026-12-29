@@ -17,7 +17,8 @@
     var caja = b.parentNode, ops = [].slice.call(caja.querySelectorAll('.quiz-opt')), pos = ops.indexOf(b), ok = -1;
     ops.forEach(function (o, i) { if (esCorrecta(o, i) === true) ok = i; });
     if (ok < 0 || ok === pos) return;
-    var mc = caja.previousElementSibling, q = txt(mc).replace(/^❓\s*/, ''), ctx = mc && mc.previousElementSibling;
+    var mc = caja.previousElementSibling; while (mc && !mc.classList.contains('mc')) mc = mc.previousElementSibling;
+    var q = txt(mc).replace(/^❓\s*/, ''), ctx = mc && mc.previousElementSibling;
     if (!q) return;
     var cola = lee(KQ, []);
     cola.push({ token: ses.token, api: ses.api, clase: location.pathname.split('/').pop().replace('.html', ''), q: q.slice(0, 400),

@@ -1,15 +1,20 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel de familias · Profe Luis</title>
-<style>
-:root{--f:#eef3fb;--c:#fff;--t:#0b1440;--a:#1d4fd8;--n:#f59e0b;--l:#d7e0f2;--v:#15803d;--r:#b91c1c;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--f:#0b1028;--c:#151c3d;--t:#eef2ff;--a:#7ea2ff;--l:#2b3566;--v:#4ade80;--r:#f87171}}
-*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:16px;background:var(--f);color:var(--t);font:16px/1.5 Verdana,sans-serif}
-h1{font-size:1.5rem}h2{font-size:1.1rem;margin:28px 0 8px}section,.k{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px;margin:8px 0}
-select,input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--l);background:var(--c);color:var(--t);margin:4px 0;width:100%}
-button{cursor:pointer}.p{background:#1d4fd8;color:#fff}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.k b{display:block;font-size:1.7rem;color:var(--a)}
-.bar{height:12px;background:var(--l);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--n)}a{color:var(--a)}.ok{color:var(--v)}.no{color:var(--r)}small{opacity:.8}
-</style></head><body>
-<h1>Cómo va mi hijo o hija</h1><p>Consulta de solo lectura para familias · Colegio Integrado Simón Bolívar, sede San Martín.</p>
-<section id="entrar"><select id="gr"><option value="">Grado y grupo…</option><option>401</option><option>402</option><option>403</option><option>501</option><option>502</option></select>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel de familias · Profe Luis</title><link rel="stylesheet" href="recursos/css/fuentes.css"><style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#0b1440,#1d4fd8 320px,#c9f4ff 900px) #c9f4ff;color:#0b1440;font:16px/1.5 Nunito,sans-serif;min-height:100vh}
+.w{max-width:900px;margin:auto;padding:14px}header{display:flex;gap:12px;align-items:center;color:#fff}header img{width:64px}h1,h2,h3{font-family:'Fredoka One',Nunito,sans-serif;font-weight:400;margin:4px 0}
+section,.k{background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 6px 0 #0b144033}
+select,input,textarea,button{font:inherit;width:100%;padding:12px;margin:5px 0;border:2px solid #b8c8f0;border-radius:14px;background:#fff;color:#0b1440}
+button{cursor:pointer;font-weight:800}.p{background:#ffd23f;border-color:#e08a00;box-shadow:0 4px 0 #e08a00}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.k{text-align:center;margin:0}.k b{display:block;font:1.8rem 'Fredoka One',sans-serif}
+.ring{width:96px;height:96px;margin:6px auto;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#e5ebfa 0);display:grid;place-items:center}.ring span{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font:1.3rem 'Fredoka One',sans-serif}
+.hero{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.hero img{width:90px}.hero div{flex:1;min-width:200px}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{flex:1;width:auto}nav .on{background:#ff8a3d;color:#0b1440;border-color:#c75a10}
+.path{display:flex;flex-wrap:wrap;gap:10px}.n{width:104px;text-align:center;font-size:.8rem;text-decoration:none;color:inherit}.n i{display:grid;place-items:center;width:58px;height:58px;margin:auto;border-radius:50%;font:1.3rem 'Fredoka One',sans-serif;font-style:normal;background:#e5ebfa;border:4px solid #b8c8f0}
+.n.done i{background:#8ce99a;border-color:#2b8a3e}.n.now i{background:#ffd23f;border-color:#e08a00}.n.help i{background:#ffc9c9;border-color:#c92a2a}
+.cols{display:flex;gap:6px;align-items:flex-end;height:150px;overflow-x:auto}.cols div{min-width:44px;text-align:center;font-size:.75rem}.cols i{display:block;background:#2f6bff;border-radius:8px 8px 0 0}
+.m{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:85%;background:#e5ebfa;white-space:pre-wrap}.m.yo{margin-left:auto;background:#fff0b8}.ok{color:#186a2c}.no{color:#a51d1d}[hidden]{display:none!important}
+</style></head><body><div class="w">
+<header><img src="recursos/imagenes/escudo/escudo_simon-bolivar-300.png" alt="Escudo"><div><h1>Aula de familias</h1>Colegio Integrado Simón Bolívar, sede San Martín · Profe Luis</div></header>
+<section id="entrar"><h2>Entrar</h2><select id="gr"><option value="">Grado y grupo…</option><option>401</option><option>402</option><option>403</option><option>501</option><option>502</option></select>
 <select id="es"><option value="">Estudiante…</option></select><input id="co" type="password" inputmode="numeric" maxlength="4" placeholder="Clave de 4 números (la primera vez: 1111)"><button class="p" id="ver">Ver avances</button><div id="nueva" hidden><p>Cree su clave: 4 números que solo su familia conozca.</p><input id="n1" type="password" inputmode="numeric" maxlength="4" placeholder="Clave nueva"><input id="n2" type="password" inputmode="numeric" maxlength="4" placeholder="Repita la clave nueva"><button class="p" id="guardar">Guardar clave y entrar</button></div><p id="msg" role="status"></p></section>
 <main id="info"></main>
 <script src="recursos/js/aula-config.js"></script>
@@ -21,36 +26,43 @@ async function ver(){if(!$('es').value)return $('msg').textContent='Elija grado,
 $('ver').onclick=ver;
 $('es').onchange=()=>{$('nueva').hidden=true;$('co').value=$('n1').value=$('n2').value='';$('info').innerHTML='';$('msg').textContent=''};
 $('guardar').onclick=async()=>{const n=$('n1').value;if(!/^\d{4}$/.test(n)||n!==$('n2').value)return $('msg').textContent='Escriba 4 números y repítalos igual.';try{await api({accion:'padresCambiar',id:$('es').value,codigo:$('co').value,nuevo:n});$('co').value=n;await ver()}catch(e){$('msg').textContent=e.message}};
-const prom=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,barra=p=>`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`;
+const prom=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const AV=['01-nina-trenzas','02-nino-gafas','03-nina-coletas','04-nino-audifonos','05-nina-diadema','06-nino-gorra','07-nina-afro','08-nino-pecas','09-nina-rizos','10-nino-astronauta'];
+const titulo=s=>s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
+const ring=(p,c,t)=>`<div class="ring" style="--p:${p};--c:${c}"><span>${t}</span></div>`;
 async function pintar(d){
- const S=d.semanas.sort((a,b)=>a.materia.localeCompare(b.materia)||a.periodo-b.periodo||a.semana-b.semana);
- const notas=S.filter(s=>s.nota>0),P=prom(notas.map(s=>s.nota)),av=prom(S.map(s=>s.avance)),horas=d.dias.reduce((s,x)=>s+x.seg,0)/3600;
- const temas={};let cuad=[];try{cuad=(await(await fetch('cuadernos/indice.json')).json()).cuadernos}catch(e){}
- const g=+d.grupo[0];cuad=cuad.filter(c=>c.grado===g);
- const info=s=>{const m=/_(mat|tec)\d_p\d/.exec(s.clave),c=m&&cuad.find(c=>c.area===m[1]&&c.periodo===s.periodo);return c&&c.semanas.find(w=>w.n===s.semana)||{}};
- S.forEach(s=>{const w=info(s);s.tema=w.tema||'Semana '+s.semana;s.pdf=w.pdf});
- const lista=a=>a.map(s=>esc(s.materia+': '+s.tema)).join('; ');
- const fuertes=notas.filter(s=>s.nota>=4),flojas=notas.filter(s=>s.nota<3.5),pend=S.filter(s=>s.avance<100);
- const primero=esc(d.nombre);
- let h=`<h2>${primero} · grupo ${esc(d.grupo)}</h2><div class="g">
- <div class="k">Nota promedio<b>${notas.length?P.toFixed(1):'–'}</b>sobre 5</div><div class="k">Avance<b>${Math.round(av)}%</b>${barra(av)}</div>
- <div class="k">Tiempo en clase<b>${horas.toFixed(1)} h</b>registradas</div><div class="k">Puesto en el grupo<b>${d.puesto}</b>de ${d.total}, por promedio</div></div>
- <section><h2>Cómo va</h2><p>${!notas.length?'Todavía no tiene notas registradas.':`${primero} tiene un desempeño ${P>=4.6?'superior':P>=4?'alto':P>=3?'básico':'bajo'}.`}</p>
- ${fuertes.length?`<p class="ok">Fortalezas: ${lista(fuertes)}.</p>`:''}${flojas.length?`<p class="no">Le ha costado: ${lista(flojas)}.</p>`:''}${pend.length?`<p>Sin terminar: ${lista(pend)}.</p>`:''}</section>
- <section><h2>Apoyo desde la casa</h2><ul>${(flojas.concat(pend)).slice(0,3).map(s=>`<li>Pídale que le explique con un ejemplo «${esc(s.tema)}» y repasen juntos el cuaderno de esa semana.</li>`).join('')}<li>Dediquen 15 minutos al día a repasar y felicite el esfuerzo, no solo la nota.</li></ul></section>
- <section><h2>Semana por semana</h2>${S.map(s=>`<p><b>${esc(s.materia)} · período ${s.periodo}, semana ${s.semana}</b><br>${esc(s.tema)}<br>Nota ${s.nota||'–'} · ${s.aciertos} bien y ${Math.max(0,s.preguntas-s.aciertos)} mal de ${s.preguntas} · avance ${s.avance}% ${s.pdf?`· <a href="${esc(s.pdf)}" target="_blank" rel="noopener">Abrir cuaderno</a>`:''}</p>${barra(s.avance)}`).join('')||'<p>Aún no ha comenzado ninguna clase.</p>'}</section>
- <section><h2>Todos los cuadernos del grado</h2>${cuad.map(c=>`<details><summary>${esc(c.titulo)} · período ${c.periodo}</summary>${c.semanas.map(w=>`<p><a href="${esc(w.pdf)}" target="_blank" rel="noopener">Semana ${w.n}: ${esc(w.tema)}</a></p>`).join('')}</details>`).join('')}</section>
- <section><h2>Cuándo entró a clase</h2>${[...d.dias].sort((a,b)=>b.dia.localeCompare(a.dia)).map(x=>`<p>${esc(x.dia)}: ${Math.round(x.seg/60)} min (última actividad registrada ${esc(x.hora||'–')})</p>`).join('')||'<p>Sin registros de tiempo.</p>'}
- ${d.asistencia.length?'<h2>Asistencia</h2>'+d.asistencia.map(a=>`<p>${esc(a.fecha)}: ${esc(a.estado)}</p>`).join(''):''}</section>
- ${d.mensajes.length?'<section><h2>Mensajes del Profe</h2>'+d.mensajes.map(m=>`<p>${esc(m.fecha)} · ${esc(m.tipo)}: ${esc(m.mensaje)}</p>`).join('')+'</section>':''}
- <section><h2>Práctica sin nota</h2><p>Preguntas de los temas que conviene reforzar.</p><button class="p" id="quiz">Empezar práctica</button><div id="q"></div></section><p><small>Datos consultados: ${esc(d.hora)}</small></p>`;
- $('info').innerHTML=h;
- $('quiz').onclick=async()=>{const base=(flojas.length?flojas:notas.filter(s=>s.aciertos<s.preguntas).concat(pend));let qs=[];
+ let cuad=[];try{cuad=(await(await fetch('cuadernos/indice.json')).json()).cuadernos}catch(e){}
+ cuad=cuad.filter(c=>c.grado===+d.grupo[0]);
+ const area=s=>(/_(mat|tec)\d_p/.exec(s.clave)||[])[1];
+ const S=d.semanas.filter(s=>area(s)&&!/diagnostico/.test(s.clave));
+ S.forEach(s=>{const c=cuad.find(c=>c.area===area(s)&&c.periodo===s.periodo),w=c&&c.semanas.find(w=>w.n===s.semana)||{};s.tema=w.tema||'Semana '+s.semana});
+ const hechas=S.filter(s=>s.avance>=80),curso=S.filter(s=>s.avance>0&&s.avance<80),fuertes=hechas.filter(s=>s.nota>=4),flojas=hechas.filter(s=>s.nota<3.5);
+ const P=prom(hechas.map(s=>s.nota)),av=Math.round(prom(S.map(s=>s.avance))),min=Math.round(d.dias.reduce((a,x)=>a+x.seg,0)/60),nom=titulo(d.nombre),corto=esc(nom.split(' ')[0]);
+ const estado=!hechas.length?['¡Está empezando el camino!',`${corto} está dando sus primeros pasos. La nota se valora cuando termine su primera clase.`]:P>=4.6?['¡Va excelente!','Domina lo que ha recorrido.']:P>=4?['¡Va muy bien!','Comprende bien lo que ha recorrido.']:P>=3?['Va avanzando','Cumple lo básico y puede mejorar con repaso.']:['Necesita un empujón','En las clases que ya terminó le conviene repasar con ayuda.'];
+ const temas=a=>a.map(s=>`<li>${esc(s.tema)}</li>`).join('');
+ const camino=cuad.filter(c=>S.some(s=>area(s)===c.area&&s.periodo===c.periodo));
+ const porDia={};d.dias.forEach(x=>porDia[x.dia]=(porDia[x.dia]||0)+x.seg/60);const dd=Object.keys(porDia).sort().slice(-10),max=Math.max(1,...dd.map(k=>porDia[k]));
+ const repasar=[...flojas,...curso].slice(0,3);
+ $('entrar').hidden=true;
+ $('info').innerHTML=`<section class="hero"><img src="recursos/imagenes/avatares/avatares_avatar-${AV[(d.avatar||1)-1]||AV[0]}.png" alt=""><div><h2>${esc(nom)}</h2>Grupo ${esc(d.grupo)}<h3>${estado[0]}</h3>${estado[1]}</div><img src="recursos/imagenes/portada/portada_cohete-despegando.png" alt=""></section>
+ <nav>${['Resumen','Camino','En casa','Tiempo','Mensajes'].map((t,i)=>`<button data-t="${i}">${t}</button>`).join('')}</nav>
+ <div class="t"><div class="g"><div class="k">Clases terminadas${ring(S.length?hechas.length/S.length*100:0,'#2b8a3e',hechas.length)}de ${S.length} iniciadas</div><div class="k">Avance en ellas${ring(av,'#ff8a3d',av+'%')}</div><div class="k">Nota${ring(P*20,'#2f6bff',hechas.length?P.toFixed(1):'⏳')}${hechas.length?'de clases terminadas':'aún en camino'}</div><div class="k">Puesto en el grupo<b>${hechas.length?'🏅 '+d.puesto:'🚀'}</b>${hechas.length?'de '+d.total:'aparece al terminar una clase'}</div></div>
+ ${fuertes.length?`<section><h3>⭐ Sus fortalezas</h3><ul>${temas(fuertes)}</ul></section>`:''}${flojas.length?`<section><h3>💪 Para reforzar</h3><ul>${temas(flojas)}</ul></section>`:''}${curso.length?`<section><h3>🛤️ Está trabajando en</h3><ul>${temas(curso)}</ul></section>`:''}</div>
+ <div class="t">${camino.map(c=>`<section><h3>${c.icono} ${esc(c.titulo)} · período ${c.periodo}</h3><div class="path">${c.semanas.map(w=>{const s=S.find(s=>area(s)===c.area&&s.periodo===c.periodo&&s.semana===w.n),k=!s||!s.avance?'':s.avance<80?'now':s.nota<3.5?'help':'done';return `<a class="n ${k}" href="${esc(w.pdf)}" target="_blank" rel="noopener"><i>${k==='done'?'✓':w.n}</i>${esc(w.tema)}<br>${s&&s.avance?(s.avance>=80?'Nota '+s.nota:s.avance+'% recorrido'):'Por recorrer'}</a>`}).join('')}</div><small>Toque una semana para abrir su cuaderno. Verde: lograda. Amarillo: en camino. Rojo: repasar.</small></section>`).join('')||'<section>El camino aparece cuando empiece su primera clase.</section>'}</div>
+ <div class="t"><section><h3>🏠 Cómo apoyar esta semana</h3><ul>${repasar.map(s=>`<li>Pídale que le explique con un ejemplo <b>${esc(s.tema)}</b>.</li>`).join('')}<li>15 minutos de repaso al día ayudan más que una jornada larga.</li><li>Pregúntele qué aprendió hoy y felicite su esfuerzo.</li></ul></section><section><h3>🎯 Práctica sin nota</h3><button class="p" id="quiz">Empezar práctica</button><div id="q"></div></section></div>
+ <div class="t"><section><h3>⏱️ ${min} minutos de trabajo registrados</h3><div class="cols">${dd.map(k=>`<div>${Math.round(porDia[k])} min<i style="height:${porDia[k]/max*90}px"></i>${k.slice(8)}/${k.slice(5,7)}</div>`).join('')||'Sin registros todavía.'}</div></section>${d.asistencia.length?`<section><h3>📅 Asistencia</h3>${d.asistencia.map(a=>`<p>${esc(a.fecha)}: ${esc(a.estado)}</p>`).join('')}</section>`:''}</div>
+ <div class="t"><section><h3>💬 Hable con el Profe Luis</h3>${d.mensajes.map(m=>`<div class="m">📌 ${esc(m.fecha)} · ${esc(m.tipo)}\n${esc(m.mensaje)}</div>`).join('')}<div id="chat"></div><textarea id="txt" rows="3" maxlength="500" placeholder="Escriba su mensaje"></textarea><button class="p" id="env">Enviar al Profe</button><p id="em" role="status"></p></section></div>
+ <button id="salir">Salir</button>`;
+ const T=[...document.querySelectorAll('.t')],B=[...document.querySelectorAll('nav button')],ir=i=>{T.forEach((t,j)=>t.hidden=i!==j);B.forEach((b,j)=>b.className=i===j?'on':'')};B.forEach((b,i)=>b.onclick=()=>ir(i));ir(0);
+ const chat=d.chat||[],verChat=()=>$('chat').innerHTML=chat.map(m=>`<div class="m ${m.de==='familia'?'yo':''}"><small>${m.de==='familia'?'Usted':'Profe Luis'} · ${esc(m.fecha)}</small>\n${esc(m.texto)}</div>`).join('');verChat();
+ $('env').onclick=async()=>{const texto=$('txt').value.trim();if(!texto||DEMO)return;$('env').disabled=true;try{const r=await api({accion:'padresMensaje',id:$('es').value,codigo:$('co').value,texto});chat.push({de:'familia',texto,fecha:r.fecha});verChat();$('txt').value='';$('em').textContent='Mensaje enviado.'}catch(e){$('em').textContent=e.message}$('env').disabled=false};
+ $('salir').onclick=()=>location.reload();
+ $('quiz').onclick=async()=>{const base=flojas.concat(curso);let qs=[];
   for(const s of (base.length?base:S)){try{const j=await(await fetch('contenido/'+s.clave.replace(/^[lict]\./,'').match(/(semana|diagnostico)\w*_p\d/)[0]+'.json')).json();j.slides.forEach(x=>qs.push(...(x.preguntas||[])))}catch(e){}}
   qs=qs.sort(()=>Math.random()-.5).slice(0,6);
   $('q').innerHTML=qs.length?qs.map((q,i)=>`<div class="k"><p>${i+1}. ${esc(q.enunciado)}</p>${q.opciones.map((o,k)=>`<button data-q="${i}" data-o="${k}">${esc(o.texto)}</button>`).join('')}<p id="r${i}"></p></div>`).join(''):'<p>Todavía no hay preguntas de práctica para estos temas.</p>';
   $('q').onclick=e=>{const b=e.target.dataset;if(!b.q)return;const o=qs[b.q].opciones[b.o];$('r'+b.q).className=o.correcta?'ok':'no';$('r'+b.q).textContent=o.correcta?'¡Muy bien!':'Casi. '+(o.porQue||'Inténtelo otra vez.')}}
 }
 if(DEMO){$('entrar').hidden=true;const s=(w,n,a)=>({clave:`semana${w}_tec4_p1`,materia:'Tecnología',periodo:1,semana:w,avance:a,aciertos:Math.round(n*2),preguntas:10,nota:n});
- pintar({nombre:'Estudiante de ejemplo',grupo:'401',puesto:5,total:30,hora:'ejemplo',semanas:[s(1,4.6,100),s(2,3,100),s(3,3.8,60)],dias:[{dia:'2026-02-10',seg:2400,hora:'08:45'}],asistencia:[],mensajes:[]})}
+ pintar({nombre:'Estudiante de ejemplo',avatar:3,chat:[],grupo:'401',puesto:5,total:30,hora:'ejemplo',semanas:[s(1,4.6,100),s(2,3,100),s(3,3.8,60)],dias:[{dia:'2026-02-10',seg:2400,hora:'08:45'}],asistencia:[],mensajes:[]})}
 </script></body></html>

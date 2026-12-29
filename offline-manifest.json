@@ -2,7 +2,7 @@
 "nucleo": [
 {
 "u": "index.html",
-"s": 148382
+"s": 148524
 },
 {
 "u": "listas/lista.js",
@@ -1729,20 +1729,28 @@
 "s": 11878
 },
 {
+"u": "recursos/js/aula-cierre.js",
+"s": 1554
+},
+{
 "u": "recursos/js/aula-config.js",
-"s": 5706
+"s": 6007
 },
 {
 "u": "recursos/js/aula-contexto.js",
 "s": 11420
 },
 {
+"u": "recursos/js/aula-contraste.js",
+"s": 1365
+},
+{
 "u": "recursos/js/aula-cuadernos-datos.js",
-"s": 37639
+"s": 39538
 },
 {
 "u": "recursos/js/aula-cuadernos.js",
-"s": 16583
+"s": 16701
 },
 {
 "u": "recursos/js/aula-diag-tarjeta.js",
@@ -1754,7 +1762,7 @@
 },
 {
 "u": "recursos/js/aula-fx.js",
-"s": 23447
+"s": 23446
 },
 {
 "u": "recursos/js/aula-guias.js",
@@ -1830,7 +1838,7 @@
 },
 {
 "u": "recursos/js/aula-v56.js",
-"s": 4685
+"s": 4723
 },
 {
 "u": "recursos/js/aula-visual.js",
@@ -1866,7 +1874,7 @@
 },
 {
 "u": "recursos/js/panel-clase.js",
-"s": 6407
+"s": 8922
 },
 {
 "u": "recursos/js/progreso-v2.js",
@@ -1874,7 +1882,7 @@
 },
 {
 "u": "recursos/js/quiz-juegos.js",
-"s": 5090
+"s": 7284
 },
 {
 "u": "recursos/js/selector-niveles.js",
@@ -1882,7 +1890,7 @@
 },
 {
 "u": "recursos/js/ui-semana1.js",
-"s": 13689
+"s": 13865
 },
 {
 "u": "recursos/js/xlsx-mini.js",
@@ -1909,11 +1917,11 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 1618765
+"s": 1618839
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 1435621
+"s": 1489444
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_historia.html",

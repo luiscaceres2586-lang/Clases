@@ -288,7 +288,7 @@ c('tec5_p4_s5', 'Pioneros de internet',
 
 # ───────── PERÍODO 1 ─────────
 c('mat4_p1_s1', 'Números de seis cifras',
-  ['Son números que van desde 100.000 hasta 999.999. Se escriben con seis cifras, que se agrupan en dos partes: los miles y las unidades. Nos sirven para contar y nombrar cantidades grandes.', 'Lo más importante: cada cifra vale según el lugar que ocupa.'],
+  ['Son números de **100.000 a 999.999**, agrupados en **miles** y **unidades**. Cada cifra vale según el lugar que ocupa.', '**Para leer:** di los miles, la palabra «mil» y las unidades. El **cero** guarda un lugar vacío: 305.020.', '**Para comparar:** es mayor el que tiene más cifras; si tienen igual cantidad, decide la primera cifra distinta desde la izquierda.', '**Para ordenar:** de menor a mayor es ascendente; de mayor a menor, descendente.'],
   '¿Dónde lo usamos? En los precios: una bicicleta cuesta $450.000 (cuatrocientos cincuenta mil pesos).',
   ['Escribe con cifras: ciento veinte mil trescientos cuarenta.', '¿Cuánto vale el 7 en 270.419?', 'Descompón: a) 640.200   b) 502.040', 'Compara con <, > o =:   a) 98.765 ___ 100.000   b) 250.300 ___ 250.030', 'Ordena de menor a mayor: 450.000 – 45.000 – 405.000 – 540.000'],
   [],

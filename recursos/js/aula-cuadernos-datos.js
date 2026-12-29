@@ -461,11 +461,9 @@ window.AULA_CUADERNOS = {
  "mat4_p1_s1": {
   "tema": "Números de seis cifras",
   "teoria": [
-   "Son números que van desde 100.000 hasta 999.999. Se escriben con seis cifras, que se agrupan en dos partes: los miles y las unidades. Nos sirven para contar y nombrar cantidades grandes.",
-   "Lo más importante: cada cifra vale según el lugar que ocupa.",
-   "**Para leer:** primero los miles, di **«mil»** y luego las unidades: 345.678 es «trescientos cuarenta y cinco mil seiscientos setenta y ocho».",
-   "**El cero** guarda un lugar vacío: en 305.020 no hay decenas de mil.",
-   "**Para comparar,** mira de izquierda a derecha: decide la primera cifra distinta. Si uno tiene más cifras, es mayor.",
+   "Son números de **100.000 a 999.999**, agrupados en **miles** y **unidades**. Cada cifra vale según el lugar que ocupa.",
+   "**Para leer:** di los miles, la palabra «mil» y las unidades. El **cero** guarda un lugar vacío: 305.020.",
+   "**Para comparar:** es mayor el que tiene más cifras; si tienen igual cantidad, decide la primera cifra distinta desde la izquierda.",
    "**Para ordenar:** de menor a mayor es ascendente; de mayor a menor, descendente."
   ],
   "formulas": [],

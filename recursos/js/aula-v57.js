@@ -3,6 +3,10 @@
 const sc=document.getElementById('slide-content');
 const J={quiz1:['✴️','Arrastra la shuriken hasta tu respuesta'],quiz2:['🥷','Arrastra al ninja hasta el portal'],evalFinal:['🔥','Arrastra la bola de fuego contra tu respuesta']};
 document.head.insertAdjacentHTML('beforeend',`<style>
+html body #alb{z-index:2147483250!important;overflow:auto}
+html body #alb>div{margin-top:12px!important;margin-bottom:12px!important;max-height:calc(100vh - 24px);overflow:auto}
+body.v-uno #cq-aviso{display:none!important}
+html body #cq-aviso{top:56px!important;bottom:auto!important;right:90px!important;left:auto!important;max-width:220px}
 .v-lanza{text-align:center;margin:10px 0 4px;color:#1e2a5a;font-weight:800}
 .v-ficha{display:block;margin:0 auto 4px;width:84px;height:84px;border-radius:50%;font-size:44px;border:4px solid #fff;background:radial-gradient(#ffe27a,#f59e0b);box-shadow:0 0 0 4px #7c3aed,0 6px 14px #0006;cursor:grab;touch-action:none;animation:v-late 1.2s ease-in-out infinite}
 .v-vuela{position:fixed!important;margin:0!important;z-index:2147483300;pointer-events:none;animation:v-gira .6s linear infinite!important}

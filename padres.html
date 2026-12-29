@@ -109,6 +109,17 @@ function extras(d,x){
  ta.onclick=async e=>{const i=e.target.dataset.a;if(i===undefined)return;e.target.disabled=true;try{if(!DEMO)await api({accion:'padresEnterado',id:$('es').value,codigo:$('co').value,aviso:av[i].aviso});av[i].leido=true;ver()}catch(x){e.target.textContent=x.message;e.target.disabled=false}};
  const imp=document.createElement('button');imp.id='imp';imp.textContent='🖨️ Imprimir o guardar resumen en PDF';imp.onclick=()=>print();T[0].append(imp);
 }
+function extra2(d,T){
+ const nueva=h=>{const e=document.createElement('section');e.innerHTML=h;return e},err=d.errores||[],exc=d.excusas||[];
+ const p=nueva(`<h3>🧠 Preguntas que le han costado</h3>${err.length?'<p>Son las que falló en clase. Inténtenlo juntos; aquí no hay nota.</p>'+err.map((e,i)=>`<div class="per" data-e="${i}"><small>${esc(e.clase.replace(/_(mat|tec).*/,'').replace('semana','Semana '))} · ${/_tec/.test(e.clase)?'Tecnología':'Aritmética'}</small>${e.ctx?`<p><small>${esc(e.ctx)}</small></p>`:''}<p><b>${esc(e.q)}</b></p>${e.ops.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}<p role="status"></p></div>`).join(''):'<p>Aún no hay preguntas falladas registradas.</p>'}`);
+ p.onclick=ev=>{const b=ev.target.closest('[data-k]');if(!b)return;const c=b.closest('[data-e]'),e=err[c.dataset.e],bien=+b.dataset.k===e.ok,r=c.lastElementChild;r.className=bien?'ok':'no';r.textContent=bien?'¡Muy bien! 🎉 La respuesta es: '+e.ops[e.ok]:'Todavía no. Lean otra vez la pregunta y prueben otra opción.'};
+ T[2].prepend(p);
+ const hoy=new Date().toLocaleDateString('en-CA'),ic={Pendiente:'⏳',Aprobada:'✅',Rechazada:'❌'};
+ const x=nueva(`<h3>📝 Excusa por inasistencia</h3><label for="exd">Día que faltó o faltará</label><input type="date" id="exd" value="${hoy}"><textarea id="exm" rows="3" maxlength="300" placeholder="Motivo"></textarea><button class="p">Enviar excusa al Profe</button><p role="status"></p><div></div>`),lista=x.lastElementChild,st=lista.previousElementSibling,b=x.querySelector('button');
+ const ver=()=>lista.innerHTML=exc.map(e=>`<div class="m">${ic[e.estado]||''} ${esc(e.dia.split('-').reverse().join('/'))} · ${esc(e.estado)}\n${esc(e.motivo)}</div>`).join('');ver();
+ b.onclick=async()=>{const dia=$('exd').value,motivo=$('exm').value.trim();if(!dia||!motivo)return st.textContent='Escriba la fecha y el motivo.';b.disabled=true;st.textContent='Enviando…';try{if(!DEMO)await api({accion:'padresExcusa',id:$('es').value,codigo:$('co').value,dia,motivo});exc.unshift({dia,motivo,estado:'Pendiente'});ver();$('exm').value='';st.textContent='Excusa enviada. El Profe la revisará.'}catch(e){st.textContent=e.message}b.disabled=false};
+ T[3].prepend(x);
+}
 const ring=(p,c,t)=>`<div class="ring" style="--p:${p};--c:${c}"><span>${t}</span></div>`;
 async function pintar(d){
  let cuad=[];try{cuad=(await(await fetch('cuadernos/indice.json')).json()).cuadernos}catch(e){}
@@ -138,6 +149,7 @@ async function pintar(d){
  $('env').onclick=async()=>{const texto=$('txt').value.trim();if(!texto||DEMO)return;$('env').disabled=true;try{const r=await api({accion:'padresMensaje',id:$('es').value,codigo:$('co').value,texto});chat.push({de:'familia',texto,fecha:r.fecha});verChat();$('txt').value='';$('em').textContent='Mensaje enviado.'}catch(e){$('em').textContent=e.message}$('env').disabled=false};
  $('salir').onclick=()=>location.reload();
  extras(d,{cuad,area,S,hechas,fuertes,min,porDia,ir,T,repasar});
+ extra2(d,T);
  $('quiz').onclick=async()=>{const base=flojas.concat(curso);let qs=[];
   for(const s of (base.length?base:S)){try{const j=await(await fetch('contenido/'+s.clave.replace(/^[lict]\./,'').match(/(semana|diagnostico)\w*_p\d/)[0]+'.json')).json();j.slides.forEach(x=>qs.push(...(x.preguntas||[])))}catch(e){}}
   qs=qs.sort(()=>Math.random()-.5).slice(0,6);
@@ -145,5 +157,5 @@ async function pintar(d){
   $('q').onclick=e=>{const b=e.target.dataset;if(!b.q)return;const o=qs[b.q].opciones[b.o];$('r'+b.q).className=o.correcta?'ok':'no';$('r'+b.q).textContent=o.correcta?'¡Muy bien!':'Casi. '+(o.porQue||'Inténtelo otra vez.')}}
 }
 if(DEMO){$('entrar').hidden=true;const s=(w,n,a)=>({clave:`semana${w}_tec4_p1`,materia:'Tecnología',periodo:1,semana:w,avance:a,aciertos:Math.round(n*2),preguntas:10,nota:n});
- pintar({nombre:'Estudiante de ejemplo',avatar:3,chat:[],avisos:[{aviso:'x',tipo:'Tarea',texto:'Traer el cuaderno de la semana 2.',dia:'2027-02-15',fecha:'ejemplo'}],grupo:'401',puesto:5,total:30,hora:'ejemplo',semanas:[s(1,4.6,100),s(2,3,100),s(3,3.8,60)],dias:[{dia:'2026-02-10',seg:2400,hora:'08:45'}],asistencia:[],mensajes:[]})}
+ pintar({nombre:'Estudiante de ejemplo',avatar:3,chat:[],excusas:[],errores:[{clase:'semana1_tec4_p1',q:'¿Cuál de estos es natural?',ctx:'',ops:['El reloj','El río'],ok:1}],avisos:[{aviso:'x',tipo:'Tarea',texto:'Traer el cuaderno de la semana 2.',dia:'2027-02-15',fecha:'ejemplo'}],grupo:'401',puesto:5,total:30,hora:'ejemplo',semanas:[s(1,4.6,100),s(2,3,100),s(3,3.8,60)],dias:[{dia:'2026-02-10',seg:2400,hora:'08:45'}],asistencia:[],mensajes:[]})}
 </script></body></html>

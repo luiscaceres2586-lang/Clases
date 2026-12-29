@@ -70,3 +70,6 @@ window.AULA_CONFIG = { PERIODO_ACTUAL: 1, PERIODOS_LISTOS: [1, 4], AVATARES: 8, 
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
 })();
+
+/* Preguntas falladas (aula-errores.js): se carga en las clases. */
+(function () { try { var yo = document.currentScript; if (!yo || !/\/periodo-\d\//.test(location.pathname)) return; var s = document.createElement('script'); s.src = yo.src.replace(/aula-config\.js.*$/, 'aula-errores.js?v=1'); document.head.appendChild(s); } catch (e) {} })();

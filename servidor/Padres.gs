@@ -61,7 +61,7 @@ function accionPadresVer(req) {
   var mensajes = D.anot.filter(function (a) { var t = _tipoExacto(a[A.TIPO]); return String(a[A.ID]) === id && t && t.v; })
     .map(function (a) { return { fecha: _txtF(a[A.FECHA]).slice(0, 10), tipo: String(a[A.TIPO]), mensaje: String(a[A.MENSAJE]) }; });
   return { ok: true, nombre: String(yo[P.NOMBRE] || yo[P.APODO]), grupo: grupo, puesto: orden.indexOf(id) + 1, total: orden.length, hora: horaStr(),
-    semanas: semanas, dias: dias, asistencia: _asistenciaDe(id), mensajes: mensajes, avisos: _avisosDe(grupo, id), avatar: Number(yo[P.AVATAR]) || 1, chat: _chat().filter(function (m) { return m.id === id; }) };
+    semanas: semanas, dias: dias, asistencia: _asistenciaDe(id), mensajes: mensajes, avisos: _avisosDe(grupo, id), errores: _erroresDe(id), excusas: _excusas().filter(function (e) { return e.id === id; }).reverse(), avatar: Number(yo[P.AVATAR]) || 1, chat: _chat().filter(function (m) { return m.id === id; }) };
 }
 
 /* ---- Mensajes familia ↔ docente ---- */
@@ -158,4 +158,90 @@ function _asistenciaDe(id) {
   if (!h || h.getLastRow() < 2) return [];
   return h.getRange(2, 1, h.getLastRow() - 1, ASIS.NC_A).getValues().filter(function (f) { return String(f[11]) === id; })
     .map(function (f) { return { fecha: _txtF(f[1]).slice(0, 10), estado: String(f[9] || '').trim() || String(f[7]) }; });
+}
+
+/* ---- Preguntas falladas ---- */
+function _hErr() { return _hojaFam('Errores familias', ['ID', 'Llave', 'Datos', 'Fecha']); }
+function accionErrorGuardar(req) {
+  var id = String(autenticar(req.token).p[P.ID]);
+  var d = { clase: String(req.clase).slice(0, 60), q: String(req.q || '').slice(0, 400), ctx: String(req.ctx || '').slice(0, 500),
+    ops: (req.ops || []).slice(0, 6).map(function (o) { return String(o).slice(0, 150); }), ok: Number(req.ok) };
+  if (!d.q || !(d.ok >= 0 && d.ok < d.ops.length)) throw new ErrorApi('Dato inválido.', 'dato');
+  var llave = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, d.clase + d.q, Utilities.Charset.UTF_8));
+  return conLock(function () {
+    var h = _hErr(), filas = _filasDe(h, 2), mias = [];
+    for (var i = 0; i < filas.length; i++) if (String(filas[i][0]) === id) { if (String(filas[i][1]) === llave) return { ok: true }; mias.push(i + 2); }
+    h.appendRow([id, llave, JSON.stringify(d), horaStr()]);
+    if (mias.length >= 60) h.deleteRow(mias[0]);
+    return { ok: true };
+  });
+}
+function _erroresDe(id) {
+  return _filasDe(_hErr(), 3).filter(function (f) { return String(f[0]) === id; }).slice(-30).reverse().map(function (f) { return JSON.parse(f[2]); });
+}
+/* ---- Excusas de inasistencia ---- */
+function _hExc() { return _hojaFam('Excusas familias', ['Excusa', 'Enviada', 'ID', 'Grupo', 'Estudiante', 'Día', 'Motivo', 'Estado']); }
+function _excusas() { return _filasDe(_hExc(), 8).map(function (f) { return { excusa: String(f[0]), fecha: _txtF(f[1]), id: String(f[2]), grupo: String(f[3]), nombre: String(f[4]), dia: _txtF(f[5]).slice(0, 10), motivo: String(f[6]), estado: String(f[7]) }; }); }
+function accionPadresExcusa(req) {
+  var id = String(req.id || ''), dia = String(req.dia || ''), motivo = String(req.motivo || '').trim().slice(0, 300).replace(/^[=+\-@]+/, '');
+  if (!_claveFamilia(id, req.codigo)) throw new ErrorApi('Cree una clave nueva para continuar.', 'cambiar');
+  if (!/^\d{4}-\d\d-\d\d$/.test(dia) || !motivo) throw new ErrorApi('Escriba la fecha y el motivo.', 'dato');
+  var dif = diasEntre(hoyStr(), dia);
+  if (!(dif >= -30 && dif <= 7)) throw new ErrorApi('Elija una fecha de los últimos 30 días o de la próxima semana.', 'dato');
+  return conLock(function () {
+    var mias = _excusas().filter(function (e) { return e.id === id; });
+    if (mias.some(function (e) { return e.dia === dia && e.estado !== 'Rechazada'; })) throw new ErrorApi('Ya hay una excusa para ese día.', 'dato');
+    if (mias.filter(function (e) { return e.estado === 'Pendiente'; }).length >= 5) throw new ErrorApi('Tiene 5 excusas sin revisar.', 'limite');
+    var j = cargarJugador(id);
+    _hExc().appendRow(['e' + aleatorio(8), horaStr(), id, String(j.p[P.GRUPO]), String(j.p[P.NOMBRE] || j.p[P.APODO]), dia, motivo, 'Pendiente']);
+    return { ok: true };
+  });
+}
+function accionDocExcusas(req) { _leerTokenDoc(req.token); return { ok: true, excusas: _excusas().reverse() }; }
+function accionDocExcusaResolver(req) {
+  _leerTokenDoc(req.token);
+  var e = _excusas().filter(function (x) { return x.excusa === String(req.excusa); })[0];
+  if (!e || e.estado !== 'Pendiente') throw new ErrorApi('Esa excusa ya fue revisada.', 'dato');
+  if (req.aprobar) {
+    var h = libro().getSheetByName(ASIS.HOJA_A);
+    if (!h) throw new ErrorApi('Falta activar la asistencia (menú → Planillas y buzón → Activar).', 'config');
+    var mats = _filasDe(h, ASIS.NC_A).filter(function (f) { return String(f[11]) === e.id && _txtF(f[1]).slice(0, 10) === e.dia; }).map(function (f) { return String(f[5]); });
+    if (!mats.length) mats = ['mat' + e.grupo.charAt(0), 'tec' + e.grupo.charAt(0)];
+    mats.forEach(function (m) { accionDocAsistenciaManual({ token: req.token, id: e.id, fecha: e.dia, mat: m, estado: 'Excusa' }); });
+  }
+  return conLock(function () {
+    var h = _hExc(), f = _filasDe(h, 1);
+    for (var i = 0; i < f.length; i++) if (String(f[i][0]) === e.excusa) h.getRange(i + 2, 8).setValue(req.aprobar ? 'Aprobada' : 'Rechazada');
+    return { ok: true };
+  });
+}
+/* ---- Resumen semanal por WhatsApp ---- */
+function _hTel() { return _hojaFam('Teléfonos familias', ['ID', 'Teléfono']); }
+function accionDocResumenFam(req) {
+  _leerTokenDoc(req.token);
+  var g = String(req.grupo), desde = Utilities.formatDate(new Date(ahora() - 7 * 86400000), CFG.ZONA, 'yyyy-MM-dd'), tel = {}, por = {};
+  _filasDe(_hTel(), 2).forEach(function (f) { tel[f[0]] = String(f[1]); });
+  leerTabla(hoja(CFG.HOJA_PERFILES), NC_P).forEach(function (f) {
+    if (f[P.ID] && String(f[P.GRUPO]) === g && f[P.ESTADO] !== 'Bloqueado') por[f[P.ID]] = { id: String(f[P.ID]), nombre: String(f[P.NOMBRE] || f[P.APODO]), tel: tel[f[P.ID]] || '', min: 0, clases: [], semana: {} };
+  });
+  var h = libro().getSheetByName(ASIS.HOJA_T);
+  if (h) _filasDe(h, 7).forEach(function (f) { var x = por[f[1]]; if (x && _txtF(f[3]).slice(0, 10) > desde) { x.min += (Number(f[5]) || 0) / 60; x.semana[f[2]] = true; } });
+  leerTabla(hoja(CFG.HOJA_NOTAS), NC_N).forEach(function (f) {
+    var x = por[f[N.ID]], d = f[N.DOCENTE]; if (!x) return;
+    x.clases.push({ clave: String(f[N.CLAVE]), materia: String(f[N.MATERIA]), semana: Number(f[N.SEMANA]) || 0, avance: Number(f[N.AVANCE]) || 0,
+      nota: (d !== '' && d != null && isFinite(Number(d))) ? Number(d) : Number(f[N.NOTA]) || 0 });
+  });
+  return { ok: true, estudiantes: Object.keys(por).map(function (k) { return por[k]; }).sort(function (a, b) { return a.nombre.localeCompare(b.nombre); }) };
+}
+function accionDocFamTel(req) {
+  _leerTokenDoc(req.token);
+  var id = String(req.id || ''), t = String(req.tel || '').replace(/\D/g, '');
+  if (t.length === 10) t = '57' + t;
+  if (t && (t.length < 11 || t.length > 15)) throw new ErrorApi('Número inválido: escriba los 10 dígitos del celular.', 'dato');
+  return conLock(function () {
+    var h = _hTel(), f = _filasDe(h, 1);
+    for (var i = 0; i < f.length; i++) if (String(f[i][0]) === id) { h.getRange(i + 2, 2).setValue(t); return { ok: true, tel: t }; }
+    h.appendRow([id, t]);
+    return { ok: true, tel: t };
+  });
 }

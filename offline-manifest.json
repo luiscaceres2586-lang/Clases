@@ -1734,7 +1734,7 @@
 },
 {
 "u": "recursos/js/aula-config.js",
-"s": 6007
+"s": 6354
 },
 {
 "u": "recursos/js/aula-contexto.js",
@@ -1759,6 +1759,10 @@
 {
 "u": "recursos/js/aula-diagnostico.js",
 "s": 36235
+},
+{
+"u": "recursos/js/aula-errores.js",
+"s": 2642
 },
 {
 "u": "recursos/js/aula-fx.js",

@@ -1,0 +1,53 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel de familias · Profe Luis</title>
+<style>
+:root{--f:#eef3fb;--c:#fff;--t:#0b1440;--a:#1d4fd8;--n:#f59e0b;--l:#d7e0f2;--v:#15803d;--r:#b91c1c;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--f:#0b1028;--c:#151c3d;--t:#eef2ff;--a:#7ea2ff;--l:#2b3566;--v:#4ade80;--r:#f87171}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:16px;background:var(--f);color:var(--t);font:16px/1.5 Verdana,sans-serif}
+h1{font-size:1.5rem}h2{font-size:1.1rem;margin:28px 0 8px}section,.k{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px;margin:8px 0}
+select,input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--l);background:var(--c);color:var(--t);margin:4px 0;width:100%}
+button{cursor:pointer}.p{background:#1d4fd8;color:#fff}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.k b{display:block;font-size:1.7rem;color:var(--a)}
+.bar{height:12px;background:var(--l);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--n)}a{color:var(--a)}.ok{color:var(--v)}.no{color:var(--r)}small{opacity:.8}
+</style></head><body>
+<h1>Cómo va mi hijo o hija</h1><p>Consulta de solo lectura para familias · Colegio Integrado Simón Bolívar, sede San Martín.</p>
+<section id="entrar"><select id="gr"><option value="">Grado y grupo…</option><option>401</option><option>402</option><option>403</option><option>501</option><option>502</option></select>
+<select id="es"><option value="">Estudiante…</option></select><input id="co" placeholder="Código que entregó el Profe" autocomplete="off"><button class="p" id="ver">Ver avances</button><p id="msg" role="status"></p></section>
+<main id="info"></main>
+<script src="recursos/js/aula-config.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),DEMO=location.search.includes('demo');
+async function api(o){const r=await(await fetch(AULA_CONFIG.API_URL,{method:'POST',body:JSON.stringify(o)})).json();if(!r.ok)throw Error(r.error);return r}
+$('gr').onchange=async()=>{$('msg').textContent='Cargando…';try{const r=await api({accion:'padresLista',grupo:$('gr').value});$('es').innerHTML='<option value="">Estudiante…</option>'+r.estudiantes.map(e=>`<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join('');$('msg').textContent=''}catch(e){$('msg').textContent='No se pudo cargar la lista: '+e.message}};
+$('ver').onclick=async()=>{if(!$('es').value)return $('msg').textContent='Elija grado, estudiante y escriba el código.';$('msg').textContent='Cargando…';try{pintar(await api({accion:'padresVer',id:$('es').value,codigo:$('co').value}));$('msg').textContent=''}catch(e){$('msg').textContent=e.message}};
+const prom=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,barra=p=>`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`;
+async function pintar(d){
+ const S=d.semanas.sort((a,b)=>a.materia.localeCompare(b.materia)||a.periodo-b.periodo||a.semana-b.semana);
+ const notas=S.filter(s=>s.nota>0),P=prom(notas.map(s=>s.nota)),av=prom(S.map(s=>s.avance)),horas=d.dias.reduce((s,x)=>s+x.seg,0)/3600;
+ const temas={};let cuad=[];try{cuad=(await(await fetch('cuadernos/indice.json')).json()).cuadernos}catch(e){}
+ const g=+d.grupo[0];cuad=cuad.filter(c=>c.grado===g);
+ const info=s=>{const m=/_(mat|tec)\d_p\d/.exec(s.clave),c=m&&cuad.find(c=>c.area===m[1]&&c.periodo===s.periodo);return c&&c.semanas.find(w=>w.n===s.semana)||{}};
+ S.forEach(s=>{const w=info(s);s.tema=w.tema||'Semana '+s.semana;s.pdf=w.pdf});
+ const lista=a=>a.map(s=>esc(s.materia+': '+s.tema)).join('; ');
+ const fuertes=notas.filter(s=>s.nota>=4),flojas=notas.filter(s=>s.nota<3.5),pend=S.filter(s=>s.avance<100);
+ const primero=esc(d.nombre);
+ let h=`<h2>${primero} · grupo ${esc(d.grupo)}</h2><div class="g">
+ <div class="k">Nota promedio<b>${notas.length?P.toFixed(1):'–'}</b>sobre 5</div><div class="k">Avance<b>${Math.round(av)}%</b>${barra(av)}</div>
+ <div class="k">Tiempo en clase<b>${horas.toFixed(1)} h</b>registradas</div><div class="k">Puesto en el grupo<b>${d.puesto}</b>de ${d.total}, por promedio</div></div>
+ <section><h2>Cómo va</h2><p>${!notas.length?'Todavía no tiene notas registradas.':`${primero} tiene un desempeño ${P>=4.6?'superior':P>=4?'alto':P>=3?'básico':'bajo'}.`}</p>
+ ${fuertes.length?`<p class="ok">Fortalezas: ${lista(fuertes)}.</p>`:''}${flojas.length?`<p class="no">Le ha costado: ${lista(flojas)}.</p>`:''}${pend.length?`<p>Sin terminar: ${lista(pend)}.</p>`:''}</section>
+ <section><h2>Apoyo desde la casa</h2><ul>${(flojas.concat(pend)).slice(0,3).map(s=>`<li>Pídale que le explique con un ejemplo «${esc(s.tema)}» y repasen juntos el cuaderno de esa semana.</li>`).join('')}<li>Dediquen 15 minutos al día a repasar y felicite el esfuerzo, no solo la nota.</li></ul></section>
+ <section><h2>Semana por semana</h2>${S.map(s=>`<p><b>${esc(s.materia)} · período ${s.periodo}, semana ${s.semana}</b><br>${esc(s.tema)}<br>Nota ${s.nota||'–'} · ${s.aciertos} bien y ${Math.max(0,s.preguntas-s.aciertos)} mal de ${s.preguntas} · avance ${s.avance}% ${s.pdf?`· <a href="${esc(s.pdf)}" target="_blank" rel="noopener">Abrir cuaderno</a>`:''}</p>${barra(s.avance)}`).join('')||'<p>Aún no ha comenzado ninguna clase.</p>'}</section>
+ <section><h2>Todos los cuadernos del grado</h2>${cuad.map(c=>`<details><summary>${esc(c.titulo)} · período ${c.periodo}</summary>${c.semanas.map(w=>`<p><a href="${esc(w.pdf)}" target="_blank" rel="noopener">Semana ${w.n}: ${esc(w.tema)}</a></p>`).join('')}</details>`).join('')}</section>
+ <section><h2>Cuándo entró a clase</h2>${[...d.dias].sort((a,b)=>b.dia.localeCompare(a.dia)).map(x=>`<p>${esc(x.dia)}: ${Math.round(x.seg/60)} min (última actividad registrada ${esc(x.hora||'–')})</p>`).join('')||'<p>Sin registros de tiempo.</p>'}
+ ${d.asistencia.length?'<h2>Asistencia</h2>'+d.asistencia.map(a=>`<p>${esc(a.fecha)}: ${esc(a.estado)}</p>`).join(''):''}</section>
+ ${d.mensajes.length?'<section><h2>Mensajes del Profe</h2>'+d.mensajes.map(m=>`<p>${esc(m.fecha)} · ${esc(m.tipo)}: ${esc(m.mensaje)}</p>`).join('')+'</section>':''}
+ <section><h2>Práctica sin nota</h2><p>Preguntas de los temas que conviene reforzar.</p><button class="p" id="quiz">Empezar práctica</button><div id="q"></div></section><p><small>Datos consultados: ${esc(d.hora)}</small></p>`;
+ $('info').innerHTML=h;
+ $('quiz').onclick=async()=>{const base=(flojas.length?flojas:notas.filter(s=>s.aciertos<s.preguntas).concat(pend));let qs=[];
+  for(const s of (base.length?base:S)){try{const j=await(await fetch('contenido/'+s.clave.replace(/^[lict]\./,'').match(/(semana|diagnostico)\w*_p\d/)[0]+'.json')).json();j.slides.forEach(x=>qs.push(...(x.preguntas||[])))}catch(e){}}
+  qs=qs.sort(()=>Math.random()-.5).slice(0,6);
+  $('q').innerHTML=qs.length?qs.map((q,i)=>`<div class="k"><p>${i+1}. ${esc(q.enunciado)}</p>${q.opciones.map((o,k)=>`<button data-q="${i}" data-o="${k}">${esc(o.texto)}</button>`).join('')}<p id="r${i}"></p></div>`).join(''):'<p>Todavía no hay preguntas de práctica para estos temas.</p>';
+  $('q').onclick=e=>{const b=e.target.dataset;if(!b.q)return;const o=qs[b.q].opciones[b.o];$('r'+b.q).className=o.correcta?'ok':'no';$('r'+b.q).textContent=o.correcta?'¡Muy bien!':'Casi. '+(o.porQue||'Inténtelo otra vez.')}}
+}
+if(DEMO){$('entrar').hidden=true;const s=(w,n,a)=>({clave:`semana${w}_tec4_p1`,materia:'Tecnología',periodo:1,semana:w,avance:a,aciertos:Math.round(n*2),preguntas:10,nota:n});
+ pintar({nombre:'Estudiante de ejemplo',grupo:'401',puesto:5,total:30,hora:'ejemplo',semanas:[s(1,4.6,100),s(2,3,100),s(3,3.8,60)],dias:[{dia:'2026-02-10',seg:2400,hora:'08:45'}],asistencia:[],mensajes:[]})}
+</script></body></html>

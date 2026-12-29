@@ -20,6 +20,22 @@ ${P} .quiz-opt::after{content:attr(data-n);position:absolute;top:4px;left:8px;wi
 ${P}.q0 .quiz-opt{border-radius:999px!important;border-color:#e8456b!important;background:radial-gradient(#fff 55%,#ffd7df 56% 68%,#fff 69% 80%,#ff9db0 81%)!important}
 ${P}.q1 .quiz-opt{border-radius:70px 70px 12px 12px!important;border:6px solid #38e0c8!important;background:radial-gradient(#fff 55%,#b9fff2)!important}
 ${P}.q2 .quiz-opt{border-radius:14px!important;background:linear-gradient(#fff,#ffe9b0)!important;border-color:#f07b00!important}
+/* Pregunta y respuestas juntas en una sola pantalla */
+#slide-content:has(.qj)>:is(.guia-escena,.slide-title,.slide-sub){display:none!important}
+#slide-content .quiz-ctx{margin:0 0 6px!important;padding:6px 14px!important;font-size:1rem!important;line-height:1.3!important;text-align:center}
+#slide-content .quiz-ctx br{display:none}
+#slide-content:has(.qj) .mc{margin:0 0 8px!important;padding:10px 16px!important;text-align:center}
+#slide-content:has(.qj) .mc p{margin:0!important;font-size:clamp(1.4rem,4.2vh,2.1rem)!important;font-weight:800!important;line-height:1.25!important;color:#182653!important}
+#slide-content .qa{height:66px!important;margin:0!important;border-radius:14px 14px 0 0}
+#slide-content .qa header{padding:4px;font-size:1rem}#slide-content .qa header small{font-size:.75rem}
+#slide-content .qa .h{height:60px!important;bottom:0}#slide-content .qa .j{height:60px!important;bottom:0}#slide-content .qa progress{top:auto;bottom:6px;right:80px;width:80px}
+${P}{padding:10px!important;gap:10px!important}
+${P} .quiz-opt,${P}.q0 .quiz-opt,${P}.q1 .quiz-opt,${P}.q2 .quiz-opt{display:flex!important;align-items:center;justify-content:center;gap:12px;min-height:clamp(62px,12vh,96px)!important;padding:8px 14px 8px 34px!important;font-size:clamp(1.25rem,3.6vh,1.8rem)!important;background:#fff!important;border-radius:18px!important}
+#slide-content:has(.qj)>:is(.quiz-ctx,.mc,.qa,.qj){width:100%;max-width:920px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+${P}{padding:8px!important;gap:8px!important}
+${P} .quiz-opt,${P}.q0 .quiz-opt,${P}.q1 .quiz-opt,${P}.q2 .quiz-opt{min-height:clamp(56px,10.5vh,84px)!important;padding:6px 14px 6px 50px!important}
+${P} .quiz-opt::after{top:50%;left:10px;transform:translateY(-50%);width:32px;height:32px;line-height:32px;text-align:center;font-size:1rem;font-weight:800;background:linear-gradient(#ffe57a,#ffc21f);color:#182653;border:2px solid #182653;box-shadow:0 3px 0 #18265355}
+@media(max-width:560px){${P}{grid-template-columns:1fr!important}#slide-content .qa{display:none}}
 </style>`);
 let quiz=-1,clave='';
 function montar(){
@@ -33,6 +49,7 @@ function montar(){
  const c=sc.textContent.match(/(\d+)\s*(?:\/|de)\s*(\d+)/),vida=c?c[2]-c[1]+1:1,max=c?+c[2]:1;
  caja.insertAdjacentHTML('beforebegin',`<div class="qa" style="background-image:url(${R}quiz/${m.bg}.webp)"><header>${m.t}<small>${m.d}</small></header><img class="h" src="${R}juego-ninja/personajes/antarez/mov_01.webp" alt="Antarez">${m.jefe?`<progress max="${max}" value="${vida}" aria-label="Vida del jefe"></progress><img class="j" src="${R}juego-ninja/jefe_sombra.webp" alt="Ninja sombra">`:''}</div>`);
  caja.querySelectorAll('.quiz-opt').forEach((x,i)=>x.dataset.n=i+1);
+ requestAnimationFrame(()=>(sc.querySelector('.quiz-ctx')||sc.querySelector('.mc'))?.scrollIntoView({block:'nearest'}));
 }
 function jugar(b){
  const caja=b.parentNode,m=M[+caja.className.match(/q(\d)/)[1]],h=sc.querySelector('.qa .h'),j=sc.querySelector('.qa .j');

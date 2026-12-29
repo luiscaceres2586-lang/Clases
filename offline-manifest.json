@@ -1854,7 +1854,7 @@
 },
 {
 "u": "recursos/js/dojo.js",
-"s": 4695
+"s": 4928
 },
 {
 "u": "recursos/js/indice-directo.js",
@@ -1883,6 +1883,10 @@
 {
 "u": "recursos/js/quiz-juegos.js",
 "s": 7284
+},
+{
+"u": "recursos/js/reto-glosario.js",
+"s": 4074
 },
 {
 "u": "recursos/js/selector-niveles.js",
@@ -1917,11 +1921,11 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 1618839
+"s": 1618844
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 1489444
+"s": 1489512
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_historia.html",
@@ -1933,27 +1937,27 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",
-"s": 1433733
+"s": 1433801
 },
 {
 "u": "periodo-1/aritmetica-4/semana4_mat4_p1.html",
-"s": 1472789
+"s": 1472857
 },
 {
 "u": "periodo-1/aritmetica-4/semana5_mat4_p1.html",
-"s": 1457652
+"s": 1457720
 },
 {
 "u": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
-"s": 1397710
+"s": 1397778
 },
 {
 "u": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
-"s": 1426947
+"s": 1427015
 },
 {
 "u": "periodo-1/aritmetica-4/semana8_mat4_p1.html",
-"s": 1437369
+"s": 1437437
 },
 {
 "u": "recursos/imagenes/incrustadas/01189c22eec7d0.webp",
@@ -2773,39 +2777,39 @@
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
-"s": 500346
+"s": 500354
 },
 {
 "u": "periodo-1/tecnologia-4/semana2_tec4_p1.html",
-"s": 496254
+"s": 496262
 },
 {
 "u": "periodo-1/tecnologia-4/semana3_tec4_p1.html",
-"s": 494292
+"s": 494300
 },
 {
 "u": "periodo-1/tecnologia-4/semana4_tec4_p1.html",
-"s": 495248
+"s": 495256
 },
 {
 "u": "periodo-1/tecnologia-4/semana5_tec4_p1.html",
-"s": 495642
+"s": 495650
 },
 {
 "u": "periodo-1/tecnologia-4/semana6_tec4_p1.html",
-"s": 494752
+"s": 494760
 },
 {
 "u": "periodo-1/tecnologia-4/semana7_tec4_p1.html",
-"s": 494015
+"s": 494023
 },
 {
 "u": "periodo-1/tecnologia-4/semana8_tec4_p1.html",
-"s": 493959
+"s": 493967
 },
 {
 "u": "periodo-1/tecnologia-4/semana9_tec4_p1.html",
-"s": 494600
+"s": 494608
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",

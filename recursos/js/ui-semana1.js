@@ -50,7 +50,7 @@ const habla=()=>{const v=window.speechSynthesis;if(!v)return;if(v.speaking)retur
  const u=new SpeechSynthesisUtterance(c.innerText.replace(/\p{Extended_Pictographic}/gu,''));u.lang='es-CO';u.rate=.9;v.speak(u)};
 const HITO={8:['Descubre','reconocer las 6 posiciones y leer números de seis cifras'],14:['Practica','descomponer, comparar y ordenar'],19:['Repasa','explicar lo que aprendiste. ¡Vas por el gran reto!']};
 /* el contenido propio de la semana 1 no se muestra en otras semanas */
-if(!/semana1_/.test(location.pathname))[L,RES,HITO].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));
+if(!/semana1_mat4_p1/.test(location.pathname))[L,RES,HITO].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));
 let previa=st.slide;
 function ayudas(){const g=document.getElementById('guia7');if(g&&!g.querySelector('.oir')){g.insertAdjacentHTML('beforeend','<button class="oir" aria-label="Escuchar la pantalla">🔊</button><button class="ej" aria-label="Ver ejemplo">💡</button>');g.querySelector('.oir').onclick=habla;g.querySelector('.ej').onclick=()=>L[st.slide]&&!document.getElementById('lec')&&leccion(st.slide)}
  const e=g?.querySelector('.ej');if(e)e.hidden=!L[st.slide];

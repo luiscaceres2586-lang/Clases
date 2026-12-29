@@ -62,7 +62,10 @@ ARIA: chat, voz, avatar arrastrable, lector del contenido de la clase, diccionar
 ## Cuidados
 - Varios módulos están hechos solo para esta semana (`v2js`, `v6extra`, `aula-v51` a `aula-v54`, `mejoras-semana1`): tienen textos e ids de matemáticas. No se copian tal cual; hay que generalizarlos.
 - `herramientas/construir_clase.py` **no** reproduce esta clase (se pierden menú, dojo y más). No usarlo para actualizar.
-- `herramientas/aplicar_plantilla.py` solo cubre 4° período 1 y salta las clases que ya tienen el menú.
+- `herramientas/aplicar_plantilla.py` agrega a cada clase solo las piezas comunes que le falten; si una pieza de la guía cambia dentro del HTML, hay que reemplazarla en las demás.
 
 ## Última sincronización
-Ninguna completa todavía.
+29/12/2026: parte común aplicada a las clases semanales con `herramientas/aplicar_plantilla.py`, partiendo de la guía en `3e58169`.
+
+Pendiente (necesita contenido propio de cada lección): ilustraciones y retos (`v2js`, `v6extra`, `aula-v51`, `aula-v52`, `aula-v54`), Profes héroes y «Pruébalo tú».
+Por revisar: Aritmética 5° (semana 1 de los períodos 1 y 4) no reconoce el perfil del portal; el botón «Pizarra» tapa parte del menú en Aritmética 4° del período 4.

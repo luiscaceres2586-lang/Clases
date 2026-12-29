@@ -22,13 +22,13 @@ async function salir(guardar){
  if(guardar){try{save()}catch(e){}
   try{await Promise.race([window.AulaSync&&AulaSync.empujar&&AulaSync.empujar(),new Promise(r=>setTimeout(r,6000))])}catch(e){}}
  try{studentName=''}catch(e){}
- ['aula_sesion_v1','mat4p1_current_student','mat4p1_current_grupo'].forEach(k=>localStorage.removeItem(k));
+ ['aula_sesion_v1',...Object.keys(localStorage).filter(k=>/_current_(student|grupo)$/.test(k))].forEach(k=>localStorage.removeItem(k));
  try{sessionStorage.clear()}catch(e){}
  location.replace('../../index.html');
 }
 const boton=(t,fn,c)=>{const b=document.createElement('button');b.type='button';b.className=c||'v-salir';b.textContent=t;b.onclick=fn;return b};
 const admin=()=>{try{return !!st.modoAdmin}catch(e){return false}};
-const conSesion=()=>!!(localStorage.getItem('aula_sesion_v1')||localStorage.getItem('mat4p1_current_student'));
+const conSesion=()=>!!(localStorage.getItem('aula_sesion_v1')||Object.keys(localStorage).some(k=>/_current_student$/.test(k)&&localStorage.getItem(k)));
 ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{ult=Date.now();document.getElementById('v-idle')?.remove()},{capture:true,passive:true}));
 function reloj(){if(admin()||!conSesion()){ult=Date.now();return}const q=Date.now()-ult;
  if(q>=LIM)return salir(true);

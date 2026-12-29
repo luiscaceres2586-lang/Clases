@@ -11,14 +11,15 @@ document.head.insertAdjacentHTML('beforeend',`<style>#pc{position:fixed;inset:0;
 #pc input{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:9px;margin-bottom:6px}#pc p{margin:6px 0;font-size:.8rem}</style>`);
 let msg='',lista=null,cargando=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const yo=()=>(localStorage.getItem('mat4p1_current_student')||'').trim().toLowerCase();
+const PK=(STEM.match(/_((?:mat|tec)\d_p\d)$/)||[,'mat4_p1'])[1].replace('_','');
+const yo=()=>(localStorage.getItem(PK+'_current_student')||'').trim().toLowerCase();
 /* Solo el estudiante con sesión iniciada en este equipo */
 const norm=s=>String(s||'').trim().toLowerCase();
 const sesion=()=>{try{return JSON.parse(localStorage.getItem('aula_sesion_v1'))||{}}catch(e){return{}}};
 const esEste=n=>{const s=sesion();if(s.apodo)return norm(n.apodo)===norm(s.apodo);const y=yo();return !!y&&(norm(n.nombre)===y||norm(n.apodo)===y)};
 function localVidas(){st.vidasUsadas=0;st.reintentoActivo=false;st.reintentoPendientes=[];save();render()}
 function localReset(){Object.assign(st,{aciertos:0,seen:new Set(),acts:{},quizActs:{},badges:[],xp:0,slide:0,vidasUsadas:0,intentos:1,notaAjustada:null,monedas:0,dojo:null,v2max:0,v2pag:0,v2seg:{},v2hoy:0});
- try{localStorage.removeItem('album_mat4p1_'+(localStorage.getItem('mat4p1_current_student')||'sin_nombre'))}catch(e){}save();render();updateScoreUI()}
+ try{localStorage.removeItem('album_mat4p1_'+(yo()||'sin_nombre'))}catch(e){}save();render();updateScoreUI()}
 function cargar(){if(cargando||!sessionStorage.getItem(TK))return;cargando=true;
  llamar('docDatos').then(j=>{lista=j.notas.filter(n=>n.clave.endsWith(STEM)&&esEste(n)).map(n=>Object.assign(n,{viva:(j.jugadores.find(p=>p.id===n.id)||{}).enLinea}));}).catch(e=>{msg=e.message;lista=[]}).finally(()=>{cargando=false;pintar()})}
 function pintar(){let o=document.getElementById('pc');if(!o){o=document.createElement('div');o.id='pc';document.body.append(o);o.addEventListener('click',clic)}

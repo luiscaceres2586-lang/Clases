@@ -81,6 +81,7 @@ h3.sec:after{{content:"";flex:1;height:.5mm;background:repeating-linear-gradient
 .punto i{{flex:none;font-style:normal;font-size:15pt;line-height:1}}
 .formulas{{border:.7mm dashed var(--ac);background:#fffaf0;border-radius:5mm;padding:3.5mm 6mm;margin-top:4mm;page-break-inside:avoid}}
 .formulas b{{color:#b45309}}.formulas div{{font-weight:900;font-size:14.5pt;margin-top:1.5mm;font-family:Nunito}}
+.dibujo{{margin:4mm 0;page-break-inside:avoid;font-family:Nunito}}.dibujo svg{{margin:0 auto;max-width:120mm!important}}
 .ejemplo{{margin-top:4mm;background:#ecfdf5;border:.6mm solid #34d399;border-radius:5mm;padding:3.5mm 6mm;page-break-inside:avoid}}
 .ejemplo b{{color:#047857}}.ejemplo p{{margin:1.5mm 0 0;font-weight:700;line-height:1.4}}
 .nota{{margin-top:5mm;font-size:10pt;color:#64748b;font-weight:700;text-align:center}}
@@ -112,6 +113,8 @@ def teoria_html(c, s, k):
     fx = ''
     if d['formulas']:
         fx = '<div class="formulas"><b>🧮 Recuerda las fórmulas</b>' + ''.join(f'<div>{md(f)}</div>' for f in d['formulas']) + '</div>'
+    if d.get('grafico'):
+        pts += f'<div class="dibujo">{d["grafico"]}</div>'
     ej = f'<div class="ejemplo"><b>💡 Ejemplo</b><p>{md(d["ejemplo"])}</p></div>'
     return f'{banda(c, s, d["tema"], c["icono"] + " Teoría")}<h3 class="sec">📖 Lo que debes saber</h3>{pts}{fx}{ej}<div class="nota">✍️ Copia la teoría en tu cuaderno con tu mejor letra.</div>'
 

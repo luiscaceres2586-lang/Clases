@@ -63,8 +63,7 @@ Reglas del Profe. Valen para **todas** las clases (ya hechas y nuevas):
 - **Se copian a mano en el cuaderno físico. En el computador NO se escribe nada**: los cuadernos no tienen campos de texto.
 - **Nada de esto entra en la nota.** La nota final sale **solo de los quizzes** (para que el cálculo sea exacto). El docente califica el taller
   en el cuaderno físico del estudiante.
-- **Cuaderno de TEORÍA** (corto, solo lo básico): título · 2–4 líneas de teoría · 0–2 fórmulas/reglas · 1 ejemplo. Sin cosas que confundan.
-  Cada línea va numerada y dice qué es (TÍTULO, TEORÍA, FÓRMULA, EJEMPLO) para que el estudiante sepa **exactamente qué copiar**.
+- **Cuaderno de TEORÍA y de TALLER: seguir [PLANTILLA_CUADERNOS.md](PLANTILLA_CUADERNOS.md)** (modelo: semana 1 de Aritmética 4°).
 - **Cuaderno de TALLER EN CLASE**: el título + **exactamente 5 ejercicios** del tema, numerados.
 - **Siempre visibles**: dos botones grandes «📒 CUADERNO DE TEORÍA» y «📝 CUADERNO DE TALLER» (borde derecho en computador; barra inferior en celular).
   En el Período 4 los botones del HUD abren este mismo cuaderno. «✅ Ya lo copié» pone una ✓ (solo es una marca, no es nota).
@@ -74,7 +73,7 @@ Reglas del Profe. Valen para **todas** las clases (ya hechas y nuevas):
 
 ## 7. Texto para pegar en el «prompt de creación de clases»
 > Cada clase debe cargar `recursos/js/aula-cuadernos-datos.js` y `aula-cuadernos.js` y agregar su entrada en `herramientas/cuadernos_fuente.py`:
-> Cuaderno de TEORÍA corto (título, 2–4 líneas de teoría, fórmula si aplica, 1 ejemplo) y Cuaderno de TALLER EN CLASE con exactamente 5 ejercicios.
+> Cuadernos de TEORÍA y TALLER construidos según `docs/PLANTILLA_CUADERNOS.md` (obligatorio).
 > Ambos se copian a mano en el cuaderno físico: **nunca** pedir que escriban nada en el computador. La nota final sale solo de los quizzes.
 > Además: nota gigante apenas termina el reto final y botón «Volver a hacerla» que solo pasa por los quizzes (ver §1 y §2),
 > autoguardado + menú del estudiante + panel docente (§3), y diseño a pantalla completa (§4).

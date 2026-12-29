@@ -1,25 +1,6 @@
 /* Contenido de los dos cuadernos de cada clase (se copian a mano en el cuaderno físico; nada se escribe en el PC).
-   Clave: area+grado_pPERIODO_sSEMANA. Reglas: docs/REGLAS_DE_CLASE.md §6. teoria: 2-4 líneas · formulas: 0-2 · ejemplo: 1 · taller: EXACTAMENTE 5. **x** = resaltado. */
+   Clave: area+grado_pPERIODO_sSEMANA. Plantilla obligatoria: docs/PLANTILLA_CUADERNOS.md. */
 window.AULA_CUADERNOS = {
- "mat5_p1_s1": {
-  "tema": "Tablas y patrones multiplicativos",
-  "teoria": [
-   "La **tabla pitagórica** reúne las tablas del 1 al 10: el producto está donde se cruzan fila y columna (7 × 8 = **56**).",
-   "Es **simétrica**: a × b = b × a (propiedad conmutativa). En la diagonal están los **cuadrados**: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.",
-   "Patrones: la tabla del **5** termina en 0 o 5; en la del **9** los dígitos suman 9; **múltiplos** = productos de un número; **factores** = lo que lo divide exacto."
-  ],
-  "formulas": [
-   "a × b = b × a   ·   7 × 8 = 5 × 8 + 2 × 8"
-  ],
-  "ejemplo": "7 × 8 = (5 + 2) × 8 = 5 × 8 + 2 × 8 = 40 + 16 = 56",
-  "taller": [
-   "Completa en tu cuaderno la fila del 7 y la del 8 de la tabla pitagórica (del 1 al 10).",
-   "Escribe 5 cuadrados perfectos y la tabla del 9 con la suma de dígitos de cada producto.",
-   "Calcula con dobles o descomponiendo: a) 6 × 8   b) 14 × 5   c) 9 × 7.",
-   "Escribe los múltiplos de 7 hasta 70 y los factores de 36.",
-   "Resuelve: 12 bandejas con 25 galletas cada una. ¿Cuántas galletas hay en total?"
-  ]
- },
  "mat4_p4_s1": {
   "tema": "El número decimal",
   "teoria": [
@@ -479,13 +460,20 @@ window.AULA_CUADERNOS = {
  },
  "mat4_p1_s1": {
   "tema": "Números de seis cifras",
-  "teoria": ["Un número de seis cifras va de **100.000 a 999.999**. Se divide en dos clases: **miles** y **unidades**.", "**Valor posicional:** cada cifra vale según su lugar. En 345.678 el 4 vale **40.000**.", "**Lectura:** lee los miles, di **«mil»** y lee las unidades: «trescientos cuarenta y cinco mil seiscientos setenta y ocho».", "**El cero** indica que un lugar está vacío: en 305.020 no hay decenas de mil.", "**Comparar:** es mayor el que tiene más cifras. Si tienen igual cantidad, decide **la primera cifra distinta** desde la izquierda.", "**Ordenar:** ascendente es de menor a mayor; descendente, de mayor a menor."], "grafico": "<table style=\"border-collapse:collapse;text-align:center;color:#1b1448;margin:4px 0\"><tr><th colspan=\"3\" style=\"border:2px solid #1b1448\">MILES</th><th colspan=\"3\" style=\"border:2px solid #1b1448\">UNIDADES</th></tr><tr><th style=\"background:#b4235a;color:#fff;border:2px solid #1b1448;padding:2px 8px\">CM</th><th style=\"background:#b8450a;color:#fff;border:2px solid #1b1448;padding:2px 8px\">DM</th><th style=\"background:#7a5c00;color:#fff;border:2px solid #1b1448;padding:2px 8px\">UM</th><th style=\"background:#23702f;color:#fff;border:2px solid #1b1448;padding:2px 8px\">C</th><th style=\"background:#155e9c;color:#fff;border:2px solid #1b1448;padding:2px 8px\">D</th><th style=\"background:#5b36c9;color:#fff;border:2px solid #1b1448;padding:2px 8px\">U</th></tr><tr><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">3</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">4</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">5</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">6</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">7</td><td style=\"border:2px solid #1b1448;font-size:1.4em;font-weight:900\">8</td></tr></table>", "formulas": ["Cada lugar vale 10 veces el de su derecha"], "ejemplo": "345.678 = 300.000 + 40.000 + 5.000 + 600 + 70 + 8", "taller": [
+  "teoria": [
+   "Son números que van desde 100.000 hasta 999.999. Se escriben con seis cifras, que se agrupan en dos partes: los miles y las unidades. Nos sirven para contar y nombrar cantidades grandes.",
+   "Lo más importante: cada cifra vale según el lugar que ocupa."
+  ],
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? En los precios: una bicicleta cuesta $450.000 (cuatrocientos cincuenta mil pesos).",
+  "taller": [
    "Escribe con cifras: ciento veinte mil trescientos cuarenta.",
    "¿Cuánto vale el 7 en 270.419?",
    "Descompón: a) 640.200   b) 502.040",
    "Compara con <, > o =:   a) 98.765 ___ 100.000   b) 250.300 ___ 250.030",
    "Ordena de menor a mayor: 450.000 – 45.000 – 405.000 – 540.000"
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 104\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"450.000: 450 miles y 000 unidades\"><text x=\"78\" y=\"22\" font-size=\"15\" text-anchor=\"middle\">MILES</text><text x=\"254\" y=\"22\" font-size=\"15\" text-anchor=\"middle\">UNIDADES</text><rect x=\"6\" y=\"34\" width=\"44\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"3\"/><text x=\"28\" y=\"65\" font-size=\"26\" text-anchor=\"middle\">4</text><text x=\"28\" y=\"96\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b4235a\">CM</text><rect x=\"56\" y=\"34\" width=\"44\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"3\"/><text x=\"78\" y=\"65\" font-size=\"26\" text-anchor=\"middle\">5</text><text x=\"78\" y=\"96\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b4235a\">DM</text><rect x=\"106\" y=\"34\" width=\"44\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"3\"/><text x=\"128\" y=\"65\" font-size=\"26\" text-anchor=\"middle\">0</text><text x=\"128\" y=\"96\" font-size=\"14\" text-anchor=\"middle\" fill=\"#b4235a\">UM</text><rect x=\"182\" y=\"34\" width=\"44\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"3\"/><text x=\"204\" y=\"65\" font-size=\"26\" text-anchor=\"middle\">0</text><text x=\"204\" y=\"96\" font-size=\"14\" text-anchor=\"middle\" fill=\"#155e9c\">C</text><rect x=\"232\" y=\"34\" width=\"44\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"3\"/><text x=\"254\" y=\"65\" font-size=\"26\" text-anchor=\"middle\">0</text><text x=\"254\" y=\"96\" font-size=\"14\" text-anchor=\"middle\" fill=\"#155e9c\">D</text><rect x=\"282\" y=\"34\" width=\"44\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"3\"/><text x=\"304\" y=\"65\" font-size=\"26\" text-anchor=\"middle\">0</text><text x=\"304\" y=\"96\" font-size=\"14\" text-anchor=\"middle\" fill=\"#155e9c\">U</text><text x=\"166\" y=\"66\" font-size=\"28\" text-anchor=\"middle\">.</text></svg>"
  },
  "mat4_p1_s2": {
   "tema": "Los millones",
@@ -777,6 +765,25 @@ window.AULA_CUADERNOS = {
    "Escribe una contraseña fuerte de ejemplo (sin usar la tuya).",
    "Escribe 3 normas de netiqueta.",
    "Explica qué harías si algo en línea te asusta."
+  ]
+ },
+ "mat5_p1_s1": {
+  "tema": "Tablas y patrones multiplicativos",
+  "teoria": [
+   "La **tabla pitagórica** reúne las tablas del 1 al 10: el producto está donde se cruzan fila y columna (7 × 8 = **56**).",
+   "Es **simétrica**: a × b = b × a (propiedad conmutativa). En la diagonal están los **cuadrados**: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.",
+   "Patrones: la tabla del **5** termina en 0 o 5; en la del **9** los dígitos suman 9; **múltiplos** = productos de un número; **factores** = lo que lo divide exacto."
+  ],
+  "formulas": [
+   "a × b = b × a   ·   7 × 8 = 5 × 8 + 2 × 8"
+  ],
+  "ejemplo": "7 × 8 = (5 + 2) × 8 = 5 × 8 + 2 × 8 = 40 + 16 = 56",
+  "taller": [
+   "Completa en tu cuaderno la fila del 7 y la del 8 de la tabla pitagórica (del 1 al 10).",
+   "Escribe 5 cuadrados perfectos y la tabla del 9 con la suma de dígitos de cada producto.",
+   "Calcula con dobles o descomponiendo: a) 6 × 8   b) 14 × 5   c) 9 × 7.",
+   "Escribe los múltiplos de 7 hasta 70 y los factores de 36.",
+   "Resuelve: 12 bandejas con 25 galletas cada una. ¿Cuántas galletas hay en total?"
   ]
  }
 };

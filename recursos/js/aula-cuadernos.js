@@ -79,7 +79,7 @@
   function lista(tipo) {
     var L = [];
     if (tipo === 'teoria') {
-      L.push({ c: 'cq-titulo', e: 'TÍTULO · escríbelo y subráyalo', t: D.tema });
+      L.push({ c: 'cq-titulo', e: 'TÍTULO · escríbelo y subráyalo', t: D.tema + ':' });
       D.teoria.forEach(function (x) { L.push({ c: '', e: '', t: x }); });
       if (D.grafico) L.push({ c: '', e: 'COPIA ESTE CUADRO', h: D.grafico, t: '' });
       (D.formulas || []).forEach(function (x) { L.push({ c: 'cq-formula', e: '📐 FÓRMULA / REGLA', t: x }); });

@@ -1,12 +1,13 @@
 # FUENTE de recursos/js/aula-cuadernos-datos.js. Edita aquí y exporta con: python3 herramientas/exportar_cuadernos.py
 # -*- coding: utf-8 -*-
 # Contenido de los dos cuadernos de cada clase. SE COPIA A MANO en el cuaderno físico (nada se escribe en el PC).
-# teoria: 3-4 líneas · formulas: 0-2 · ejemplo: 1 línea · taller: exactamente 5 ejercicios.  **x** = resaltado.
+# PLANTILLA OBLIGATORIA: docs/PLANTILLA_CUADERNOS.md (modelo: mat4_p1_s1).
 D = {}
-def c(k, tema, teoria, ejemplo, taller, formulas=None):
+def c(k, tema, teoria, ejemplo, taller, formulas=None, grafico=''):
     assert len(taller) == 5, (k, len(taller))
     assert 2 <= len(teoria) <= 4, (k, len(teoria))
     D[k] = {'tema': tema, 'teoria': teoria, 'formulas': formulas or [], 'ejemplo': ejemplo, 'taller': taller}
+    if grafico: D[k]['grafico'] = grafico
 
 # ───────── ARITMÉTICA 4° · PERÍODO 4 ─────────
 c('mat4_p4_s1', 'El número decimal',
@@ -287,17 +288,11 @@ c('tec5_p4_s5', 'Pioneros de internet',
 
 # ───────── PERÍODO 1 ─────────
 c('mat4_p1_s1', 'Números de seis cifras',
-  ['Un número de seis cifras va de **100.000 a 999.999**.',
-   'Posiciones (derecha → izquierda): unidades, decenas, centenas, unidades de mil, decenas de mil, centenas de mil.',
-   'El **punto** separa los miles: 345.678.   El **cero** guarda el lugar: 305.020.',
-   'Para comparar, mira las cifras de izquierda a derecha: **la primera cifra distinta decide**.'],
-  '345.678 = 300.000 + 40.000 + 5.000 + 600 + 70 + 8',
-  ['Escribe con cifras: ciento veinte mil trescientos cuarenta.',
-   '¿Cuánto vale el 7 en 270.419?',
-   'Descompón: a) 640.200   b) 502.040',
-   'Compara con <, > o =:   a) 98.765 ___ 100.000   b) 250.300 ___ 250.030',
-   'Ordena de menor a mayor: 450.000 – 45.000 – 405.000 – 540.000'],
-  ['Cada posición vale 10 veces la de su derecha'])
+  ['Son números que van desde 100.000 hasta 999.999. Se escriben con seis cifras, que se agrupan en dos partes: los miles y las unidades. Nos sirven para contar y nombrar cantidades grandes.', 'Lo más importante: cada cifra vale según el lugar que ocupa.'],
+  '¿Dónde lo usamos? En los precios: una bicicleta cuesta $450.000 (cuatrocientos cincuenta mil pesos).',
+  ['Escribe con cifras: ciento veinte mil trescientos cuarenta.', '¿Cuánto vale el 7 en 270.419?', 'Descompón: a) 640.200   b) 502.040', 'Compara con <, > o =:   a) 98.765 ___ 100.000   b) 250.300 ___ 250.030', 'Ordena de menor a mayor: 450.000 – 45.000 – 405.000 – 540.000'],
+  [],
+  grafico='<svg viewBox="0 0 340 104" width="100%" style="max-width:340px;display:block;font-weight:900;fill:#1b1448" role="img" aria-label="450.000: 450 miles y 000 unidades"><text x="78" y="22" font-size="15" text-anchor="middle">MILES</text><text x="254" y="22" font-size="15" text-anchor="middle">UNIDADES</text><rect x="6" y="34" width="44" height="44" rx="6" fill="#fff" stroke="#b4235a" stroke-width="3"/><text x="28" y="65" font-size="26" text-anchor="middle">4</text><text x="28" y="96" font-size="14" text-anchor="middle" fill="#b4235a">CM</text><rect x="56" y="34" width="44" height="44" rx="6" fill="#fff" stroke="#b4235a" stroke-width="3"/><text x="78" y="65" font-size="26" text-anchor="middle">5</text><text x="78" y="96" font-size="14" text-anchor="middle" fill="#b4235a">DM</text><rect x="106" y="34" width="44" height="44" rx="6" fill="#fff" stroke="#b4235a" stroke-width="3"/><text x="128" y="65" font-size="26" text-anchor="middle">0</text><text x="128" y="96" font-size="14" text-anchor="middle" fill="#b4235a">UM</text><rect x="182" y="34" width="44" height="44" rx="6" fill="#fff" stroke="#155e9c" stroke-width="3"/><text x="204" y="65" font-size="26" text-anchor="middle">0</text><text x="204" y="96" font-size="14" text-anchor="middle" fill="#155e9c">C</text><rect x="232" y="34" width="44" height="44" rx="6" fill="#fff" stroke="#155e9c" stroke-width="3"/><text x="254" y="65" font-size="26" text-anchor="middle">0</text><text x="254" y="96" font-size="14" text-anchor="middle" fill="#155e9c">D</text><rect x="282" y="34" width="44" height="44" rx="6" fill="#fff" stroke="#155e9c" stroke-width="3"/><text x="304" y="65" font-size="26" text-anchor="middle">0</text><text x="304" y="96" font-size="14" text-anchor="middle" fill="#155e9c">U</text><text x="166" y="66" font-size="28" text-anchor="middle">.</text></svg>')
 c('mat4_p1_s2', 'Los millones',
   ['**Mil miles forman un millón:** 1.000.000 (seis ceros).',
    'Los puntos separan grupos de tres cifras: **millones · miles · unidades**.',
@@ -436,3 +431,8 @@ c('tec4_p1_s9', 'Seguridad y netiqueta',
   'Si un desconocido pide mi dirección, el semáforo está en rojo.',
   ['Dibuja un semáforo y escribe un ejemplo para cada color.', 'Escribe 3 datos privados.', 'Escribe una contraseña fuerte de ejemplo (sin usar la tuya).', 'Escribe 3 normas de netiqueta.', 'Explica qué harías si algo en línea te asusta.'],
   [])
+c('mat5_p1_s1', 'Tablas y patrones multiplicativos',
+  ['La **tabla pitagórica** reúne las tablas del 1 al 10: el producto está donde se cruzan fila y columna (7 × 8 = **56**).', 'Es **simétrica**: a × b = b × a (propiedad conmutativa). En la diagonal están los **cuadrados**: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.', 'Patrones: la tabla del **5** termina en 0 o 5; en la del **9** los dígitos suman 9; **múltiplos** = productos de un número; **factores** = lo que lo divide exacto.'],
+  '7 × 8 = (5 + 2) × 8 = 5 × 8 + 2 × 8 = 40 + 16 = 56',
+  ['Completa en tu cuaderno la fila del 7 y la del 8 de la tabla pitagórica (del 1 al 10).', 'Escribe 5 cuadrados perfectos y la tabla del 9 con la suma de dígitos de cada producto.', 'Calcula con dobles o descomponiendo: a) 6 × 8   b) 14 × 5   c) 9 × 7.', 'Escribe los múltiplos de 7 hasta 70 y los factores de 36.', 'Resuelve: 12 bandejas con 25 galletas cada una. ¿Cuántas galletas hay en total?'],
+  ['a × b = b × a   ·   7 × 8 = 5 × 8 + 2 × 8'])

@@ -1746,7 +1746,7 @@
 },
 {
 "u": "recursos/js/aula-cuadernos-datos.js",
-"s": 46999
+"s": 58180
 },
 {
 "u": "recursos/js/aula-cuadernos.js",
@@ -1774,7 +1774,7 @@
 },
 {
 "u": "recursos/js/aula-jefe.js",
-"s": 25713
+"s": 25919
 },
 {
 "u": "recursos/js/aula-lista.js",
@@ -1830,7 +1830,7 @@
 },
 {
 "u": "recursos/js/aula-v54.js",
-"s": 4464
+"s": 4465
 },
 {
 "u": "recursos/js/aula-v55.js",
@@ -1839,6 +1839,10 @@
 {
 "u": "recursos/js/aula-v56.js",
 "s": 4730
+},
+{
+"u": "recursos/js/aula-v57.js",
+"s": 4390
 },
 {
 "u": "recursos/js/aula-visual.js",
@@ -1921,11 +1925,11 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 1618844
+"s": 1618902
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 1489505
+"s": 1489570
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_historia.html",
@@ -1937,27 +1941,27 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",
-"s": 1433794
+"s": 1433859
 },
 {
 "u": "periodo-1/aritmetica-4/semana4_mat4_p1.html",
-"s": 1472850
+"s": 1472915
 },
 {
 "u": "periodo-1/aritmetica-4/semana5_mat4_p1.html",
-"s": 1457713
+"s": 1457778
 },
 {
 "u": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
-"s": 1397771
+"s": 1397836
 },
 {
 "u": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
-"s": 1427008
+"s": 1427073
 },
 {
 "u": "periodo-1/aritmetica-4/semana8_mat4_p1.html",
-"s": 1437430
+"s": 1437495
 },
 {
 "u": "recursos/imagenes/incrustadas/01189c22eec7d0.webp",
@@ -2777,39 +2781,39 @@
 },
 {
 "u": "periodo-1/tecnologia-4/semana1_tec4_p1.html",
-"s": 500354
+"s": 500412
 },
 {
 "u": "periodo-1/tecnologia-4/semana2_tec4_p1.html",
-"s": 496262
+"s": 496320
 },
 {
 "u": "periodo-1/tecnologia-4/semana3_tec4_p1.html",
-"s": 494300
+"s": 494358
 },
 {
 "u": "periodo-1/tecnologia-4/semana4_tec4_p1.html",
-"s": 495256
+"s": 495314
 },
 {
 "u": "periodo-1/tecnologia-4/semana5_tec4_p1.html",
-"s": 495650
+"s": 495708
 },
 {
 "u": "periodo-1/tecnologia-4/semana6_tec4_p1.html",
-"s": 494760
+"s": 494818
 },
 {
 "u": "periodo-1/tecnologia-4/semana7_tec4_p1.html",
-"s": 494023
+"s": 494081
 },
 {
 "u": "periodo-1/tecnologia-4/semana8_tec4_p1.html",
-"s": 493967
+"s": 494025
 },
 {
 "u": "periodo-1/tecnologia-4/semana9_tec4_p1.html",
-"s": 494608
+"s": 494666
 },
 {
 "u": "recursos/imagenes/incrustadas/01e081f8fa6f25.webp",

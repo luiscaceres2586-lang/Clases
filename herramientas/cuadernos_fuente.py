@@ -475,3 +475,20 @@ _v(7, 'Se multiplica primero por las unidades y después por las decenas. Al fin
 _v(8, 'Se multiplica por las unidades, las decenas y las centenas. Luego se suman las tres filas.',
    'leer, planear, calcular y comprobar.', 'En una fábrica que hace 1.250 juguetes al día, en 365 días hace 456.250.',
    '234 por 123 es 702 más 4.680 más 23.400, igual a 28.782', [('702', '× 3'), ('4.680', '× 20'), ('23.400', '× 100')], [('28.782', '234 × 123')])
+
+# Teoría más completa, como la semana 1 actual: concepto y hasta tres puntos del tema.
+import ast as _ast
+_orig = {}
+for _n in _ast.walk(_ast.parse(open(__file__, encoding='utf-8').read())):
+    if isinstance(_n, _ast.Call) and getattr(_n.func, 'id', '') == 'c' and len(_n.args) > 2:
+        _orig[_ast.literal_eval(_n.args[0])] = _ast.literal_eval(_n.args[2])
+for _i in range(2, 9):
+    _d = D[f'mat4_p1_s{_i}']
+    _d['teoria'] = [_d['teoria'][0]] + _orig[f'mat4_p1_s{_i}'][:3]
+
+# Tecnología 4° P1: dibujo para copiar en cada semana.
+for _i, _cols in enumerate([
+        ['cuidar', 'ordenar', 'apagar'], ['necesidad', 'idea', 'solución'], ['palanca', 'rueda', 'polea'],
+        ['material', 'manos', 'producto'], ['material', 'máquinas', 'productos'], ['equipo', 'red', 'servidor'],
+        ['navegador', 'buscador', 'página'], ['emisor', 'mensaje', 'receptor'], ['clave', 'cuidado', 'respeto']], 1):
+    D[f'tec4_p1_s{_i}']['grafico'] = _cajas(', '.join(_cols), [(p, str(k)) for k, p in enumerate(_cols, 1)])

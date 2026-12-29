@@ -481,7 +481,9 @@ window.AULA_CUADERNOS = {
   "tema": "Los millones",
   "teoria": [
    "Son números que tienen siete cifras o más. Se leen en grupos de tres: millones, miles y unidades. Sirven para contar cantidades muy grandes.",
-   "Lo más importante: mil miles forman un millón."
+   "**Mil miles forman un millón:** 1.000.000 (seis ceros).",
+   "Los puntos separan grupos de tres cifras: **millones · miles · unidades**.",
+   "Para comparar, mira de izquierda a derecha: **la primera cifra distinta decide**."
   ],
   "formulas": [],
   "ejemplo": "¿Dónde lo usamos? En los habitantes de un país: Colombia tiene más de 50 millones de personas.",
@@ -498,7 +500,9 @@ window.AULA_CUADERNOS = {
   "tema": "Suma y resta de grandes números",
   "teoria": [
    "La suma junta cantidades y la resta quita o compara. Con números grandes se escriben uno debajo del otro y se calcula de derecha a izquierda.",
-   "Lo más importante: alinear unidades con unidades antes de calcular."
+   "**Alinear a la derecha:** unidades con unidades, decenas con decenas.",
+   "**Sumar:** de derecha a izquierda; si una columna pasa de 9, escribo la unidad y **llevo 1**.",
+   "**Restar:** si la cifra de arriba es menor, **pido prestado**; con ceros en medio, los ceros se vuelven **9**."
   ],
   "formulas": [],
   "ejemplo": "¿Dónde lo usamos? En la tienda: si compras $12.500 y $8.700, pagas $21.200. Con $50.000 te devuelven $28.800.",
@@ -515,7 +519,9 @@ window.AULA_CUADERNOS = {
   "tema": "Propiedades de la multiplicación (1)",
   "teoria": [
    "Son reglas de la multiplicación. La conmutativa permite cambiar el orden y la asociativa permite agrupar de otra forma. Sirven para calcular más rápido.",
-   "Lo más importante: el producto no cambia."
+   "**Conmutativa:** cambiar el orden de los factores no cambia el producto (a × b = b × a).",
+   "**Asociativa:** cambiar la agrupación no cambia el producto ((a × b) × c = a × (b × c)).",
+   "**Parejas mágicas:** 2 × 5 = 10, 4 × 25 = 100, 8 × 125 = 1.000."
   ],
   "formulas": [],
   "ejemplo": "¿Dónde lo usamos? Al contar 7 cajas con 4 paquetes de 25 galletas: primero 4 × 25 = 100 y luego 7 × 100 = 700.",
@@ -532,7 +538,9 @@ window.AULA_CUADERNOS = {
   "tema": "Propiedad distributiva",
   "teoria": [
    "Es una forma de multiplicar partiendo un número en dos partes. Se multiplica cada parte y luego se suman los resultados.",
-   "Lo más importante: hay que multiplicar las dos partes."
+   "**Romper el número:** 13 = 10 + 3 · 102 = 100 + 2.",
+   "**Distributiva:** a × (b + c) = a × b + a × c.",
+   "**Esquema de áreas:** rectángulo partido en dos; el área total es la suma."
   ],
   "formulas": [],
   "ejemplo": "¿Dónde lo usamos? Al contar 6 cajas de 15 colores: 6 × 10 = 60 y 6 × 5 = 30. En total, 90 colores.",
@@ -549,7 +557,9 @@ window.AULA_CUADERNOS = {
   "tema": "Multiplicación por 1 cifra y por 10, 100, 1.000",
   "teoria": [
    "Multiplicar por una cifra es sumar varias veces el mismo número. Se empieza por las unidades y se suma lo que se lleva.",
-   "Lo más importante: por 10, 100 o 1.000 se agregan uno, dos o tres ceros a un número natural."
+   "**Cero mágico:** × 10 agrega 1 cero, × 100 agrega 2 y × 1.000 agrega 3.",
+   "**Por una cifra:** de derecha a izquierda, escribo la unidad y llevo el resto.",
+   "**Lo que llevo** vale decenas, centenas o miles según la columna."
   ],
   "formulas": [],
   "ejemplo": "¿Dónde lo usamos? Al comprar 4 boletas de $15.000 se pagan $60.000.",
@@ -566,7 +576,9 @@ window.AULA_CUADERNOS = {
   "tema": "Multiplicación por 2 cifras",
   "teoria": [
    "Se multiplica primero por las unidades y después por las decenas. Al final se suman las dos filas.",
-   "Lo más importante: la segunda fila vale decenas; por eso lleva un cero."
+   "**Primera fila:** multiplico por las unidades.",
+   "**El escalón:** dejo un cero porque multiplico por decenas (× 10).",
+   "**Segunda fila:** multiplico por las decenas."
   ],
   "formulas": [],
   "ejemplo": "¿Dónde lo usamos? En un salón con 23 filas de 14 baldosas hay 322 baldosas.",
@@ -583,7 +595,9 @@ window.AULA_CUADERNOS = {
   "tema": "Multiplicación por 3 cifras y problemas",
   "teoria": [
    "Se multiplica por las unidades, las decenas y las centenas. Luego se suman las tres filas.",
-   "Lo más importante: leer, planear, calcular y comprobar."
+   "**Tres filas:** unidades, decenas (un espacio) y centenas (dos espacios); luego se suman.",
+   "**Problemas (Polya):** leer y entender, planear, resolver y comprobar.",
+   "**Palabras clave:** «cada uno», «por», «veces» indican multiplicación."
   ],
   "formulas": [],
   "ejemplo": "¿Dónde lo usamos? En una fábrica que hace 1.250 juguetes al día, en 365 días hace 456.250.",
@@ -611,7 +625,8 @@ window.AULA_CUADERNOS = {
    "Escribe en orden los pasos para apagar bien el computador.",
    "Dibuja una postura sana frente al computador y escribe dos cuidados del cuerpo.",
    "Escribe qué harías si ves a un compañero borrando el trabajo de otro."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"cuidar, ordenar, apagar\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">cuidar</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">ordenar</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">apagar</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
  },
  "tec4_p1_s2": {
   "tema": "¿Qué es la tecnología?",
@@ -628,7 +643,8 @@ window.AULA_CUADERNOS = {
    "Escribe tres elementos naturales y tres artefactos.",
    "Escribe qué necesidad resuelve el teléfono.",
    "Escribe dos formas de usar la tecnología con responsabilidad."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"necesidad, idea, solución\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">necesidad</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">idea</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">solución</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
  },
  "tec4_p1_s3": {
   "tema": "Herramientas simples",
@@ -645,7 +661,8 @@ window.AULA_CUADERNOS = {
    "Une: tijeras, martillo, regla con su tarea.",
    "Explica una norma para usar tijeras.",
    "Escribe qué pasaría sin herramientas."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"palanca, rueda, polea\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">palanca</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">rueda</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">polea</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
  },
  "tec4_p1_s4": {
   "tema": "Proceso artesanal",
@@ -662,7 +679,8 @@ window.AULA_CUADERNOS = {
    "Explica por qué una pieza artesanal es única.",
    "Pregunta a un abuelo qué sabe hacer con las manos y escríbelo.",
    "Inventa el nombre de tu pieza para el museo."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"material, manos, producto\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">material</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">manos</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">producto</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
  },
  "tec4_p1_s5": {
   "tema": "Proceso industrial",
@@ -679,7 +697,8 @@ window.AULA_CUADERNOS = {
    "Escribe 2 cuidados que debe tener una fábrica.",
    "Compara en un cuadro lo artesanal y lo industrial.",
    "Pega 3 recortes de productos hechos en fábricas."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"material, máquinas, productos\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">material</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">máquinas</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">productos</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
  },
  "tec4_p1_s6": {
   "tema": "Internet",
@@ -696,7 +715,8 @@ window.AULA_CUADERNOS = {
    "Escribe 3 usos de Internet.",
    "Explica qué pasa si se corta una conexión.",
    "Pregunta a tus padres para qué usan Internet y anótalo."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"equipo, red, servidor\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">equipo</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">red</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">servidor</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
  },
  "tec4_p1_s7": {
   "tema": "Navegadores y buscadores",
@@ -713,7 +733,8 @@ window.AULA_CUADERNOS = {
    "Explica la diferencia entre navegador y buscador.",
    "Escribe los pasos para buscar «fotos de gatos».",
    "Dibuja la barra de direcciones y una pestaña."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"navegador, buscador, página\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">navegador</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">buscador</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">página</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
  },
  "tec4_p1_s8": {
   "tema": "Comunicación y redes",
@@ -730,7 +751,8 @@ window.AULA_CUADERNOS = {
    "Dibuja un parque con normas para una red social.",
    "Pregunta a tus padres cómo se comunicaban cuando eran niños y anótalo.",
    "Escribe 2 normas para usar redes con respeto."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"emisor, mensaje, receptor\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">emisor</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">mensaje</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">receptor</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
  },
  "tec4_p1_s9": {
   "tema": "Seguridad y netiqueta",
@@ -747,7 +769,8 @@ window.AULA_CUADERNOS = {
    "Escribe una contraseña fuerte de ejemplo (sin usar la tuya).",
    "Escribe 3 normas de netiqueta.",
    "Explica qué harías si algo en línea te asusta."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"clave, cuidado, respeto\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">clave</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">cuidado</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">respeto</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
  },
  "mat5_p1_s1": {
   "tema": "Tablas y patrones multiplicativos",

@@ -72,12 +72,13 @@ async function ver(){
  if($('ver').disabled)return;const id=$('es').value,pin=$('co').value;
  if(!id||pin.length!==4)return $('msg').textContent='Elija grado, estudiante y escriba la clave de 4 números.';
  $('ver').disabled=true;$('ver').textContent='⏳ Entrando…';$('msg').textContent='La primera vez puede tardar unos segundos.';
- const h=await huella(id+'|'+pin),g=lee('panel:'+id),previo=h&&g&&g.h===h?g.d:null;
+ const h=await huella(id+'|'+pin),g=lee('panel:'+id),guardado=h&&g&&g.h===h?g.d:null;let previo=guardado;
  try{
   if(previo){await pintar(previo);aviso('⏳ Actualizando…')}
-  const d=await api({accion:'padresVer',id,codigo:pin});
+  else{const r=await api({accion:'padresVer',id,codigo:pin,rapido:true});if(r.parcial){await pintar(r);previo=r;aviso('⏳ Completando…')}else window.lleno=r}
+  const d=window.lleno||await api({accion:'padresVer',id,codigo:pin});window.lleno=null;
   guarda('ultimo',{g:$('gr').value,id});if(h)guarda('panel:'+id,{h,d});
-  const escribiendo=/TEXTAREA|INPUT/.test(document.activeElement.tagName)&&previo;
+  const escribiendo=previo&&$('info').contains(document.activeElement)&&/TEXTAREA|INPUT/.test(document.activeElement.tagName);
   if(!previo||(!igual(previo,d)&&!escribiendo)){const k=[...document.querySelectorAll('nav button')].findIndex(b=>b.className==='on'),y=scrollY;await pintar(d);if(previo){if(k>0)document.querySelectorAll('nav button')[k].click();scrollTo(0,y)}}
   $('nueva').hidden=true;$('msg').textContent='';aviso('')
  }catch(e){

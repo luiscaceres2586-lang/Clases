@@ -1,7 +1,7 @@
 /* Panel de familias. Clave inicial 1111; la familia debe cambiarla antes de ver datos. El docente puede restablecerla. */
 // Comprueba la clave y cuenta intentos. Devuelve el registro guardado, o null si aún tiene la inicial.
 function _claveFamilia(id, pin) {
-  if (!cargarJugador(id)) throw new ErrorApi('No se encontró el estudiante.', 'dato');
+  if (!cache().get('pn:' + id) && !cargarJugador(id)) throw new ErrorApi('No se encontró el estudiante.', 'dato');
   var c = cache(), k = 'pad:' + id, n = Number(c.get(k)) || 0;
   if (n >= CFG.MAX_INTENTOS) throw new ErrorApi('Demasiados intentos. Espere ' + CFG.BLOQUEO_MIN + ' minutos o pida al Profe restablecer la clave.', 'bloqueado');
   pin = String(pin || '');
@@ -35,33 +35,77 @@ function accionPadresLista(req) {
     .filter(function (f) { return f[P.ID] && String(f[P.GRUPO]) === g && f[P.ESTADO] !== 'Bloqueado'; })
     .map(function (f) { return { id: String(f[P.ID]), nombre: String(f[P.NOMBRE] || f[P.APODO]) }; })
     .sort(function (a, b) { return a.nombre.localeCompare(b.nombre); });
-  try { c.put('plista:' + g, JSON.stringify(lista), 600); } catch (e) {}
+  try { c.put('plista:' + g, JSON.stringify(lista), 1500); } catch (e) {}
   return { ok: true, estudiantes: lista };
 }
 function accionPadresVer(req) {
   var id = String(req.id || '');
   if (!_claveFamilia(id, req.codigo)) throw new ErrorApi('Cree una clave nueva para continuar.', 'cambiar');
-  var D = { per: leerTabla(hoja(CFG.HOJA_PERFILES), NC_P), anot: _leerAnot() }, yo = D.per.filter(function (f) { return String(f[P.ID]) === id; })[0];
-  if (!yo) throw new ErrorApi('No se encontró el estudiante.', 'dato');
-  var grupo = String(yo[P.GRUPO]), porId = {};
-  D.per.forEach(function (f) { if (f[P.ID] && String(f[P.GRUPO]) === grupo && f[P.ESTADO] !== 'Bloqueado') porId[f[P.ID]] = { s: 0, n: 0, xp: Number(f[P.XP]) || 0 }; });
-  var semanas = [];
+  // Respuesta rápida: resumen ya calculado, sin leer ninguna hoja. La página pide luego la completa.
+  if (req.rapido) {
+    var memo = cache().get('pn:' + id);
+    if (memo) { var r = JSON.parse(memo); r.parcial = true; r.chat = []; r.avisos = []; r.errores = []; r.excusas = []; return r; }
+  }
+  var d = _nucleos(id)[id];
+  if (!d) throw new ErrorApi('No se encontró el estudiante.', 'dato');
+  _guardarNucleo(id, d);
+  d.avisos = _avisosDe(d.grupo, id); d.errores = _erroresDe(id);
+  d.excusas = _excusas().filter(function (e) { return e.id === id; }).reverse();
+  d.chat = _chat().filter(function (m) { return m.id === id; });
+  return d;
+}
+function _guardarNucleo(id, d) { try { cache().put('pn:' + id, JSON.stringify(d), 1500); } catch (e) {} }
+// Calcula el resumen de un estudiante (soloId) o de todos, leyendo cada hoja una sola vez.
+function _nucleos(soloId) {
+  var per = leerTabla(hoja(CFG.HOJA_PERFILES), NC_P).filter(function (f) { return f[P.ID]; }), base = {}, out = {}, grupos = {};
+  per.forEach(function (f) {
+    var id = String(f[P.ID]), g = String(f[P.GRUPO]);
+    base[id] = { f: f, g: g, s: 0, n: 0, semanas: [], dias: [], asistencia: [], mensajes: [] };
+    if (f[P.ESTADO] !== 'Bloqueado') (grupos[g] = grupos[g] || []).push(id);
+  });
   leerTabla(hoja(CFG.HOJA_NOTAS), NC_N).forEach(function (f) {
-    var x = porId[f[N.ID]], d = f[N.DOCENTE], nota = (d !== '' && d != null && isFinite(Number(d))) ? Number(d) : Number(f[N.NOTA]) || 0;
+    var x = base[f[N.ID]], d = f[N.DOCENTE], nota = (d !== '' && d != null && isFinite(Number(d))) ? Number(d) : Number(f[N.NOTA]) || 0;
     if (!x) return;
-    if (nota > 0 && Number(f[N.AVANCE]) >= 80) { x.s += nota; x.n++; }   // solo clases recorridas
-    if (String(f[N.ID]) === id) semanas.push({ clave: String(f[N.CLAVE]), materia: String(f[N.MATERIA]), periodo: _periodoDe(f[N.CLAVE]), semana: Number(f[N.SEMANA]) || 0,
+    if (nota > 0 && Number(f[N.AVANCE]) >= 80) { x.s += nota; x.n++; }
+    x.semanas.push({ clave: String(f[N.CLAVE]), materia: String(f[N.MATERIA]), periodo: _periodoDe(f[N.CLAVE]), semana: Number(f[N.SEMANA]) || 0,
       avance: Number(f[N.AVANCE]) || 0, aciertos: Number(f[N.ACIERTOS]) || 0, preguntas: Number(f[N.PREG]) || 0, nota: nota });
   });
-  var orden = Object.keys(porId).sort(function (a, b) { var A = porId[a], B = porId[b]; return (B.n ? B.s / B.n : 0) - (A.n ? A.s / A.n : 0) || B.xp - A.xp; });
-  var dias = [], h = libro().getSheetByName(ASIS.HOJA_T);
+  var h = libro().getSheetByName(ASIS.HOJA_T);
   if (h && h.getLastRow() >= 2) h.getRange(2, 1, h.getLastRow() - 1, 7).getValues().forEach(function (f) {
-    if (String(f[1]) === id) dias.push({ clase: String(f[2]), dia: _txtF(f[3]).slice(0, 10), seg: Number(f[5]) || 0, hora: _txtF(f[6]).slice(11, 16) });
+    var x = base[f[1]];
+    if (x && (!soloId || String(f[1]) === soloId)) x.dias.push({ clase: String(f[2]), dia: _txtF(f[3]).slice(0, 10), seg: Number(f[5]) || 0, hora: _txtF(f[6]).slice(11, 16) });
   });
-  var mensajes = D.anot.filter(function (a) { var t = _tipoExacto(a[A.TIPO]); return String(a[A.ID]) === id && t && t.v; })
-    .map(function (a) { return { fecha: _txtF(a[A.FECHA]).slice(0, 10), tipo: String(a[A.TIPO]), mensaje: String(a[A.MENSAJE]) }; });
-  return { ok: true, nombre: String(yo[P.NOMBRE] || yo[P.APODO]), grupo: grupo, puesto: orden.indexOf(id) + 1, total: orden.length, hora: horaStr(),
-    semanas: semanas, dias: dias, asistencia: _asistenciaDe(id), mensajes: mensajes, avisos: _avisosDe(grupo, id), errores: _erroresDe(id), excusas: _excusas().filter(function (e) { return e.id === id; }).reverse(), avatar: Number(yo[P.AVATAR]) || 1, chat: _chat().filter(function (m) { return m.id === id; }) };
+  var a = libro().getSheetByName(ASIS.HOJA_A);
+  if (a && a.getLastRow() >= 2) a.getRange(2, 1, a.getLastRow() - 1, ASIS.NC_A).getValues().forEach(function (f) {
+    var x = base[f[11]];
+    if (x && (!soloId || String(f[11]) === soloId)) x.asistencia.push({ fecha: _txtF(f[1]).slice(0, 10), estado: String(f[9] || '').trim() || String(f[7]) });
+  });
+  _leerAnot().forEach(function (f) {
+    var x = base[f[A.ID]], t = _tipoExacto(f[A.TIPO]);
+    if (x && t && t.v) x.mensajes.push({ fecha: _txtF(f[A.FECHA]).slice(0, 10), tipo: String(f[A.TIPO]), mensaje: String(f[A.MENSAJE]) });
+  });
+  Object.keys(grupos).forEach(function (g) {
+    grupos[g].sort(function (i, j) { var A1 = base[i], B1 = base[j]; return (B1.n ? B1.s / B1.n : 0) - (A1.n ? A1.s / A1.n : 0) || (Number(B1.f[P.XP]) || 0) - (Number(A1.f[P.XP]) || 0); });
+  });
+  (soloId ? [soloId] : Object.keys(base)).forEach(function (id) {
+    var x = base[id]; if (!x) return;
+    var orden = grupos[x.g] || [];
+    out[id] = { ok: true, nombre: String(x.f[P.NOMBRE] || x.f[P.APODO]), grupo: x.g, puesto: orden.indexOf(id) + 1, total: orden.length, hora: horaStr(),
+      avatar: Number(x.f[P.AVATAR]) || 1, semanas: x.semanas, dias: x.dias, asistencia: x.asistencia, mensajes: x.mensajes };
+  });
+  return out;
+}
+// Lo ejecuta un activador cada 10 minutos: deja listos los resúmenes y las listas.
+function PADRES_PRECALCULAR() {
+  var todos = _nucleos(), listas = {};
+  Object.keys(todos).forEach(function (id) { _guardarNucleo(id, todos[id]); });
+  CFG.GRUPOS.forEach(function (g) { cache().remove('plista:' + g); accionPadresLista({ grupo: g }); });
+}
+// Ejecutar UNA vez desde el editor.
+function PADRES_ACTIVAR_RAPIDO() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'PADRES_PRECALCULAR') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('PADRES_PRECALCULAR').timeBased().everyMinutes(10).create();
+  PADRES_PRECALCULAR();
 }
 
 /* ---- Mensajes familia ↔ docente ---- */

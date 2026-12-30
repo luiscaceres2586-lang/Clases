@@ -39,6 +39,12 @@ nav button{margin:0;padding:6px 0;min-height:56px;font-size:clamp(.58rem,2.8vw,.
 .cal{gap:3px}.cal button{min-height:46px;font-size:.8rem;border-radius:9px;border-width:1px}.cal img{width:18px}.m{max-width:94%}}
 summary{cursor:pointer}summary.mas{display:block;background:#fff;border-radius:18px;padding:14px;font-weight:800;margin:12px 0;box-shadow:0 5px 0 #0b144033}details.per{margin:12px 0;border-left:8px solid #2f6bff}.dato{margin:10px 0;text-align:center}.dato div{background:#fff;border-radius:14px;padding:8px}.dato b{display:block;font:1.6rem 'Fredoka One',sans-serif}li{margin:4px 0}
 @media screen and (max-width:640px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{font-size:clamp(.74rem,3.6vw,.9rem)}.dato{grid-template-columns:repeat(2,1fr)}}
+.hero{display:flex;flex-wrap:wrap;gap:10px;padding:12px}.hero img{width:64px!important}.hero div{flex:1;min-width:0}.hero h2{font-size:1.1rem!important}.luz{margin:2px 0;line-height:1.3}.hero .hoy{margin:0;padding:9px}
+#info header+*,#info section,#info details.mas{margin-top:8px}#info nav{margin:4px 0}
+#info .g:first-child{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#info .g:first-child .k{padding:6px 2px;font-size:.7rem;line-height:1.25;border-top-width:5px}#info .g:first-child .ring{width:54px;height:54px;margin:4px auto}#info .g:first-child .ring span{width:40px;height:40px;font-size:.9rem}#info .g:first-child .k b{font-size:1.2rem;margin:12px 0}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.menu button{margin:0;padding:8px 2px;line-height:1.2}.menu span{display:block;font-size:1.5rem}.menu b{display:block;font-size:.85rem}.menu small{font-size:.68rem;font-weight:400}
+#info summary.mas{padding:10px 14px}
+@media screen and (max-width:640px){header img{width:40px}header h1{font-size:1.2rem}header div{font-size:.72rem}}
 </style></head><body><div class="w">
 <header><img width="64" src="recursos/imagenes/familias/escudo_simon-bolivar-300.webp" alt="Escudo"><div><h1>Aula de familias</h1>Colegio Integrado Simón Bolívar, sede San Martín · Profe Luis</div></header>
 <section id="entrar"><h2>Entrar</h2><select id="gr"><option value="">Grado y grupo…</option><option>401</option><option>402</option><option>403</option><option>501</option><option>502</option></select>
@@ -156,9 +162,12 @@ function organizar(d,x){
  const nuevos=+T[6].dataset.nuevos||0,errs=d.errores||[],flojo=flojas[0]||curso[0];
  const [luz,frase]=!hechas.length?['🟢','Está empezando. Acompáñelo en sus primeros pasos.']:P>=4?['🟢','Va bien. Siga animándolo.']:P>=3?['🟡','Va en camino. Un repaso le ayudará.']:['🔴','Necesita apoyo en lo que ya recorrió.'];
  const [txt,ir]=nuevos?['📣 Tiene '+nuevos+' aviso(s) del Profe sin leer',3]:errs.length?['🧠 Repasen juntos '+errs.length+' pregunta(s) que falló',2]:flojo?['🗣️ Pídale que le explique: '+flojo.tema,2]:['🎉 Pregúntele qué aprendió y felicítelo',1];
- const hoy=caja(`<div style="text-align:center"><div style="font-size:4rem;line-height:1.2">${luz}</div><h2>${frase}</h2><small>Para hoy, una sola cosa:</small><button class="p">${esc(txt)}</button></div>`);
- const mas=document.createElement('details');mas.innerHTML='<summary class="mas">⏱️ Tiempo en clase y 🏅 logros</summary>';
- const excusa=T[3].firstElementChild,casaBtn=caja('<h3>¿Qué quiere ver?</h3><div class="g"><button data-ir="1">📚 Sus clases, semana por semana</button><button data-ir="2">🤝 Cómo apoyarlo</button><button data-ir="3">📬 Escribir o enviar excusa</button></div>');
+ const hero=document.querySelector('.hero');hero.querySelector('img:last-child').remove();
+ hero.querySelector('div').innerHTML=`<h2>${esc(titulo(d.nombre))}</h2><small>Grupo ${esc(d.grupo)}</small><p class="luz">${luz} <b>${frase}</b></p>`;
+ const hoy=document.createElement('button');hoy.className='p hoy';hoy.textContent=txt;hero.append(hoy);
+ const mas=document.createElement('details');mas.innerHTML='<summary class="mas" id="vtiempo">⏱️ Tiempo en clase y 🏅 logros</summary>';
+ const excusa=T[3].firstElementChild;
+ const menu=caja(`<h3>Todo lo que puede ver</h3><div class="menu">${[['📚','Clases','semana por semana',1],['🤝','Apoyar','plan y práctica',2],['📣','Avisos','tareas y reuniones',3],['💬','Mensajes','escriba al Profe',3,'txt'],['📝','Excusas','si faltó a clase',3,'exm'],['⏱️','Tiempo','y logros',0,'vtiempo']].map(m=>`<button data-ir="${m[3]}" data-a="" data-id="${m[4]||''}"><span>${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join('').replace(/ data-a=""/g,'')}</div>`);
  const det=caja(`<h3>📚 Clase por clase</h3>${S.length?'<p>Toque una clase para ver qué trabaja y cómo le fue.</p>':'<p>Aún no ha empezado ninguna clase.</p>'}`);
  [...S].sort((a,b)=>b.periodo-a.periodo||b.semana-a.semana||a.materia.localeCompare(b.materia)).forEach(s=>{
   const dias=d.dias.filter(k=>k.clase===s.clave),min=Math.round(dias.reduce((t,k)=>t+k.seg,0)/60),fall=errs.filter(e=>s.clave.includes(e.clase)),listo=s.avance>=80;
@@ -174,13 +183,15 @@ function organizar(d,x){
     t.innerHTML='<p><b>Qué se trabaja en esta clase:</b></p><ul>'+j.slides.filter(k=>I[k.type]&&k.titulo).map(k=>`<li>${I[k.type]} ${esc(k.titulo)}</li>`).join('')+'</ul>'}catch(x){t.innerHTML=''}};
   det.append(e)});
  const mapa=document.createElement('details');mapa.innerHTML='<summary class="mas">🗺️ Ver el mapa del camino</summary>';mapa.append(T[1]);
- mas.append(T[3],T[5]);W[0].append(hoy,T[0],mas,casaBtn);W[1].append(det,mapa);W[2].append(T[2]);W[3].append(T[6],T[4],excusa);
+ const resumen=document.createElement('details');resumen.innerHTML='<summary class="mas">⭐ Fortalezas, por reforzar y períodos</summary>';resumen.append(...[...T[0].children].slice(1));
+ mas.append(T[3],T[5]);W[0].append(T[0],menu,resumen,mas);W[1].append(det,mapa);W[2].append(T[2]);W[3].append(T[6],T[4],excusa);
  T.forEach(t=>{t.hidden=false;t.className=''});W.forEach(w=>$('salir').before(w));
  const nav=document.querySelector('nav');nav.innerHTML=['🏠 Inicio','📚 Clases','🤝 Apoyo','📬 Buzón'].map((t,i)=>`<button ${i===3?'id="buzon"':''}>${t}</button>`).join('');
- const B=[...nav.children],ver=i=>{W.forEach((w,j)=>w.hidden=i!==j);B.forEach((b,j)=>b.className=i===j?'on':'')};
+ const B=[...nav.children],ver=i=>{W.forEach((w,j)=>w.hidden=i!==j);B.forEach((b,j)=>b.className=i===j?'on':'');hoy.hidden=i!==0};
  B.forEach((b,i)=>b.onclick=()=>{ver(i);nav.previousElementSibling.scrollIntoView()});ver(0);
  if(nuevos)B[3].textContent='📬 Buzón ('+nuevos+')';
- hoy.querySelector('button').onclick=()=>B[ir].click();casaBtn.onclick=e=>{const b=e.target.closest('[data-ir]');if(b)B[+b.dataset.ir].click()};
+ hoy.onclick=()=>B[ir].click();
+ menu.onclick=e=>{const b=e.target.closest('[data-ir]');if(!b)return;B[+b.dataset.ir].click();const id=b.dataset.id,el=id?$(id):+b.dataset.ir===3?T[6]:null;if(el){if(id==='vtiempo')mas.open=true;el.scrollIntoView({block:'center'})}};
 }
 const ring=(p,c,t)=>`<div class="ring" style="--p:${p};--c:${c}"><span>${t}</span></div>`;
 async function pintar(d){

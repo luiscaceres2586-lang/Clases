@@ -67,13 +67,13 @@ function jalar(p){var dx=p.x-O.x,dy=p.y-O.y,d=Math.hypot(dx,dy),m=Math.min(1,80/
 window.rHonda=function(s){
  return '<div class="slide-title">'+s.title+'</div><div style="max-width:min(460px,100%);margin:0 auto;text-align:center;font-family:var(--font-ui,sans-serif)">'+
  '<div id="hd-q" style="font-weight:900;font-size:16px;color:#24408e;min-height:44px"></div>'+
- '<canvas id="hd-c" width="720" height="880" style="width:100%;max-height:62vh;object-fit:contain;aspect-ratio:9/11;border-radius:16px;touch-action:none;display:block;margin:auto"></canvas>'+
+ '<canvas id="hd-c" width="720" height="880" style="width:100%;max-height:50vh;object-fit:contain;aspect-ratio:9/11;border-radius:16px;touch-action:none;display:block;margin:auto"></canvas>'+
  '<div id="hd-m" aria-live="polite" style="font-weight:800;min-height:40px;margin-top:6px;font-size:14px"></div><button type="button" id="hd-r" class="mbtn gr">Jugar otra vez</button></div>';
 };
 window.initHonda=function(s){
  c=document.getElementById('hd-c');if(!c||c.dataset.listo)return;c.dataset.listo=1;id=s.id;x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);
  /* la altura manda en pantallas bajas: ancho proporcional para que no se deforme el toque */
- c.style.width='min(100%,'+(62*9/11)+'vh)';c.style.maxHeight='none';
+ c.style.width='min(100%,'+(50*9/11)+'vh)';c.style.maxHeight='none';
  n=0;ok=0;primero=true;armar();
  c.onpointerdown=function(e){if(tiro||fin||n>=Q.length)return;var p=punto(e);if(Math.hypot(p.x-O.x,p.y-O.y)>70)return;e.preventDefault();jalon=jalar(p);try{c.setPointerCapture(e.pointerId);}catch(z){}};
  c.onpointermove=function(e){if(jalon)jalon=jalar(punto(e));};

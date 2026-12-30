@@ -4675,6 +4675,12 @@ const SIDEBAR_SECS = [{"nombre": "👋 Bienvenida", "rango": [0, 0], "tipo": "in
 {"nombre": "🎯 Torres del Dojo", "rango": [20, 20], "tipo": "act"},
 {"nombre": "🎉 ¡Centro Salvado!", "rango": [21, 21], "tipo": "final"}
 ];
+// La lectura de misterio se inserta en SL al cargar: el menú lateral se corre igual.
+(function(){const i=SL.findIndex(x=>x.id==='lec0'),n=SL.filter(x=>/^lec/.test(x.id)).length;if(i<0)return;
+  const p=SIDEBAR_SECS.findIndex(x=>x.rango[0]>=i);
+  SIDEBAR_SECS.slice(p).forEach(x=>x.rango=[x.rango[0]+n,x.rango[1]+n]);
+  SIDEBAR_SECS.splice(p,0,{nombre:'📖 Lectura de misterio',rango:[i,i+n-1],tipo:'info'});})();
+
 
 function estadoReal(sec) {
   if (sec.tipo==='quiz') {
@@ -6804,6 +6810,6 @@ new MutationObserver(p).observe(si,{childList:true,subtree:true});p();})();
 <script src="../../recursos/js/aula-contraste.js?v=1"></script>
 <script src="../../recursos/js/aula-v57.js?v=2"></script>
 <script src="../../recursos/js/sopa-v2.js?v=1"></script>
-<script src="../../recursos/js/honda-s1.js?v=1"></script>
+<script src="../../recursos/js/honda-s1.js?v=2"></script>
 </body>
 </html>

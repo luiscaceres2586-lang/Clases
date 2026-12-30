@@ -492,3 +492,92 @@ for _i, _cols in enumerate([
         ['material', 'manos', 'producto'], ['material', 'máquinas', 'productos'], ['equipo', 'red', 'servidor'],
         ['navegador', 'buscador', 'página'], ['emisor', 'mensaje', 'receptor'], ['clave', 'cuidado', 'respeto']], 1):
     D[f'tec4_p1_s{_i}']['grafico'] = _cajas(', '.join(_cols), [(p, str(k)) for k, p in enumerate(_cols, 1)])
+
+# ───────── Teorías de Aritmética según docs/PLANTILLA_CUADERNOS.md ─────────
+def _svg(label, alto, cuerpo):
+    return f'<svg viewBox="0 0 340 {alto}" width="100%" style="max-width:340px;display:block;font-weight:900;fill:#1b1448" role="img" aria-label="{label}">{cuerpo}</svg>'
+def _t(x, y, s, n=15, col='#1b1448'):
+    return f'<text x="{x}" y="{y}" font-size="{n}" text-anchor="middle" fill="{col}">{s}</text>'
+def _g(*filas):
+    """Cada fila es una lista de textos en casillas; la primera fila va en rojo y las demás en azul."""
+    out = ''
+    for i, f in enumerate(filas):
+        w, col = 336 / len(f), '#b4235a' if i == 0 else '#155e9c'
+        for j, s in enumerate(f):
+            out += f'<rect x="{2+j*w+2:.0f}" y="{4+i*44}" width="{w-4:.0f}" height="36" rx="6" fill="#fff" stroke="{col}" stroke-width="2.5"/>'
+            out += _t(f'{2+j*w+w/2:.0f}', 28 + i * 44, s, min(17, max(11, int((w - 8) / (0.6 * max(1, len(s)))))))
+    return _svg(' ; '.join(' , '.join(f) for f in filas), 44 * len(filas) + 4, out)
+def _recta(marcas, punto):
+    out = '<line x1="10" y1="30" x2="330" y2="30" stroke="#1b1448" stroke-width="3"/>'
+    for i, m in enumerate(marcas):
+        x = 20 + i * 300 / (len(marcas) - 1)
+        out += f'<line x1="{x:.0f}" y1="22" x2="{x:.0f}" y2="38" stroke="#155e9c" stroke-width="3"/>' + _t(f'{x:.0f}', 56, m, 12)
+        if m == punto: out += f'<circle cx="{x:.0f}" cy="30" r="8" fill="#b4235a"/>'
+    return _svg('Recta numérica con ' + punto + ' marcado', 62, out)
+def _n(k, concepto, clave, uso, g):
+    D[k].update(teoria=[concepto, 'Lo más importante: ' + clave], formulas=[], ejemplo='¿Dónde lo usamos? ' + uso, grafico=g)
+
+_n('mat4_p1_s2', 'Un millón son mil veces mil: 1.000.000. Los números de millones se leen en tres grupos: millones, miles y unidades. Sirven para contar cantidades muy grandes.',
+   'cada punto separa un grupo de tres cifras y ayuda a leer el número.', 'Una casa puede costar $85.000.000: ochenta y cinco millones de pesos.',
+   _g(['MILLONES', 'MILES', 'UNIDADES'], ['3', '450', '000']))
+_n('mat4_p1_s3', 'Sumar es juntar cantidades y restar es quitar o hallar la diferencia. En los números grandes se opera columna por columna, empezando por las unidades.',
+   'los números se escriben alineados por la derecha, cada cifra en su lugar.', 'Para saber cuánto se gasta en dos compras y cuánto dinero sobra.',
+   _g(['345.678 + 122.111 = 467.789'], ['467.789 − 122.111 = 345.678']))
+_n('mat4_p1_s4', 'Las propiedades de la multiplicación son reglas que ayudan a calcular más fácil: cambiar el orden o agrupar los factores no cambia el producto.',
+   'multiplicar por 1 deja igual el número y multiplicar por 0 da 0.', '4 bolsas de 25 dulces son los mismos dulces que 25 bolsas de 4: 100.',
+   _g(['4 × 25 = 25 × 4'], ['(2×5)×9 = 2×(5×9)'], ['8 × 1 = 8', '8 × 0 = 0']))
+_n('mat4_p1_s5', 'La propiedad distributiva permite partir un factor en una suma, multiplicar cada parte y luego sumar los resultados.',
+   'se multiplican todas las partes, no solo la primera.', '6 cajas de 14 colores: 6 × 10 más 6 × 4 son 84 colores.',
+   _g(['6 × 14'], ['6 × 10 = 60', '6 × 4 = 24'], ['60 + 24 = 84']))
+_n('mat4_p1_s6', 'Multiplicar es sumar varias veces la misma cantidad. Con un multiplicador de una cifra se multiplica cada cifra de derecha a izquierda y se suma lo que se lleva.',
+   'para multiplicar por 10, 100 o 1.000 se agregan 1, 2 o 3 ceros al número natural.', 'Si un cuaderno vale $2.000, diez cuadernos valen $20.000.',
+   _g(['234 × 3 = 702'], ['35 × 10 = 350', '35 × 100 = 3.500']))
+_n('mat4_p1_s7', 'Para multiplicar por dos cifras se multiplica primero por las unidades, después por las decenas y al final se suman los dos productos.',
+   'el producto de las decenas se corre un lugar a la izquierda.', '12 filas de 34 sillas en un salón de actos son 408 sillas.',
+   _g(['34 × 12'], ['34 × 2 = 68', '34 × 10 = 340'], ['68 + 340 = 408']))
+_n('mat4_p1_s8', 'Para multiplicar por tres cifras se hacen tres productos: por las unidades, las decenas y las centenas. Luego se suman.',
+   'en un problema primero identifico el dato, la pregunta y la operación.', 'Para calcular cuánto recoge un teatro que vende 213 boletas durante 123 funciones.',
+   _g(['213 × 123'], ['639', '4.260', '21.300'], ['= 26.199']))
+
+_dec = 'Un número decimal tiene una parte entera y una parte decimal separadas por una coma. Sirve para expresar cantidades que no son completas.'
+for k in ('mat4_p4_s1', 'mat5_p4_s1'):
+    _n(k, _dec, 'después de la coma vienen las décimas, las centésimas y las milésimas.', 'En la estatura: 1,45 metros; o en el peso: 2,5 kilos de papa.',
+       _g(['ENTERO', 'DÉCIMAS', 'CENTÉSIMAS'], ['12,', '0', '5']))
+_n('mat4_p4_s2', 'En los decimales cada posición vale 10 veces más que la de su derecha. Por eso al multiplicar o dividir por 10 las cifras cambian de posición.',
+   'al multiplicar por 10 la coma se corre a la derecha y al dividir, a la izquierda.', 'Si un confite pesa 3,2 gramos, 10 confites pesan 32 gramos.',
+   _g(['0,32', '3,2', '32'], ['0,32 × 10 = 3,2', '32 ÷ 10 = 3,2']))
+_n('mat4_p4_s3', 'El bloque representa 1 entero; la placa, una décima; la barra, una centésima, y el cubito, una milésima.',
+   'diez piezas iguales forman la pieza que le sigue en tamaño.', 'Con monedas pasa parecido: 10 monedas de $100 forman $1.000.',
+   _g(['BLOQUE', 'PLACA', 'BARRA', 'CUBITO'], ['1', '0,1', '0,01', '0,001']))
+_n('mat4_p4_s4', 'La recta numérica muestra los números en orden. Entre 0 y 1 se puede dividir en 10 partes iguales y cada una vale 0,1.',
+   'el número que está más a la derecha es el mayor.', 'En una regla: cada rayita pequeña es un milímetro, la décima parte de un centímetro.',
+   _recta(['0', '0,1', '0,2', '0,3', '0,4', '0,5', '0,6', '0,7', '0,8', '0,9', '1'], '0,7'))
+for k in ('mat4_p4_s5', 'mat5_p4_s2'):
+    _n(k, 'Comparar decimales es saber cuál es mayor. Se mira primero la parte entera, luego las décimas y después las centésimas.',
+       'agregar un cero a la derecha no cambia el valor: 0,5 = 0,50.', 'Para saber quién ganó una carrera: 9,85 segundos es menos que 9,9.',
+       _g(['0,50 > 0,45'], ['1.º  9,85', '2.º  9,90']))
+for k in ('mat4_p4_s6', 'mat5_p4_s4'):
+    _n(k, 'Los decimales se suman y restan como los números naturales, ordenando cada cifra según su posición.',
+       'la coma va debajo de la coma, también en el resultado.', 'En la tienda: un jugo de 2,50 y un pan de 1,75 cuestan 4,25.',
+       _g(['  2,50'], ['+ 1,75'], ['= 4,25']))
+_n('mat5_p4_s3', 'Una fracción decimal tiene denominador 10, 100 o 1.000. Toda fracción decimal se puede escribir como número decimal.',
+   'los ceros del denominador indican cuántas cifras van después de la coma.', 'Media libra de queso es 5 décimas de libra: 0,5.',
+   _g(['7/10', '25/100', '8/1.000'], ['0,7', '0,25', '0,008']))
+_n('mat5_p4_s5', 'Multiplicar un decimal por un entero es sumar ese decimal varias veces.',
+   'se multiplica sin la coma y el resultado lleva las mismas cifras decimales.', 'Cuatro botellas de 1,25 litros son 5 litros.',
+   _g(['1,25', '1,25', '1,25', '1,25'], ['1,25 × 4 = 5,00']))
+_n('mat5_p4_s6', 'Dividir un decimal entre un entero es repartirlo en partes iguales.',
+   'al pasar la coma del dividendo se pone la coma en el cociente.', 'Repartir 7,5 metros de cinta entre 3 personas: 2,5 metros cada una.',
+   _g(['7,5 ÷ 3'], ['2,5', '2,5', '2,5']))
+_n('mat5_p4_s7', 'Una razón compara dos cantidades. Una proporción es la igualdad de dos razones; la tasa dice cuánto corresponde a una unidad.',
+   'si una cantidad se duplica, en una proporción directa la otra también.', 'Si 3 cuadernos valen $6.000, cada uno vale $2.000 y 5 valen $10.000.',
+   _g(['1', '3', '5'], ['$2.000', '$6.000', '$10.000']))
+_n('mat5_p1_s1', 'Un patrón multiplicativo es una secuencia en la que cada número se obtiene multiplicando por una misma regla. Las tablas ayudan a descubrirlo.',
+   'para hallar la regla comparo cada número con su posición o con el anterior.', 'Para saber cuántas empanadas hay en varias bandejas de 3.',
+   _g(['1', '2', '3', '4'], ['3', '6', '9', '12']))
+
+# Sin resaltados en ningún cuaderno
+for _d in D.values():
+    for _k in ('teoria', 'formulas', 'taller'):
+        _d[_k] = [x.replace('**', '') for x in _d[_k]]
+    _d['ejemplo'] = _d['ejemplo'].replace('**', '')

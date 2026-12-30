@@ -2182,11 +2182,11 @@
 },
 {
 "u": "recursos/js/aula-cuadernos-datos.js",
-"s": 58180
+"s": 74123
 },
 {
 "u": "recursos/js/aula-cuadernos.js",
-"s": 16701
+"s": 16113
 },
 {
 "u": "recursos/js/aula-diag-tarjeta.js",
@@ -2401,27 +2401,27 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana3_mat4_p1.html",
-"s": 1433917
+"s": 254838
 },
 {
 "u": "periodo-1/aritmetica-4/semana4_mat4_p1.html",
-"s": 1472973
+"s": 253377
 },
 {
 "u": "periodo-1/aritmetica-4/semana5_mat4_p1.html",
-"s": 1457836
+"s": 252440
 },
 {
 "u": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
-"s": 1397894
+"s": 252315
 },
 {
 "u": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
-"s": 1427131
+"s": 252916
 },
 {
 "u": "periodo-1/aritmetica-4/semana8_mat4_p1.html",
-"s": 1437553
+"s": 252984
 },
 {
 "u": "recursos/imagenes/incrustadas/01189c22eec7d0.webp",
@@ -2450,6 +2450,10 @@
 {
 "u": "recursos/imagenes/incrustadas/077d6ceb41c906.webp",
 "s": 5764
+},
+{
+"u": "recursos/imagenes/incrustadas/096833cb3b9530.svg",
+"s": 816
 },
 {
 "u": "recursos/imagenes/incrustadas/1147c9a3e16306.webp",
@@ -2556,6 +2560,10 @@
 "s": 22292
 },
 {
+"u": "recursos/imagenes/incrustadas/3a2c959dd32dfa.svg",
+"s": 677
+},
+{
 "u": "recursos/imagenes/incrustadas/3bea1ffb8908fa.svg",
 "s": 740
 },
@@ -2610,6 +2618,10 @@
 {
 "u": "recursos/imagenes/incrustadas/51f880943c4088.webp",
 "s": 39924
+},
+{
+"u": "recursos/imagenes/incrustadas/527c7ce97733e9.svg",
+"s": 1219
 },
 {
 "u": "recursos/imagenes/incrustadas/5518909ef2171f.svg",
@@ -2940,6 +2952,10 @@
 "s": 67948
 },
 {
+"u": "recursos/imagenes/incrustadas/e3c8169cd926fe.svg",
+"s": 1116
+},
+{
 "u": "recursos/imagenes/incrustadas/e5a1e009449c39.webp",
 "s": 12988
 },
@@ -2950,6 +2966,10 @@
 {
 "u": "recursos/imagenes/incrustadas/e9d6c6fa9afe3b.webp",
 "s": 4248
+},
+{
+"u": "recursos/imagenes/incrustadas/ea638b517658d4.svg",
+"s": 799
 },
 {
 "u": "recursos/imagenes/incrustadas/eb2299aedd4bfb.webp",

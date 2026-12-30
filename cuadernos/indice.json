@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29",
+ "generado": "2026-12-30",
  "cuadernos": [
   {
    "id": "mat4_p1",
@@ -14,53 +14,53 @@
      "n": 1,
      "tema": "Números de seis cifras",
      "pdf": "cuadernos/semanas/mat4_p1_s1.pdf",
-     "kb": 137
+     "kb": 134
     },
     {
      "n": 2,
      "tema": "Los millones",
      "pdf": "cuadernos/semanas/mat4_p1_s2.pdf",
-     "kb": 133
+     "kb": 120
     },
     {
      "n": 3,
      "tema": "Suma y resta de grandes números",
      "pdf": "cuadernos/semanas/mat4_p1_s3.pdf",
-     "kb": 135
+     "kb": 120
     },
     {
      "n": 4,
      "tema": "Propiedades de la multiplicación (1)",
      "pdf": "cuadernos/semanas/mat4_p1_s4.pdf",
-     "kb": 134
+     "kb": 120
     },
     {
      "n": 5,
      "tema": "Propiedad distributiva",
      "pdf": "cuadernos/semanas/mat4_p1_s5.pdf",
-     "kb": 133
+     "kb": 119
     },
     {
      "n": 6,
      "tema": "Multiplicación por 1 cifra y por 10, 100, 1.000",
      "pdf": "cuadernos/semanas/mat4_p1_s6.pdf",
-     "kb": 124
+     "kb": 110
     },
     {
      "n": 7,
      "tema": "Multiplicación por 2 cifras",
      "pdf": "cuadernos/semanas/mat4_p1_s7.pdf",
-     "kb": 133
+     "kb": 119
     },
     {
      "n": 8,
      "tema": "Multiplicación por 3 cifras y problemas",
      "pdf": "cuadernos/semanas/mat4_p1_s8.pdf",
-     "kb": 125
+     "kb": 111
     }
    ],
    "teoria": "cuadernos/mat4_p1_teoria.pdf",
-   "teoria_kb": 884,
+   "teoria_kb": 857,
    "taller": "cuadernos/mat4_p1_taller.pdf",
    "taller_kb": 854
   },
@@ -77,41 +77,41 @@
      "n": 1,
      "tema": "El número decimal",
      "pdf": "cuadernos/semanas/mat4_p4_s1.pdf",
-     "kb": 136
+     "kb": 122
     },
     {
      "n": 2,
      "tema": "Patrón del ×10 y ÷10",
      "pdf": "cuadernos/semanas/mat4_p4_s2.pdf",
-     "kb": 127
+     "kb": 121
     },
     {
      "n": 3,
      "tema": "Las piezas del decimal",
      "pdf": "cuadernos/semanas/mat4_p4_s3.pdf",
-     "kb": 142
+     "kb": 122
     },
     {
      "n": 4,
      "tema": "Recta numérica y comparar decimales",
      "pdf": "cuadernos/semanas/mat4_p4_s4.pdf",
-     "kb": 133
+     "kb": 108
     },
     {
      "n": 5,
      "tema": "Comparar y ordenar decimales (podio)",
      "pdf": "cuadernos/semanas/mat4_p4_s5.pdf",
-     "kb": 119
+     "kb": 110
     },
     {
      "n": 6,
      "tema": "Sumar y restar decimales",
      "pdf": "cuadernos/semanas/mat4_p4_s6.pdf",
-     "kb": 143
+     "kb": 120
     }
    ],
    "teoria": "cuadernos/mat4_p4_teoria.pdf",
-   "teoria_kb": 856,
+   "teoria_kb": 817,
    "taller": "cuadernos/mat4_p4_taller.pdf",
    "taller_kb": 820
   },
@@ -128,11 +128,11 @@
      "n": 1,
      "tema": "Tablas y patrones multiplicativos",
      "pdf": "cuadernos/semanas/mat5_p1_s1.pdf",
-     "kb": 148
+     "kb": 123
     }
    ],
    "teoria": "cuadernos/mat5_p1_teoria.pdf",
-   "teoria_kb": 736,
+   "teoria_kb": 713,
    "taller": "cuadernos/mat5_p1_taller.pdf",
    "taller_kb": 699
   },
@@ -149,47 +149,47 @@
      "n": 1,
      "tema": "El número decimal",
      "pdf": "cuadernos/semanas/mat5_p4_s1.pdf",
-     "kb": 136
+     "kb": 122
     },
     {
      "n": 2,
      "tema": "Comparar y ordenar decimales",
      "pdf": "cuadernos/semanas/mat5_p4_s2.pdf",
-     "kb": 144
+     "kb": 120
     },
     {
      "n": 3,
      "tema": "Fracciones decimales y decimales",
      "pdf": "cuadernos/semanas/mat5_p4_s3.pdf",
-     "kb": 142
+     "kb": 121
     },
     {
      "n": 4,
      "tema": "Sumar y restar decimales (la tienda)",
      "pdf": "cuadernos/semanas/mat5_p4_s4.pdf",
-     "kb": 144
+     "kb": 119
     },
     {
      "n": 5,
      "tema": "Multiplicar un decimal por un entero",
      "pdf": "cuadernos/semanas/mat5_p4_s5.pdf",
-     "kb": 144
+     "kb": 121
     },
     {
      "n": 6,
      "tema": "Dividir un decimal entre un entero",
      "pdf": "cuadernos/semanas/mat5_p4_s6.pdf",
-     "kb": 142
+     "kb": 119
     },
     {
      "n": 7,
      "tema": "Razón, tasa de cambio y proporción",
      "pdf": "cuadernos/semanas/mat5_p4_s7.pdf",
-     "kb": 149
+     "kb": 120
     }
    ],
    "teoria": "cuadernos/mat5_p4_teoria.pdf",
-   "teoria_kb": 909,
+   "teoria_kb": 847,
    "taller": "cuadernos/mat5_p4_taller.pdf",
    "taller_kb": 854
   },
@@ -206,59 +206,59 @@
      "n": 1,
      "tema": "Normas y cuidado de la sala",
      "pdf": "cuadernos/semanas/tec4_p1_s1.pdf",
-     "kb": 130
+     "kb": 128
     },
     {
      "n": 2,
      "tema": "¿Qué es la tecnología?",
      "pdf": "cuadernos/semanas/tec4_p1_s2.pdf",
-     "kb": 129
+     "kb": 126
     },
     {
      "n": 3,
      "tema": "Herramientas simples",
      "pdf": "cuadernos/semanas/tec4_p1_s3.pdf",
-     "kb": 128
+     "kb": 126
     },
     {
      "n": 4,
      "tema": "Proceso artesanal",
      "pdf": "cuadernos/semanas/tec4_p1_s4.pdf",
-     "kb": 127
+     "kb": 125
     },
     {
      "n": 5,
      "tema": "Proceso industrial",
      "pdf": "cuadernos/semanas/tec4_p1_s5.pdf",
-     "kb": 127
+     "kb": 125
     },
     {
      "n": 6,
      "tema": "Internet",
      "pdf": "cuadernos/semanas/tec4_p1_s6.pdf",
-     "kb": 126
+     "kb": 125
     },
     {
      "n": 7,
      "tema": "Navegadores y buscadores",
      "pdf": "cuadernos/semanas/tec4_p1_s7.pdf",
-     "kb": 128
+     "kb": 126
     },
     {
      "n": 8,
      "tema": "Comunicación y redes",
      "pdf": "cuadernos/semanas/tec4_p1_s8.pdf",
-     "kb": 129
+     "kb": 126
     },
     {
      "n": 9,
      "tema": "Seguridad y netiqueta",
      "pdf": "cuadernos/semanas/tec4_p1_s9.pdf",
-     "kb": 129
+     "kb": 127
     }
    ],
    "teoria": "cuadernos/tec4_p1_teoria.pdf",
-   "teoria_kb": 871,
+   "teoria_kb": 861,
    "taller": "cuadernos/tec4_p1_taller.pdf",
    "taller_kb": 855
   },
@@ -275,47 +275,47 @@
      "n": 1,
      "tema": "Tipos de información en internet",
      "pdf": "cuadernos/semanas/tec4_p4_s1.pdf",
-     "kb": 129
+     "kb": 126
     },
     {
      "n": 2,
      "tema": "URL, dominio y navegador",
      "pdf": "cuadernos/semanas/tec4_p4_s2.pdf",
-     "kb": 136
+     "kb": 132
     },
     {
      "n": 3,
      "tema": "Escudo digital",
      "pdf": "cuadernos/semanas/tec4_p4_s3.pdf",
-     "kb": 129
+     "kb": 126
     },
     {
      "n": 4,
      "tema": "Word: tablas, listas y formato",
      "pdf": "cuadernos/semanas/tec4_p4_s4.pdf",
-     "kb": 144
+     "kb": 141
     },
     {
      "n": 5,
      "tema": "Word: formato de página",
      "pdf": "cuadernos/semanas/tec4_p4_s5.pdf",
-     "kb": 135
+     "kb": 132
     },
     {
      "n": 6,
      "tema": "Presupuesto familiar",
      "pdf": "cuadernos/semanas/tec4_p4_s6.pdf",
-     "kb": 145
+     "kb": 142
     },
     {
      "n": 7,
      "tema": "Datos bajo llave",
      "pdf": "cuadernos/semanas/tec4_p4_s7.pdf",
-     "kb": 136
+     "kb": 133
     }
    ],
    "teoria": "cuadernos/tec4_p4_teoria.pdf",
-   "teoria_kb": 875,
+   "teoria_kb": 862,
    "taller": "cuadernos/tec4_p4_taller.pdf",
    "taller_kb": 844
   },
@@ -332,35 +332,35 @@
      "n": 1,
      "tema": "Tipos de información en internet",
      "pdf": "cuadernos/semanas/tec5_p4_s1.pdf",
-     "kb": 129
+     "kb": 126
     },
     {
      "n": 2,
      "tema": "Investigar en internet",
      "pdf": "cuadernos/semanas/tec5_p4_s2.pdf",
-     "kb": 135
+     "kb": 132
     },
     {
      "n": 3,
      "tema": "Duda antes de creer",
      "pdf": "cuadernos/semanas/tec5_p4_s3.pdf",
-     "kb": 138
+     "kb": 135
     },
     {
      "n": 4,
      "tema": "Virus informáticos",
      "pdf": "cuadernos/semanas/tec5_p4_s4.pdf",
-     "kb": 135
+     "kb": 132
     },
     {
      "n": 5,
      "tema": "Pioneros de internet",
      "pdf": "cuadernos/semanas/tec5_p4_s5.pdf",
-     "kb": 137
+     "kb": 135
     }
    ],
    "teoria": "cuadernos/tec5_p4_teoria.pdf",
-   "teoria_kb": 814,
+   "teoria_kb": 806,
    "taller": "cuadernos/tec5_p4_taller.pdf",
    "taller_kb": 802
   }

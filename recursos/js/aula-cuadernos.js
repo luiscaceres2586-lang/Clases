@@ -65,7 +65,7 @@
     '.cq-titulo .cq-txt{font-family:"Fredoka One","Nunito",system-ui,sans-serif;font-weight:400;font-size:clamp(1.4rem,3vw,2rem);color:#4338ca;text-decoration:underline wavy #facc15;text-underline-offset:6px;line-height:1.2}' +
     '.cq-formula{background:#ecfccb;border:3px dashed #65a30d;border-radius:12px;padding:6px 10px;margin-left:-6px}.cq-formula .cq-etq{color:#3f6212}.cq-formula .cq-txt{font-weight:900;font-size:1.08em;color:#14532d}' +
     '.cq-ejemplo{background:#e0f2fe;border:3px solid #38bdf8;border-radius:12px;padding:6px 10px;margin-left:-6px}.cq-ejemplo .cq-etq{color:#075985}' +
-    '.cq-mk{background:linear-gradient(transparent 38%,#fde047 38%);color:inherit;padding:0 2px;border-radius:3px}' +
+    '.cq-mk{color:inherit;padding:0 2px;border-radius:3px}' +
     '.cq-ej-txt{white-space:pre-wrap}' +
     '.cq-pie{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}' +
     '.cq-btn{font:inherit;font-weight:900;font-size:clamp(.95rem,1.8vw,1.1rem);border:3px solid #1b1448;border-radius:14px;padding:10px 18px;cursor:pointer;color:#1b1448;box-shadow:0 4px 0 #0a0630;touch-action:manipulation}' +
@@ -101,10 +101,6 @@
     });
     var cx = el('button', 'cq-x', '✕'); cx.type = 'button'; cx.setAttribute('aria-label', 'Cerrar'); cx.onclick = cerrar; top.appendChild(cx);
     var cu = el('div', 'cq-cuerpo');
-    var av = el('div', 'cq-aviso-copia'); av.appendChild(el('div', 'l', '✍️'));
-    var tx = el('div'); tx.appendChild(document.createTextNode(T ? 'Copia en tu CUADERNO DE TEORÍA lo que está dentro del cuaderno de abajo.' : 'Copia en tu CUADERNO DE TALLER el título y los 5 ejercicios. Resuélvelos allí.'));
-    tx.appendChild(el('small', '', (T ? 'Son ' + L.length + ' líneas numeradas.' : 'Son el título y 5 ejercicios numerados.') + ' No escribas nada en el computador.'));
-    av.appendChild(tx); cu.appendChild(av);
     var pa = el('div', 'cq-papel'); pa.appendChild(el('span', 'cq-etq-borde', T ? '📒 TEORÍA' : '📝 TALLER EN CLASE'));
     var ol = el('ol', 'cq-lineas');
     L.forEach(function (l, i) {

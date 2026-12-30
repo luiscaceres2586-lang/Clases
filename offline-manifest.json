@@ -677,6 +677,22 @@
 "s": 47124
 },
 {
+"u": "recursos/imagenes/honda/caja.webp",
+"s": 10610
+},
+{
+"u": "recursos/imagenes/honda/cerezo.webp",
+"s": 21550
+},
+{
+"u": "recursos/imagenes/honda/kunai.webp",
+"s": 3130
+},
+{
+"u": "recursos/imagenes/honda/torii.webp",
+"s": 13288
+},
+{
 "u": "recursos/imagenes/iconos/iconos_bandera-meta.png",
 "s": 96869
 },
@@ -2313,6 +2329,10 @@
 "s": 4928
 },
 {
+"u": "recursos/js/honda-s1.js",
+"s": 6388
+},
+{
 "u": "recursos/js/indice-directo.js",
 "s": 2379
 },
@@ -2397,7 +2417,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 1619018
+"s": 1619396
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",

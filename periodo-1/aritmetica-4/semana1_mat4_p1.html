@@ -688,6 +688,7 @@ details p{font-size:.82rem;color:var(--text2);margin-top:7px;line-height:1.7;}
 <div id="confirm-overlay" style="display:none;"></div>
 <div id="toast"></div>
 
+<script src="../../recursos/js/aula-lectura.js?v=1"></script>
 <script>
 const IMG = {
   chip_pieza_correcta: "../../recursos/imagenes/incrustadas/1f142e864e9824.webp",
@@ -893,6 +894,7 @@ const SL = [
   {id:'sh', type:'honda', title:"🎯 Torres del Dojo — derriba la respuesta"},
   {id:'s20', type:'final', title:"🏆 ¡Centro de Cifras Salvado — Semana 1 Completada!"},
 ];
+if(window.LEC) LEC.insertar(SL,'semana1_mat4_p1'); // lectura de misterio
 const TOT = SL.length; // 8-O: nunca un número escrito a mano
 // ══════════════════════════════════════════
 // 🔧 FIX — fuente única de verdad para la nota: en vez de confiar en un contador

@@ -16,7 +16,7 @@ window.AULA_CONFIG = { PERIODO_ACTUAL: 1, PERIODOS_LISTOS: [1, 4], AVATARES: 8, 
    configurado nada, se usan los valores de arriba. Un período cerrado muestra un candado a los estudiantes
    (es un bloqueo de pantalla para ordenar el trabajo, no un sistema de seguridad).
    =========================================================================== */
-(function () {
+(function () { if (window.AULA_FAMILIAS) return;
   var C = window.AULA_CONFIG, KP = 'aula_periodos', KT = 'aula_periodos_t';
   function leer() { try { var s = JSON.parse(localStorage.getItem(KP) || 'null'); return s && s.activo >= 1 && s.activo <= 4 && s.abiertos ? s : null; } catch (e) { return null; } }
   var cache = leer();
@@ -60,11 +60,11 @@ window.AULA_CONFIG = { PERIODO_ACTUAL: 1, PERIODOS_LISTOS: [1, 4], AVATARES: 8, 
 })();
 
 /* Cierre general de sesiones (aula-cierre.js), en todo el sitio. */
-(function () { try { var yo = document.currentScript; if (!yo) return; var s = document.createElement('script'); s.src = yo.src.replace(/aula-config\.js.*$/, 'aula-cierre.js?v=1'); document.head.appendChild(s); } catch (e) {} })();
+(function () { if (window.AULA_FAMILIAS) return; try { var yo = document.currentScript; if (!yo) return; var s = document.createElement('script'); s.src = yo.src.replace(/aula-config\.js.*$/, 'aula-cierre.js?v=1'); document.head.appendChild(s); } catch (e) {} })();
 /* Plantilla maestra: mejoras de forma en todas las clases semanales. */
 (function () { try { var yo = document.currentScript; if (!yo || !/semana\d+_/.test(location.pathname)) return; var s = document.createElement('script'); s.src = yo.src.replace(/aula-config\.js.*$/, 'plantilla-maestra.js?h=' + Math.floor(Date.now() / 36e5)); document.head.appendChild(s); } catch (e) {} })();
 /* Buzón del profe: se carga en la portada y en todas las clases (aula-buzon.js). No se carga en el panel del docente. */
-(function () {
+(function () { if (window.AULA_FAMILIAS) return;
   try {
     if (/\/docente\//.test(location.pathname)) return;
     var cs = document.currentScript; if (!cs || !cs.src) return;

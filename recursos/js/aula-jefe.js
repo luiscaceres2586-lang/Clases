@@ -105,7 +105,7 @@
     '.jf-heroe,.jf-boss{position:absolute;bottom:26px;width:calc(290px*var(--k));height:calc(290px*var(--k));transition:transform .3s cubic-bezier(.2,.9,.3,1)}' +
     '.jf-heroe{left:7%}.jf-boss{right:7%;width:calc(270px*var(--k));height:calc(270px*var(--k))}' +
     '.jf-heroe.dash{transform:translateX(var(--dx))}.jf-boss.dash{transform:translateX(calc(var(--dx)*-1))}' +
-    '.jf-flip{width:100%;height:100%;transform:scaleX(-1)}' +
+    '.jf-flip{width:100%;height:100%;transform:scaleX(-1)}.jf-flip.izq{transform:none}' +
     '.jf-spr{width:290px;height:290px;background-repeat:no-repeat;transform:scale(var(--k));transform-origin:0 100%;position:absolute;left:0;bottom:0}' +
     '.jf-heroe .jf-spr{background-image:url(' + IMG(HEROE + '_idle') + ');background-size:1740px 290px;animation:jfH .72s steps(6) infinite}' +
     '.jf-heroe.atk .jf-spr{background-image:url(' + IMG(HEROE + '_atk') + ');animation:jfHA .5s steps(5) forwards}' +
@@ -176,7 +176,7 @@
     var bb = el('div', 'jf-barra'); bb.appendChild(el('span', 'jf-nom', c.jefe.n)); var hb = el('div', 'jf-hp b'), ij = el('i'); hb.appendChild(ij); bb.appendChild(hb); r.appendChild(bb);
     hud.appendChild(l); hud.appendChild(r);
     var he = el('div', 'jf-heroe'); he.appendChild(el('div', 'jf-spr'));
-    var bo = el('div', 'jf-boss'), fl = el('div', 'jf-flip'), sp0 = el('div', 'jf-spr'); if (c.jefe.spr) sp0.style.backgroundImage = 'url(' + IMG(c.jefe.spr) + ')'; fl.appendChild(sp0); bo.appendChild(fl);
+    var bo = el('div', 'jf-boss'), fl = el('div', 'jf-flip' + (c.jefe.spr ? ' izq' : '')), sp0 = el('div', 'jf-spr'); if (c.jefe.spr) sp0.style.backgroundImage = 'url(' + IMG(c.jefe.spr) + ')'; fl.appendChild(sp0); bo.appendChild(fl);
     var sl = el('div', 'jf-slash'), nu = el('div', 'jf-num'), bn = el('div', 'jf-banner');
     [hud, he, bo, sl, nu, bn].forEach(function (x) { es.appendChild(x); }); ov.appendChild(es);
     ii.style.width = Math.round((c.total - c.mal) / c.total * 100) + '%'; ij.style.width = Math.round((c.total - c.bien) / c.total * 100) + '%';
@@ -219,7 +219,7 @@
       var o = document.getElementById('jf-intro'); if (!o) { o = el('div'); o.id = 'jf-intro'; document.body.appendChild(o); }
       o.textContent = ''; o.style.setProperty('--hue', c.jefe.hue + 'deg'); o.style.setProperty('--aura', c.jefe.aura);
       var a = el('div', 'jf-bar-cine a'), b = el('div', 'jf-bar-cine b'), ci = el('div', 'jf-ci'); if (c.final) ci.style.setProperty('--k', '1.1');
-      var bo = el('div', 'jf-boss'), fl = el('div', 'jf-flip'), sp = el('div', 'jf-spr'); sp.style.setProperty('--hue', c.jefe.hue + 'deg'); sp.style.setProperty('--aura', c.jefe.aura); if (c.jefe.spr) sp.style.backgroundImage = 'url(' + IMG(c.jefe.spr) + ')'; fl.appendChild(sp); bo.appendChild(fl); ci.appendChild(bo);
+      var bo = el('div', 'jf-boss'), fl = el('div', 'jf-flip' + (c.jefe.spr ? ' izq' : '')), sp = el('div', 'jf-spr'); sp.style.setProperty('--hue', c.jefe.hue + 'deg'); sp.style.setProperty('--aura', c.jefe.aura); if (c.jefe.spr) sp.style.backgroundImage = 'url(' + IMG(c.jefe.spr) + ')'; fl.appendChild(sp); bo.appendChild(fl); ci.appendChild(bo);
       var t = el('div', 'jf-ci-txt'); t.appendChild(el('h2', '', (c.final ? '👑 ' : '👹 ') + c.jefe.n));
       t.appendChild(el('p', '', c.final ? '¡El jefe final! Todo lo aprendido está en juego · ' + c.total + ' preguntas' : 'Responde bien para vencerlo · ' + c.total + ' preguntas'));
       var bt = el('button', 'jf-ci-btn', '⚔️ ¡A pelear!'); bt.type = 'button'; t.appendChild(bt);

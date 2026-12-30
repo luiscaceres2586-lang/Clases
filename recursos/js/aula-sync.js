@@ -5,7 +5,7 @@
 
    Cómo se usa: una sola línea, como PRIMERA etiqueta dentro de <head> de
    cada índice de curso y de cada clase (semana):
-        <script src="../aula-sync.js?v=3"></script>
+        <script src="../aula-sync.js?v=20261230a"></script>
 
    Qué hace:
    · Lee la sesión que el estudiante abrió en la portada (apodo + PIN).
@@ -62,6 +62,23 @@
     guardar: function (clave, objeto) { return llamar('estadoGuardar', { clave: 'c.' + clave, datos: JSON.stringify({ k: { obj: JSON.stringify(objeto) } }) }).catch(function () { return { ok: false }; }); },
     cargar: function (clave) { return llamar('estadoCargar', { clave: 'c.' + clave }).then(function (j) { var r = j.datos ? JSON.parse(j.datos) : null; return r && r.k && r.k.obj ? JSON.parse(r.k.obj) : null; }).catch(function () { return null; }); }
   };
+  /* Nota del intento en curso (tras usar una vida), en pequeño bajo la nota que se conserva */
+  setInterval(function () {
+    try {
+      var h = document.querySelector('.am-nota') || document.getElementById('hud-nota'); if (!h || typeof calcIntento !== 'function') return;
+      var r = h.getBoundingClientRect(), b = document.getElementById('nota-intento');
+      if (!((st.vidasUsadas || 0) > 0 && !st.notaAjustada && r.width)) { if (b) b.remove(); return; }
+      if (!b) {
+        b = document.createElement('small'); b.id = 'nota-intento';
+        b.style.cssText = 'position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);white-space:nowrap;font:800 9px/1.1 system-ui,sans-serif;background:#1b1446;color:#fff;border:1px solid #ffd54a;border-radius:99px;padding:1px 8px;pointer-events:none;z-index:2147482000';
+        h.appendChild(b);
+      }
+      if (b.parentNode !== h) h.appendChild(b);
+      h.style.overflow = 'visible'; if (getComputedStyle(h).position === 'static') h.style.position = 'relative';
+      var t = 'Intento ' + (st.intentos || 1) + ': ' + calcIntento().toFixed(1);
+      if (b.textContent !== t) b.textContent = t;
+    } catch (e) {}
+  }, 700);
   if (!S) { window.AulaSync = { activo: false, sesion: function () { return null; } }; return; }
 
   var nombreReal = function () { var s = ses() || S; return s.nombre || s.apodo || ''; };
@@ -277,7 +294,7 @@
       if (!j.datos) { sinHidratar = false; return empujar(false); }                       // no había nada guardado: ya puedo subir
       var rec = JSON.parse(j.datos);
       if (String(rec.t) === leer('aula_t:' + claveL)) { sinHidratar = false; return empujar(false); }
-      if (sucias().length) { sinHidratar = false; return empujar(false); }          // mi avance sin enviar se fusiona con lo que ya hay en línea (nada se pierde)
+      if (sucias().length && !rec.reset) { sinHidratar = false; return empujar(false); }          // mi avance sin enviar se fusiona con lo que ya hay en línea (nada se pierde)
       aviso('⚠️ Tu avance anterior está en línea: recarga la página para recuperarlo', 'mal');
     }).catch(function () { aviso('⚠️ Sin conexión · tu avance de hoy se guardará al volver', 'mal', 4000); programar(); });
   }
@@ -298,7 +315,8 @@
       if (!j.datos) return false;
       var rec = JSON.parse(j.datos);
       if (String(rec.t) === leer('aula_t:' + claveL)) return false;     // ya tengo lo último
-      if (estabaSucio) return false;                                       // cambios míos sin enviar: ganan los míos
+      if (estabaSucio && !rec.reset) return false;                         // cambios sin enviar ganan, salvo si el docente reinició la clase
+      if (rec.reset) estabaSucio = false;
       aplicar(rec, claveL); guardarSucias([]);
       return true;
     }).catch(function (e) {

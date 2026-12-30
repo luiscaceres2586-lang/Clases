@@ -14,8 +14,8 @@
     marco('#slide-content #ws-grid-s17', 'marco-actividad', '65', '22px') +
     '.slide-title::after{content:"";display:block;height:34px;margin-top:2px;background:url(' + u('divisor') + ') center/contain no-repeat}.slide-title{border-bottom:0!important}' +
     /* botones de abajo y Guardar */
-    '#btn-prev,#btn-next{width:150px;height:56px!important;background:url(' + u('btn-anterior') + ') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;color:#fff;font:400 1.05rem T,sans-serif;text-shadow:0 2px 2px #0008;padding:0 8px 0 30px!important}' +
-    '#btn-next{background-image:url(' + u('btn-siguiente') + ')!important;padding:0 34px 0 8px!important}#btn-prev img,#btn-next img{display:none!important}#btn-prev::after{content:"Anterior"}#btn-next::after{content:"Siguiente"}' +
+    '#btn-prev:has(img),#btn-next:has(img){width:150px;height:56px!important;background:url(' + u('btn-anterior') + ') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;color:#fff;font:400 1.05rem T,sans-serif;text-shadow:0 2px 2px #0008;padding:0 8px 0 30px!important}' +
+    '#btn-next:has(img){background-image:url(' + u('btn-siguiente') + ')!important;padding:0 34px 0 8px!important}#btn-prev img,#btn-next img{display:none!important}#btn-prev:has(img)::after{content:"Anterior"}#btn-next:has(img)::after{content:"Siguiente"}' +
     'button.v-salir{background:url(' + u('btn-guardar') + ') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;min-height:66px;padding:0 4px 0 56px!important;font-size:.78rem!important;line-height:1.1;text-shadow:0 1px 2px #0009}' +
     /* menú de fases */
     '#mapa button[data-arte]{display:grid;grid-template-columns:44px 1fr;column-gap:8px;align-items:center;border:2px solid #24408e;box-shadow:inset 0 0 0 2px #ffc83d}#mapa button[data-arte]>img{width:44px;height:44px;object-fit:contain;grid-row:1/span 3}#mapa button[data-arte]>*:not(img){grid-column:2}' +
@@ -26,7 +26,7 @@
     '.slot-spin-btn img{width:96px!important;height:96px!important;object-fit:contain}' +
     /* Mago */
     '#bm .mago{background:url(' + u('villano-ataca') + ') center/contain no-repeat!important;width:110px!important;height:110px!important}#bm.arte-vencido .mago{background-image:url(' + u('villano-confuso') + ')!important}' +
-    '@media(max-width:600px){#btn-prev,#btn-next{width:118px;height:46px!important;font-size:.85rem}}';
+    '@media(max-width:600px){#btn-prev:has(img),#btn-next:has(img){width:118px;height:46px!important;font-size:.85rem}}';
   var st_ = document.createElement('style'); st_.textContent = css; document.head.appendChild(st_);
 
   var FASES = { Descubre: 'fase-descubre', Practica: 'fase-practica', Repasa: 'fase-repasa', 'Gran reto': 'fase-reto' };

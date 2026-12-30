@@ -19,3 +19,4 @@
 ## 29/12/2026: arte nuevo en todo el sitio
 - `arte-arit.js` (menú, botones, marcos, guías, ruleta, sopa y Mago) entra en `FORMA` y llega a todas las clases y áreas.
 - El respaldo ahora incluye también los módulos que carga `plantilla-maestra.js`.
+- Corrección en `arte-arit.js`: las placas de Anterior y Siguiente solo se aplican a botones con imagen.

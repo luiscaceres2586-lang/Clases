@@ -1,0 +1,1276 @@
+{
+ "ruta": "periodo-1/aritmetica-4/semana3_mat4_p1.html",
+ "tituloPagina": "Semana 3 · Suma y Resta de Grandes Números · Aritmética 4° · Período 1",
+ "h1": "Suma y Resta de Grandes Números",
+ "sub": "Aritmética 4° · Semana 3",
+ "meta": {
+  "claseId": "semana3_mat4_p1",
+  "semana": 3,
+  "grado": 4,
+  "materia": "Aritmética",
+  "titulo": "Suma y Resta de Grandes Números",
+  "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+  "cofres": [
+   {
+    "icono": "🎫",
+    "nombre": "Boleto de la feria"
+   },
+   {
+    "icono": "🔬",
+    "nombre": "Microscopio brillante"
+   },
+   {
+    "icono": "🧪",
+    "nombre": "Probeta mágica"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona de la feria"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo de la feria"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "type": "intro",
+   "titulo": "¡Misión: Suma y Resta de Grandes Números!",
+   "mision": [
+    "🎯 Aprenderás: Suma y Resta de Grandes Números.",
+    "👆 Harás: unir, arrastrar, completar y jugar.",
+    "🏆 Ganarás: 🪙 monedas, cofres y el premio de la clase."
+   ],
+   "id": "t01"
+  },
+  {
+   "type": "info",
+   "titulo": "🔁 Recordamos: leer números grandes",
+   "texto": "Para calcular con números grandes necesitas tres cosas: alinear las cifras, operar columna por columna y comprobar el resultado.",
+   "ejemplo": "",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "🎮 Como en el juego: cada cifra va en su casilla.",
+     "ej": ""
+    }
+   ],
+   "id": "t02"
+  },
+  {
+   "type": "info",
+   "titulo": "🏦 La Sombra del Banco pregunta: ¿suma o resta?",
+   "texto": "Suma: juntar, agregar, en total, ganar más. Resta: quitar, gastar, cuánto falta, diferencia.",
+   "ejemplo": "",
+   "id": "t03"
+  },
+  {
+   "type": "fill",
+   "titulo": "Completa la cuenta",
+   "items": [
+    {
+     "antes": "345.280 + 123.400 = ",
+     "ans": [
+      "468.680",
+      "468680"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 468.680."
+    },
+    {
+     "antes": "1.000.000 − 5 = ",
+     "ans": [
+      "999.995",
+      "999995"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 999.995."
+    },
+    {
+     "antes": "En 7 + 5 = 12, escribo 2 y ",
+     "ans": [
+      "llevo",
+      "llevo"
+     ],
+     "despues": " 1.",
+     "porQue": "La respuesta es llevo."
+    },
+    {
+     "antes": "La prueba de la resta: diferencia + ",
+     "ans": [
+      "sustraendo",
+      "sustraendo"
+     ],
+     "despues": " = minuendo.",
+     "porQue": "La respuesta es sustraendo."
+    }
+   ],
+   "id": "t04"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "Une las parejas",
+   "intro": "Une cada idea con su pareja.",
+   "ejemplo": "Llevada → Se pasa 1 a la columna de la izquierda",
+   "pares": [
+    {
+     "izq": "Llevada",
+     "der": "Se pasa 1 a la columna de la izquierda",
+     "porQue": "Llevada: Se pasa 1 a la columna de la izquierda."
+    },
+    {
+     "izq": "Préstamo",
+     "der": "Se piden 10 a la columna vecina",
+     "porQue": "Préstamo: Se piden 10 a la columna vecina."
+    },
+    {
+     "izq": "Minuendo",
+     "der": "El número del que se resta",
+     "porQue": "Minuendo: El número del que se resta."
+    },
+    {
+     "izq": "Prueba de la resta",
+     "der": "Diferencia + sustraendo = minuendo",
+     "porQue": "Prueba de la resta: Diferencia + sustraendo = minuendo."
+    },
+    {
+     "izq": "Estimar",
+     "der": "Redondear para revisar el resultado",
+     "porQue": "Estimar: Redondear para revisar el resultado."
+    }
+   ],
+   "id": "t05"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 1",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Sakura y Antarez quieren saber cuántos puntos tienen JUNTOS. ¿Qué operación usan?",
+     "calc": null,
+     "retroalimentacion": "Juntar cantidades es sumar.",
+     "errorComun": "Busca la palabra «juntos».",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "División",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Resta",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Suma",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Multiplicación",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Llevas 1.965.750 puntos y la meta es 2.500.000. ¿Qué operación te dice cuántos faltan?",
+     "calc": null,
+     "retroalimentacion": "«Cuánto falta» se resuelve restando.",
+     "errorComun": "La palabra clave es «faltan».",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Resta",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Suma",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "No se puede saber",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Multiplicación",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cómo se alinean los números para sumar?",
+     "calc": null,
+     "retroalimentacion": "Se alinea por la derecha: cada cifra con la de su mismo valor.",
+     "errorComun": "Mira dónde están las unidades.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Da igual cómo se pongan",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Por el primer dígito",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Unidades con unidades, a la derecha",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "A la izquierda",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 345.280 + 123.400?",
+     "calc": null,
+     "retroalimentacion": "Suma columna por columna sin llevadas.",
+     "errorComun": "Empieza por las unidades.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "467.680",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "368.680",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "468.680",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "478.680",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ En una columna sumas 7 + 5 = 12. ¿Qué haces?",
+     "calc": null,
+     "retroalimentacion": "Escribes las unidades (2) y llevas la decena (1) a la columna siguiente.",
+     "errorComun": "Solo cabe una cifra por columna.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Escribo 12",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Escribo 1 y llevo 2",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "No escribo nada",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Escribo 2 y llevo 1",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 2.348.675 + 1.529.847?",
+     "calc": null,
+     "retroalimentacion": "Con las llevadas, 2.348.675 + 1.529.847 = 3.878.522.",
+     "errorComun": "No olvides las llevadas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "3.888.522",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "3.878.522",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "3.877.522",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "3.768.522",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 999.999 + 1?",
+     "calc": null,
+     "retroalimentacion": "Todas las llevadas dan un 1 seguido de seis ceros.",
+     "errorComun": "Es el número que sigue a 999.999.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.000.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "1.000.001",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "999.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "10.000.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 450.000 + 550.000?",
+     "calc": null,
+     "retroalimentacion": "450.000 + 550.000 = 1.000.000.",
+     "errorComun": "45 + 55 = 100.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "990.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "100.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "1.100.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1.000.000",
+       "correcta": true
+      }
+     ]
+    }
+   ],
+   "id": "t06"
+  },
+  {
+   "type": "info",
+   "titulo": "➕ Alinear y sumar con llevadas",
+   "texto": "Escribe un número debajo del otro alineando por la derecha: unidades con unidades, decenas con decenas, y así hasta las unidades de millón.",
+   "ejemplo": "Suma de derecha a izquierda. Si una columna da 10 o más, escribes la cifra de las unidades y llevas 1 a la columna siguiente: 5 + 7 = 12 → escribo 2 y llevo 1. 2.348.675 + 1.529.847 = 3.878.522.",
+   "id": "t07"
+  },
+  {
+   "type": "info",
+   "titulo": "➖ Restar pidiendo prestado",
+   "texto": "Resta de derecha a izquierda. Si la cifra de arriba es menor que la de abajo, pides prestado 10 a la columna de la izquierda (ella queda con 1 menos). 7.826.340 − 2.458.915 = 5.367.425.",
+   "ejemplo": "Con ceros en medio, el préstamo viaja hasta una cifra distinta de cero y los ceros se vuelven 9: 1.000.000 − 5 = 999.995.",
+   "id": "t08"
+  },
+  {
+   "type": "info",
+   "titulo": "✅ Comprobar y resolver problemas",
+   "texto": "Para comprobar una resta, suma la diferencia y el sustraendo: debe dar el minuendo. 3.724.510 + 1.275.490 = 5.000.000.",
+   "ejemplo": "Redondea los números y calcula rápido: 2.300.000 + 1.500.000 = 3.800.000. Si tu resultado (3.878.522) queda cerca, ¡vas bien!",
+   "pasos": [
+    {
+     "t": "Paso 2",
+     "d": "Primero suma lo que tienen juntos y luego resta para ver cuánto falta: 845.300 + 1.120.450 = 1.965.750; 2.500.000 − 1.965.750 = 534.250.",
+     "ej": ""
+    }
+   ],
+   "id": "t09"
+  },
+  {
+   "type": "drag",
+   "titulo": "Arrastra a su grupo",
+   "zonas": [
+    {
+     "id": "propia",
+     "nombre": "Suma"
+    },
+    {
+     "id": "impropia",
+     "nombre": "Resta"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Juntar los puntos de dos jugadores",
+     "z": "propia",
+     "porQue": "Va en «Suma»."
+    },
+    {
+     "t": "Cuánto falta para la meta",
+     "z": "impropia",
+     "porQue": "Va en «Resta»."
+    },
+    {
+     "t": "Total de monedas de dos cofres",
+     "z": "propia",
+     "porQue": "Va en «Suma»."
+    },
+    {
+     "t": "Cuánto gastó en la tienda",
+     "z": "impropia",
+     "porQue": "Va en «Resta»."
+    },
+    {
+     "t": "Sumar lo ganado hoy y ayer",
+     "z": "propia",
+     "porQue": "Va en «Suma»."
+    },
+    {
+     "t": "Diferencia entre dos marcadores",
+     "z": "impropia",
+     "porQue": "Va en «Resta»."
+    }
+   ],
+   "id": "t10"
+  },
+  {
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Carrera de cálculo",
+   "rondas": [
+    {
+     "q": "¿Cuánto es 999.999 + 1?",
+     "ops": [
+      "999.000",
+      "100.000",
+      "1.000.000",
+      "1.000.001"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: 1.000.000."
+    },
+    {
+     "q": "¿Cuánto es 1.000.000 − 5?",
+     "ops": [
+      "999.005",
+      "1.000.005",
+      "999.995",
+      "995.000"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: 999.995."
+    },
+    {
+     "q": "¿Qué haces si una columna suma 12?",
+     "ops": [
+      "Escribo 12",
+      "Escribo 2 y llevo 1",
+      "Nada",
+      "Escribo 1 y llevo 2"
+     ],
+     "ok": 1,
+     "porQue": "Respuesta correcta: Escribo 2 y llevo 1."
+    },
+    {
+     "q": "¿Cómo compruebas 5.000.000 − 1.275.490?",
+     "ops": [
+      "Sumo 3.724.510 + 1.275.490",
+      "Multiplico",
+      "No se comprueba",
+      "Resto otra vez"
+     ],
+     "ok": 0,
+     "porQue": "Respuesta correcta: Sumo 3.724.510 + 1.275.490."
+    },
+    {
+     "q": "¿Cuánto es 600.000 − 250.000?",
+     "ops": [
+      "250.000",
+      "850.000",
+      "450.000",
+      "350.000"
+     ],
+     "ok": 3,
+     "porQue": "Respuesta correcta: 350.000."
+    }
+   ],
+   "id": "t11"
+  },
+  {
+   "type": "sopa",
+   "titulo": "Sopa de palabras",
+   "intro": "Lee la pista y encuentra la palabra.",
+   "tam": 10,
+   "palabras": [
+    {
+     "palabra": "SUMA",
+     "pista": "Palabra de la clase con 4 letras"
+    },
+    {
+     "palabra": "RESTA",
+     "pista": "Palabra de la clase con 5 letras"
+    },
+    {
+     "palabra": "LLEVADA",
+     "pista": "Cuando una columna suma 10 o más, se escribe la cifra de las unidades y se lleva 1 a la co"
+    },
+    {
+     "palabra": "PRUEBA",
+     "pista": "Palabra de la clase con 6 letras"
+    },
+    {
+     "palabra": "ALINEAR",
+     "pista": "Palabra de la clase con 7 letras"
+    }
+   ],
+   "id": "t12"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 2",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 7.826.340 − 2.458.915?",
+     "calc": null,
+     "retroalimentacion": "Con préstamos: 7.826.340 − 2.458.915 = 5.367.425.",
+     "errorComun": "Pide prestado cuando la cifra de arriba sea menor.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "5.367.425",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "5.267.425",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "5.467.425",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "5.377.425",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 1.000.000 − 5?",
+     "calc": null,
+     "retroalimentacion": "Los ceros se vuelven 9: 999.995.",
+     "errorComun": "1.000.000 es 999.999 + 1.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "999.995 más 1",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "999.995",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "1.000.005",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "999.005",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Si la cifra de arriba es menor que la de abajo, ¿qué haces?",
+     "calc": null,
+     "retroalimentacion": "El préstamo agrega 10 a la columna y resta 1 a la vecina.",
+     "errorComun": "No se puede restar un número mayor de uno menor.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Escribo 0",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Pido prestado 10 a la columna de la izquierda",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Resto al revés",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Cambio la operación a suma",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Para comprobar 5.000.000 − 1.275.490 = 3.724.510, ¿qué sumas?",
+     "calc": null,
+     "retroalimentacion": "Diferencia + sustraendo debe dar el minuendo.",
+     "errorComun": "La suma debe regresar al número inicial.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "5.000.000 + 1.275.490",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "3.724.510 + 1.275.490",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "3.724.510 + 5.000.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "3.724.510 − 1.275.490",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 5.000.000 − 1.275.490?",
+     "calc": null,
+     "retroalimentacion": "5.000.000 − 1.275.490 = 3.724.510.",
+     "errorComun": "Hay préstamos en cadena por los ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "3.924.510",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "3.724.510",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "3.714.510",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "3.824.510",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 600.000 − 250.000?",
+     "calc": null,
+     "retroalimentacion": "60 − 25 = 35 decenas de mil.",
+     "errorComun": "Piensa en decenas de mil.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "850.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "350.000",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "250.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "450.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Redondeando a centenas de mil, ¿cuánto es aproximadamente 2.348.675 + 1.529.847?",
+     "calc": null,
+     "retroalimentacion": "2.300.000 + 1.500.000 = 3.800.000.",
+     "errorComun": "Redondea cada número a centenas de mil.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "3.800.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "4.800.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "3.000.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "2.800.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 4.000.000 − 1.500.000?",
+     "calc": null,
+     "retroalimentacion": "4.000.000 − 1.500.000 = 2.500.000.",
+     "errorComun": "Piensa en millones y medio.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.400.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "2.600.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "3.500.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "2.500.000",
+       "correcta": true
+      }
+     ]
+    }
+   ],
+   "id": "t13"
+  },
+  {
+   "type": "evalFinal",
+   "titulo": "Reto final",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Sakura tiene 845.300 puntos y Antarez 1.120.450. ¿Cuántos puntos tienen juntos?",
+     "calc": null,
+     "retroalimentacion": "845.300 + 1.120.450 = 1.965.750.",
+     "errorComun": "Juntar es sumar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.865.750",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "275.150",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "2.065.750",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1.965.750",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Juntos tienen 1.965.750 y la meta es 2.500.000. ¿Cuánto falta?",
+     "calc": null,
+     "retroalimentacion": "2.500.000 − 1.965.750 = 534.250.",
+     "errorComun": "«Cuánto falta» es una resta.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "634.250",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "534.250",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "534.750",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "4.465.750",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 678.945 + 321.055?",
+     "calc": null,
+     "retroalimentacion": "678.945 + 321.055 = 1.000.000.",
+     "errorComun": "Observa que las unidades suman 10.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "990.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "999.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "1.000.000",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "1.100.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 1.000.000 − 1?",
+     "calc": null,
+     "retroalimentacion": "1.000.000 − 1 = 999.999.",
+     "errorComun": "El número anterior al millón.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "990.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "999.999",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "999.990",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1.000.001",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 3.456.789 + 1.234.567?",
+     "calc": null,
+     "retroalimentacion": "3.456.789 + 1.234.567 = 4.691.356.",
+     "errorComun": "Cuida las llevadas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "4.692.356",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "4.681.356",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "4.691.356",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "4.791.356",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 9.000.000 − 4.555.555?",
+     "calc": null,
+     "retroalimentacion": "9.000.000 − 4.555.555 = 4.444.445.",
+     "errorComun": "Prestamos en cadena desde los ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "4.444.445",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "4.544.445",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "4.444.444",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "4.444.455",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Una resta da 2.500.000 y el sustraendo es 1.500.000. ¿Cuál era el minuendo?",
+     "calc": null,
+     "retroalimentacion": "Diferencia + sustraendo = minuendo: 2.500.000 + 1.500.000.",
+     "errorComun": "Usa la prueba de la resta.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "5.000.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.000.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "4.000.000",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "3.000.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un resultado de 7.826.340 − 2.458.915 debe quedar cerca de…",
+     "calc": null,
+     "retroalimentacion": "7.800.000 − 2.400.000 = 5.400.000 aproximadamente.",
+     "errorComun": "Redondea y resta.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "9.000.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "5.400.000",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "10.000.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1.000.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e9",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Para sumar 2.348.675 + 529.847, ¿con qué cifra de 2.348.675 se alinea el 7 (unidades) de 529.847?",
+     "calc": null,
+     "retroalimentacion": "Las unidades siempre se alinean con las unidades: 7 con 5.",
+     "errorComun": "Alinea por la derecha.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Con el 3 de las decenas de mil",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Con el 2 de los millones",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Con el 5 de las unidades",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Con el 8 de las centenas",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Antarez tenía 1.500.000 monedas, ganó 275.000 y gastó 400.000. ¿Cuántas tiene ahora?",
+     "calc": null,
+     "retroalimentacion": "1.500.000 + 275.000 = 1.775.000; luego − 400.000 = 1.375.000.",
+     "errorComun": "Suma lo que gana y resta lo que gasta.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.625.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "2.175.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "825.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1.375.000",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 250.000 + 250.000 + 500.000?",
+     "calc": null,
+     "retroalimentacion": "250.000 + 250.000 + 500.000 = 1.000.000.",
+     "errorComun": "Suma de dos en dos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.000.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "750.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "1.250.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "900.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 2.000.000 − 750.000?",
+     "calc": null,
+     "retroalimentacion": "2.000.000 − 750.000 = 1.250.000.",
+     "errorComun": "Piensa 20 − 7,5 en cientos de mil.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.350.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.250.000",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "1.750.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1.150.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un estudiante dice: «5.000.000 − 1.275.490 = 4.275.490». ¿Cómo lo revisas?",
+     "calc": null,
+     "retroalimentacion": "La prueba descubre el error: 4.275.490 + 1.275.490 = 5.550.980.",
+     "errorComun": "Usa la prueba de la resta.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Restando otra vez la misma cuenta",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Sumo 4.275.490 + 1.275.490 y no da 5.000.000",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "No se puede revisar",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Está bien porque tiene siete cifras",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 5.000.000 − 999.999?",
+     "calc": null,
+     "retroalimentacion": "5.000.000 − 999.999 = 4.000.001.",
+     "errorComun": "Piensa 5.000.000 − 1.000.000 y suma 1.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "4.000.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "4.000.001",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "4.999.999",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "4.000.011",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t14"
+  },
+  {
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "🔁 Recordamos: leer números grandes",
+    "🏦 La Sombra del Banco pregunta: ¿suma o resta?",
+    "➕ Alinear y sumar con llevadas"
+   ],
+   "siguiente": "Sigue practicando en tu cuaderno.",
+   "id": "t15"
+  }
+ ]
+}

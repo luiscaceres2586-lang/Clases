@@ -1,0 +1,1293 @@
+{
+ "ruta": "periodo-1/aritmetica-4/semana4_mat4_p1.html",
+ "tituloPagina": "Semana 4 · La Fábrica de Galletas · Aritmética 4° · Período 1",
+ "h1": "La Fábrica de Galletas",
+ "sub": "Aritmética 4° · Semana 4",
+ "meta": {
+  "claseId": "semana4_mat4_p1",
+  "semana": 4,
+  "grado": 4,
+  "materia": "Aritmética",
+  "titulo": "La Fábrica de Galletas",
+  "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+  "cofres": [
+   {
+    "icono": "🎫",
+    "nombre": "Boleto de la feria"
+   },
+   {
+    "icono": "🔬",
+    "nombre": "Microscopio brillante"
+   },
+   {
+    "icono": "🧪",
+    "nombre": "Probeta mágica"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona de la feria"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo de la feria"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "type": "intro",
+   "titulo": "¡Misión: La Fábrica de Galletas!",
+   "mision": [
+    "🎯 Aprenderás: La Fábrica de Galletas.",
+    "👆 Harás: unir, arrastrar, completar y jugar.",
+    "🏆 Ganarás: 🪙 monedas, cofres y el premio de la clase."
+   ],
+   "id": "t01"
+  },
+  {
+   "type": "info",
+   "titulo": "🔁 Recordamos: sumas y multiplicaciones",
+   "texto": "Una propiedad es una regla que siempre se cumple. Las usarás para calcular de cabeza y revisar tus resultados.",
+   "ejemplo": "",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "🎮 Como un truco secreto del juego: siempre funciona.",
+     "ej": ""
+    }
+   ],
+   "id": "t02"
+  },
+  {
+   "type": "info",
+   "titulo": "🦊 El Zorro Panadero y la cinta de cajas",
+   "texto": "Una propiedad es una regla que siempre se cumple. Hoy veremos dos: la conmutativa (cambiar el orden) y la asociativa (cambiar la agrupación).",
+   "ejemplo": "",
+   "id": "t03"
+  },
+  {
+   "type": "fill",
+   "titulo": "Completa la cuenta",
+   "items": [
+    {
+     "antes": "7 + 9 = 9 + ",
+     "ans": [
+      "7",
+      "7"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 7."
+    },
+    {
+     "antes": "25 × 4 × 7 = 100 × 7 = ",
+     "ans": [
+      "700",
+      "700"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 700."
+    },
+    {
+     "antes": "La propiedad que cambia el orden se llama ",
+     "ans": [
+      "conmutativa",
+      "conmutativa"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es conmutativa."
+    },
+    {
+     "antes": "La propiedad que cambia la agrupación se llama ",
+     "ans": [
+      "asociativa",
+      "asociativa"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es asociativa."
+    }
+   ],
+   "id": "t04"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "Une las parejas",
+   "intro": "Une cada idea con su pareja.",
+   "ejemplo": "Conmutativa → Cambia el orden: a + b = b + a",
+   "pares": [
+    {
+     "izq": "Conmutativa",
+     "der": "Cambia el orden: a + b = b + a",
+     "porQue": "Conmutativa: Cambia el orden: a + b = b + a."
+    },
+    {
+     "izq": "Asociativa",
+     "der": "Cambia la agrupación: (a + b) + c",
+     "porQue": "Asociativa: Cambia la agrupación: (a + b) + c."
+    },
+    {
+     "izq": "Elemento neutro",
+     "der": "n + 0 = n y n × 1 = n",
+     "porQue": "Elemento neutro: n + 0 = n y n × 1 = n."
+    },
+    {
+     "izq": "La resta",
+     "der": "No es conmutativa",
+     "porQue": "La resta: No es conmutativa."
+    },
+    {
+     "izq": "Cálculo mental",
+     "der": "Agrupar para formar 10, 100 o 1.000",
+     "porQue": "Cálculo mental: Agrupar para formar 10, 100 o 1.000."
+    }
+   ],
+   "id": "t05"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 1",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ 7 + 9 = 9 + ___",
+     "calc": null,
+     "retroalimentacion": "La suma es conmutativa: 7 + 9 = 9 + 7.",
+     "errorComun": "Cambia el orden de los sumandos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "16",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "0",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "9",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "7",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál igualdad muestra la propiedad conmutativa de la suma?",
+     "calc": null,
+     "retroalimentacion": "Cambia el orden de los sumandos.",
+     "errorComun": "Busca la que solo cambia el orden.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "12 + 0 = 12",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "12 + 5 = 5 + 12",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "(12 + 5) + 3 = 12 + (5 + 3)",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "12 × 1 = 12",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ 8 × 5 = 5 × ___",
+     "calc": null,
+     "retroalimentacion": "La multiplicación es conmutativa: 8 × 5 = 5 × 8.",
+     "errorComun": "Cambia el orden de los factores.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "5",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "13",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "8",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "40",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál operación NO es conmutativa?",
+     "calc": null,
+     "retroalimentacion": "8 − 3 no es igual a 3 − 8. La resta no conmuta.",
+     "errorComun": "Prueba con 8 − 3 y 3 − 8.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "La resta",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "La suma",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "La multiplicación",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Ninguna",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Si 15 × 4 = 60, ¿cuánto es 4 × 15?",
+     "calc": null,
+     "retroalimentacion": "Cambiar el orden de los factores no cambia el producto.",
+     "errorComun": "Es la propiedad conmutativa.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "60",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "19",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "45",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "11",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ El orden de los sumandos ___ la suma.",
+     "calc": null,
+     "retroalimentacion": "La suma es conmutativa.",
+     "errorComun": "Piensa en 3 + 5 y 5 + 3.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "resta",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "cambia",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "duplica",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "no cambia",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ 3 filas de 6 galletas y 6 filas de 3 galletas, ¿tienen el mismo total?",
+     "calc": null,
+     "retroalimentacion": "3 × 6 = 6 × 3 = 18.",
+     "errorComun": "Cuenta las galletas de cada arreglo.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "No: 6 filas tienen más",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "No: 3 filas tienen más",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Sí: 18 galletas",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Sí: 9 galletas",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál es correcta?",
+     "calc": null,
+     "retroalimentacion": "La división no es conmutativa.",
+     "errorComun": "Calcula las dos divisiones.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "12 − 4 = 4 − 12",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "12 ÷ 4 = 12 − 4",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "12 ÷ 4 no es igual a 4 ÷ 12",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "12 ÷ 4 = 4 ÷ 12",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t06"
+  },
+  {
+   "type": "info",
+   "titulo": "🔄 Propiedad conmutativa",
+   "texto": "Si cambias el orden de los sumandos, la suma no cambia: a + b = b + a. Por ejemplo, 3 + 5 = 5 + 3 = 8.",
+   "ejemplo": "Si cambias el orden de los factores, el producto no cambia: a × b = b × a. 3 filas de 6 galletas son las mismas que 6 filas de 3: 18.",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "✖️ CONMUTATIVA DE LA MULTIPLICACIÓN",
+     "ej": ""
+    },
+    {
+     "t": "Paso 3",
+     "d": "La resta y la división no son conmutativas: 8 − 3 = 5, pero 3 − 8 no se puede con números naturales.",
+     "ej": ""
+    }
+   ],
+   "id": "t07"
+  },
+  {
+   "type": "info",
+   "titulo": "🧩 Propiedad asociativa y cálculo mental",
+   "texto": "Puedes cambiar cómo agrupas los sumandos y el resultado no cambia: (a + b) + c = a + (b + c). (8 + 2) + 27 = 8 + (2 + 27) = 37.",
+   "ejemplo": "También en el producto: (a × b) × c = a × (b × c). (25 × 4) × 7 = 100 × 7 = 700.",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "✖️ ASOCIATIVA DE LA MULTIPLICACIÓN",
+     "ej": ""
+    },
+    {
+     "t": "Paso 3",
+     "d": "Agrupa los números que forman 10, 100 o 1.000: 36 + 17 + 4 = (36 + 4) + 17 = 57.",
+     "ej": ""
+    }
+   ],
+   "id": "t08"
+  },
+  {
+   "type": "info",
+   "titulo": "🍪 Elemento neutro y problemas de la fábrica",
+   "texto": "Sumar 0 o multiplicar por 1 deja el número igual: 58 + 0 = 58 y 94 × 1 = 94.",
+   "ejemplo": "La fábrica hornea 4 cajas × 25 galletas × 3 bandejas. Agrupa fácil: (4 × 25) × 3 = 100 × 3 = 300. Con la asociativa, ¡el resultado es el mismo!",
+   "id": "t09"
+  },
+  {
+   "type": "drag",
+   "titulo": "Arrastra a su grupo",
+   "zonas": [
+    {
+     "id": "propia",
+     "nombre": "Conmutativa"
+    },
+    {
+     "id": "impropia",
+     "nombre": "Asociativa"
+    }
+   ],
+   "chips": [
+    {
+     "t": "3 + 5 = 5 + 3",
+     "z": "propia",
+     "porQue": "Va en «Conmutativa»."
+    },
+    {
+     "t": "(2 + 4) + 6 = 2 + (4 + 6)",
+     "z": "impropia",
+     "porQue": "Va en «Asociativa»."
+    },
+    {
+     "t": "8 × 5 = 5 × 8",
+     "z": "propia",
+     "porQue": "Va en «Conmutativa»."
+    },
+    {
+     "t": "(4 × 5) × 3 = 4 × (5 × 3)",
+     "z": "impropia",
+     "porQue": "Va en «Asociativa»."
+    },
+    {
+     "t": "12 + 7 = 7 + 12",
+     "z": "propia",
+     "porQue": "Va en «Conmutativa»."
+    },
+    {
+     "t": "(9 + 1) + 20 = 9 + (1 + 20)",
+     "z": "impropia",
+     "porQue": "Va en «Asociativa»."
+    }
+   ],
+   "id": "t10"
+  },
+  {
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Carrera de cálculo",
+   "rondas": [
+    {
+     "q": "¿Cuánto es 25 × 4 × 7?",
+     "ops": [
+      "280",
+      "1.400",
+      "700",
+      "170"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: 700."
+    },
+    {
+     "q": "3 + 5 = 5 + ___",
+     "ops": [
+      "0",
+      "5",
+      "3",
+      "8"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: 3."
+    },
+    {
+     "q": "¿Qué operación NO es conmutativa?",
+     "ops": [
+      "Ninguna",
+      "La resta",
+      "El producto",
+      "La suma"
+     ],
+     "ok": 1,
+     "porQue": "Respuesta correcta: La resta."
+    },
+    {
+     "q": "¿Cuánto es 36 + 17 + 4?",
+     "ops": [
+      "47",
+      "53",
+      "57",
+      "67"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: 57."
+    },
+    {
+     "q": "n × 1 = ?",
+     "ops": [
+      "n",
+      "0",
+      "1",
+      "2n"
+     ],
+     "ok": 0,
+     "porQue": "Respuesta correcta: n."
+    }
+   ],
+   "id": "t11"
+  },
+  {
+   "type": "sopa",
+   "titulo": "Sopa de palabras",
+   "intro": "Lee la pista y encuentra la palabra.",
+   "tam": 10,
+   "palabras": [
+    {
+     "palabra": "SUMA",
+     "pista": "Palabra de la clase con 4 letras"
+    },
+    {
+     "palabra": "FACTOR",
+     "pista": "Cada número que se multiplica. En 3 × 6, los factores son 3 y 6."
+    },
+    {
+     "palabra": "ORDEN",
+     "pista": "Palabra de la clase con 5 letras"
+    },
+    {
+     "palabra": "GRUPO",
+     "pista": "Palabra de la clase con 5 letras"
+    },
+    {
+     "palabra": "NEUTRO",
+     "pista": "Palabra de la clase con 6 letras"
+    }
+   ],
+   "id": "t12"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 2",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál igualdad muestra la propiedad asociativa de la suma?",
+     "calc": null,
+     "retroalimentacion": "Solo cambia la agrupación.",
+     "errorComun": "Busca los paréntesis cambiando de lugar.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "3 + 0 = 3",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "3 + 4 = 4 + 3",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "(3 + 4) + 5 = 3 + (4 + 5)",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "3 × 4 = 4 × 3",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 25 × 4 × 7 si agrupas 25 × 4 primero?",
+     "calc": null,
+     "retroalimentacion": "(25 × 4) × 7 = 100 × 7 = 700.",
+     "errorComun": "25 × 4 = 100.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "170",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.400",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "280",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "700",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 36 + 17 + 4?",
+     "calc": null,
+     "retroalimentacion": "(36 + 4) + 17 = 40 + 17 = 57.",
+     "errorComun": "Junta 36 con 4.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "47",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "67",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "57",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "53",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 5 × 2 × 17 agrupando 5 × 2?",
+     "calc": null,
+     "retroalimentacion": "(5 × 2) × 17 = 10 × 17 = 170.",
+     "errorComun": "5 × 2 = 10.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "34",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "85",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "170",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "1.700",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un número multiplicado por 1 es…",
+     "calc": null,
+     "retroalimentacion": "94 × 1 = 94: el 1 es el elemento neutro.",
+     "errorComun": "Prueba con 94 × 1.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "cero",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "el doble",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "el siguiente",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "el mismo número",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 58 + 0?",
+     "calc": null,
+     "retroalimentacion": "El 0 es neutro en la suma.",
+     "errorComun": "Sumar cero no cambia el número.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "0",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "58",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "580",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "85",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 50 × 2 × 9?",
+     "calc": null,
+     "retroalimentacion": "(50 × 2) × 9 = 100 × 9 = 900.",
+     "errorComun": "50 × 2 = 100.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "900",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "190",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "109",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "450",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Qué propiedad muestra 4 × (5 × 3) = (4 × 5) × 3?",
+     "calc": null,
+     "retroalimentacion": "Solo cambia la agrupación de los factores.",
+     "errorComun": "Mira dónde están los paréntesis.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Elemento neutro",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Ninguna",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Asociativa",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Conmutativa",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t13"
+  },
+  {
+   "type": "evalFinal",
+   "titulo": "Reto final",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál es el factor que falta? 14 × 6 = ___ × 14",
+     "calc": null,
+     "retroalimentacion": "14 × 6 = 6 × 14.",
+     "errorComun": "Cambia el orden.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "20",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "84",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "6",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "14",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ 8 + (2 + 27) = (8 + 2) + ___",
+     "calc": null,
+     "retroalimentacion": "Solo cambia la agrupación.",
+     "errorComun": "Falta el último sumando.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "8",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "2",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "27",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "37",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 4 × 25 × 3?",
+     "calc": null,
+     "retroalimentacion": "(4 × 25) × 3 = 100 × 3 = 300.",
+     "errorComun": "4 × 25 = 100.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "300",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "1.200",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "112",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "103",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál NO cumple la propiedad conmutativa?",
+     "calc": null,
+     "retroalimentacion": "La resta no conmuta.",
+     "errorComun": "Piensa en 10 − 4 y 4 − 10.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "7 + 3 = 3 + 7",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "10 − 4 = 4 − 10",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "10 × 4 = 4 × 10",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "10 + 4 = 4 + 10",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Qué número es el neutro de la multiplicación?",
+     "calc": null,
+     "retroalimentacion": "n × 1 = n.",
+     "errorComun": "Un número multiplicado por él no cambia.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "10",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "100",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "0",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál es la forma más fácil de calcular 25 × 7 × 4?",
+     "calc": null,
+     "retroalimentacion": "25 × 4 = 100 y luego × 7.",
+     "errorComun": "Busca un par que dé 100.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Sumar los tres",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "(25 × 4) × 7",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "25 × (7 × 4) sin pensar",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "(25 × 7) × 4",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Hay 4 cajas con 25 galletas cada una y se hornean 3 bandejas así. ¿Cuántas galletas son?",
+     "calc": null,
+     "retroalimentacion": "4 × 25 × 3 = 300.",
+     "errorComun": "Agrupa 4 × 25.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "75",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "300",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "100",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "103",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 8 + 27 + 2?",
+     "calc": null,
+     "retroalimentacion": "(8 + 2) + 27 = 37.",
+     "errorComun": "Junta 8 con 2.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "27",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "35",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "37",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "47",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e9",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Si a + b = 25, ¿cuánto es b + a?",
+     "calc": null,
+     "retroalimentacion": "La suma es conmutativa.",
+     "errorComun": "Cambia el orden de los sumandos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "52",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "No se sabe",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "25",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "0",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ (6 × 5) × 2 = 6 × (5 × ___)",
+     "calc": null,
+     "retroalimentacion": "Cambia la agrupación manteniendo los factores.",
+     "errorComun": "Falta el último factor.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "30",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "2",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "6",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "5",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 2 × 15 × 5?",
+     "calc": null,
+     "retroalimentacion": "(2 × 5) × 15 = 10 × 15 = 150.",
+     "errorComun": "Agrupa 2 × 5.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "110",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.050",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "75",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "150",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un estudiante dice: «La resta es conmutativa porque 9 − 4 = 5». ¿Está bien?",
+     "calc": null,
+     "retroalimentacion": "Para ser conmutativa, 9 − 4 y 4 − 9 deberían dar lo mismo.",
+     "errorComun": "Cambia el orden y compara.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Sí, porque 5 es positivo",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "No: 4 − 9 no da 5",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Sí",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "No se puede saber",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Calcula con propiedades: 125 × 8 × 3",
+     "calc": null,
+     "retroalimentacion": "(125 × 8) × 3 = 1.000 × 3 = 3.000.",
+     "errorComun": "125 × 8 = 1.000.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "375",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "3.000",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "3.008",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ La asociativa cambia ___ y la conmutativa cambia ___.",
+     "calc": null,
+     "retroalimentacion": "Asociativa: agrupación. Conmutativa: orden.",
+     "errorComun": "Los paréntesis cambian en la asociativa.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "la agrupación / el orden",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "el orden / la agrupación",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "el resultado / el orden",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "los números / el resultado",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t14"
+  },
+  {
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "🔁 Recordamos: sumas y multiplicaciones",
+    "🦊 El Zorro Panadero y la cinta de cajas",
+    "🔄 Propiedad conmutativa"
+   ],
+   "siguiente": "Sigue practicando en tu cuaderno.",
+   "id": "t15"
+  }
+ ]
+}

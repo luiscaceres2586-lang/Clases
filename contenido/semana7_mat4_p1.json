@@ -1,0 +1,1295 @@
+{
+ "ruta": "periodo-1/aritmetica-4/semana7_mat4_p1.html",
+ "tituloPagina": "Semana 7 · El Salón de las Baldosas · Aritmética 4° · Período 1",
+ "h1": "El Salón de las Baldosas",
+ "sub": "Aritmética 4° · Semana 7",
+ "meta": {
+  "claseId": "semana7_mat4_p1",
+  "semana": 7,
+  "grado": 4,
+  "materia": "Aritmética",
+  "titulo": "El Salón de las Baldosas",
+  "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+  "cofres": [
+   {
+    "icono": "🎫",
+    "nombre": "Boleto de la feria"
+   },
+   {
+    "icono": "🔬",
+    "nombre": "Microscopio brillante"
+   },
+   {
+    "icono": "🧪",
+    "nombre": "Probeta mágica"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona de la feria"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo de la feria"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "type": "intro",
+   "titulo": "¡Misión: El Salón de las Baldosas!",
+   "mision": [
+    "🎯 Aprenderás: El Salón de las Baldosas.",
+    "👆 Harás: unir, arrastrar, completar y jugar.",
+    "🏆 Ganarás: 🪙 monedas, cofres y el premio de la clase."
+   ],
+   "id": "t01"
+  },
+  {
+   "type": "info",
+   "titulo": "🔁 Recordamos: multiplicar por 1 cifra",
+   "texto": "Multiplicar por dos cifras es hacer dos multiplicaciones por una cifra y sumar los resultados.",
+   "ejemplo": "",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "🎮 Como un combo de dos golpes: primero uno y después el otro.",
+     "ej": ""
+    }
+   ],
+   "id": "t02"
+  },
+  {
+   "type": "info",
+   "titulo": "🗿 El Golem del Salón y el modelo de área",
+   "texto": "Descompón 34 = 30 + 4 y 26 = 20 + 6. Los cuatro rectángulos valen 600, 80, 180 y 24. 34 × 26 = 600 + 80 + 180 + 24 = 884.",
+   "ejemplo": "",
+   "id": "t03"
+  },
+  {
+   "type": "fill",
+   "titulo": "Completa la cuenta",
+   "items": [
+    {
+     "antes": "34 × 6 = ",
+     "ans": [
+      "204",
+      "204"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 204."
+    },
+    {
+     "antes": "34 × 20 = ",
+     "ans": [
+      "680",
+      "680"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 680."
+    },
+    {
+     "antes": "204 + 680 = ",
+     "ans": [
+      "884",
+      "884"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 884."
+    },
+    {
+     "antes": "El cero de la segunda fila se llama ",
+     "ans": [
+      "escalón",
+      "escalón"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es escalón."
+    }
+   ],
+   "id": "t04"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "Une las parejas",
+   "intro": "Une cada idea con su pareja.",
+   "ejemplo": "Primera fila → Se multiplica por las unidades",
+   "pares": [
+    {
+     "izq": "Primera fila",
+     "der": "Se multiplica por las unidades",
+     "porQue": "Primera fila: Se multiplica por las unidades."
+    },
+    {
+     "izq": "Segunda fila",
+     "der": "Se multiplica por las decenas con escalón",
+     "porQue": "Segunda fila: Se multiplica por las decenas con escalón."
+    },
+    {
+     "izq": "Escalón",
+     "der": "El cero que se escribe al empezar la fila de decenas",
+     "porQue": "Escalón: El cero que se escribe al empezar la fila de decenas."
+    },
+    {
+     "izq": "Modelo de área",
+     "der": "Rectángulos que suman el producto",
+     "porQue": "Modelo de área: Rectángulos que suman el producto."
+    },
+    {
+     "izq": "Comprobación",
+     "der": "Cambiar el orden de los factores",
+     "porQue": "Comprobación: Cambiar el orden de los factores."
+    }
+   ],
+   "id": "t05"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 1",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 34 × 6?",
+     "calc": null,
+     "retroalimentacion": "6 × 4 = 24 (llevo 2); 6 × 3 + 2 = 20.",
+     "errorComun": "Multiplica por las unidades.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "204",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "184",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "240",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "214",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Al multiplicar por las decenas (el 2 de 26), ¿qué escribes primero en la fila?",
+     "calc": null,
+     "retroalimentacion": "El 2 vale 20, así que se corre un lugar.",
+     "errorComun": "La fila de decenas empieza con un cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "El mismo número",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Un cero (el escalón)",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Nada",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Un uno",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 34 × 20?",
+     "calc": null,
+     "retroalimentacion": "34 × 2 = 68 y un cero: 680.",
+     "errorComun": "Multiplica por 2 y agrega un cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "680",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "6.800",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "640",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "68",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 34 × 26?",
+     "calc": null,
+     "retroalimentacion": "204 + 680 = 884.",
+     "errorComun": "Suma las dos filas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "884",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "680",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "864",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "204",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuántas filas parciales se escriben al multiplicar por un número de 2 cifras?",
+     "calc": null,
+     "retroalimentacion": "Una por cada cifra del segundo factor.",
+     "errorComun": "Cuenta las cifras de 26.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Tres filas",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Cuatro filas",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Una fila",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Dos filas",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 25 × 12?",
+     "calc": null,
+     "retroalimentacion": "25 × 2 = 50 y 25 × 10 = 250; 50 + 250 = 300.",
+     "errorComun": "Dos filas: 50 y 250.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "275",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "300",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "250",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "312",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 45 × 30?",
+     "calc": null,
+     "retroalimentacion": "45 × 3 = 135 y un cero.",
+     "errorComun": "Multiplica 45 × 3 y agrega un cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.350",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "135",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "13.500",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1.250",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 18 × 21?",
+     "calc": null,
+     "retroalimentacion": "18 + 360 = 378.",
+     "errorComun": "Dos filas: 18 y 360.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "368",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "378",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "398",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "388",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t06"
+  },
+  {
+   "type": "info",
+   "titulo": "1️⃣ Primera fila: las unidades",
+   "texto": "Multiplica el número por la cifra de las unidades del segundo factor: 34 × 6 = 204. Escribe el resultado debajo de la línea, alineado a la derecha.",
+   "ejemplo": "Con llevadas: 6 × 4 = 24 → escribo 4 y llevo 2; 6 × 3 = 18 + 2 = 20.",
+   "pasos": [
+    {
+     "t": "Paso 2",
+     "d": "⚡ ATAJOS CON DECENAS EXACTAS",
+     "ej": ""
+    },
+    {
+     "t": "Paso 3",
+     "d": "Si un factor termina en 0, multiplica las cifras y agrega los ceros: 40 × 30 = 1.200; 25 × 40 = 1.000.",
+     "ej": ""
+    }
+   ],
+   "id": "t07"
+  },
+  {
+   "type": "info",
+   "titulo": "🪜 Segunda fila: el escalón y las decenas",
+   "texto": "Ahora multiplica por la cifra de las decenas (el 2 de 26 vale 20). Antes de empezar escribe un cero (el escalón ) y luego multiplica 2 × 34 = 68. Resultado: 680.",
+   "ejemplo": "Si olvidas el cero obtienes 272, pero 34 × 26 = 884. ¡La fila de las decenas necesita su escalón!",
+   "pasos": [
+    {
+     "t": "Paso 2",
+     "d": "Suma las dos filas: 204 + 680 = 884. ¡Ese es el producto!",
+     "ej": ""
+    }
+   ],
+   "id": "t08"
+  },
+  {
+   "type": "info",
+   "titulo": "🧮 Estimar, comprobar y resolver problemas",
+   "texto": "Redondea: 34 × 26 ≈ 35 × 25 = 875. Como el resultado real 884 está cerca, ¡vas bien!",
+   "ejemplo": "Cambia el orden de los factores: 26 × 34 = 884. Si da lo mismo, tu resultado es correcto.",
+   "pasos": [
+    {
+     "t": "Paso 2",
+     "d": "El salón tiene 24 filas de 35 baldosas: 24 × 35 = 840 baldosas.",
+     "ej": ""
+    }
+   ],
+   "id": "t09"
+  },
+  {
+   "type": "drag",
+   "titulo": "Arrastra a su grupo",
+   "zonas": [
+    {
+     "id": "propia",
+     "nombre": "Por las unidades"
+    },
+    {
+     "id": "impropia",
+     "nombre": "Por las decenas"
+    }
+   ],
+   "chips": [
+    {
+     "t": "34 × 6",
+     "z": "propia",
+     "porQue": "Va en «Por las unidades»."
+    },
+    {
+     "t": "34 × 20",
+     "z": "impropia",
+     "porQue": "Va en «Por las decenas»."
+    },
+    {
+     "t": "245 × 6",
+     "z": "propia",
+     "porQue": "Va en «Por las unidades»."
+    },
+    {
+     "t": "245 × 30",
+     "z": "impropia",
+     "porQue": "Va en «Por las decenas»."
+    },
+    {
+     "t": "18 × 1",
+     "z": "propia",
+     "porQue": "Va en «Por las unidades»."
+    },
+    {
+     "t": "18 × 20",
+     "z": "impropia",
+     "porQue": "Va en «Por las decenas»."
+    }
+   ],
+   "id": "t10"
+  },
+  {
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Carrera de cálculo",
+   "rondas": [
+    {
+     "q": "¿Cuánto es 34 × 26?",
+     "ops": [
+      "864",
+      "204",
+      "904",
+      "884"
+     ],
+     "ok": 3,
+     "porQue": "Respuesta correcta: 884."
+    },
+    {
+     "q": "¿Qué escribes primero en la fila de las decenas?",
+     "ops": [
+      "Un nueve",
+      "Un uno",
+      "Un cero",
+      "Nada"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: Un cero."
+    },
+    {
+     "q": "¿Cuánto es 40 × 30?",
+     "ops": [
+      "120",
+      "70",
+      "12.000",
+      "1.200"
+     ],
+     "ok": 3,
+     "porQue": "Respuesta correcta: 1.200."
+    },
+    {
+     "q": "¿Cuánto es 25 × 12?",
+     "ops": [
+      "250",
+      "312",
+      "275",
+      "300"
+     ],
+     "ok": 3,
+     "porQue": "Respuesta correcta: 300."
+    },
+    {
+     "q": "¿Cuánto es 24 × 35?",
+     "ops": [
+      "740",
+      "59",
+      "850",
+      "840"
+     ],
+     "ok": 3,
+     "porQue": "Respuesta correcta: 840."
+    }
+   ],
+   "id": "t11"
+  },
+  {
+   "type": "sopa",
+   "titulo": "Sopa de palabras",
+   "intro": "Lee la pista y encuentra la palabra.",
+   "tam": 10,
+   "palabras": [
+    {
+     "palabra": "FILA",
+     "pista": "Palabra de la clase con 4 letras"
+    },
+    {
+     "palabra": "ESCALON",
+     "pista": "Palabra de la clase con 7 letras"
+    },
+    {
+     "palabra": "AREA",
+     "pista": "Palabra de la clase con 4 letras"
+    },
+    {
+     "palabra": "PRODUCTO",
+     "pista": "El resultado de multiplicar."
+    },
+    {
+     "palabra": "FACTOR",
+     "pista": "Cada número que se multiplica."
+    }
+   ],
+   "id": "t12"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 2",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 245 × 36?",
+     "calc": null,
+     "retroalimentacion": "245 × 6 = 1.470 y 245 × 30 = 7.350; suma: 8.820.",
+     "errorComun": "Dos filas: 1.470 y 7.350.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "7.350",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "8.820",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "9.820",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "8.720",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 123 × 45?",
+     "calc": null,
+     "retroalimentacion": "615 + 4.920 = 5.535.",
+     "errorComun": "Dos filas: 615 y 4.920.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "5.435",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "4.920",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "5.535",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "5.635",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ En el modelo de área de 34 × 26, ¿cuánto vale el rectángulo 4 × 6?",
+     "calc": null,
+     "retroalimentacion": "4 × 6 = 24.",
+     "errorComun": "Multiplica las dos unidades.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "10",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "2.400",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "240",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "24",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 47 × 50?",
+     "calc": null,
+     "retroalimentacion": "47 × 5 = 235 y un cero.",
+     "errorComun": "Multiplica 47 × 5 y agrega un cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.350",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "23.500",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "2.250",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "235",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 99 × 11?",
+     "calc": null,
+     "retroalimentacion": "99 + 990 = 1.089.",
+     "errorComun": "Dos filas: 99 y 990.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.099",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.089",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "1.189",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "990",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Qué estimación sirve para 34 × 26?",
+     "calc": null,
+     "retroalimentacion": "875 queda muy cerca de 884.",
+     "errorComun": "Redondea a números cercanos fáciles.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "40 × 30 = 1.200",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "30 × 20 = 600",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "35 × 25 = 875",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "34 + 26 = 60",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un estudiante olvida el cero de la segunda fila y obtiene 204 + 68 = 272. ¿Qué falló?",
+     "calc": null,
+     "retroalimentacion": "La fila de decenas debe ser 680, no 68.",
+     "errorComun": "El 2 vale 20.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "No escribió el escalón",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "Sumó mal",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "No hay error",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Multiplicó por 20",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 56 × 14?",
+     "calc": null,
+     "retroalimentacion": "224 + 560 = 784.",
+     "errorComun": "Dos filas: 224 y 560.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "684",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "794",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "784",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "774",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t13"
+  },
+  {
+   "type": "evalFinal",
+   "titulo": "Reto final",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un salón tiene 24 filas de 35 baldosas. ¿Cuántas baldosas hay?",
+     "calc": null,
+     "retroalimentacion": "24 × 35 = 840.",
+     "errorComun": "Multiplica filas por baldosas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "740",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "850",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "59",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "840",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 42 × 15?",
+     "calc": null,
+     "retroalimentacion": "210 + 420 = 630.",
+     "errorComun": "Dos filas: 210 y 420.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "640",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "730",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "530",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "630",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 63 × 24?",
+     "calc": null,
+     "retroalimentacion": "252 + 1.260 = 1.512.",
+     "errorComun": "Dos filas: 252 y 1.260.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.412",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.612",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "1.522",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1.512",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 50 × 50?",
+     "calc": null,
+     "retroalimentacion": "5 × 5 = 25 y dos ceros.",
+     "errorComun": "Agrega dos ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "25.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "250",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "2.500",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un cofre tiene 48 monedas y hay 25 cofres. ¿Cuántas monedas hay?",
+     "calc": null,
+     "retroalimentacion": "48 × 25 = 1.200.",
+     "errorComun": "48 × 5 = 240 y 48 × 20 = 960.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.100",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.300",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "1.200",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "1.250",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Qué suma representa 34 × 26 en el modelo de área?",
+     "calc": null,
+     "retroalimentacion": "Los cuatro rectángulos.",
+     "errorComun": "Multiplica cada parte.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "600 + 80 + 180 + 24",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "30 + 4 + 20 + 6",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "300 + 40 + 20 + 6",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "600 + 80 + 18 + 24",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Si 34 × 26 = 884, ¿cuánto es 26 × 34?",
+     "calc": null,
+     "retroalimentacion": "La multiplicación es conmutativa.",
+     "errorComun": "Cambia el orden.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.080",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "864",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "884",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "804",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 75 × 12?",
+     "calc": null,
+     "retroalimentacion": "150 + 750 = 900.",
+     "errorComun": "Dos filas: 150 y 750.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "900",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "950",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "750",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "850",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e9",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Cada fila tiene 36 baldosas y hay 18 filas. ¿Cuántas baldosas hay?",
+     "calc": null,
+     "retroalimentacion": "36 × 18 = 648.",
+     "errorComun": "Dos filas: 288 y 360.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "658",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "748",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "620",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "648",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Alguien dice que 34 × 26 = 272. ¿Cómo lo revisas?",
+     "calc": null,
+     "retroalimentacion": "La estimación muestra que 272 es demasiado pequeño.",
+     "errorComun": "Redondea y calcula.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Cambio 34 por 26",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Está bien",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Resto 34 − 26",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Estimo: 35 × 25 está cerca de 875, no de 272",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 105 × 22?",
+     "calc": null,
+     "retroalimentacion": "210 + 2.100 = 2.310.",
+     "errorComun": "Dos filas: 210 y 2.100.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.310",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "2.320",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "2.410",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "2.290",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál es el resultado más cercano de 48 × 52?",
+     "calc": null,
+     "retroalimentacion": "50 × 50 = 2.500.",
+     "errorComun": "Redondea a 50.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.500",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "1.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "25.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "250",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 307 × 24?",
+     "calc": null,
+     "retroalimentacion": "307 × 4 = 1.228 y 307 × 20 = 6.140; suma: 7.368.",
+     "errorComun": "Dos filas: 1.228 y 6.140.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "7.308",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "7.378",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "7.368",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "7.468",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 99 × 99?",
+     "calc": null,
+     "retroalimentacion": "99 × 9 = 891 y 99 × 90 = 8.910; suma: 9.801.",
+     "errorComun": "Dos filas: 891 y 8.910.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "9.801",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "9.901",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "9.701",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "9.811",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t14"
+  },
+  {
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "🔁 Recordamos: multiplicar por 1 cifra",
+    "🗿 El Golem del Salón y el modelo de área",
+    "1️⃣ Primera fila: las unidades"
+   ],
+   "siguiente": "Sigue practicando en tu cuaderno.",
+   "id": "t15"
+  }
+ ]
+}

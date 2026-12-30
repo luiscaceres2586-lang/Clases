@@ -1,0 +1,1288 @@
+{
+ "ruta": "periodo-1/aritmetica-4/semana8_mat4_p1.html",
+ "tituloPagina": "Semana 8 · La Fábrica de Juguetes · Aritmética 4° · Período 1",
+ "h1": "La Fábrica de Juguetes",
+ "sub": "Aritmética 4° · Semana 8",
+ "meta": {
+  "claseId": "semana8_mat4_p1",
+  "semana": 8,
+  "grado": 4,
+  "materia": "Aritmética",
+  "titulo": "La Fábrica de Juguetes",
+  "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+  "cofres": [
+   {
+    "icono": "🎫",
+    "nombre": "Boleto de la feria"
+   },
+   {
+    "icono": "🔬",
+    "nombre": "Microscopio brillante"
+   },
+   {
+    "icono": "🧪",
+    "nombre": "Probeta mágica"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona de la feria"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo de la feria"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "type": "intro",
+   "titulo": "¡Misión: La Fábrica de Juguetes!",
+   "mision": [
+    "🎯 Aprenderás: La Fábrica de Juguetes.",
+    "👆 Harás: unir, arrastrar, completar y jugar.",
+    "🏆 Ganarás: 🪙 monedas, cofres y el premio de la clase."
+   ],
+   "id": "t01"
+  },
+  {
+   "type": "info",
+   "titulo": "🔁 Recordamos: multiplicar por 2 cifras",
+   "texto": "Multiplicar por tres cifras es hacer tres multiplicaciones por una cifra, cada una con su escalón, y sumarlas.",
+   "ejemplo": "",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "🎮 Como un combo de tres golpes: unidades, decenas y centenas.",
+     "ej": ""
+    }
+   ],
+   "id": "t02"
+  },
+  {
+   "type": "info",
+   "titulo": "🦊 El Zorro Jefe y los tres pasos",
+   "texto": "Descompón 136 = 100 + 30 + 6: 245 × 100 = 24.500, 245 × 30 = 7.350 y 245 × 6 = 1.470. Al sumar: 33.320.",
+   "ejemplo": "",
+   "id": "t03"
+  },
+  {
+   "type": "fill",
+   "titulo": "Completa la cuenta",
+   "items": [
+    {
+     "antes": "245 × 100 = ",
+     "ans": [
+      "24.500",
+      "24500"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 24.500."
+    },
+    {
+     "antes": "245 × 136 = ",
+     "ans": [
+      "33.320",
+      "33320"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 33.320."
+    },
+    {
+     "antes": "La fila de las centenas empieza con dos ",
+     "ans": [
+      "ceros",
+      "ceros"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es ceros."
+    },
+    {
+     "antes": "Si 1 caja = 120 juguetes, 25 cajas = ",
+     "ans": [
+      "3.000",
+      "3000"
+     ],
+     "despues": " juguetes.",
+     "porQue": "La respuesta es 3.000."
+    }
+   ],
+   "id": "t04"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "Une las parejas",
+   "intro": "Une cada idea con su pareja.",
+   "ejemplo": "Fila de unidades → No lleva ceros al inicio",
+   "pares": [
+    {
+     "izq": "Fila de unidades",
+     "der": "No lleva ceros al inicio",
+     "porQue": "Fila de unidades: No lleva ceros al inicio."
+    },
+    {
+     "izq": "Fila de decenas",
+     "der": "Lleva un cero (escalón)",
+     "porQue": "Fila de decenas: Lleva un cero (escalón)."
+    },
+    {
+     "izq": "Fila de centenas",
+     "der": "Lleva dos ceros",
+     "porQue": "Fila de centenas: Lleva dos ceros."
+    },
+    {
+     "izq": "Proporcionalidad directa",
+     "der": "Si una se multiplica, la otra también",
+     "porQue": "Proporcionalidad directa: Si una se multiplica, la otra también."
+    },
+    {
+     "izq": "Estimar",
+     "der": "Redondear para revisar el resultado",
+     "porQue": "Estimar: Redondear para revisar el resultado."
+    }
+   ],
+   "id": "t05"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 1",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 245 × 6?",
+     "calc": null,
+     "retroalimentacion": "6 × 5 = 30 (llevo 3); 6 × 4 + 3 = 27 (llevo 2); 6 × 2 + 2 = 14.",
+     "errorComun": "Multiplica por las unidades.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.370",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.230",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "1.570",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "1.470",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 245 × 30?",
+     "calc": null,
+     "retroalimentacion": "245 × 3 = 735 y un cero.",
+     "errorComun": "Multiplica 245 × 3 y agrega un cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "7.350",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "7.250",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "735",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "73.500",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 245 × 100?",
+     "calc": null,
+     "retroalimentacion": "Agregas dos ceros.",
+     "errorComun": "Dos ceros a la derecha.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "24.500",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "2.545",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "245.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "2.450",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 245 × 136?",
+     "calc": null,
+     "retroalimentacion": "1.470 + 7.350 + 24.500 = 33.320.",
+     "errorComun": "Suma las tres filas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "32.320",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "33.220",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "34.320",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "33.320",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuántas filas parciales hay al multiplicar por un número de 3 cifras?",
+     "calc": null,
+     "retroalimentacion": "Una por cada cifra del segundo factor.",
+     "errorComun": "Cuenta las cifras de 136.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Cuatro filas",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Una fila",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Dos filas",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Tres filas",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Qué escribes al empezar la fila de las centenas?",
+     "calc": null,
+     "retroalimentacion": "La centena vale 100.",
+     "errorComun": "Cada lugar agrega un cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Ningún cero",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Tres ceros",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Dos ceros",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Un cero",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 128 × 305?",
+     "calc": null,
+     "retroalimentacion": "640 + 38.400 = 39.040.",
+     "errorComun": "La fila de decenas con cero no suma nada.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "38.400",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "3.904",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "39.040",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "39.640",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 120 × 100?",
+     "calc": null,
+     "retroalimentacion": "12 × 1 = 12 y tres ceros.",
+     "errorComun": "Agrega dos ceros a 120.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.200",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "120.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "12.000",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "1.220",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t06"
+  },
+  {
+   "type": "info",
+   "titulo": "✖️ Tres filas y un escalón por lugar",
+   "texto": "Multiplica por la unidad (6), por la decena (3, con un cero) y por la centena (1, con dos ceros). 1.470 + 7.350 + 24.500 = 33.320.",
+   "ejemplo": "",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "Unidades: ningún cero. Decenas: un cero. Centenas: dos ceros. Cada lugar a la izquierda agrega un cero más.",
+     "ej": ""
+    }
+   ],
+   "id": "t07"
+  },
+  {
+   "type": "info",
+   "titulo": "0️⃣ Ceros en medio y estimación",
+   "texto": "En 128 × 305 el cero de las decenas no genera fila: 128 × 5 = 640 y 128 × 300 = 38.400. Suma: 39.040.",
+   "ejemplo": "Redondea: 245 × 136 ≈ 250 × 140 = 35.000. Si tu resultado (33.320) queda cerca, ¡vas bien!",
+   "id": "t08"
+  },
+  {
+   "type": "info",
+   "titulo": "📈 Proporcionalidad y problemas de la fábrica",
+   "texto": "📈 PROPORCIONALIDAD DIRECTA",
+   "ejemplo": "Si 1 caja trae 120 juguetes, entonces 5 cajas traen 600; 25 cajas, 3.000. Si una cantidad se multiplica, la otra también.",
+   "pasos": [
+    {
+     "t": "Paso 2",
+     "d": "La fábrica hace 215 juguetes por hora durante 120 horas: 215 × 120 = 25.800 juguetes.",
+     "ej": ""
+    },
+    {
+     "t": "Paso 3",
+     "d": "Cada juguete cuesta 148 monedas; 215 juguetes: 148 × 215 = 31.820 monedas.",
+     "ej": ""
+    }
+   ],
+   "id": "t09"
+  },
+  {
+   "type": "drag",
+   "titulo": "Arrastra a su grupo",
+   "zonas": [
+    {
+     "id": "propia",
+     "nombre": "Por las unidades"
+    },
+    {
+     "id": "impropia",
+     "nombre": "Por decenas o centenas"
+    }
+   ],
+   "chips": [
+    {
+     "t": "245 × 6",
+     "z": "propia",
+     "porQue": "Va en «Por las unidades»."
+    },
+    {
+     "t": "245 × 30",
+     "z": "impropia",
+     "porQue": "Va en «Por decenas o centenas»."
+    },
+    {
+     "t": "128 × 5",
+     "z": "propia",
+     "porQue": "Va en «Por las unidades»."
+    },
+    {
+     "t": "128 × 300",
+     "z": "impropia",
+     "porQue": "Va en «Por decenas o centenas»."
+    },
+    {
+     "t": "148 × 5",
+     "z": "propia",
+     "porQue": "Va en «Por las unidades»."
+    },
+    {
+     "t": "148 × 200",
+     "z": "impropia",
+     "porQue": "Va en «Por decenas o centenas»."
+    }
+   ],
+   "id": "t10"
+  },
+  {
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Carrera de cálculo",
+   "rondas": [
+    {
+     "q": "¿Cuánto es 245 × 136?",
+     "ops": [
+      "33.320",
+      "34.320",
+      "33.220",
+      "32.320"
+     ],
+     "ok": 0,
+     "porQue": "Respuesta correcta: 33.320."
+    },
+    {
+     "q": "¿Cuántos ceros lleva la fila de las centenas?",
+     "ops": [
+      "Dos",
+      "Tres",
+      "Uno",
+      "Ninguno"
+     ],
+     "ok": 0,
+     "porQue": "Respuesta correcta: Dos."
+    },
+    {
+     "q": "¿Cuánto es 128 × 305?",
+     "ops": [
+      "39.040",
+      "39.640",
+      "3.904",
+      "38.400"
+     ],
+     "ok": 0,
+     "porQue": "Respuesta correcta: 39.040."
+    },
+    {
+     "q": "Si 1 caja trae 120 juguetes, ¿cuántos traen 25 cajas?",
+     "ops": [
+      "3.000",
+      "3.500",
+      "300",
+      "2.400"
+     ],
+     "ok": 0,
+     "porQue": "Respuesta correcta: 3.000."
+    },
+    {
+     "q": "¿Cuánto es 215 × 120?",
+     "ops": [
+      "25.800",
+      "26.800",
+      "2.580",
+      "24.800"
+     ],
+     "ok": 0,
+     "porQue": "Respuesta correcta: 25.800."
+    }
+   ],
+   "id": "t11"
+  },
+  {
+   "type": "sopa",
+   "titulo": "Sopa de palabras",
+   "intro": "Lee la pista y encuentra la palabra.",
+   "tam": 10,
+   "palabras": [
+    {
+     "palabra": "FILA",
+     "pista": "Palabra de la clase con 4 letras"
+    },
+    {
+     "palabra": "CENTENA",
+     "pista": "Palabra de la clase con 7 letras"
+    },
+    {
+     "palabra": "ESCALON",
+     "pista": "Palabra de la clase con 7 letras"
+    },
+    {
+     "palabra": "PRODUCTO",
+     "pista": "El resultado de multiplicar."
+    },
+    {
+     "palabra": "TABLA",
+     "pista": "Palabra de la clase con 5 letras"
+    }
+   ],
+   "id": "t12"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 2",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Si 1 caja trae 120 juguetes, ¿cuántos traen 5 cajas?",
+     "calc": null,
+     "retroalimentacion": "120 × 5 = 600.",
+     "errorComun": "Multiplica por 5.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "125",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "720",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "480",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "600",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Si 1 caja trae 120 juguetes, ¿cuántos traen 25 cajas?",
+     "calc": null,
+     "retroalimentacion": "120 × 25 = 3.000.",
+     "errorComun": "Multiplica por 25.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "300",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "3.500",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "3.000",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "2.400",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ La fábrica hace 215 juguetes por hora durante 120 horas. ¿Cuántos juguetes son?",
+     "calc": null,
+     "retroalimentacion": "215 × 120 = 25.800.",
+     "errorComun": "215 × 100 + 215 × 20.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.580",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "26.800",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "24.800",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "25.800",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Si 3 cajas traen 360 juguetes, ¿cuántos traen 6 cajas?",
+     "calc": null,
+     "retroalimentacion": "6 es el doble de 3.",
+     "errorComun": "Duplica la cantidad.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "363",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "480",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "1.080",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "720",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Qué estimación sirve para 245 × 136?",
+     "calc": null,
+     "retroalimentacion": "35.000 es cercano al real (33.320).",
+     "errorComun": "Redondea a 250 y 140.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "300 × 200 = 60.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "250 × 140 = 35.000",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "245 + 136 = 381",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "200 × 100 = 20.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 350 × 12?",
+     "calc": null,
+     "retroalimentacion": "350 × 12 = 4.200.",
+     "errorComun": "350 × 10 + 350 × 2.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "3.620",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "4.200",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "3.600",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "4.800",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 148 × 215?",
+     "calc": null,
+     "retroalimentacion": "740 + 1.480 + 29.600 = 31.820.",
+     "errorComun": "Tres filas: 740, 1.480 y 29.600.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "31.620",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "30.820",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "31.820",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "32.820",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un estudiante calcula 245 × 100 = 2.450. ¿Qué error cometió?",
+     "calc": null,
+     "retroalimentacion": "100 tiene dos ceros: 24.500.",
+     "errorComun": "Cuenta los ceros del 100.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "No hay error",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Sumó mal",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Multiplicó por 1.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Agregó un cero en vez de dos",
+       "correcta": true
+      }
+     ]
+    }
+   ],
+   "id": "t13"
+  },
+  {
+   "type": "evalFinal",
+   "titulo": "Reto final",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Una fábrica hace 215 juguetes por hora durante 120 horas. ¿Cuántos juguetes hace?",
+     "calc": null,
+     "retroalimentacion": "215 × 120 = 25.800.",
+     "errorComun": "Multiplica por hora y horas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "26.800",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "25.800",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "2.580",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "24.800",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 312 × 143?",
+     "calc": null,
+     "retroalimentacion": "936 + 12.480 + 31.200 = 44.616.",
+     "errorComun": "Tres filas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "43.616",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "44.626",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "44.716",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "44.616",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 408 × 250?",
+     "calc": null,
+     "retroalimentacion": "408 × 250 = 102.000.",
+     "errorComun": "Piensa en 408 × 1.000 ÷ 4.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "102.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "101.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "103.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "102.100",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Si 4 cajas traen 480 juguetes, ¿cuántos traen 12 cajas?",
+     "calc": null,
+     "retroalimentacion": "12 es el triple de 4.",
+     "errorComun": "Multiplica por 3.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.920",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.440",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "1.200",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "960",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Cada juguete cuesta 148 monedas. ¿Cuánto cuestan 215?",
+     "calc": null,
+     "retroalimentacion": "148 × 215 = 31.820.",
+     "errorComun": "Tres filas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "32.820 monedas",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "31.820 monedas",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "3.182 monedas",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "30.820 monedas",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ En 245 × 136, ¿cuántos ceros lleva la fila de 245 × 3?",
+     "calc": null,
+     "retroalimentacion": "El 3 son decenas.",
+     "errorComun": "Cuenta el lugar de la cifra 3.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Tres",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Uno",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Ninguno",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Dos",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 500 × 200?",
+     "calc": null,
+     "retroalimentacion": "5 × 2 = 10 y cuatro ceros.",
+     "errorComun": "Cuenta todos los ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "10.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "7.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "100.000",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "1.000.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál es el resultado más cercano de 198 × 205?",
+     "calc": null,
+     "retroalimentacion": "200 × 200 = 40.000.",
+     "errorComun": "Redondea a 200.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "4.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "40.000",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "20.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "400.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e9",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Una máquina hace 90 juguetes en 1 hora. ¿Cuántos en 8 horas?",
+     "calc": null,
+     "retroalimentacion": "90 × 8 = 720.",
+     "errorComun": "Multiplica por 8.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "98",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "810",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "640",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "720",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 506 × 34?",
+     "calc": null,
+     "retroalimentacion": "2.024 + 15.180 = 17.204.",
+     "errorComun": "Dos filas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "18.204",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "17.194",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "17.204",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "17.304",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un camión lleva 125 cajas con 24 juguetes cada una. ¿Cuántos juguetes lleva?",
+     "calc": null,
+     "retroalimentacion": "125 × 24 = 3.000.",
+     "errorComun": "125 × 8 = 1.000.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.500",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "300",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "3.000",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "3.500",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Al calcular 128 × 305, un estudiante hace una fila con 128 × 0 = 0 y la suma como 128. ¿Qué debe hacer?",
+     "calc": null,
+     "retroalimentacion": "La fila de cero no suma, pero las centenas llevan dos ceros.",
+     "errorComun": "El cero del medio no genera fila.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Sumar 128",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Cambiar el cero por un 1",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Omitir esa fila y poner dos ceros en la de centenas",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "Dividir entre 2",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 245 × 136?",
+     "calc": null,
+     "retroalimentacion": "1.470 + 7.350 + 24.500 = 33.320.",
+     "errorComun": "Tres filas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "33.220",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "32.320",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "33.320",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "34.320",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 999 × 101?",
+     "calc": null,
+     "retroalimentacion": "999 + 99.900 = 100.899.",
+     "errorComun": "999 × 1 + 999 × 100.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "99.900",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "100.999",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "100.899",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "101.898",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t14"
+  },
+  {
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "🔁 Recordamos: multiplicar por 2 cifras",
+    "🦊 El Zorro Jefe y los tres pasos",
+    "✖️ Tres filas y un escalón por lugar"
+   ],
+   "siguiente": "Sigue practicando en tu cuaderno.",
+   "id": "t15"
+  }
+ ]
+}

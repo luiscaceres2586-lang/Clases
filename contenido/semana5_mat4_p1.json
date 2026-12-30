@@ -1,0 +1,1276 @@
+{
+ "ruta": "periodo-1/aritmetica-4/semana5_mat4_p1.html",
+ "tituloPagina": "Semana 5 · La Constructora de Baldosas · Aritmética 4° · Período 1",
+ "h1": "La Constructora de Baldosas",
+ "sub": "Aritmética 4° · Semana 5",
+ "meta": {
+  "claseId": "semana5_mat4_p1",
+  "semana": 5,
+  "grado": 4,
+  "materia": "Aritmética",
+  "titulo": "La Constructora de Baldosas",
+  "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+  "cofres": [
+   {
+    "icono": "🎫",
+    "nombre": "Boleto de la feria"
+   },
+   {
+    "icono": "🔬",
+    "nombre": "Microscopio brillante"
+   },
+   {
+    "icono": "🧪",
+    "nombre": "Probeta mágica"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona de la feria"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo de la feria"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "type": "intro",
+   "titulo": "¡Misión: La Constructora de Baldosas!",
+   "mision": [
+    "🎯 Aprenderás: La Constructora de Baldosas.",
+    "👆 Harás: unir, arrastrar, completar y jugar.",
+    "🏆 Ganarás: 🪙 monedas, cofres y el premio de la clase."
+   ],
+   "id": "t01"
+  },
+  {
+   "type": "info",
+   "titulo": "🔁 Recordamos: multiplicar y sumar",
+   "texto": "Para multiplicar un número grande puedes separarlo en partes fáciles y multiplicar cada parte.",
+   "ejemplo": "",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "🎮 Como dividir un jefe en etapas: cada parte es más fácil.",
+     "ej": ""
+    }
+   ],
+   "id": "t02"
+  },
+  {
+   "type": "info",
+   "titulo": "🐉 El Dragón Capataz y el patio de baldosas",
+   "texto": "Cada una de las 4 filas tiene 5 + 3 baldosas. En total: 4 × (5 + 3) = 4 × 5 + 4 × 3 = 20 + 12 = 32.",
+   "ejemplo": "",
+   "id": "t03"
+  },
+  {
+   "type": "fill",
+   "titulo": "Completa la cuenta",
+   "items": [
+    {
+     "antes": "4 × (5 + 3) = 4 × 5 + 4 × ",
+     "ans": [
+      "3",
+      "3"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 3."
+    },
+    {
+     "antes": "7 × 12 = 7 × (10 + 2) = ",
+     "ans": [
+      "84",
+      "84"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 84."
+    },
+    {
+     "antes": "6 × 98 = 6 × (100 − 2) = 600 − ",
+     "ans": [
+      "12",
+      "12"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 12."
+    },
+    {
+     "antes": "La propiedad que reparte un factor se llama ",
+     "ans": [
+      "distributiva",
+      "distributiva"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es distributiva."
+    }
+   ],
+   "id": "t04"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "Une las parejas",
+   "intro": "Une cada idea con su pareja.",
+   "ejemplo": "Distributiva → a × (b + c) = a × b + a × c",
+   "pares": [
+    {
+     "izq": "Distributiva",
+     "der": "a × (b + c) = a × b + a × c",
+     "porQue": "Distributiva: a × (b + c) = a × b + a × c."
+    },
+    {
+     "izq": "Descomponer",
+     "der": "Separar un número en partes fáciles",
+     "porQue": "Descomponer: Separar un número en partes fáciles."
+    },
+    {
+     "izq": "6 × 98",
+     "der": "6 × (100 − 2) = 588",
+     "porQue": "6 × 98: 6 × (100 − 2) = 588."
+    },
+    {
+     "izq": "Error común",
+     "der": "Multiplicar solo el primer sumando",
+     "porQue": "Error común: Multiplicar solo el primer sumando."
+    },
+    {
+     "izq": "8 × 15",
+     "der": "8 × (10 + 5) = 120",
+     "porQue": "8 × 15: 8 × (10 + 5) = 120."
+    }
+   ],
+   "id": "t05"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 1",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál expresión es igual a 4 × (5 + 3)?",
+     "calc": null,
+     "retroalimentacion": "El 4 multiplica a cada sumando.",
+     "errorComun": "Reparte el 4 entre el 5 y el 3.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "4 + 5 × 3",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "4 × 5 + 3",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "(4 + 5) × 3",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "4 × 5 + 4 × 3",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 4 × 5 + 4 × 3?",
+     "calc": null,
+     "retroalimentacion": "20 + 12 = 32.",
+     "errorComun": "Calcula cada producto y suma.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "17",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "23",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "32",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "35",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Para calcular 7 × 12, ¿cómo separas el 12?",
+     "calc": null,
+     "retroalimentacion": "7 × (10 + 2) = 70 + 14 = 84.",
+     "errorComun": "Usa un 10 y una cifra pequeña.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "6 + 6 + 1",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "12 × 1",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "10 + 2",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "20 − 8",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 6 × 15 con 6 × (10 + 5)?",
+     "calc": null,
+     "retroalimentacion": "60 + 30 = 90.",
+     "errorComun": "Multiplica 6 × 10 y 6 × 5.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "60",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "120",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "90",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "75",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 9 × (6 + 4)?",
+     "calc": null,
+     "retroalimentacion": "9 × 6 + 9 × 4 = 54 + 36 = 90.",
+     "errorComun": "Reparte el 9.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "90",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "36",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "58",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "63",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ En a × (b + c), ¿qué haces con el número de afuera?",
+     "calc": null,
+     "retroalimentacion": "Debe multiplicar a los dos sumandos.",
+     "errorComun": "Los dos sumandos reciben el factor.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Lo sumo al primero",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Lo multiplico por cada sumando",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Solo lo uso una vez",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Lo resto",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 5 × 23 con 5 × (20 + 3)?",
+     "calc": null,
+     "retroalimentacion": "100 + 15 = 115.",
+     "errorComun": "Multiplica 5 × 20 y 5 × 3.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "100",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "125",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "103",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "115",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un patio tiene 4 filas con 5 baldosas doradas y 3 azules cada una. ¿Cuántas baldosas hay en total?",
+     "calc": null,
+     "retroalimentacion": "4 × (5 + 3) = 32.",
+     "errorComun": "Cada fila tiene 8 baldosas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "20",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "12",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "23",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "32",
+       "correcta": true
+      }
+     ]
+    }
+   ],
+   "id": "t06"
+  },
+  {
+   "type": "info",
+   "titulo": "➕ Distributiva sobre la suma",
+   "texto": "a × (b + c) = a × b + a × c. El número de afuera multiplica a cada sumando del paréntesis y luego se suman los resultados.",
+   "ejemplo": "5 × (20 + 3) = 5 × 20 + 5 × 3 = 100 + 15 = 115.",
+   "pasos": [
+    {
+     "t": "Paso 2",
+     "d": "Multiplica el factor por los dos sumandos. 3 × (4 + 5) no es 3 × 4 + 5. Es 3 × 4 + 3 × 5 = 27.",
+     "ej": ""
+    }
+   ],
+   "id": "t07"
+  },
+  {
+   "type": "info",
+   "titulo": "🧠 Descomponer para multiplicar",
+   "texto": "Separa un factor en partes fáciles: 7 × 12 = 7 × (10 + 2) = 70 + 14 = 84.",
+   "ejemplo": "También funciona con restas: 6 × 98 = 6 × (100 − 2) = 600 − 12 = 588. ¡Útil cuando un número está cerca de 100!",
+   "id": "t08"
+  },
+  {
+   "type": "info",
+   "titulo": "🏗️ Problemas de la constructora",
+   "texto": "Una plaza tiene 6 filas de 15 baldosas. Reparte: 6 × (10 + 5) = 60 + 30 = 90 baldosas.",
+   "ejemplo": "Cada caja trae 15 baldosas y se usan 8 cajas: 8 × (10 + 5) = 80 + 40 = 120 baldosas.",
+   "id": "t09"
+  },
+  {
+   "type": "drag",
+   "titulo": "Arrastra a su grupo",
+   "zonas": [
+    {
+     "id": "propia",
+     "nombre": "Distributiva con suma"
+    },
+    {
+     "id": "impropia",
+     "nombre": "Distributiva con resta"
+    }
+   ],
+   "chips": [
+    {
+     "t": "6 × (10 + 5)",
+     "z": "propia",
+     "porQue": "Va en «Distributiva con suma»."
+    },
+    {
+     "t": "6 × (100 − 2)",
+     "z": "impropia",
+     "porQue": "Va en «Distributiva con resta»."
+    },
+    {
+     "t": "4 × (5 + 3)",
+     "z": "propia",
+     "porQue": "Va en «Distributiva con suma»."
+    },
+    {
+     "t": "9 × (20 − 1)",
+     "z": "impropia",
+     "porQue": "Va en «Distributiva con resta»."
+    },
+    {
+     "t": "7 × (30 + 2)",
+     "z": "propia",
+     "porQue": "Va en «Distributiva con suma»."
+    },
+    {
+     "t": "5 × (50 − 1)",
+     "z": "impropia",
+     "porQue": "Va en «Distributiva con resta»."
+    }
+   ],
+   "id": "t10"
+  },
+  {
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Carrera de cálculo",
+   "rondas": [
+    {
+     "q": "¿Cuánto es 4 × (5 + 3)?",
+     "ops": [
+      "23",
+      "35",
+      "32",
+      "17"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: 32."
+    },
+    {
+     "q": "¿Cuánto es 6 × 98 con 6 × (100 − 2)?",
+     "ops": [
+      "600",
+      "592",
+      "588",
+      "612"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: 588."
+    },
+    {
+     "q": "¿Cómo separas 12 para multiplicar por 7?",
+     "ops": [
+      "6 + 7",
+      "10 + 2",
+      "20 − 8 + 1",
+      "12 + 0"
+     ],
+     "ok": 1,
+     "porQue": "Respuesta correcta: 10 + 2."
+    },
+    {
+     "q": "¿Cuánto es 9 × 19 con 9 × (20 − 1)?",
+     "ops": [
+      "189",
+      "161",
+      "171",
+      "181"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: 171."
+    },
+    {
+     "q": "¿Cuánto es 8 × 15?",
+     "ops": [
+      "100",
+      "23",
+      "120",
+      "110"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: 120."
+    }
+   ],
+   "id": "t11"
+  },
+  {
+   "type": "sopa",
+   "titulo": "Sopa de palabras",
+   "intro": "Lee la pista y encuentra la palabra.",
+   "tam": 10,
+   "palabras": [
+    {
+     "palabra": "FACTOR",
+     "pista": "Cada número que se multiplica."
+    },
+    {
+     "palabra": "REPARTIR",
+     "pista": "Palabra de la clase con 8 letras"
+    },
+    {
+     "palabra": "SUMA",
+     "pista": "Palabra de la clase con 4 letras"
+    },
+    {
+     "palabra": "RESTA",
+     "pista": "Palabra de la clase con 5 letras"
+    },
+    {
+     "palabra": "PRODUCTO",
+     "pista": "El resultado de multiplicar."
+    }
+   ],
+   "id": "t12"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 2",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 6 × 98 con 6 × (100 − 2)?",
+     "calc": null,
+     "retroalimentacion": "600 − 12 = 588.",
+     "errorComun": "Multiplica 6 × 100 y 6 × 2 y resta.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "612",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "592",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "588",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "600",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ 8 × (10 − 1) es igual a…",
+     "calc": null,
+     "retroalimentacion": "El 8 multiplica a los dos números del paréntesis.",
+     "errorComun": "Reparte el 8.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "8 × 10 − 1",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "(8 − 10) × 1",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "8 × 10 + 8 × 1",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "8 × 10 − 8 × 1",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 9 × 19 con 9 × (20 − 1)?",
+     "calc": null,
+     "retroalimentacion": "180 − 9 = 171.",
+     "errorComun": "9 × 20 = 180.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "181",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "161",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "189",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "171",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 12 × 15 con 12 × (10 + 5)?",
+     "calc": null,
+     "retroalimentacion": "120 + 60 = 180.",
+     "errorComun": "Multiplica 12 × 10 y 12 × 5.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "27",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "180",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "170",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "150",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál igualdad es correcta?",
+     "calc": null,
+     "retroalimentacion": "El 3 debe multiplicar a ambos sumandos.",
+     "errorComun": "Calcula 3 × 9 y compara.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "3 × (4 + 5) = 3 × 4 × 5",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "3 × (4 + 5) = 3 × 4 + 3 × 5",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "3 × (4 + 5) = 3 × 4 + 5",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "3 × (4 + 5) = 3 + 4 × 5",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 25 × 12 con 25 × (10 + 2)?",
+     "calc": null,
+     "retroalimentacion": "250 + 50 = 300.",
+     "errorComun": "Multiplica 25 × 10 y 25 × 2.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "250",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "275",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "300",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "350",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 7 × 28 con 7 × (30 − 2)?",
+     "calc": null,
+     "retroalimentacion": "210 − 14 = 196.",
+     "errorComun": "7 × 30 = 210.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "216",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "196",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "206",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "186",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 15 × 8 con (10 + 5) × 8?",
+     "calc": null,
+     "retroalimentacion": "80 + 40 = 120.",
+     "errorComun": "Multiplica 10 × 8 y 5 × 8.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "120",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "100",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "80",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "110",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t13"
+  },
+  {
+   "type": "evalFinal",
+   "titulo": "Reto final",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ 2 × (30 + 4) = 2 × 30 + 2 × ___",
+     "calc": null,
+     "retroalimentacion": "El 2 multiplica a cada sumando.",
+     "errorComun": "Falta el segundo producto.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "4",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "30",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "34",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 8 × 14?",
+     "calc": null,
+     "retroalimentacion": "8 × (10 + 4) = 80 + 32 = 112.",
+     "errorComun": "Separa el 14.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "122",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "102",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "112",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "96",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 5 × 49 con 5 × (50 − 1)?",
+     "calc": null,
+     "retroalimentacion": "250 − 5 = 245.",
+     "errorComun": "5 × 50 = 250.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "245",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "255",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "250",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "235",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Una caja trae 15 baldosas y se usan 8 cajas. ¿Cuántas baldosas son?",
+     "calc": null,
+     "retroalimentacion": "8 × (10 + 5) = 80 + 40 = 120.",
+     "errorComun": "Separa el 15.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "120",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "110",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "23",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "100",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Qué propiedad muestra 3 × (4 + 5) = 3 × 4 + 3 × 5?",
+     "calc": null,
+     "retroalimentacion": "La multiplicación se distribuye sobre la suma.",
+     "errorComun": "Un factor se reparte entre los sumandos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Elemento neutro",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Distributiva",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Conmutativa",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Asociativa",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 6 × 25?",
+     "calc": null,
+     "retroalimentacion": "6 × (20 + 5) = 120 + 30 = 150.",
+     "errorComun": "Separa el 25.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "130",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "125",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "175",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "150",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 4 × 99?",
+     "calc": null,
+     "retroalimentacion": "4 × (100 − 1) = 400 − 4 = 396.",
+     "errorComun": "99 = 100 − 1.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "400",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "396",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "406",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "386",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ La plaza tiene 6 filas de 15 baldosas. ¿Cuántas baldosas son?",
+     "calc": null,
+     "retroalimentacion": "6 × (10 + 5) = 60 + 30 = 90.",
+     "errorComun": "Separa el 15.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "100",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "21",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "80",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "90",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e9",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál es el valor de 7 × (10 + 3)?",
+     "calc": null,
+     "retroalimentacion": "70 + 21 = 91.",
+     "errorComun": "Reparte el 7.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "81",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "100",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "91",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "73",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un estudiante calculó 3 × (4 + 5) = 3 × 4 + 5 = 17. ¿Qué error cometió?",
+     "calc": null,
+     "retroalimentacion": "Debió hacer 3 × 4 + 3 × 5 = 27.",
+     "errorComun": "Compara con 3 × 9.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Sumó mal",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "No hay error",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Cambió el orden",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "No multiplicó el 3 por el 5",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 11 × 12 con 11 × (10 + 2)?",
+     "calc": null,
+     "retroalimentacion": "110 + 22 = 132.",
+     "errorComun": "Multiplica 11 × 10 y 11 × 2.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "112",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "122",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "142",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "132",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 9 × 18 con 9 × (20 − 2)?",
+     "calc": null,
+     "retroalimentacion": "180 − 18 = 162.",
+     "errorComun": "9 × 20 = 180.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "162",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "152",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "172",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "180",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un salón de 30 baldosas por fila tiene 4 filas con 1 baldosa de borde extra por fila. ¿Cuántas baldosas hay?",
+     "calc": null,
+     "retroalimentacion": "4 × (30 + 1) = 120 + 4 = 124.",
+     "errorComun": "Cada fila tiene 31 baldosas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "121",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "124",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "34",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "120",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 25 × 16?",
+     "calc": null,
+     "retroalimentacion": "25 × (10 + 6) = 250 + 150 = 400.",
+     "errorComun": "Separa el 16.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "400",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "425",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "350",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "375",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t14"
+  },
+  {
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "🔁 Recordamos: multiplicar y sumar",
+    "🐉 El Dragón Capataz y el patio de baldosas",
+    "➕ Distributiva sobre la suma"
+   ],
+   "siguiente": "Sigue practicando en tu cuaderno.",
+   "id": "t15"
+  }
+ ]
+}

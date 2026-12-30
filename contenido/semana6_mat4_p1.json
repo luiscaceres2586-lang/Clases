@@ -1,0 +1,1283 @@
+{
+ "ruta": "periodo-1/aritmetica-4/semana6_mat4_p1.html",
+ "tituloPagina": "Semana 6 · El Mercado Mágico · Aritmética 4° · Período 1",
+ "h1": "El Mercado Mágico",
+ "sub": "Aritmética 4° · Semana 6",
+ "meta": {
+  "claseId": "semana6_mat4_p1",
+  "semana": 6,
+  "grado": 4,
+  "materia": "Aritmética",
+  "titulo": "El Mercado Mágico",
+  "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+  "cofres": [
+   {
+    "icono": "🎫",
+    "nombre": "Boleto de la feria"
+   },
+   {
+    "icono": "🔬",
+    "nombre": "Microscopio brillante"
+   },
+   {
+    "icono": "🧪",
+    "nombre": "Probeta mágica"
+   },
+   {
+    "icono": "👑",
+    "nombre": "Corona de la feria"
+   },
+   {
+    "icono": "🏆",
+    "nombre": "Trofeo de la feria"
+   }
+  ],
+  "tema": "espacio"
+ },
+ "slides": [
+  {
+   "type": "intro",
+   "titulo": "¡Misión: El Mercado Mágico!",
+   "mision": [
+    "🎯 Aprenderás: El Mercado Mágico.",
+    "👆 Harás: unir, arrastrar, completar y jugar.",
+    "🏆 Ganarás: 🪙 monedas, cofres y el premio de la clase."
+   ],
+   "id": "t01"
+  },
+  {
+   "type": "info",
+   "titulo": "🔁 Recordamos: tablas y propiedades",
+   "texto": "Multiplicar es sumar el mismo número muchas veces. Con el valor posicional podemos multiplicar números enormes sin perdernos.",
+   "ejemplo": "",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "🎮 Como subir de nivel: cada cifra tiene su turno.",
+     "ej": ""
+    }
+   ],
+   "id": "t02"
+  },
+  {
+   "type": "info",
+   "titulo": "🪄 El Ladrón del Mercado y los precios",
+   "texto": "Cada puesto vende por unidad. Para saber el costo de varios, multiplicas el precio por la cantidad.",
+   "ejemplo": "",
+   "id": "t03"
+  },
+  {
+   "type": "fill",
+   "titulo": "Completa la cuenta",
+   "items": [
+    {
+     "antes": "45 × 100 = ",
+     "ans": [
+      "4.500",
+      "4500"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 4.500."
+    },
+    {
+     "antes": "348 × 6 = ",
+     "ans": [
+      "2.088",
+      "2088"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 2.088."
+    },
+    {
+     "antes": "300 × 20 = ",
+     "ans": [
+      "6.000",
+      "6000"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es 6.000."
+    },
+    {
+     "antes": "Al multiplicar por 1.000 se agregan tres ",
+     "ans": [
+      "ceros",
+      "ceros"
+     ],
+     "despues": ".",
+     "porQue": "La respuesta es ceros."
+    }
+   ],
+   "id": "t04"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "Une las parejas",
+   "intro": "Une cada idea con su pareja.",
+   "ejemplo": "× 10 → Agrega un cero",
+   "pares": [
+    {
+     "izq": "× 10",
+     "der": "Agrega un cero",
+     "porQue": "× 10: Agrega un cero."
+    },
+    {
+     "izq": "× 100",
+     "der": "Agrega dos ceros",
+     "porQue": "× 100: Agrega dos ceros."
+    },
+    {
+     "izq": "Llevada",
+     "der": "Las decenas pasan a la columna siguiente",
+     "porQue": "Llevada: Las decenas pasan a la columna siguiente."
+    },
+    {
+     "izq": "300 × 20",
+     "der": "3 × 2 = 6 y tres ceros: 6.000",
+     "porQue": "300 × 20: 3 × 2 = 6 y tres ceros: 6.000."
+    },
+    {
+     "izq": "Estimar",
+     "der": "Redondear para revisar el resultado",
+     "porQue": "Estimar: Redondear para revisar el resultado."
+    }
+   ],
+   "id": "t05"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 1",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 45 × 10?",
+     "calc": null,
+     "retroalimentacion": "Agregas un cero: 450.",
+     "errorComun": "Un cero a la derecha.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "4.500",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "405",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "450",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "55",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 45 × 100?",
+     "calc": null,
+     "retroalimentacion": "Agregas dos ceros: 4.500.",
+     "errorComun": "Dos ceros a la derecha.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "145",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "450",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "4.500",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "45.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 45 × 1.000?",
+     "calc": null,
+     "retroalimentacion": "Agregas tres ceros: 45.000.",
+     "errorComun": "Tres ceros a la derecha.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "45.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "4.500",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "450.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "4.005",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 300 × 20?",
+     "calc": null,
+     "retroalimentacion": "3 × 2 = 6 y tres ceros: 6.000.",
+     "errorComun": "Quita los ceros, multiplica y devuélvelos.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "6.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "60.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "5.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "600",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 120 × 10?",
+     "calc": null,
+     "retroalimentacion": "Agregas un cero: 1.200.",
+     "errorComun": "Un cero a la derecha.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "130",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.200",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "12.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "120.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Al multiplicar por 100 se agregan ___ ceros.",
+     "calc": null,
+     "retroalimentacion": "100 tiene dos ceros.",
+     "errorComun": "Cuenta los ceros del 100.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "tres",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "uno",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "cuatro",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "dos",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 70 × 50?",
+     "calc": null,
+     "retroalimentacion": "7 × 5 = 35 y dos ceros: 3.500.",
+     "errorComun": "Cuenta todos los ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "120",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "350",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "3.500",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "35.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 8.000 × 100?",
+     "calc": null,
+     "retroalimentacion": "Agregas dos ceros: 800.000.",
+     "errorComun": "Dos ceros más.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "800.000",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "8.000.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "80.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "8.100",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t06"
+  },
+  {
+   "type": "info",
+   "titulo": "⚡ Multiplicar por 10, 100 y 1.000",
+   "texto": "Al multiplicar por 10, 100 o 1.000 se agregan 1, 2 o 3 ceros al número: 45 × 10 = 450, 45 × 100 = 4.500, 45 × 1.000 = 45.000.",
+   "ejemplo": "",
+   "pasos": [
+    {
+     "t": "Paso 1",
+     "d": "Cada cero que agregas mueve las cifras un lugar a la izquierda: las unidades pasan a decenas, las decenas a centenas…",
+     "ej": ""
+    }
+   ],
+   "id": "t07"
+  },
+  {
+   "type": "info",
+   "titulo": "✖️ Multiplicar por 1 cifra con llevadas",
+   "texto": "Multiplica de derecha a izquierda. Si el producto pasa de 9, escribe las unidades y lleva las decenas: 8 × 6 = 48 → escribo 8 y llevo 4. 348 × 6 = 2.088.",
+   "ejemplo": "Con números más grandes se hace igual, columna por columna: 2.456 × 7 = 17.192.",
+   "pasos": [
+    {
+     "t": "Paso 2",
+     "d": "Quita los ceros, multiplica y vuelve a agregarlos: 300 × 20 → 3 × 2 = 6 y 3 ceros = 6.000.",
+     "ej": ""
+    }
+   ],
+   "id": "t08"
+  },
+  {
+   "type": "info",
+   "titulo": "🛒 Estimar y resolver problemas del mercado",
+   "texto": "Redondea un factor para revisar: 348 × 6 ≈ 350 × 6 = 2.100. Como el resultado real 2.088 está cerca, ¡vas bien!",
+   "ejemplo": "8 pociones a 3.500 monedas cada una: 8 × 3.500 = 8 × 35 × 100 = 28.000 monedas.",
+   "id": "t09"
+  },
+  {
+   "type": "drag",
+   "titulo": "Arrastra a su grupo",
+   "zonas": [
+    {
+     "id": "propia",
+     "nombre": "Por 10"
+    },
+    {
+     "id": "impropia",
+     "nombre": "Por 100"
+    }
+   ],
+   "chips": [
+    {
+     "t": "45 × 10",
+     "z": "propia",
+     "porQue": "Va en «Por 10»."
+    },
+    {
+     "t": "45 × 100",
+     "z": "impropia",
+     "porQue": "Va en «Por 100»."
+    },
+    {
+     "t": "120 × 10",
+     "z": "propia",
+     "porQue": "Va en «Por 10»."
+    },
+    {
+     "t": "8 × 100",
+     "z": "impropia",
+     "porQue": "Va en «Por 100»."
+    },
+    {
+     "t": "63 × 10",
+     "z": "propia",
+     "porQue": "Va en «Por 10»."
+    },
+    {
+     "t": "507 × 100",
+     "z": "impropia",
+     "porQue": "Va en «Por 100»."
+    }
+   ],
+   "id": "t10"
+  },
+  {
+   "type": "minijuego",
+   "juego": "carrera",
+   "titulo": "Carrera de cálculo",
+   "rondas": [
+    {
+     "q": "¿Cuánto es 45 × 100?",
+     "ops": [
+      "45.000",
+      "4.500",
+      "145",
+      "450"
+     ],
+     "ok": 1,
+     "porQue": "Respuesta correcta: 4.500."
+    },
+    {
+     "q": "¿Cuánto es 348 × 6?",
+     "ops": [
+      "2.008",
+      "2.188",
+      "1.988",
+      "2.088"
+     ],
+     "ok": 3,
+     "porQue": "Respuesta correcta: 2.088."
+    },
+    {
+     "q": "¿Cuánto es 300 × 20?",
+     "ops": [
+      "60.000",
+      "6.000",
+      "5.000",
+      "600"
+     ],
+     "ok": 1,
+     "porQue": "Respuesta correcta: 6.000."
+    },
+    {
+     "q": "¿Cuántos ceros agregas al multiplicar por 1.000?",
+     "ops": [
+      "Cuatro",
+      "Uno",
+      "Tres",
+      "Dos"
+     ],
+     "ok": 2,
+     "porQue": "Respuesta correcta: Tres."
+    },
+    {
+     "q": "¿Cuánto es 70 × 50?",
+     "ops": [
+      "350",
+      "120",
+      "35.000",
+      "3.500"
+     ],
+     "ok": 3,
+     "porQue": "Respuesta correcta: 3.500."
+    }
+   ],
+   "id": "t11"
+  },
+  {
+   "type": "sopa",
+   "titulo": "Sopa de palabras",
+   "intro": "Lee la pista y encuentra la palabra.",
+   "tam": 10,
+   "palabras": [
+    {
+     "palabra": "FACTOR",
+     "pista": "Cada número que se multiplica."
+    },
+    {
+     "palabra": "PRODUCTO",
+     "pista": "El resultado de una multiplicación."
+    },
+    {
+     "palabra": "CEROS",
+     "pista": "Palabra de la clase con 5 letras"
+    },
+    {
+     "palabra": "LLEVADA",
+     "pista": "Las decenas del producto de una columna que se suman a la columna siguiente."
+    },
+    {
+     "palabra": "PRECIO",
+     "pista": "Palabra de la clase con 6 letras"
+    }
+   ],
+   "id": "t12"
+  },
+  {
+   "type": "quiz",
+   "titulo": "Quiz 2",
+   "preguntas": [
+    {
+     "id": "q1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 348 × 6?",
+     "calc": null,
+     "retroalimentacion": "8 × 6 = 48, 4 × 6 + 4 = 28, 3 × 6 + 2 = 20.",
+     "errorComun": "No olvides las llevadas.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.008",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "2.188",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "2.088",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "1.988",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 2.456 × 7?",
+     "calc": null,
+     "retroalimentacion": "Con llevadas columna por columna.",
+     "errorComun": "Empieza por 6 × 7 = 42.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "16.192",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "17.292",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "17.192",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "17.182",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 12.345 × 4?",
+     "calc": null,
+     "retroalimentacion": "12.345 × 4 = 49.380.",
+     "errorComun": "Multiplica cada cifra por 4.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "49.380",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "48.380",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "49.280",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "49.370",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ En 8 × 6 = 48, ¿qué haces?",
+     "calc": null,
+     "retroalimentacion": "Escribes las unidades y llevas las decenas.",
+     "errorComun": "Una columna solo guarda una cifra.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Escribo 48",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "Escribo 8 y llevo 4",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "Escribo 8 y no llevo nada",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Escribo 4 y llevo 8",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 1.250 × 8?",
+     "calc": null,
+     "retroalimentacion": "1.250 × 8 = 10.000.",
+     "errorComun": "125 × 8 = 1.000.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "8.250",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "9.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "10.000",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "10.500",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 509 × 7?",
+     "calc": null,
+     "retroalimentacion": "9 × 7 = 63, 0 × 7 + 6 = 6, 5 × 7 = 35.",
+     "errorComun": "Cuidado con el cero del medio.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "3.503",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "3.563",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "3.653",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "3.553",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "q7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuál estimación sirve para 348 × 6?",
+     "calc": null,
+     "retroalimentacion": "Redondear 348 a 350 da 2.100, cerca del real.",
+     "errorComun": "Redondea a una decena cercana.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "300 × 6 = 600",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "348 + 6 = 354",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "400 × 10 = 4.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "350 × 6 = 2.100",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "q8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 4.005 × 5?",
+     "calc": null,
+     "retroalimentacion": "5 × 5 = 25, 0, 0, 4 × 5 = 20.",
+     "errorComun": "Los ceros en medio cuentan.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "20.005",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "20.025",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "2.025",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "20.250",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t13"
+  },
+  {
+   "type": "evalFinal",
+   "titulo": "Reto final",
+   "preguntas": [
+    {
+     "id": "e1",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Una bolsa cuesta 80 monedas. ¿Cuánto cuestan 10 bolsas?",
+     "calc": null,
+     "retroalimentacion": "80 × 10 = 800.",
+     "errorComun": "Agrega un cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "8.000 monedas",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "800 monedas",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "80 monedas",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "90 monedas",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Una poción cuesta 3.500 monedas. ¿Cuánto cuestan 8?",
+     "calc": null,
+     "retroalimentacion": "8 × 3.500 = 28.000.",
+     "errorComun": "8 × 35 = 280 y dos ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "28.000 monedas",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "32.000 monedas",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "2.800 monedas",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "24.000 monedas",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 63 × 1.000?",
+     "calc": null,
+     "retroalimentacion": "Agregas tres ceros.",
+     "errorComun": "Tres ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "630.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "6.300",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "63.000",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "1.063",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 400 × 30?",
+     "calc": null,
+     "retroalimentacion": "4 × 3 = 12 y tres ceros: 12.000.",
+     "errorComun": "Cuenta los ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "120.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "1.200",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "7.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "12.000",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 876 × 5?",
+     "calc": null,
+     "retroalimentacion": "876 × 5 = 4.380.",
+     "errorComun": "Multiplica de derecha a izquierda.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "4.480",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "4.280",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "4.390",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "4.380",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 3.204 × 6?",
+     "calc": null,
+     "retroalimentacion": "3.204 × 6 = 19.224.",
+     "errorComun": "Cuidado con el cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "19.224",
+       "correcta": true
+      },
+      {
+       "id": "b",
+       "texto": "19.234",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "19.324",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "19.212",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e7",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Cada caja cuesta 350 monedas. ¿Cuánto cuestan 6 cajas?",
+     "calc": null,
+     "retroalimentacion": "6 × 350 = 2.100.",
+     "errorComun": "6 × 35 = 210 y un cero.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.400 monedas",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "3.500 monedas",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "2.100 monedas",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "2.000 monedas",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e8",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 507 × 100?",
+     "calc": null,
+     "retroalimentacion": "Agregas dos ceros.",
+     "errorComun": "Dos ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "5.700",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "5.070",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "507.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "50.700",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e9",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ 2.456 × 7 debe estar cerca de…",
+     "calc": null,
+     "retroalimentacion": "2.500 × 7 = 17.500.",
+     "errorComun": "Redondea 2.456 a 2.500.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "1.750",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "24.500",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "17.500",
+       "correcta": true
+      },
+      {
+       "id": "d",
+       "texto": "10.000",
+       "correcta": false
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un cofre cuesta 5.000 monedas. ¿Cuánto cuestan 9 cofres?",
+     "calc": null,
+     "retroalimentacion": "9 × 5.000 = 45.000.",
+     "errorComun": "9 × 5 = 45 y tres ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "14.000 monedas",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "4.500 monedas",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "54.000 monedas",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "45.000 monedas",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 15.000 × 4?",
+     "calc": null,
+     "retroalimentacion": "15 × 4 = 60 y tres ceros.",
+     "errorComun": "Multiplica 15 × 4 y agrega los ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "6.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "19.000",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "600.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "60.000",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ Un estudiante dice que 45 × 100 = 450. ¿Qué error cometió?",
+     "calc": null,
+     "retroalimentacion": "Debió agregar dos ceros: 4.500.",
+     "errorComun": "100 tiene dos ceros.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "Multiplicó por 1.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "No hay error",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "Sumó mal",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "Agregó solo un cero",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 4.005 × 5?",
+     "calc": null,
+     "retroalimentacion": "4.005 × 5 = 20.025.",
+     "errorComun": "Los ceros del medio se mantienen.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "2.025",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "20.250",
+       "correcta": false
+      },
+      {
+       "id": "c",
+       "texto": "20.005",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "20.025",
+       "correcta": true
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "dba": "DBA: Lee, escribe y compara números naturales hasta los millones usando el valor posicional de sus cifras",
+     "nivel": "aplicar",
+     "enunciado": "❓ ¿Cuánto es 25 × 4 × 100?",
+     "calc": null,
+     "retroalimentacion": "25 × 4 = 100 y 100 × 100 = 10.000.",
+     "errorComun": "Agrupa 25 × 4.",
+     "opciones": [
+      {
+       "id": "a",
+       "texto": "100.000",
+       "correcta": false
+      },
+      {
+       "id": "b",
+       "texto": "10.000",
+       "correcta": true
+      },
+      {
+       "id": "c",
+       "texto": "1.000",
+       "correcta": false
+      },
+      {
+       "id": "d",
+       "texto": "2.500",
+       "correcta": false
+      }
+     ]
+    }
+   ],
+   "id": "t14"
+  },
+  {
+   "type": "final",
+   "titulo": "¡Misión cumplida!",
+   "aprendiste": [
+    "🔁 Recordamos: tablas y propiedades",
+    "🪄 El Ladrón del Mercado y los precios",
+    "⚡ Multiplicar por 10, 100 y 1.000"
+   ],
+   "siguiente": "Sigue practicando en tu cuaderno.",
+   "id": "t15"
+  }
+ ]
+}

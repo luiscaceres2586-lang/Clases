@@ -2201,6 +2201,10 @@
 "s": 2725
 },
 {
+"u": "recursos/js/aula-forma.js",
+"s": 3340
+},
+{
 "u": "recursos/js/aula-fx.js",
 "s": 23446
 },
@@ -2326,7 +2330,7 @@
 },
 {
 "u": "recursos/js/plantilla-maestra.js",
-"s": 887
+"s": 901
 },
 {
 "u": "recursos/js/portada-3d.js",

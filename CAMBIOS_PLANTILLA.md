@@ -20,3 +20,7 @@
 - `arte-arit.js` (menú, botones, marcos, guías, ruleta, sopa y Mago) entra en `FORMA` y llega a todas las clases y áreas.
 - El respaldo ahora incluye también los módulos que carga `plantilla-maestra.js`.
 - Corrección en `arte-arit.js`: las placas de Anterior y Siguiente solo se aplican a botones con imagen.
+
+## 30/12/2026: forma de la semana 1 en las demás clases
+- `aula-forma.js`: guías compactas, jefe solo en la evaluación final, opciones de quiz más grandes, sin selector de avatar y reto de 2 minutos con preguntas de quizzes ya terminados (práctica, sin nota).
+- Pendiente por lección: ilustraciones, explicaciones por pasos, «Pruébalo tú» y héroes.

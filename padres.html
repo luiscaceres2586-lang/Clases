@@ -45,6 +45,11 @@ summary{cursor:pointer}summary.mas{display:block;background:#fff;border-radius:1
 .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.menu button{margin:0;padding:8px 2px;line-height:1.2}.menu span{display:block;font-size:1.5rem}.menu b{display:block;font-size:.85rem}.menu small{font-size:.68rem;font-weight:400}
 #info summary.mas{padding:10px 14px}
 @media screen and (max-width:640px){header img{width:40px}header h1{font-size:1.2rem}header div{font-size:.72rem}}
+.menu button:nth-child(7){grid-column:1/-1}
+.semana{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:170px;text-align:center;font-size:.75rem}.semana i{display:block;border-radius:8px 8px 0 0}.semana .es{font-weight:800;text-decoration:underline}.semana u{position:absolute;left:0;right:0;border-top:2px dashed #e08a00;text-decoration:none;text-align:right;font-size:.65rem;color:#8a5200;line-height:1.1}
+.dona{width:160px;height:160px;margin:8px auto;border-radius:50%;background:conic-gradient(#2b8a3e calc(var(--p)*1%),#ff8787 0);display:grid;place-items:center}.dona span{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}.dona b{font:1.8rem 'Fredoka One',sans-serif}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}.dos .per{margin:0;padding:10px 8px}
+.termo{display:flex;gap:3px;align-items:center}.termo i{flex:1;height:18px;background:#e5ebfa;border-radius:5px}.termo i.si{background:#2b8a3e}
 </style></head><body><div class="w">
 <header><img width="64" src="recursos/imagenes/familias/escudo_simon-bolivar-300.webp" alt="Escudo"><div><h1>Aula de familias</h1>Colegio Integrado Simón Bolívar, sede San Martín · Profe Luis</div></header>
 <section id="entrar"><h2>Entrar</h2><select id="gr"><option value="">Grado y grupo…</option><option>401</option><option>402</option><option>403</option><option>501</option><option>502</option></select>
@@ -167,13 +172,13 @@ function organizar(d,x){
  const hoy=document.createElement('button');hoy.className='p hoy';hoy.textContent=txt;hero.append(hoy);
  const mas=document.createElement('details');mas.innerHTML='<summary class="mas" id="vtiempo">⏱️ Tiempo en clase y 🏅 logros</summary>';
  const excusa=T[3].firstElementChild;
- const menu=caja(`<h3>Todo lo que puede ver</h3><div class="menu">${[['📚','Clases','semana por semana',1],['🤝','Apoyar','plan y práctica',2],['📣','Avisos','tareas y reuniones',3],['💬','Mensajes','escriba al Profe',3,'txt'],['📝','Excusas','si faltó a clase',3,'exm'],['⏱️','Tiempo','y logros',0,'vtiempo']].map(m=>`<button data-ir="${m[3]}" data-a="" data-id="${m[4]||''}"><span>${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join('').replace(/ data-a=""/g,'')}</div>`);
+ const menu=caja(`<h3>Todo lo que puede ver</h3><div class="menu">${[['📚','Clases','semana por semana',1],['🤝','Apoyar','plan y práctica',2],['📣','Avisos','tareas y reuniones',3],['💬','Mensajes','escriba al Profe',3,'txt'],['📝','Excusas','si faltó a clase',3,'exm'],['⏱️','Tiempo','y logros',0,'vtiempo'],['📊','Gráficas','su semana, notas y materias',0,'vgraf']].map(m=>`<button data-ir="${m[3]}" data-a="" data-id="${m[4]||''}"><span>${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join('').replace(/ data-a=""/g,'')}</div>`);
  const det=caja(`<h3>📚 Clase por clase</h3>${S.length?'<p>Toque una clase para ver qué trabaja y cómo le fue.</p>':'<p>Aún no ha empezado ninguna clase.</p>'}`);
  [...S].sort((a,b)=>b.periodo-a.periodo||b.semana-a.semana||a.materia.localeCompare(b.materia)).forEach(s=>{
   const dias=d.dias.filter(k=>k.clase===s.clave),min=Math.round(dias.reduce((t,k)=>t+k.seg,0)/60),fall=errs.filter(e=>s.clave.includes(e.clase)),listo=s.avance>=80;
   const [ic,est]=!listo?['🟡',`En camino: lleva ${s.avance}%`]:s.nota>=4?['🟢','Muy bien · nota '+s.nota]:s.nota>=3.5?['🟢','Lograda · nota '+s.nota]:['🔴','Conviene repasar · nota '+s.nota];
   const w=(cuad.find(c=>c.area===area(s)&&c.periodo===s.periodo)||{semanas:[]}).semanas.find(w=>w.n===s.semana)||{},bien=Math.min(s.aciertos,s.preguntas);
-  const e=document.createElement('details');e.className='per';
+  const e=document.createElement('details');e.className='per';e.dataset.clave=s.clave;
   e.innerHTML=`<summary>${ic} <b>Semana ${s.semana} · ${esc(s.materia.replace(/ \d°/,''))}</b><br>${esc(s.tema)}<br><small>${est}</small></summary>
   <div class="bar"><i style="width:${s.avance}%"></i></div><div class="g dato"><div><b>${s.avance}%</b>recorrido</div><div><b>${bien}</b>✅ bien</div><div><b>${Math.max(0,s.preguntas-bien)}</b>❌ por mejorar</div><div><b>${min}</b>minutos</div></div>
   <p>📅 ${dias.length?'Trabajó el '+[...new Set(dias.map(k=>k.dia.split('-').reverse().slice(0,2).join('/')+(k.hora?' (hasta las '+k.hora+')':'')))].join(', '):'Sin días registrados.'}</p>
@@ -184,14 +189,35 @@ function organizar(d,x){
   det.append(e)});
  const mapa=document.createElement('details');mapa.innerHTML='<summary class="mas">🗺️ Ver el mapa del camino</summary>';mapa.append(T[1]);
  const resumen=document.createElement('details');resumen.innerHTML='<summary class="mas">⭐ Fortalezas, por reforzar y períodos</summary>';resumen.append(...[...T[0].children].slice(1));
- mas.append(T[3],T[5]);W[0].append(T[0],menu,resumen,mas);W[1].append(det,mapa);W[2].append(T[2]);W[3].append(T[6],T[4],excusa);
+ mas.append(T[3],T[5]);const graf=graficas(d,x);W[0].append(T[0],menu,graf,resumen,mas);W[1].append(det,mapa);W[2].append(T[2]);W[3].append(T[6],T[4],excusa);
  T.forEach(t=>{t.hidden=false;t.className=''});W.forEach(w=>$('salir').before(w));
  const nav=document.querySelector('nav');nav.innerHTML=['🏠 Inicio','📚 Clases','🤝 Apoyo','📬 Buzón'].map((t,i)=>`<button ${i===3?'id="buzon"':''}>${t}</button>`).join('');
  const B=[...nav.children],ver=i=>{W.forEach((w,j)=>w.hidden=i!==j);B.forEach((b,j)=>b.className=i===j?'on':'');hoy.hidden=i!==0};
  B.forEach((b,i)=>b.onclick=()=>{ver(i);nav.previousElementSibling.scrollIntoView()});ver(0);
  if(nuevos)B[3].textContent='📬 Buzón ('+nuevos+')';
  hoy.onclick=()=>B[ir].click();
- menu.onclick=e=>{const b=e.target.closest('[data-ir]');if(!b)return;B[+b.dataset.ir].click();const id=b.dataset.id,el=id?$(id):+b.dataset.ir===3?T[6]:null;if(el){if(id==='vtiempo')mas.open=true;el.scrollIntoView({block:'center'})}};
+ graf.onclick=e=>{const c=e.target.closest('[data-c]');if(c){B[1].click();const t=[...det.querySelectorAll('details.per')].find(k=>k.dataset.clave===c.dataset.c);if(t){t.open=true;t.scrollIntoView({block:'start'})}return}
+  if(e.target.closest('[data-errores]')){B[2].click();const q=W[2].querySelector('[data-e]');(q?q.closest('section'):W[2]).scrollIntoView()}};
+ menu.onclick=e=>{const b=e.target.closest('[data-ir]');if(!b)return;B[+b.dataset.ir].click();const id=b.dataset.id,el=id?$(id):+b.dataset.ir===3?T[6]:null;if(el){if(id==='vtiempo')mas.open=true;if(id==='vgraf')graf.open=true;el.scrollIntoView({block:'center'})}};
+}
+function graficas(d,x){
+ const {cuad,area,S}=x,g=document.createElement('details'),sec=(t,h)=>`<section><h3>${t}</h3>${h}</section>`,color=n=>n>=4?'#2b8a3e':n>=3?'#e08a00':'#c92a2a';
+ /* 1. semana */
+ const hoy=new Date(),lun=(hoy.getDay()+6)%7,sem=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map((n,i)=>{const f=new Date(hoy);f.setDate(f.getDate()-lun+i);const k=f.toLocaleDateString('en-CA');return{n,i,m:Math.round(d.dias.filter(z=>z.dia===k).reduce((t,z)=>t+z.seg,0)/60)}}),META=20,top=Math.max(META*1.5,...sem.map(z=>z.m));
+ const g1=`<div class="semana"><u style="bottom:${22+META/top*110}px">meta ${META} min</u>${sem.map(z=>`<div class="${z.i===lun?'es':''}"><small>${z.m||''}</small><i style="height:${z.m/top*110}px;background:${z.m>=META?'#2b8a3e':'#2f6bff'}"></i>${z.n}</div>`).join('')}</div><p>Practicó ${sem.filter(z=>z.m).length} día(s) esta semana y cumplió la meta en ${sem.filter(z=>z.m>=META).length}.</p>`;
+ /* 2. evolución */
+ const N=S.filter(s=>s.avance>=80).sort((a,b)=>a.periodo-b.periodo||a.semana-b.semana||a.materia.localeCompare(b.materia)),ancho=Math.max(300,N.length*56),X=i=>N.length<2?ancho/2:28+i*(ancho-56)/(N.length-1),Y=n=>130-n*22;
+ const g2=N.length?`<div style="overflow-x:auto"><svg width="${ancho}" height="160" role="img" aria-label="Nota de cada clase terminada">${[1,3,5].map(n=>`<line x1="0" x2="${ancho}" y1="${Y(n)}" y2="${Y(n)}" stroke="#d7e0f2"/><text x="0" y="${Y(n)-3}" font-size="10" fill="#667">${n}</text>`).join('')}<polyline fill="none" stroke="#2f6bff" stroke-width="3" points="${N.map((s,i)=>X(i)+','+Y(s.nota)).join(' ')}"/>${N.map((s,i)=>`<g data-c="${esc(s.clave)}" style="cursor:pointer"><circle cx="${X(i)}" cy="${Y(s.nota)}" r="14" fill="${color(s.nota)}"/><text x="${X(i)}" y="${Y(s.nota)+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${(+s.nota).toFixed(1)}</text><text x="${X(i)}" y="152" text-anchor="middle" font-size="11" fill="#0b1440">${/_tec/.test(s.clave)?'T':'A'}·S${s.semana}</text></g>`).join('')}</svg></div><small>A: Aritmética. T: Tecnología. Toque un punto para abrir la clase.</small>`:'<p>Aparece cuando termine su primera clase.</p>';
+ /* 3. aciertos y errores */
+ const bien=S.reduce((t,s)=>t+Math.min(s.aciertos,s.preguntas),0),total=S.reduce((t,s)=>t+s.preguntas,0),pct=total?Math.round(bien/total*100):0,ne=(d.errores||[]).length;
+ const g3=total?`<div class="dona" style="--p:${pct}"><span><b>${pct}%</b>bien</span></div><p style="text-align:center">✅ ${bien} buenas · ❌ ${total-bien} por mejorar</p>${ne?`<button class="p" data-errores>🧠 Repasar ${ne} pregunta(s) guardadas</button>`:'<small>Las preguntas para repasar aparecen cuando el sistema registre fallas nuevas.</small>'}`:'<p>Todavía no ha respondido preguntas.</p>';
+ /* 4. materias */
+ const g4=`<div class="dos">${[['mat','🔢','Aritmética'],['tec','💻','Tecnología']].map(([a,ic,n])=>{const l=S.filter(s=>area(s)===a),h=l.filter(s=>s.avance>=80),nota=h.length?prom(h.map(s=>s.nota)):0,av=Math.round(prom(l.map(s=>s.avance))),min=Math.round(d.dias.filter(z=>l.some(s=>s.clave===z.clase)).reduce((t,z)=>t+z.seg,0)/60);
+  return `<div class="per"><div style="font-size:1.8rem">${ic}</div><b>${n}</b><p>Nota <b style="color:${h.length?color(nota):'inherit'}">${h.length?nota.toFixed(1):'–'}</b></p>Avance ${av}%<div class="bar"><i style="width:${av}%"></i></div><p>⏱️ ${min} min</p></div>`}).join('')}</div>`;
+ /* 5. termómetro */
+ const per=Math.max(1,...S.map(s=>s.periodo)),g5=cuad.filter(c=>c.periodo===per).map(c=>{const tot=c.semanas.length,n=S.filter(s=>area(s)===c.area&&s.periodo===per&&s.avance>=80).length;return `<p><b>${esc(c.titulo)}</b>: ${n} de ${tot} semanas. ${tot-n?'Faltan '+(tot-n)+'.':'¡Completado! 🎉'}</p><div class="termo">${c.semanas.map((w,i)=>`<i class="${i<n?'si':''}"></i>`).join('')}<span>🏁</span></div>`}).join('')||'<p>Sin datos del período.</p>';
+ g.innerHTML='<summary class="mas" id="vgraf">📊 Gráficas de su progreso</summary>'+sec('📅 Mi semana',g1)+sec('📈 Evolución de la nota',g2)+sec('🎯 Aciertos y errores',g3)+sec('⚖️ Aritmética y Tecnología',g4)+sec(`🌡️ Termómetro del período ${per}`,g5);
+ return g;
 }
 const ring=(p,c,t)=>`<div class="ring" style="--p:${p};--c:${c}"><span>${t}</span></div>`;
 async function pintar(d){
@@ -231,5 +257,5 @@ async function pintar(d){
   $('q').onclick=e=>{const b=e.target.dataset;if(!b.q)return;const o=qs[b.q].opciones[b.o];$('r'+b.q).className=o.correcta?'ok':'no';$('r'+b.q).textContent=o.correcta?'¡Muy bien!':'Casi. '+(o.porQue||'Inténtelo otra vez.')}}
 }
 if(DEMO){$('entrar').hidden=true;const s=(w,n,a)=>({clave:`semana${w}_tec4_p1`,materia:'Tecnología',periodo:1,semana:w,avance:a,aciertos:Math.round(n*2),preguntas:10,nota:n});
- pintar({nombre:'Estudiante de ejemplo',avatar:3,chat:[],excusas:[],errores:[{clase:'semana1_tec4_p1',q:'¿Cuál de estos es natural?',ctx:'',ops:['El reloj','El río'],ok:1}],avisos:[{aviso:'x',tipo:'Tarea',texto:'Traer el cuaderno de la semana 2.',dia:'2027-02-15',fecha:'ejemplo'}],grupo:'401',puesto:5,total:30,hora:'ejemplo',semanas:[s(1,4.6,100),s(2,3,100),s(3,3.8,60)],dias:[{dia:'2026-02-10',seg:2400,hora:'08:45'}],asistencia:[],mensajes:[]})}
+ pintar({nombre:'Estudiante de ejemplo',avatar:3,chat:[],excusas:[],errores:[{clase:'semana1_tec4_p1',q:'¿Cuál de estos es natural?',ctx:'',ops:['El reloj','El río'],ok:1}],avisos:[{aviso:'x',tipo:'Tarea',texto:'Traer el cuaderno de la semana 2.',dia:'2027-02-15',fecha:'ejemplo'}],grupo:'401',puesto:5,total:30,hora:'ejemplo',semanas:[s(1,4.6,100),s(2,3,100),s(3,3.8,60)],dias:[{dia:new Date().toLocaleDateString('en-CA'),clase:'semana1_tec4_p1',seg:1500,hora:'08:45'}],asistencia:[],mensajes:[]})}
 </script></body></html>

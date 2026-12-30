@@ -225,217 +225,206 @@ window.AULA_CUADERNOS = {
  "tec4_p4_s1": {
   "tema": "Tipos de información en internet",
   "teoria": [
-   "Noticia: cuenta un hecho reciente.   Video tutorial: enseña paso a paso cómo hacer algo.",
-   "Infografía: imagen que resume datos de forma visual.",
-   "Página educativa: sitio que explica un tema para aprender, como una enciclopedia en línea."
+   "En Internet hay distintos tipos de información: noticias, tutoriales, publicidad y opiniones. Cada una tiene un propósito diferente.",
+   "Lo más importante: antes de usar una información miro quién la publica y para qué."
   ],
   "formulas": [],
-  "ejemplo": "Una enciclopedia en línea sobre el ciclo del agua es una página educativa.",
+  "ejemplo": "¿Dónde lo usamos? Para aprender una receta se busca un tutorial, no un anuncio.",
   "taller": [
    "Escribe un ejemplo de cada tipo: noticia, video tutorial, infografía y página educativa.",
    "Escribe el nombre de tu red social favorita, tu usuario (si tienes) y para qué la usas.",
    "Investiga: ¿quién creó Roblox y quién creó Minecraft?",
    "Investiga: ¿qué empresas creó Elon Musk?",
    "Escribe una diferencia entre una página educativa y una publicación en una red social."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"NOTICIA , TUTORIAL , ANUNCIO ; informa , enseña , vende\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">NOTICIA</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">TUTORIAL</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">ANUNCIO</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">informa</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">enseña</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">vende</text></svg>"
  },
  "tec4_p4_s2": {
   "tema": "URL, dominio y navegador",
   "teoria": [
-   "URL: dirección única de una página web.",
-   "Dominio: final de la URL que dice el tipo de sitio: .com empresa · .edu educación · .gov gobierno · .org organización.",
-   "Navegador: programa para abrir páginas (Chrome, Edge, Firefox).",
-   "Página confiable: información correcta, actualizada y de fuente segura."
+   "La URL es la dirección única de una página. El dominio es el nombre del sitio y el navegador es el programa que la abre.",
+   "Lo más importante: una dirección mal escrita puede llevar a un sitio falso."
   ],
   "formulas": [],
-  "ejemplo": "www.mineducacion.gov.co tiene dominio .gov.co: es un sitio del gobierno, confiable para tareas.",
+  "ejemplo": "¿Dónde lo usamos? Al escribir la dirección de la página del colegio.",
   "taller": [
    "Escribe el nombre de una página web que uses seguido.",
    "Escribe qué dominio tiene esa página (.com, .edu, .gov u .org).",
    "Une cada dominio con su tipo: .edu · .gov · .org · .com  →  educación · gobierno · organización · empresa",
    "Escribe UNA pista para saber si una página es confiable.",
    "Escribe 3 páginas seguras para investigar trabajos del colegio."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"https:// , colegio , .edu.co ; protocolo , nombre , terminación\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">https://</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">colegio</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">.edu.co</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">protocolo</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">nombre</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1448\">terminación</text></svg>"
  },
  "tec4_p4_s3": {
   "tema": "Escudo digital",
   "teoria": [
-   "Contraseña segura: mezcla letras, números y símbolos; es difícil de adivinar.",
-   "Información personal (nombre completo, dirección, teléfono, colegio): no se comparte con desconocidos.",
-   "Si algo te incomoda en internet, avisa a un adulto de confianza."
+   "El escudo digital son los hábitos que protegen nuestras cuentas y equipos, como usar contraseñas seguras.",
+   "Lo más importante: una clave segura mezcla letras, números y símbolos y no se comparte."
   ],
   "formulas": [],
-  "ejemplo": "Sol7!Verde$92 es segura.   maria2015 es débil.",
+  "ejemplo": "¿Dónde lo usamos? Para proteger el celular de la familia: clave y nada de enlaces raros.",
   "taller": [
    "Escribe un ejemplo de contraseña segura (NO la tuya).",
    "Escribe UN dato personal que nunca compartes con un desconocido.",
    "Escribe UNA buena práctica para navegar seguro.",
    "Escribe el nombre de un adulto de confianza a quien le contarías si algo te incomoda.",
    "Explica por qué «maria2015» es una contraseña débil."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"LETRAS , NÚMEROS , SÍMBOLOS ; Ga , 47 , #!\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">LETRAS</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">NÚMEROS</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">SÍMBOLOS</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">Ga</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">47</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">#!</text></svg>"
  },
  "tec4_p4_s4": {
   "tema": "Word: tablas, listas y formato",
   "teoria": [
-   "Tabla: filas y columnas. La celda es donde se cruzan una fila y una columna.",
-   "Viñetas: lista donde el orden no importa.   Numeración: lista donde el orden sí importa.",
-   "Negrita resalta palabras importantes. Cursiva da énfasis o marca títulos."
+   "En Word, las tablas organizan datos en filas y columnas, y las listas ordenan ideas con números o viñetas.",
+   "Lo más importante: la celda es el cruce de una fila y una columna."
   ],
-  "formulas": [
-   "filas × columnas = número de celdas"
-  ],
-  "ejemplo": "Una tabla de 3 filas × 2 columnas tiene 6 celdas.",
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? Para hacer el horario de clases o la lista del mercado.",
   "taller": [
    "Escribe un título para una tabla de 2 columnas y 3 filas y cuántas celdas tiene.",
    "Escribe una lista CON VIÑETAS de 3 útiles escolares.",
    "Escribe una lista NUMERADA con los pasos para prender el computador.",
    "Escribe una palabra que pondrías en negrita y otra en cursiva.",
    "¿Cuántas celdas tiene una tabla de 4 filas y 3 columnas?"
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 136\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"DÍA , CLASE ; Lunes , Tecnología ; Martes , Aritmética\"><rect x=\"4\" y=\"4\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"86\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">DÍA</text><rect x=\"172\" y=\"4\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"254\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">CLASE</text><rect x=\"4\" y=\"48\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"86\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">Lunes</text><rect x=\"172\" y=\"48\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"254\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">Tecnología</text><rect x=\"4\" y=\"92\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"86\" y=\"116\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">Martes</text><rect x=\"172\" y=\"92\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"254\" y=\"116\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">Aritmética</text></svg>"
  },
  "tec4_p4_s5": {
   "tema": "Word: formato de página",
   "teoria": [
-   "Fuente = tipo de letra. Tamaño = qué tan grande se ve. El título va más grande.",
-   "Alineación: izquierda, centro, derecha o justificado. Los títulos van al centro.",
-   "Márgenes: espacio en blanco alrededor del texto. Interlineado: espacio entre renglones. Orientación: vertical u horizontal.",
-   "Imagen: Insertar → Imágenes. Para agrandarla sin deformarla, se jala una esquina."
+   "El formato de un documento es la manera como se ve: tipo y tamaño de letra, color, alineación y márgenes.",
+   "Lo más importante: el formato debe ayudar a leer, no llenar de adornos."
   ],
   "formulas": [],
-  "ejemplo": "Título en Arial 18 centrado + párrafo en tamaño 12 justificado = documento ordenado.",
+  "ejemplo": "¿Dónde lo usamos? En una cartelera: título grande y centrado, texto claro.",
   "taller": [
    "Escribe tu nombre y di qué letra y qué tamaño elegirías para un título.",
    "Escribe qué alineación usarías para un título y cuál para un párrafo largo.",
    "Dibuja una hoja y marca con color dónde estarían los márgenes.",
    "Escribe dos pasos para insertar una imagen en Word y cómo cambiarle el tamaño sin deformarla.",
    "Escribe la diferencia entre orientación vertical y horizontal."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 136\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"TÍTULO: grande y centrado ; Texto: claro y alineado ; márgenes a los lados\"><rect x=\"4\" y=\"4\" width=\"332\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">TÍTULO: grande y centrado</text><rect x=\"4\" y=\"48\" width=\"332\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">Texto: claro y alineado</text><rect x=\"4\" y=\"92\" width=\"332\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"116\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">márgenes a los lados</text></svg>"
  },
  "tec4_p4_s6": {
   "tema": "Presupuesto familiar",
   "teoria": [
-   "Ingreso: dinero que entra (sueldo, ventas).   Gasto: dinero que sale (mercado, arriendo, servicios).",
-   "Presupuesto: plan que compara ingresos y gastos para saber cuánto sobra.",
-   "En Word se organiza en una tabla con tres columnas: Concepto, Tipo y Valor."
+   "Un presupuesto es un plan para organizar el dinero: compara lo que entra (ingresos) con lo que sale (gastos).",
+   "Lo más importante: saldo = ingresos − gastos; si sobra, se puede ahorrar."
   ],
-  "formulas": [
-   "Lo que sobra = ingresos − gastos"
-  ],
-  "ejemplo": "Entran $600.000 y salen $450.000 → sobran $150.000.",
+  "formulas": [],
+  "ejemplo": "¿Dónde lo usamos? La familia recibe $900.000, gasta $800.000 y ahorra $100.000.",
   "taller": [
    "Escribe tres ingresos y tres gastos que pueda tener una familia.",
    "Si entran $600.000 y salen $450.000, ¿cuánto sobra? Escribe la resta.",
    "Dibuja una tabla de 3 columnas con los encabezados: Concepto, Tipo y Valor.",
    "Escribe dos formas de hacer que una tabla se vea más ordenada.",
    "Si entran $500.000 y salen $520.000, ¿alcanza el dinero? ¿Cuánto falta?"
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"INGRESOS , GASTOS , SALDO ; 900.000 , 800.000 , 100.000\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">INGRESOS</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">GASTOS</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">SALDO</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">900.000</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">800.000</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">100.000</text></svg>"
  },
  "tec4_p4_s7": {
   "tema": "Datos bajo llave",
   "teoria": [
-   "Datos personales: nombre completo, dirección, teléfono, colegio, fotos. Van bajo llave.",
-   "Privacidad: tú decides quién ve lo tuyo. Solo se comparten gustos generales (color, deporte).",
-   "Contraseña segura: letras, números y un símbolo; sin tu nombre ni tu cumpleaños.",
-   "Cerrar sesión al terminar. Si algo te incomoda: no respondas y cuéntale a un adulto."
+   "Los datos personales identifican a alguien: nombre completo, dirección, teléfono, colegio y fotos.",
+   "Lo más importante: antes de entregar un dato pregunto a un adulto de confianza."
   ],
   "formulas": [],
-  "ejemplo": "maria2015 es débil.   R!oAzul47* es fuerte.",
+  "ejemplo": "¿Dónde lo usamos? Si un juego pide tu dirección, no la escribas y avisa.",
   "taller": [
    "Escribe tres datos que SÍ puedes compartir y tres que NO debes compartir con desconocidos.",
    "Inventa una contraseña de EJEMPLO (no la tuya) con letras, números y un símbolo. Explica por qué es fuerte.",
    "Dibuja una tabla de 2 columnas: «Lo puedo compartir» y «Va bajo llave». Escribe 3 datos en cada una.",
    "Escribe qué harías si un desconocido te pide tu dirección en un juego.",
    "Escribe qué es cerrar sesión y por qué importa en un computador compartido."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 136\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"COMPARTO , CUIDO ; mi apodo , mi dirección ; un dibujo , mi clave\"><rect x=\"4\" y=\"4\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"86\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">COMPARTO</text><rect x=\"172\" y=\"4\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"254\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">CUIDO</text><rect x=\"4\" y=\"48\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"86\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">mi apodo</text><rect x=\"172\" y=\"48\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"254\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">mi dirección</text><rect x=\"4\" y=\"92\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"86\" y=\"116\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">un dibujo</text><rect x=\"172\" y=\"92\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"254\" y=\"116\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">mi clave</text></svg>"
  },
  "tec5_p4_s1": {
   "tema": "Tipos de información en internet",
   "teoria": [
-   "Noticia: cuenta un hecho reciente.   Video tutorial: enseña paso a paso cómo hacer algo.",
-   "Infografía: imagen que resume datos de forma visual.",
-   "Página educativa: sitio que explica un tema para aprender, como una enciclopedia en línea."
+   "En Internet hay distintos tipos de información: noticias, tutoriales, publicidad y opiniones. Cada una tiene un propósito diferente.",
+   "Lo más importante: antes de usar una información miro quién la publica y para qué."
   ],
   "formulas": [],
-  "ejemplo": "Una enciclopedia en línea sobre el ciclo del agua es una página educativa.",
+  "ejemplo": "¿Dónde lo usamos? Para aprender una receta se busca un tutorial, no un anuncio.",
   "taller": [
    "Escribe el creador y el año de creación de: a) Facebook   b) YouTube   c) Instagram   d) WhatsApp",
    "Escribe tu red social favorita y para qué la usas.",
    "Busca un ejemplo real de noticia, de video, de infografía y de página educativa. Anota de dónde lo sacaste.",
    "Escribe una diferencia entre una noticia y una infografía.",
    "Elige un canal de videojuegos: ¿qué información comparte y por qué crees que es confiable o no?"
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"NOTICIA , TUTORIAL , ANUNCIO ; informa , enseña , vende\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">NOTICIA</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">TUTORIAL</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">ANUNCIO</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">informa</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">enseña</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">vende</text></svg>"
  },
  "tec5_p4_s2": {
   "tema": "Investigar en internet",
   "teoria": [
-   "Investigar: buscar en varias fuentes, compararlas y sacar tus propias conclusiones.",
-   "Palabra clave: palabra corta y específica para el buscador.",
-   "Fuente: el lugar de donde sacaste la información. Siempre se anota.",
-   "Comparar: revisar si varias páginas dicen lo mismo."
+   "Investigar en Internet es buscar respuestas en varias fuentes, compararlas y explicar lo aprendido con palabras propias.",
+   "Lo más importante: no se copia y pega: se comprueba y se cita la fuente."
   ],
   "formulas": [],
-  "ejemplo": "Tema «volcanes en Colombia» → palabras clave: volcanes activos Colombia.",
+  "ejemplo": "¿Dónde lo usamos? Para una exposición sobre el río Zulia consultando dos páginas confiables.",
   "taller": [
    "Escribe 3 palabras clave para investigar sobre «los volcanes en Colombia».",
    "Explica con tus palabras qué es una pestaña del navegador y para qué sirve al investigar.",
    "Escribe 2 razones por las que es mejor revisar varias páginas y no confiar solo en la primera.",
    "Escribe cómo anotarías la fuente de una página: su nombre y su dirección (URL).",
    "Elige un tema que te interese, escribe 3 palabras clave y una página confiable donde buscarías."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 48\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"PREGUNTO , BUSCO , COMPARO , CUENTO\"><rect x=\"4\" y=\"4\" width=\"80\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"44\" y=\"28\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1448\">PREGUNTO</text><rect x=\"88\" y=\"4\" width=\"80\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"128\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">BUSCO</text><rect x=\"172\" y=\"4\" width=\"80\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"212\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">COMPARO</text><rect x=\"256\" y=\"4\" width=\"80\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"296\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">CUENTO</text></svg>"
  },
  "tec5_p4_s3": {
   "tema": "Duda antes de creer",
   "teoria": [
-   "Duda: frenar y pensar antes de creer algo.",
-   "Hecho: se puede comprobar.   Opinión: lo que piensas o sientes.",
-   "Señales de alerta: MAYÚSCULAS, «solo hoy», «gratis», sin autor ni fecha, o que da miedo o rabia.",
-   "Verificar: comprobar en otra fuente confiable antes de creer o compartir."
+   "Una noticia falsa es información inventada o engañosa que parece real. Dudar es detenerse a comprobarla.",
+   "Lo más importante: si no puedo comprobarlo, no lo reenvío."
   ],
   "formulas": [],
-  "ejemplo": "Anuncio «¡10.000 monedas gratis, solo hoy!» → tiene señales de alerta → no dar clic ni escribir la contraseña.",
+  "ejemplo": "¿Dónde lo usamos? Ante una cadena de WhatsApp que anuncia que mañana no hay clases.",
   "taller": [
    "Escribe 1 hecho y 1 opinión sobre tu videojuego, equipo o cantante favorito.",
    "Mensaje: «¡GANASTE 10.000 MONEDAS GRATIS! Solo HOY. Da clic y escribe tu contraseña». Escribe 3 señales de alerta.",
    "¿Algo es verdad solo porque lo dice alguien famoso? Escribe tu respuesta y por qué.",
    "Te reenvían: «Reenvía a 10 personas o tendrás mala suerte». Escribe qué haces.",
    "Escribe 2 formas de verificar una noticia."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"¿QUIÉN? , ¿CUÁNDO? , ¿DÓNDE MÁS? ; autor , fecha , otra fuente\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">¿QUIÉN?</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">¿CUÁNDO?</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1448\">¿DÓNDE MÁS?</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">autor</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">fecha</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1448\">otra fuente</text></svg>"
  },
  "tec5_p4_s4": {
   "tema": "Virus informáticos",
   "teoria": [
-   "Virus informático: programa dañino que se copia y daña archivos.",
-   "Gusano: virus que se envía solo a otras computadoras. ILOVEYOU (año 2000) llegó por correo con un archivo adjunto.",
-   "Antivirus: programa que busca y elimina virus; debe estar actualizado.",
-   "Buenos hábitos: no abrir adjuntos de desconocidos, contraseñas seguras y copias de seguridad."
+   "Un virus informático es un programa dañino que se copia, altera archivos o roba información.",
+   "Lo más importante: no abro archivos ni enlaces desconocidos y mantengo un antivirus."
   ],
   "formulas": [],
-  "ejemplo": "Correo «ILOVEYOU» de un desconocido con un adjunto → no abrirlo y avisar a un adulto.",
+  "ejemplo": "¿Dónde lo usamos? Con una memoria USB ajena: se analiza antes de abrirla.",
   "taller": [
    "Explica con tus palabras la diferencia entre un virus y un gusano.",
    "Te llega un correo de un desconocido con el asunto «ILOVEYOU» y un adjunto. Escribe qué haces.",
    "Escribe 3 hábitos para proteger tu computador.",
    "Escribe qué es un antivirus y por qué debe estar actualizado.",
    "Explícale a tu familia qué fue el virus ILOVEYOU sin usar palabras técnicas."
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"ENTRA , SE COPIA , DAÑA ; enlace, USB , archivos , o roba datos\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">ENTRA</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">SE COPIA</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">DAÑA</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1448\">enlace, USB</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">archivos</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1448\">o roba datos</text></svg>"
  },
  "tec5_p4_s5": {
   "tema": "Pioneros de internet",
   "teoria": [
-   "Internet: red de redes que conecta computadores de todo el mundo.",
-   "ARPANET (1969): primera red experimental, origen de internet.",
-   "TCP/IP: reglas comunes entre computadores, creadas por Vint Cerf y Bob Kahn.",
-   "La web: páginas con enlaces que se abren con un navegador; la inventó Tim Berners-Lee. No es lo mismo que internet."
+   "Internet nació de redes entre universidades y creció gracias a muchas personas. La Web son las páginas que usamos en Internet.",
+   "Lo más importante: Vint Cerf y Bob Kahn crearon el protocolo TCP/IP y Tim Berners-Lee, la Web."
   ],
   "formulas": [],
-  "ejemplo": "Al abrir YouTube: primero te conectas a internet (la red) y luego abres una página de la web.",
+  "ejemplo": "¿Dónde lo usamos? Cada vez que abres un enlace usas la idea de Berners-Lee.",
   "taller": [
    "Explica la diferencia entre internet y la web.",
    "Elige un pionero: escribe qué hizo y por qué merece estar en el Salón de la Fama.",
    "Escribe 2 cosas que cambiaron entre el primer correo (1971) y WhatsApp, y 1 que sigue igual.",
    "Explica en máximo 4 líneas por qué nadie inventó internet solo.",
    "Une: ARPANET · TCP/IP · la web · correo con @  →  Berners-Lee · Tomlinson · red de 1969 · Cerf y Kahn"
-  ]
+  ],
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"1969 , 1974 , 1989 ; ARPANET , TCP/IP , la Web\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">1969</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">1974</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">1989</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">ARPANET</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">TCP/IP</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">la Web</text></svg>"
  },
  "mat4_p1_s1": {
   "tema": "Números de seis cifras",
@@ -578,12 +567,11 @@ window.AULA_CUADERNOS = {
  "tec4_p1_s1": {
   "tema": "Normas y cuidado de la sala",
   "teoria": [
-   "Las normas son acuerdos que nos ayudan a convivir y a cuidar los computadores de todos.",
-   "Reglas de oro: manos limpias, nada de comida ni bebidas, y tocar el equipo con suavidad.",
-   "Para apagar: guardo mi trabajo, cierro los programas y uso Inicio → Apagar (nunca halo el cable)."
+   "Las normas de la sala de informática son acuerdos para trabajar con orden, cuidar los equipos y protegernos de accidentes.",
+   "Lo más importante: entrar con calma, no comer cerca del computador y avisar si algo falla."
   ],
   "formulas": [],
-  "ejemplo": "Si mi mouse no responde, no lo golpeo: levanto la mano y aviso a mi docente.",
+  "ejemplo": "¿Dónde lo usamos? En el colegio y en casa: con las manos secas se evitan daños y corrientazos.",
   "taller": [
    "Escribe tres normas de la sala de informática.",
    "Explica por qué no se puede comer ni beber en la sala.",
@@ -591,17 +579,16 @@ window.AULA_CUADERNOS = {
    "Dibuja una postura sana frente al computador y escribe dos cuidados del cuerpo.",
    "Escribe qué harías si ves a un compañero borrando el trabajo de otro."
   ],
-  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"cuidar, ordenar, apagar\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">cuidar</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">ordenar</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">apagar</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"ENTRAR , TRABAJAR , SALIR ; con calma , con cuidado , apagar\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">ENTRAR</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">TRABAJAR</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">SALIR</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">con calma</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1448\">con cuidado</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">apagar</text></svg>"
  },
  "tec4_p1_s2": {
   "tema": "¿Qué es la tecnología?",
   "teoria": [
-   "La tecnología son los conocimientos y objetos que las personas inventan para resolver problemas y necesidades.",
-   "Un artefacto es un objeto creado por las personas: lápiz, tijeras, bicicleta, computador.",
-   "Lo natural existe sin que las personas lo fabriquen: río, montaña, árbol."
+   "La tecnología es el conjunto de conocimientos que usamos para crear objetos y procesos que resuelven necesidades.",
+   "Lo más importante: no es solo lo electrónico: una cuchara y un puente también son tecnología."
   ],
   "formulas": [],
-  "ejemplo": "El lápiz es un artefacto: lo inventaron las personas para escribir.",
+  "ejemplo": "¿Dónde lo usamos? La estufa resuelve la necesidad de cocinar y el bus, la de transportarnos.",
   "taller": [
    "Escribe qué es la tecnología con tus palabras.",
    "Dibuja tres artefactos de tu casa y escribe para qué sirve cada uno.",
@@ -609,17 +596,16 @@ window.AULA_CUADERNOS = {
    "Escribe qué necesidad resuelve el teléfono.",
    "Escribe dos formas de usar la tecnología con responsabilidad."
   ],
-  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"necesidad, idea, solución\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">necesidad</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">idea</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">solución</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"NECESIDAD , IDEA , SOLUCIÓN ; sed , guardar agua , botella\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">NECESIDAD</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">IDEA</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">SOLUCIÓN</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">sed</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1448\">guardar agua</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">botella</text></svg>"
  },
  "tec4_p1_s3": {
   "tema": "Herramientas simples",
   "teoria": [
-   "Una herramienta es un objeto que ayuda a hacer una tarea con menos esfuerzo.",
-   "Son extensiones del cuerpo: tijeras (cortar), martillo (clavar), destornillador (atornillar).",
-   "Se usan con seguridad: sentado, con calma y guardadas en su lugar."
+   "Una herramienta es un objeto que ayuda a hacer una tarea con menos esfuerzo. Las simples funcionan con la fuerza de las personas.",
+   "Lo más importante: cada herramienta tiene una función y se usa con cuidado."
   ],
   "formulas": [],
-  "ejemplo": "Para unir hojas uso una grapadora.",
+  "ejemplo": "¿Dónde lo usamos? Las tijeras cortan, el martillo clava y la rueda facilita mover cargas.",
   "taller": [
    "Dibuja 3 herramientas de tu casa.",
    "Escribe para qué sirve cada una.",
@@ -627,17 +613,16 @@ window.AULA_CUADERNOS = {
    "Explica una norma para usar tijeras.",
    "Escribe qué pasaría sin herramientas."
   ],
-  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"palanca, rueda, polea\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">palanca</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">rueda</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">polea</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"PALANCA , RUEDA , CUÑA ; levanta , mueve , corta\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">PALANCA</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">RUEDA</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">CUÑA</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">levanta</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">mueve</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">corta</text></svg>"
  },
  "tec4_p1_s4": {
   "tema": "Proceso artesanal",
   "teoria": [
-   "Lo artesanal se hace a mano con herramientas simples.",
-   "Cada pieza es única: nunca queda idéntica a otra.",
-   "Ejemplos: vasijas de Ráquira y mochilas wayúu de La Guajira."
+   "El proceso artesanal elabora productos a mano o con herramientas sencillas, casi siempre en pequeñas cantidades.",
+   "Lo más importante: cada pieza es única porque la hace directamente una persona."
   ],
   "formulas": [],
-  "ejemplo": "Para una vasija: amasar, moldear, secar y cocer.",
+  "ejemplo": "¿Dónde lo usamos? En las arepas hechas en casa o en un bolso tejido a mano.",
   "taller": [
    "Dibuja una artesanía de Colombia.",
    "Escribe los pasos para hacer una vasija.",
@@ -645,17 +630,16 @@ window.AULA_CUADERNOS = {
    "Pregunta a un abuelo qué sabe hacer con las manos y escríbelo.",
    "Inventa el nombre de tu pieza para el museo."
   ],
-  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"material, manos, producto\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">material</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">manos</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">producto</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"MATERIAL , MANOS , PRODUCTO ; arcilla , moldear , olla\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">MATERIAL</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">MANOS</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">PRODUCTO</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">arcilla</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">moldear</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">olla</text></svg>"
  },
  "tec4_p1_s5": {
   "tema": "Proceso industrial",
   "teoria": [
-   "La industria produce muchos objetos iguales con máquinas.",
-   "Producción en serie: cada trabajador hace una parte del producto.",
-   "Artesanal: a mano, único, lento. Industrial: con máquinas, igual, rápido."
+   "El proceso industrial transforma materias primas en muchos productos iguales usando máquinas y trabajadores organizados.",
+   "Lo más importante: produce más rápido y en grandes cantidades que el artesanal."
   ],
   "formulas": [],
-  "ejemplo": "Una fábrica de lápices hace miles iguales en un día.",
+  "ejemplo": "¿Dónde lo usamos? En las fábricas de cuadernos, zapatos o gaseosas.",
   "taller": [
    "Dibuja una línea de producción de tres puestos.",
    "Escribe 2 ventajas de la fábrica.",
@@ -663,17 +647,16 @@ window.AULA_CUADERNOS = {
    "Compara en un cuadro lo artesanal y lo industrial.",
    "Pega 3 recortes de productos hechos en fábricas."
   ],
-  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"material, máquinas, productos\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">material</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">máquinas</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">productos</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"MATERIA PRIMA , MÁQUINAS , PRODUCTOS ; madera , fábrica , lápices\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1b1448\">MATERIA PRIMA</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">MÁQUINAS</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">PRODUCTOS</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">madera</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">fábrica</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">lápices</text></svg>"
  },
  "tec4_p1_s6": {
   "tema": "Internet",
   "teoria": [
-   "Internet es una red mundial que conecta computadores y otros aparatos.",
-   "Una red es un grupo de puntos conectados, como una telaraña.",
-   "Un mensaje viaja de un computador a otro por la red."
+   "Internet es una red mundial que conecta computadores y celulares para compartir información y comunicarse.",
+   "Lo más importante: no todo lo que aparece en Internet es verdadero: hay que comprobarlo."
   ],
   "formulas": [],
-  "ejemplo": "Mi mensaje sale de mi computador y llega al de mi amigo.",
+  "ejemplo": "¿Dónde lo usamos? Para hacer una videollamada, consultar una tarea o ver un mapa.",
   "taller": [
    "Dibuja cómo te imaginas Internet.",
    "Escribe qué es una red.",
@@ -681,17 +664,16 @@ window.AULA_CUADERNOS = {
    "Explica qué pasa si se corta una conexión.",
    "Pregunta a tus padres para qué usan Internet y anótalo."
   ],
-  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"equipo, red, servidor\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">equipo</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">red</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">servidor</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"TU EQUIPO , RED , SERVIDOR ; pide , transporta , responde\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">TU EQUIPO</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">RED</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">SERVIDOR</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">pide</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">transporta</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">responde</text></svg>"
  },
  "tec4_p1_s7": {
   "tema": "Navegadores y buscadores",
   "teoria": [
-   "El navegador es el programa para entrar a Internet: Chrome, Edge, Firefox.",
-   "El buscador encuentra información: Google, Bing.",
-   "Para buscar: abro el navegador, escribo en el buscador y elijo un resultado."
+   "El navegador es el programa que abre páginas web. El buscador es una página que encuentra información con palabras clave.",
+   "Lo más importante: primero se abre el navegador y dentro de él se usa el buscador."
   ],
   "formulas": [],
-  "ejemplo": "Abro Chrome y escribo «fotos de gatos» en Google.",
+  "ejemplo": "¿Dónde lo usamos? Se abre Chrome y en Google se escribe: animales de Colombia.",
   "taller": [
    "Dibuja el logo del navegador que usas en casa.",
    "Escribe 3 navegadores y 2 buscadores.",
@@ -699,17 +681,16 @@ window.AULA_CUADERNOS = {
    "Escribe los pasos para buscar «fotos de gatos».",
    "Dibuja la barra de direcciones y una pestaña."
   ],
-  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"navegador, buscador, página\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">navegador</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">buscador</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">página</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"NAVEGADOR , BUSCADOR ; Chrome, Edge , Google, Bing\"><rect x=\"4\" y=\"4\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"86\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">NAVEGADOR</text><rect x=\"172\" y=\"4\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"254\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">BUSCADOR</text><rect x=\"4\" y=\"48\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"86\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">Chrome, Edge</text><rect x=\"172\" y=\"48\" width=\"164\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"254\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">Google, Bing</text></svg>"
  },
  "tec4_p1_s8": {
   "tema": "Comunicación y redes",
   "teoria": [
-   "Comunicarse es compartir mensajes. Antes: señales de humo y cartas. Hoy: correo, chat y videollamada.",
-   "Los mensajes digitales llegan en segundos.",
-   "En línea también hay respeto: pienso antes de enviar y pido permiso a un adulto."
+   "Comunicarse es compartir un mensaje. En toda comunicación hay alguien que lo envía, un medio y alguien que lo recibe.",
+   "Lo más importante: el mensaje debe ser claro y respetuoso."
   ],
   "formulas": [],
-  "ejemplo": "Mensaje amable: «Gracias por ayudarme».",
+  "ejemplo": "¿Dónde lo usamos? Cuando envías un audio a un familiar: el celular es el medio.",
   "taller": [
    "Escribe 2 formas de comunicación de antes y 2 de hoy.",
    "Escribe un mensaje amable para un compañero.",
@@ -717,17 +698,16 @@ window.AULA_CUADERNOS = {
    "Pregunta a tus padres cómo se comunicaban cuando eran niños y anótalo.",
    "Escribe 2 normas para usar redes con respeto."
   ],
-  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"emisor, mensaje, receptor\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">emisor</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">mensaje</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">receptor</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"EMISOR , MENSAJE , RECEPTOR ; habla , viaja , escucha\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">EMISOR</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">MENSAJE</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">RECEPTOR</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">habla</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">viaja</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">escucha</text></svg>"
  },
  "tec4_p1_s9": {
   "tema": "Seguridad y netiqueta",
   "teoria": [
-   "Datos privados: contraseña, dirección y teléfono. No se comparten con desconocidos.",
-   "Semáforo: rojo (paro y aviso), amarillo (pienso y pregunto), verde (es seguro).",
-   "Netiqueta: buenos modales en Internet. Si algo me asusta, se lo cuento a un adulto."
+   "La seguridad digital protege nuestra información. La netiqueta son las normas de buen trato en Internet.",
+   "Lo más importante: los datos personales y las contraseñas no se comparten con desconocidos."
   ],
   "formulas": [],
-  "ejemplo": "Si un desconocido pide mi dirección, el semáforo está en rojo.",
+  "ejemplo": "¿Dónde lo usamos? En un chat: saludar, no insultar y avisar a un adulto si algo incomoda.",
   "taller": [
    "Dibuja un semáforo y escribe un ejemplo para cada color.",
    "Escribe 3 datos privados.",
@@ -735,7 +715,7 @@ window.AULA_CUADERNOS = {
    "Escribe 3 normas de netiqueta.",
    "Explica qué harías si algo en línea te asusta."
   ],
-  "grafico": "<svg viewBox=\"0 0 340 64\" style=\"max-width:340px\" role=\"img\" aria-label=\"clave, cuidado, respeto\"><rect x=\"13\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"63\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">clave</text><text x=\"63\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">1</text><rect x=\"120\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#1864ab\" stroke-width=\"3\"/><text x=\"170\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1864ab\">cuidado</text><text x=\"170\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">2</text><rect x=\"226\" y=\"8\" width=\"101\" height=\"46\" rx=\"8\" fill=\"#fff\" stroke=\"#c92a2a\" stroke-width=\"3\"/><text x=\"277\" y=\"31\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c92a2a\">respeto</text><text x=\"277\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e2a5a\">3</text></svg>"
+  "grafico": "<svg viewBox=\"0 0 340 92\" width=\"100%\" style=\"max-width:340px;display:block;font-weight:900;fill:#1b1448\" role=\"img\" aria-label=\"PIENSO , PROTEJO , RESPETO ; antes de enviar , mi clave , a otros\"><rect x=\"4\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">PIENSO</text><rect x=\"116\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">PROTEJO</text><rect x=\"228\" y=\"4\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#b4235a\" stroke-width=\"2.5\"/><text x=\"282\" y=\"28\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">RESPETO</text><rect x=\"4\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"58\" y=\"72\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1b1448\">antes de enviar</text><rect x=\"116\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"170\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">mi clave</text><rect x=\"228\" y=\"48\" width=\"108\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#155e9c\" stroke-width=\"2.5\"/><text x=\"282\" y=\"72\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1b1448\">a otros</text></svg>"
  },
  "mat5_p1_s1": {
   "tema": "Tablas y patrones multiplicativos",

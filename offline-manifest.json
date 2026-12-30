@@ -1029,6 +1029,22 @@
 "s": 2250
 },
 {
+"u": "recursos/imagenes/lectura/m1.svg",
+"s": 1398
+},
+{
+"u": "recursos/imagenes/lectura/m2.svg",
+"s": 1707
+},
+{
+"u": "recursos/imagenes/lectura/m3.svg",
+"s": 1310
+},
+{
+"u": "recursos/imagenes/lectura/m4.svg",
+"s": 1861
+},
+{
 "u": "recursos/imagenes/legado/ch_azul.webp",
 "s": 29232
 },
@@ -2198,7 +2214,7 @@
 },
 {
 "u": "recursos/js/aula-cuadernos-datos.js",
-"s": 74123
+"s": 92936
 },
 {
 "u": "recursos/js/aula-cuadernos.js",
@@ -2235,6 +2251,10 @@
 {
 "u": "recursos/js/aula-jefe.js",
 "s": 25919
+},
+{
+"u": "recursos/js/aula-lectura.js",
+"s": 5933
 },
 {
 "u": "recursos/js/aula-lista.js",
@@ -2417,7 +2437,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 1619396
+"s": 1619532
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",

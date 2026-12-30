@@ -581,3 +581,67 @@ for _d in D.values():
     for _k in ('teoria', 'formulas', 'taller'):
         _d[_k] = [x.replace('**', '') for x in _d[_k]]
     _d['ejemplo'] = _d['ejemplo'].replace('**', '')
+
+# ───────── Teorías de Tecnología según docs/PLANTILLA_CUADERNOS.md ─────────
+_n('tec4_p1_s1', 'Las normas de la sala de informática son acuerdos para trabajar con orden, cuidar los equipos y protegernos de accidentes.',
+   'entrar con calma, no comer cerca del computador y avisar si algo falla.', 'En el colegio y en casa: con las manos secas se evitan daños y corrientazos.',
+   _g(['ENTRAR', 'TRABAJAR', 'SALIR'], ['con calma', 'con cuidado', 'apagar']))
+_n('tec4_p1_s2', 'La tecnología es el conjunto de conocimientos que usamos para crear objetos y procesos que resuelven necesidades.',
+   'no es solo lo electrónico: una cuchara y un puente también son tecnología.', 'La estufa resuelve la necesidad de cocinar y el bus, la de transportarnos.',
+   _g(['NECESIDAD', 'IDEA', 'SOLUCIÓN'], ['sed', 'guardar agua', 'botella']))
+_n('tec4_p1_s3', 'Una herramienta es un objeto que ayuda a hacer una tarea con menos esfuerzo. Las simples funcionan con la fuerza de las personas.',
+   'cada herramienta tiene una función y se usa con cuidado.', 'Las tijeras cortan, el martillo clava y la rueda facilita mover cargas.',
+   _g(['PALANCA', 'RUEDA', 'CUÑA'], ['levanta', 'mueve', 'corta']))
+_n('tec4_p1_s4', 'El proceso artesanal elabora productos a mano o con herramientas sencillas, casi siempre en pequeñas cantidades.',
+   'cada pieza es única porque la hace directamente una persona.', 'En las arepas hechas en casa o en un bolso tejido a mano.',
+   _g(['MATERIAL', 'MANOS', 'PRODUCTO'], ['arcilla', 'moldear', 'olla']))
+_n('tec4_p1_s5', 'El proceso industrial transforma materias primas en muchos productos iguales usando máquinas y trabajadores organizados.',
+   'produce más rápido y en grandes cantidades que el artesanal.', 'En las fábricas de cuadernos, zapatos o gaseosas.',
+   _g(['MATERIA PRIMA', 'MÁQUINAS', 'PRODUCTOS'], ['madera', 'fábrica', 'lápices']))
+_n('tec4_p1_s6', 'Internet es una red mundial que conecta computadores y celulares para compartir información y comunicarse.',
+   'no todo lo que aparece en Internet es verdadero: hay que comprobarlo.', 'Para hacer una videollamada, consultar una tarea o ver un mapa.',
+   _g(['TU EQUIPO', 'RED', 'SERVIDOR'], ['pide', 'transporta', 'responde']))
+_n('tec4_p1_s7', 'El navegador es el programa que abre páginas web. El buscador es una página que encuentra información con palabras clave.',
+   'primero se abre el navegador y dentro de él se usa el buscador.', 'Se abre Chrome y en Google se escribe: animales de Colombia.',
+   _g(['NAVEGADOR', 'BUSCADOR'], ['Chrome, Edge', 'Google, Bing']))
+_n('tec4_p1_s8', 'Comunicarse es compartir un mensaje. En toda comunicación hay alguien que lo envía, un medio y alguien que lo recibe.',
+   'el mensaje debe ser claro y respetuoso.', 'Cuando envías un audio a un familiar: el celular es el medio.',
+   _g(['EMISOR', 'MENSAJE', 'RECEPTOR'], ['habla', 'viaja', 'escucha']))
+_n('tec4_p1_s9', 'La seguridad digital protege nuestra información. La netiqueta son las normas de buen trato en Internet.',
+   'los datos personales y las contraseñas no se comparten con desconocidos.', 'En un chat: saludar, no insultar y avisar a un adulto si algo incomoda.',
+   _g(['PIENSO', 'PROTEJO', 'RESPETO'], ['antes de enviar', 'mi clave', 'a otros']))
+
+for _k in ('tec4_p4_s1', 'tec5_p4_s1'):
+    _n(_k, 'En Internet hay distintos tipos de información: noticias, tutoriales, publicidad y opiniones. Cada una tiene un propósito diferente.',
+       'antes de usar una información miro quién la publica y para qué.', 'Para aprender una receta se busca un tutorial, no un anuncio.',
+       _g(['NOTICIA', 'TUTORIAL', 'ANUNCIO'], ['informa', 'enseña', 'vende']))
+_n('tec4_p4_s2', 'La URL es la dirección única de una página. El dominio es el nombre del sitio y el navegador es el programa que la abre.',
+   'una dirección mal escrita puede llevar a un sitio falso.', 'Al escribir la dirección de la página del colegio.',
+   _g(['https://', 'colegio', '.edu.co'], ['protocolo', 'nombre', 'terminación']))
+_n('tec4_p4_s3', 'El escudo digital son los hábitos que protegen nuestras cuentas y equipos, como usar contraseñas seguras.',
+   'una clave segura mezcla letras, números y símbolos y no se comparte.', 'Para proteger el celular de la familia: clave y nada de enlaces raros.',
+   _g(['LETRAS', 'NÚMEROS', 'SÍMBOLOS'], ['Ga', '47', '#!']))
+_n('tec4_p4_s4', 'En Word, las tablas organizan datos en filas y columnas, y las listas ordenan ideas con números o viñetas.',
+   'la celda es el cruce de una fila y una columna.', 'Para hacer el horario de clases o la lista del mercado.',
+   _g(['DÍA', 'CLASE'], ['Lunes', 'Tecnología'], ['Martes', 'Aritmética']))
+_n('tec4_p4_s5', 'El formato de un documento es la manera como se ve: tipo y tamaño de letra, color, alineación y márgenes.',
+   'el formato debe ayudar a leer, no llenar de adornos.', 'En una cartelera: título grande y centrado, texto claro.',
+   _g(['TÍTULO: grande y centrado'], ['Texto: claro y alineado'], ['márgenes a los lados']))
+_n('tec4_p4_s6', 'Un presupuesto es un plan para organizar el dinero: compara lo que entra (ingresos) con lo que sale (gastos).',
+   'saldo = ingresos − gastos; si sobra, se puede ahorrar.', 'La familia recibe $900.000, gasta $800.000 y ahorra $100.000.',
+   _g(['INGRESOS', 'GASTOS', 'SALDO'], ['900.000', '800.000', '100.000']))
+_n('tec4_p4_s7', 'Los datos personales identifican a alguien: nombre completo, dirección, teléfono, colegio y fotos.',
+   'antes de entregar un dato pregunto a un adulto de confianza.', 'Si un juego pide tu dirección, no la escribas y avisa.',
+   _g(['COMPARTO', 'CUIDO'], ['mi apodo', 'mi dirección'], ['un dibujo', 'mi clave']))
+_n('tec5_p4_s2', 'Investigar en Internet es buscar respuestas en varias fuentes, compararlas y explicar lo aprendido con palabras propias.',
+   'no se copia y pega: se comprueba y se cita la fuente.', 'Para una exposición sobre el río Zulia consultando dos páginas confiables.',
+   _g(['PREGUNTO', 'BUSCO', 'COMPARO', 'CUENTO']))
+_n('tec5_p4_s3', 'Una noticia falsa es información inventada o engañosa que parece real. Dudar es detenerse a comprobarla.',
+   'si no puedo comprobarlo, no lo reenvío.', 'Ante una cadena de WhatsApp que anuncia que mañana no hay clases.',
+   _g(['¿QUIÉN?', '¿CUÁNDO?', '¿DÓNDE MÁS?'], ['autor', 'fecha', 'otra fuente']))
+_n('tec5_p4_s4', 'Un virus informático es un programa dañino que se copia, altera archivos o roba información.',
+   'no abro archivos ni enlaces desconocidos y mantengo un antivirus.', 'Con una memoria USB ajena: se analiza antes de abrirla.',
+   _g(['ENTRA', 'SE COPIA', 'DAÑA'], ['enlace, USB', 'archivos', 'o roba datos']))
+_n('tec5_p4_s5', 'Internet nació de redes entre universidades y creció gracias a muchas personas. La Web son las páginas que usamos en Internet.',
+   'Vint Cerf y Bob Kahn crearon el protocolo TCP/IP y Tim Berners-Lee, la Web.', 'Cada vez que abres un enlace usas la idea de Berners-Lee.',
+   _g(['1969', '1974', '1989'], ['ARPANET', 'TCP/IP', 'la Web']))

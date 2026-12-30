@@ -2357,6 +2357,10 @@
 "s": 7899
 },
 {
+"u": "recursos/js/sopa-v2.js",
+"s": 10533
+},
+{
 "u": "recursos/js/three.min.js",
 "s": 608081
 },
@@ -2393,7 +2397,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 1618961
+"s": 1619018
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",

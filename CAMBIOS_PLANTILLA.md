@@ -8,3 +8,6 @@
 - Parte común de la guía aplicada a las clases semanales (menú por fases, guía de pantallas, quiz en modo juego, tienda del dojo, guardar y salir, panel docente, contraste).
 - `aula-v56.js` y `panel-clase.js` ya no dependen de Aritmética 4° período 1.
 - Respaldo previo en `respaldos/plantilla/2026-12-29_b7d464a/`. Las clases anteriores se recuperan del commit anterior a este.
+
+## 29/12/2026: perfil del portal
+- 12 clases (Aritmética 5° y Tecnología 4° y 5° del período 4) ahora reconocen la sesión del portal aunque se abran sin pasar por el índice.

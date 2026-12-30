@@ -693,6 +693,7 @@ try {
 // 2) Modo sin guardar — SOLO advierte (Prioridad 8-E), nunca pide datos por formulario.
 //    Fórmula única (8-K): true salvo que clase_contexto traiga studentName Y grupo.
 let st_modoSinGuardar = !(claseCtx && claseCtx.studentName && claseCtx.grupo);
+try { const _as = JSON.parse(localStorage.getItem('aula_sesion_v1') || 'null'); if (_as && _as.token && (_as.nombre || _as.apodo)) st_modoSinGuardar = false; } catch(e) {}
 let st_continuoSesion = false; // 🆕 true si load() recuperó una sesión con avance previo
 
 // 3) Identidad visible del estudiante — admite respaldo por querystring/sesión de

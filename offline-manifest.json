@@ -2245,6 +2245,10 @@
 "s": 6958
 },
 {
+"u": "recursos/js/aula-pasos.js",
+"s": 2381
+},
+{
 "u": "recursos/js/aula-puente.js",
 "s": 2484
 },
@@ -2365,6 +2369,10 @@
 "s": 7934
 },
 {
+"u": "recursos/pasos/semana2_mat4_p1.js",
+"s": 3449
+},
+{
 "u": "recursos/videos/demo/que-es-un-millon.mp4",
 "s": 250165
 },
@@ -2389,7 +2397,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",
-"s": 1489570
+"s": 1489690
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1_historia.html",

@@ -1305,6 +1305,286 @@
 "s": 136403
 },
 {
+"u": "recursos/imagenes/plantilla-arit/antarez-alegre.webp",
+"s": 41092
+},
+{
+"u": "recursos/imagenes/plantilla-arit/antarez-anima.webp",
+"s": 45308
+},
+{
+"u": "recursos/imagenes/plantilla-arit/antarez-brazos.webp",
+"s": 34564
+},
+{
+"u": "recursos/imagenes/plantilla-arit/antarez-calma.webp",
+"s": 37652
+},
+{
+"u": "recursos/imagenes/plantilla-arit/antarez-duda.webp",
+"s": 39842
+},
+{
+"u": "recursos/imagenes/plantilla-arit/antarez-fuego.webp",
+"s": 46092
+},
+{
+"u": "recursos/imagenes/plantilla-arit/antarez-guardia.webp",
+"s": 39522
+},
+{
+"u": "recursos/imagenes/plantilla-arit/antarez-reposo.webp",
+"s": 34432
+},
+{
+"u": "recursos/imagenes/plantilla-arit/btn-anterior.webp",
+"s": 21044
+},
+{
+"u": "recursos/imagenes/plantilla-arit/btn-girar.webp",
+"s": 24322
+},
+{
+"u": "recursos/imagenes/plantilla-arit/btn-guardar.webp",
+"s": 23898
+},
+{
+"u": "recursos/imagenes/plantilla-arit/btn-siguiente.webp",
+"s": 22908
+},
+{
+"u": "recursos/imagenes/plantilla-arit/cofre.webp",
+"s": 23444
+},
+{
+"u": "recursos/imagenes/plantilla-arit/corazon.webp",
+"s": 16048
+},
+{
+"u": "recursos/imagenes/plantilla-arit/divisor.webp",
+"s": 14308
+},
+{
+"u": "recursos/imagenes/plantilla-arit/esquina.webp",
+"s": 29456
+},
+{
+"u": "recursos/imagenes/plantilla-arit/fase-descubre.webp",
+"s": 36482
+},
+{
+"u": "recursos/imagenes/plantilla-arit/fase-practica.webp",
+"s": 35628
+},
+{
+"u": "recursos/imagenes/plantilla-arit/fase-repasa.webp",
+"s": 35384
+},
+{
+"u": "recursos/imagenes/plantilla-arit/fase-reto.webp",
+"s": 41904
+},
+{
+"u": "recursos/imagenes/plantilla-arit/fenec-celebra.webp",
+"s": 32808
+},
+{
+"u": "recursos/imagenes/plantilla-arit/fenec-pulgar.webp",
+"s": 33784
+},
+{
+"u": "recursos/imagenes/plantilla-arit/fenec-susto.webp",
+"s": 30614
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-campana.webp",
+"s": 16932
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-candado.webp",
+"s": 12282
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-copa.webp",
+"s": 16722
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-mas.webp",
+"s": 14634
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-medalla.webp",
+"s": 17100
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-nube.webp",
+"s": 11616
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-pergamino.webp",
+"s": 16884
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-progreso.webp",
+"s": 12642
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-silencio.webp",
+"s": 15074
+},
+{
+"u": "recursos/imagenes/plantilla-arit/ico-sonido.webp",
+"s": 13260
+},
+{
+"u": "recursos/imagenes/plantilla-arit/maquina.webp",
+"s": 42450
+},
+{
+"u": "recursos/imagenes/plantilla-arit/marco-actividad.webp",
+"s": 32808
+},
+{
+"u": "recursos/imagenes/plantilla-arit/marco-aviso.webp",
+"s": 21148
+},
+{
+"u": "recursos/imagenes/plantilla-arit/marco-concepto.webp",
+"s": 20200
+},
+{
+"u": "recursos/imagenes/plantilla-arit/marco-guia.webp",
+"s": 25248
+},
+{
+"u": "recursos/imagenes/plantilla-arit/marco-quiz.webp",
+"s": 22842
+},
+{
+"u": "recursos/imagenes/plantilla-arit/marco-recuerda.webp",
+"s": 15636
+},
+{
+"u": "recursos/imagenes/plantilla-arit/moneda.webp",
+"s": 20290
+},
+{
+"u": "recursos/imagenes/plantilla-arit/palanca-abajo.webp",
+"s": 16192
+},
+{
+"u": "recursos/imagenes/plantilla-arit/palanca-arriba.webp",
+"s": 17518
+},
+{
+"u": "recursos/imagenes/plantilla-arit/pocion.webp",
+"s": 20222
+},
+{
+"u": "recursos/imagenes/plantilla-arit/premio.webp",
+"s": 47218
+},
+{
+"u": "recursos/imagenes/plantilla-arit/rayo.webp",
+"s": 23326
+},
+{
+"u": "recursos/imagenes/plantilla-arit/regalo.webp",
+"s": 23032
+},
+{
+"u": "recursos/imagenes/plantilla-arit/reloj.webp",
+"s": 21930
+},
+{
+"u": "recursos/imagenes/plantilla-arit/remolino.webp",
+"s": 31302
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sakura-calma.webp",
+"s": 32824
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sakura-enojo.webp",
+"s": 42918
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sakura-pulgar.webp",
+"s": 35860
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sakura-reposo.webp",
+"s": 30596
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sakura-reto.webp",
+"s": 32260
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sakura-salto.webp",
+"s": 35616
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sakura-sorpresa.webp",
+"s": 40988
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sakura-triste.webp",
+"s": 35484
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sensei-atencion.webp",
+"s": 35918
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sensei-baston.webp",
+"s": 37064
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sensei-explica.webp",
+"s": 35974
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sensei-libro.webp",
+"s": 35200
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sensei-pulgar.webp",
+"s": 33514
+},
+{
+"u": "recursos/imagenes/plantilla-arit/sensei-saludo.webp",
+"s": 33182
+},
+{
+"u": "recursos/imagenes/plantilla-arit/simbolo-flor.webp",
+"s": 25986
+},
+{
+"u": "recursos/imagenes/plantilla-arit/simbolo-pergamino.webp",
+"s": 30578
+},
+{
+"u": "recursos/imagenes/plantilla-arit/simbolo-shuriken.webp",
+"s": 21698
+},
+{
+"u": "recursos/imagenes/plantilla-arit/tarjeta-menu.webp",
+"s": 15060
+},
+{
+"u": "recursos/imagenes/plantilla-arit/villano-ataca.webp",
+"s": 41490
+},
+{
+"u": "recursos/imagenes/plantilla-arit/villano-confuso.webp",
+"s": 44532
+},
+{
+"u": "recursos/imagenes/plantilla-arit/villano.webp",
+"s": 36526
+},
+{
 "u": "recursos/imagenes/portada-mundos/m-a4.webp",
 "s": 30974
 },
@@ -1721,6 +2001,10 @@
 "s": 5410
 },
 {
+"u": "recursos/js/arte-arit.js",
+"s": 7390
+},
+{
 "u": "recursos/js/aula-acceso.js",
 "s": 4758
 },
@@ -1734,7 +2018,7 @@
 },
 {
 "u": "recursos/js/aula-config.js",
-"s": 6354
+"s": 6737
 },
 {
 "u": "recursos/js/aula-contexto.js",
@@ -1842,11 +2126,15 @@
 },
 {
 "u": "recursos/js/aula-v56.js",
-"s": 4799
+"s": 4858
 },
 {
 "u": "recursos/js/aula-v57.js",
-"s": 4390
+"s": 4454
+},
+{
+"u": "recursos/js/aula-v58.js",
+"s": 2221
 },
 {
 "u": "recursos/js/aula-visual.js",
@@ -1885,8 +2173,12 @@
 "s": 8958
 },
 {
+"u": "recursos/js/plantilla-maestra.js",
+"s": 874
+},
+{
 "u": "recursos/js/portada-3d.js",
-"s": 3620
+"s": 9039
 },
 {
 "u": "recursos/js/progreso-v2.js",
@@ -1903,6 +2195,10 @@
 {
 "u": "recursos/js/selector-niveles.js",
 "s": 7899
+},
+{
+"u": "recursos/js/three.min.js",
+"s": 608081
 },
 {
 "u": "recursos/js/ui-semana1.js",
@@ -1933,7 +2229,7 @@
 },
 {
 "u": "periodo-1/aritmetica-4/semana1_mat4_p1.html",
-"s": 1618902
+"s": 1618961
 },
 {
 "u": "periodo-1/aritmetica-4/semana2_mat4_p1.html",

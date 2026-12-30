@@ -1,5 +1,9 @@
 # Cambios de la clase guía
 
+## 29/12/2026: arte nuevo en Aritmética 4° P1, semana 1 (solo esta clase)
+- Módulo `recursos/js/arte-arit.js` e imágenes en `recursos/imagenes/plantilla-arit/`: menú de fases, botones, marcos, guías, ruleta, sopa de letras y Mago del Caos.
+- No está en `FORMA`: falta aprobación para pasarlo a las demás clases.
+
 ## 29/12/2026 (commit 3e58169)
 - Primer inventario completo (docs/PLANTILLA_MAESTRA.md) y primer respaldo en `respaldos/plantilla/`.
 - Para restaurar: copiar los archivos del respaldo a las mismas rutas en la raíz. Las imágenes quedan en el historial de git.

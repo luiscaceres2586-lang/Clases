@@ -6,6 +6,8 @@ G = 'periodo-1/aritmetica-4/semana1_mat4_p1.html'
 def archivos():
     s = open(os.path.join(R, G), encoding='utf-8').read()
     f = [G] + re.findall(r'(?:src|href)="\.\./\.\./(recursos/[^"?]+\.(?:js|css))', s)
+    m = open(os.path.join(R, 'recursos/js/plantilla-maestra.js'), encoding='utf-8').read()
+    f += ['recursos/js/plantilla-maestra.js'] + [f'recursos/js/{n}.js' for n in re.findall(r"'([\w-]+)'", re.search(r'FORMA = \[(.*?)\]', m)[1])]
     return [x for x in dict.fromkeys(f) if os.path.isfile(os.path.join(R, x))]
 if __name__ == '__main__':
     c = subprocess.check_output(['git', '-C', R, 'rev-parse', '--short', 'HEAD'], text=True).strip()

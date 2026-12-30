@@ -15,3 +15,7 @@
 
 ## 29/12/2026: perfil del portal
 - 12 clases (Aritmética 5° y Tecnología 4° y 5° del período 4) ahora reconocen la sesión del portal aunque se abran sin pasar por el índice.
+
+## 29/12/2026: arte nuevo en todo el sitio
+- `arte-arit.js` (menú, botones, marcos, guías, ruleta, sopa y Mago) entra en `FORMA` y llega a todas las clases y áreas.
+- El respaldo ahora incluye también los módulos que carga `plantilla-maestra.js`.

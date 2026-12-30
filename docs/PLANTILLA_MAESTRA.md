@@ -78,3 +78,5 @@ ARIA: chat, voz, avatar arrastrable, lector del contenido de la clase, diccionar
 
 Pendiente (necesita contenido propio de cada lección): ilustraciones y retos (`v2js`, `v6extra`, `aula-v51`, `aula-v52`, `aula-v54`), Profes héroes y «Pruébalo tú».
 Por revisar: el botón «Pizarra» tapa parte del menú en Aritmética 4° del período 4.
+
+Última revisión: arte de `796799e` llevado a todas las clases mediante `FORMA` (29/12/2026).

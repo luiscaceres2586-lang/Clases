@@ -5,44 +5,79 @@ const api=()=>(window.AULA_CONFIG||{}).API_URL||(()=>{try{return JSON.parse(loca
 const llamar=(accion,d)=>fetch(api(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({accion,token:sessionStorage.getItem(TK)},d||{}))}).then(r=>r.json()).then(j=>{if(!j.ok){if(j.codigo==='sesion')sessionStorage.removeItem(TK);throw new Error(j.error||'No se pudo.')}return j});
 document.head.insertAdjacentHTML('beforeend',`<style>#pc{position:fixed;inset:0;z-index:2147483400;background:#0b1030d9;display:grid;place-items:center;padding:10px;font-family:B,sans-serif}
 #pc .m{width:min(430px,100%);max-height:94vh;overflow:auto;background:#1b2358;color:#fff;border:2px solid #ffd45c;border-radius:20px;padding:12px}
-#pc h2{font:400 1.2rem T,sans-serif;margin:0;color:#ffd45c}#pc h3{font:400 .95rem T,sans-serif;margin:12px 0 6px;color:#9fd8ff}#pc .f{display:flex;gap:6px;align-items:center}#pc .f>span{flex:1;min-width:0}
+#pc h2{font:400 1.2rem T,sans-serif;margin:0;color:#ffd45c}#pc h3{font:400 .95rem T,sans-serif;margin:8px 0 4px;color:#9fd8ff}#pc .f{display:flex;gap:6px;align-items:center}#pc .f>span{flex:1;min-width:0}
 #pc button,#pc a.b{border:0;border-radius:11px;padding:9px 11px;font:700 .85rem B,sans-serif;background:#fff;color:#1b2358;cursor:pointer;box-shadow:0 3px 0 #0007;text-decoration:none}
-#pc button.on{background:#48d597}#pc button.r{background:#ff8b8b}#pc .al{background:#ffffff14;border-radius:12px;padding:7px 9px;margin-bottom:6px;font-size:.85rem}#pc small{display:block;opacity:.75}
+#pc button.on{background:#48d597}#pc button.r{background:#ff8b8b}#pc .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pc .g.t{grid-template-columns:1fr 1fr 1fr}#pc .g a.b{text-align:center}#pc select{width:100%;border:0;border-radius:10px;padding:8px}.pc-sub{display:block;font:700 .65rem/1.1 system-ui,sans-serif;color:#ffe37a!important;white-space:nowrap}.am-nota .pc-sub{display:inline;margin-left:4px}
+#pc .al{background:#ffffff14;border-radius:12px;padding:7px 9px;margin-bottom:6px;font-size:.85rem}#pc small{display:block;opacity:.75}
 #pc input{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:9px;margin-bottom:6px}#pc p{margin:6px 0;font-size:.8rem}</style>`);
-let msg='',lista=null,cargando=false;
+let msg='',pedir=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const PK=(STEM.match(/_((?:mat|tec)\d_p\d)$/)||[,'mat4_p1'])[1].replace('_','');
 const yo=()=>(localStorage.getItem(PK+'_current_student')||'').trim().toLowerCase();
-/* Solo el estudiante con sesión iniciada en este equipo */
-const norm=s=>String(s||'').trim().toLowerCase();
 const sesion=()=>{try{return JSON.parse(localStorage.getItem('aula_sesion_v1'))||{}}catch(e){return{}}};
-const esEste=n=>{const s=sesion();if(s.apodo)return norm(n.apodo)===norm(s.apodo);const y=yo();return !!y&&(norm(n.nombre)===y||norm(n.apodo)===y)};
-function localVidas(){st.vidasUsadas=0;st.reintentoActivo=false;st.reintentoPendientes=[];save();render()}
-function localReset(){Object.assign(st,{aciertos:0,seen:new Set(),acts:{},quizActs:{},badges:[],xp:0,slide:0,vidasUsadas:0,intentos:1,notaAjustada:null,monedas:0,dojo:null,v2max:0,v2pag:0,v2seg:{},v2hoy:0});
- try{localStorage.removeItem('album_mat4p1_'+(yo()||'sin_nombre'))}catch(e){}save();render();updateScoreUI()}
-function cargar(){if(cargando||!sessionStorage.getItem(TK))return;cargando=true;
- llamar('docDatos').then(j=>{lista=j.notas.filter(n=>n.clave.endsWith(STEM)&&esEste(n)).map(n=>Object.assign(n,{viva:(j.jugadores.find(p=>p.id===n.id)||{}).enLinea}));}).catch(e=>{msg=e.message;lista=[]}).finally(()=>{cargando=false;pintar()})}
-function pintar(){let o=document.getElementById('pc');if(!o){o=document.createElement('div');o.id='pc';document.body.append(o);o.addEventListener('click',clic)}
- const linea=!sessionStorage.getItem(TK)?`<p>Entra con tu usuario del Panel docente.</p><input id="pcu" placeholder="Usuario" autocomplete="username"><input id="pcc" type="password" placeholder="Contraseña" autocomplete="current-password"><button data-a="login">Conectar</button>`
-  :lista===null?'<p>Cargando estudiantes…</p>':lista.map((n,i)=>`<div class="al f"><span><b>${n.viva?'🟢 ':''}${esc(n.nombre||n.apodo)}</b><small>${esc(n.grupo)} · nota ${n.final} · avance ${n.avance}%</small></span><button data-a="v" data-i="${i}" data-n="1">❤️+1</button><button data-a="v" data-i="${i}" data-n="3">❤️+3</button><button class="r" data-a="r" data-i="${i}" aria-label="Reiniciar clase">↺</button></div>`).join('')||'<p>No hay un estudiante con sesión iniciada en este equipo que tenga avance en esta clase.</p>';
- o.innerHTML=`<div class="m"><div class="f"><span><h2>🥷 Panel del Sensei</h2></span><button data-a="x">✖</button></div>
- <h3>Modo de clase</h3><button style="width:100%" class="${st.modoAdmin?'on':''}" data-a="admin">${st.modoAdmin?'⚡ Modo admin ACTIVO · tocar para apagar':'🔒 Activar modo admin'}</button>
- <h3>Este equipo</h3><div class="f"><button data-a="lv">❤️ Llenar vidas</button><button class="r" data-a="lr">♻️ Reiniciar clase aquí</button></div>
- <h3>Estudiante de esta sesión (cambia su nota real)</h3>${linea}<p role="status">${esc(msg)}</p><div class="f">${sessionStorage.getItem(TK)?'<button data-a="act">↻ Actualizar</button>':''}<a class="b" href="../../docente/" target="_blank">Abrir Panel docente</a></div></div>`}
-function clic(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,n=lista&&lista[b.dataset.i];msg='';
+const enLinea=()=>!!(window.AulaSync&&window.AulaSync.activo&&sesion().id);
+const CLAVE='l.'+STEM.replace(/[^A-Za-z0-9_.-]/g,'_').slice(0,44);
+const MAXV=()=>typeof MAX_VIDAS==='number'?MAX_VIDAS:8;
+const intento=()=>typeof calcIntento==='function'?calcIntento():calcTotal();
+const mejor=()=>Math.max(st.mejorNota||0,calcTotal());
+function pintarNota(){if(typeof updateScoreUI==='function')updateScoreUI();subNota()}
+/* borrar=false: empieza la semana de nuevo y CONSERVA la nota más alta · borrar=true: también borra la nota */
+function reiniciar(borrar){
+ if(!borrar&&typeof actualizarMejorNota==='function')actualizarMejorNota();
+ const n=borrar?1:(st.intentos||1)+1;
+ Object.assign(st,{aciertos:0,seen:new Set(),acts:{},quizActs:{},badges:[],xp:0,slide:0,vidasUsadas:0,intentos:n,reintentoActivo:false,reintentoPendientes:[],monedas:0,dojo:null,v2max:0,v2pag:0,v2seg:{},v2hoy:0});
+ if(borrar)Object.assign(st,{mejorNota:0,mejorAciertos:0,mejorIntento:1,historialIntentos:[],notaAjustada:null});
+ try{localStorage.removeItem('album_'+PK.replace('_','')+'_'+(yo()||'sin_nombre'))}catch(e){}
+ save();render();pintarNota()}
+/* La sincronización de la clase sube el cambio sola; aquí solo se confirma que llegó */
+function confirmarEnvio(ok,vueltas){if(!enLinea()){msg=ok+' Sin sesión en línea: quedó solo en este equipo.';return pintar()}
+ msg=ok+' Actualizando el servidor…';pintar();let v=0;
+ const t=setInterval(()=>{const queda=localStorage.getItem('aula_dirty:'+CLAVE)||window.__aulaSyncPendiente;
+  if(!queda){clearInterval(t);msg=ok+' ✅ Servidor actualizado.';pintar()}
+  else if(++v>25){clearInterval(t);msg=ok+' ⚠️ El servidor aún no responde; se enviará al recuperar la conexión.';pintar()}},1000)}
+async function borrarNota(){
+ msg='Borrando en el servidor…';pintar();
+ try{await llamar('docResetClase',{id:sesion().id,clave:CLAVE});pedir=false;reiniciar(true);confirmarEnvio('Nota y avance borrados.')}
+ catch(e){msg=e.message;pedir=!sessionStorage.getItem(TK);pintar()}}
+function resumen(){const s=sesion();return `${s.nombre||s.apodo||yo()||'Estudiante'} · mejor nota ${mejor().toFixed(1)} · intento actual ${intento().toFixed(1)} · vidas ${MAXV()-(st.vidasUsadas||0)}/${MAXV()} · avance ${Math.min(100,Math.round(st.seen.size/SL.length*100))}%`}
+function pintar(){const o=document.getElementById('pc');if(!o)return;
+ const ir=SL.map((s,i)=>`<option value="${i}"${i===st.slide?' selected':''}>${i+1}. ${esc(String(s.title||s.type||'Diapositiva').replace(/<[^>]*>/g,''))}</option>`).join('');
+ o.innerHTML=`<div class="m"><div class="f"><span><h2>🥷 Panel del Sensei</h2></span><button data-a="x" aria-label="Cerrar">✖</button></div>
+ <div class="al">${esc(resumen())}</div>
+ <h3>Semana</h3><div class="g"><button data-a="rs">🔁 Reiniciar desde cero<small>Conserva la nota más alta</small></button><button class="r" data-a="bn">🗑️ Borrar la nota<small>Todo queda en cero</small></button></div>
+ ${pedir?'<div class="al"><p>Para borrar la nota, escribe la clave docente:</p><input id="pcu" placeholder="Usuario" autocomplete="off"><input id="pcc" type="password" placeholder="Contraseña" autocomplete="off"><button class="r" data-a="login">Confirmar borrado</button></div>':''}
+ <h3>Vidas</h3><div class="g t"><button data-a="v" data-n="-1">❤️ +1</button><button data-a="v" data-n="1">💔 −1</button><button data-a="lv">❤️ Llenar</button></div>
+ <h3>Ir a una diapositiva</h3><select id="pcir">${ir}</select>
+ <h3>Herramientas</h3><button class="${st.modoAdmin?'on':''}" style="width:100%;margin-bottom:6px" data-a="admin">${st.modoAdmin?'⚡ Modo admin ACTIVO · apagar':'🔒 Activar modo admin'}</button>
+ <div class="g"><button data-a="copiar">📋 Copiar resumen</button><button data-a="full">⛶ Pantalla completa</button><button data-a="sync">☁️ Guardar ahora</button><a class="b" href="../../docente/" target="_blank">📊 Panel docente</a></div>
+ <p role="status">${esc(msg)}</p></div>`}
+function clic(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;msg='';
  if(a==='x')return closePanelDoc();
  if(a==='admin'){st.modoAdmin=!st.modoAdmin;save();if(st.modoAdmin)habilitarBtnNext()}
- if(a==='lv'){localVidas();msg='Vidas completas en este equipo.'}
- if(a==='lr'){if(!confirm('¿Reiniciar la clase en este equipo? La nota en línea no cambia: para eso usa ↺.'))return;localReset();msg='Clase reiniciada en este equipo.'}
- if(a==='login'){const u=document.getElementById('pcu').value,c=document.getElementById('pcc').value;msg='Conectando…';
-  llamar('docLogin',{usuario:u,clave:c}).then(j=>{sessionStorage.setItem(TK,j.token);msg='';lista=null;cargar();pintar()}).catch(x=>{msg=x.message;pintar()})}
- if(a==='act'){lista=null;cargar()}
- if(a==='v'){if(!esEste(n))return;st.vidasUsadas=Math.max(0,(st.vidasUsadas||0)- +b.dataset.n);save();render();msg='Enviando…';llamar('docVidas',{id:n.id,clave:STEM,cantidad:+b.dataset.n}).then(j=>msg=j.mensaje).catch(x=>msg=x.message).finally(pintar)}
- if(a==='r'){if(!esEste(n))return;if(!confirm('¿Borrar la nota y el avance en línea de '+(n.nombre||n.apodo)+' en esta clase? No se puede deshacer.'))return;msg='Reiniciando…';
-  llamar('docResetClase',{id:n.id,clave:n.clave}).then(j=>{msg=j.mensaje;if(esEste(n))localReset();lista=null;cargar()}).catch(x=>msg=x.message).finally(pintar)}
+ if(a==='lv'){st.vidasUsadas=0;st.reintentoActivo=false;st.reintentoPendientes=[];save();render();return confirmarEnvio('Vidas completas.')}
+ if(a==='v'){st.vidasUsadas=Math.min(MAXV(),Math.max(0,(st.vidasUsadas||0)+ +b.dataset.n));save();render();return confirmarEnvio('Vidas: '+(MAXV()-st.vidasUsadas)+' de '+MAXV()+'.')}
+ if(a==='rs'){if(!confirm('¿Reiniciar la semana desde cero? Se borra el avance y se llenan las vidas. La nota más alta se conserva, aquí y en línea.'))return;reiniciar(false);return confirmarEnvio('Semana reiniciada.')}
+ if(a==='bn'){if(!confirm('¿Borrar la nota y todo el avance de esta semana? No se puede deshacer.'))return;
+  if(!enLinea()){reiniciar(true);msg='Borrado en este equipo. No hay sesión en línea.'}
+  else if(sessionStorage.getItem(TK))return borrarNota();else pedir=true}
+ if(a==='login'){const u=document.getElementById('pcu').value,c=document.getElementById('pcc').value;msg='Verificando…';
+  llamar('docLogin',{usuario:u,clave:c}).then(j=>{sessionStorage.setItem(TK,j.token);borrarNota()}).catch(x=>{msg=x.message;pintar()})}
+ if(a==='copiar'){(navigator.clipboard?navigator.clipboard.writeText(resumen()):Promise.reject()).then(()=>{msg='Resumen copiado.';pintar()},()=>{msg='No se pudo copiar en este navegador.';pintar()})}
+ if(a==='full'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+ if(a==='sync'){save();return confirmarEnvio('Guardado.')}
  pintar()}
-window.openPanelDoc=()=>{msg='';lista=null;pintar();cargar()};
+window.openPanelDoc=()=>{msg='';pedir=false;if(!document.getElementById('pc')){const o=document.createElement('div');o.id='pc';document.body.append(o);o.addEventListener('click',clic);o.addEventListener('change',e=>{if(e.target.id==='pcir'){st.slide=+e.target.value;save();render();closePanelDoc()}})}pintar()};
 window.closePanelDoc=()=>{document.getElementById('pc')?.remove();document.getElementById('pd-modal-ov')?.classList.remove('visible')};
+/* Sub nota pequeña: lo que lleva en el intento actual cuando la nota más alta es mayor */
+function subNota(){if(typeof st==='undefined'||!st.quizActs)return;
+ const ver=(st.intentos>1||st.vidasUsadas>0)&&(st.mejorNota||0)>intento()+.001;
+ [['hud-nota'],['score-val'],['barra','.am-nota>small']].forEach(([id,sel])=>{const e=sel?document.querySelector(sel):document.getElementById(id);if(!e)return;let x=document.getElementById('sub-'+id);
+  if(!ver){x?.remove();return}
+  if(!x){x=document.createElement('small');x.id='sub-'+id;x.className='pc-sub';e.after(x)}
+  const t='intento: '+intento().toFixed(1);if(x.textContent!==t)x.textContent=t})}
+setInterval(subNota,800);
+/* La hoja de notas recibe los mejores aciertos, no los del intento que apenas empieza */
+addEventListener('load',()=>{const r=window.AULA_RESUMEN;if(r&&window.aciertosOficiales)window.AULA_RESUMEN=()=>Object.assign(r(),{aciertos:window.aciertosOficiales()})});
 /* Atajo: Shift + los 9 números, en menos de 5 segundos */
 let marcas=[];
 window.addEventListener('keydown',e=>{const d=/^(?:Digit|Numpad)(\d)$/.exec(e.code);if(!d||e.repeat)return;if(!e.shiftKey&&!(e.code[0]==='N'&&!/\d/.test(e.key)))return;

@@ -1,5 +1,12 @@
 # Cambios de la clase guía
 
+## 30/12/2026: panel del Sensei y diapositivas compactas (todas las clases)
+- Sale el bloque de usuario y contraseña. La clave docente solo se pide al borrar una nota.
+- «Reiniciar desde cero» conserva la nota más alta y actualiza el servidor; «Borrar la nota» deja todo en cero.
+- Herramientas nuevas: vidas +1 y −1, ir a una diapositiva, copiar resumen, pantalla completa y guardar ahora.
+- Sub nota «intento» bajo la nota cuando la mejor es mayor.
+- Módulo nuevo `aula-compacto.js` (menos espacio entre cuadros).
+
 ## 29/12/2026: arte nuevo en Aritmética 4° P1, semana 1 (solo esta clase)
 - Módulo `recursos/js/arte-arit.js` e imágenes en `recursos/imagenes/plantilla-arit/`: menú de fases, botones, marcos, guías, ruleta, sopa de letras y Mago del Caos.
 - No está en `FORMA`: falta aprobación para pasarlo a las demás clases.

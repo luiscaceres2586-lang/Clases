@@ -2201,6 +2201,10 @@
 "s": 1554
 },
 {
+"u": "recursos/js/aula-compacto.js",
+"s": 1482
+},
+{
 "u": "recursos/js/aula-config.js",
 "s": 6839
 },
@@ -2370,11 +2374,11 @@
 },
 {
 "u": "recursos/js/panel-clase.js",
-"s": 8958
+"s": 11954
 },
 {
 "u": "recursos/js/plantilla-maestra.js",
-"s": 901
+"s": 918
 },
 {
 "u": "recursos/js/portada-3d.js",

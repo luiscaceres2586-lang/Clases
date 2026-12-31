@@ -3,7 +3,7 @@
    niebla, desenfoque de movimiento, resplandor y ACES. Sin WebGL2 queda el diseño anterior. */
 (function(){
 'use strict';
-var D=document,H=D.documentElement,yo=D.currentScript,SEL='#gMenu .btn,#pLista .pf,.op,.tarj,.sn-dato,.pinb,.mp .box,.nbox';
+var D=document,H=D.documentElement,yo=D.currentScript,SEL='#gMenu .btn,#pLista .pf,.op,.tarj,.sn-dato,.pinb,.mp .box,.nbox,.sn-n,.sn-jugar,.bc-b,.off-card,.off-zip,.bd,.lg2>.card,#liga>.card,#ligaTabs>button,#ligaSub>button,#nGrupos>button,#pGrupos>button,#nNombres>button,.avs>button,.keys button,#aGo,.back,.atras,.btn.mini,#aula-acceso .b';
 function ls(k,s){try{return (s?sessionStorage:localStorage).getItem(k)}catch(e){return null}}
 
 /* ---------- materiales de tarjetas ---------- */
@@ -11,8 +11,13 @@ var grano="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 var st=D.createElement('style');
 st.textContent='#gMenu .btn,#pLista .pf,.op,.tarj,.sn-dato{filter:drop-shadow(10px 15px 12px rgba(6,24,80,.34))}'+
 '#gMenu .btn:hover,#pLista .pf:hover,.op:hover,.tarj:hover{filter:drop-shadow(10px 18px 14px rgba(6,24,80,.34)) drop-shadow(0 0 14px #ffe27a)}'+
-'.am-cap{position:absolute!important;inset:0;width:auto!important;border-radius:inherit;pointer-events:none;box-shadow:inset 0 3px 2px rgba(255,255,255,.6),inset 0 -10px 16px rgba(0,20,70,.2);'+
+'.am-cap{position:absolute!important;display:block!important;inset:0;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;transform:none!important;border-radius:inherit;pointer-events:none;box-shadow:inset 0 3px 2px rgba(255,255,255,.6),inset 0 -10px 16px rgba(0,20,70,.2);'+
 'background:radial-gradient(150px 110px at var(--mx,28%) var(--my,0%),rgba(255,255,255,.5),transparent 70%),linear-gradient(168deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 36%,transparent 37%),'+grano+'}'+
+'.sn-n:not(.no),.off-card:not(.pronto),.lg2>.card{filter:drop-shadow(8px 12px 10px rgba(6,24,80,.3))}'+
+'.sn-n:not(.no):hover,.off-card:not(.pronto):hover,.sn-jugar:hover,.back:hover,.atras:hover{filter:drop-shadow(0 8px 10px rgba(6,24,80,.3)) drop-shadow(0 0 12px #ffe27a)}'+
+'#pBuscar,#aApodo{box-shadow:inset 0 4px 8px rgba(8,30,90,.24),0 0 0 3px rgba(255,255,255,.45)!important}'+
+'.am3d .offp{background:rgba(232,245,255,.8)!important;backdrop-filter:blur(8px)}'+
+'.bc-b>.am-cap,.back>.am-cap,.atras>.am-cap,.mini>.am-cap,#ligaTabs .am-cap,#ligaSub .am-cap,#pGrupos .am-cap,#nGrupos .am-cap,#aGo>.am-cap{background:linear-gradient(rgba(255,255,255,.18),transparent 45%)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -4px 6px rgba(0,20,70,.14)!important}'+
 '@media(min-width:701px){#gMenu .btn{-webkit-box-reflect:below 12px linear-gradient(transparent 72%,rgba(255,255,255,.3))}}'+
 '.am3d{background:#63b9ff!important}.am3d body{background:transparent!important}.am3d body::before{display:none!important}'+
 '.am3d body.mn-claro,.am3d #screen-dashboard{background:transparent!important}.am3d .dash-inner{background:rgba(228,243,255,.62)!important}'+
@@ -128,7 +133,7 @@ var intro=0,esPortada=!/periodo-\d/.test(location.pathname);
 function fin(){if(!intro)return;intro=0;H.classList.remove('am-intro');var t=D.querySelector('.am-titulo');if(t)t.remove()}
 if(esPortada&&!quieto&&!ls('aula_intro',true)){try{sessionStorage.setItem('aula_intro','1')}catch(e){}
   intro=performance.now();H.classList.add('am-intro');var ti=D.createElement('div');ti.className='am-titulo';ti.innerHTML='<div>Aula Gamificada<small>con el Profe Luis</small></div>';ti.onclick=fin;D.body.appendChild(ti);setTimeout(fin,3000)}
-var pulso=-999;D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.pt-card,.op,#gMenu .btn,#ptJugar,#pLista .pf,.atras,.back'))pulso=performance.now()},true);
+var pulso=-999;D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.pt-card,.op,.sn-n,.sn-jugar,.bc-b,#ligaTabs>button,#gMenu .btn,#ptJugar,#pLista .pf,.atras,.back'))pulso=performance.now()},true);
 var cam=new T.Vector3(0,7,24),mira=new T.Vector3(),previo=0,suma=0,muestras=0,cuadros=0,nivel=0,listo=false;
 function dibujar(now){
   var e=intro?Math.min(1,(now-intro)/2700):1,k=1-Math.pow(1-e,3),t=now/1000;U.time.value=red?20:t;

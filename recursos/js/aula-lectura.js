@@ -25,10 +25,12 @@ const H={semana1_mat4_p1:{
  clave:'305207'
 }};
 let h;
-const img=n=>n?`<img src="../../recursos/imagenes/lectura/${n}.svg" alt="Escena de la historia" style="width:100%;max-width:440px;display:block;margin:10px auto;border-radius:16px">`:'';
+const img=n=>n?`<img src="../../recursos/imagenes/lectura/${n}.svg?v=2" alt="Escena de la historia" style="width:100%;max-width:440px;display:block;margin:10px auto;border-radius:16px">`:'';
 const btn='font:inherit;font-weight:800;border:2px solid #7e6bd6;border-radius:12px;padding:10px 14px;margin:5px;background:#fff;color:#1b1446;cursor:pointer';
 const caja=(x)=>`<div class="mc" style="max-width:640px;margin:0 auto 10px;line-height:1.7;font-size:1rem">${x}</div>`;
-const leer=i=>h.partes[i].map(p=>img(p[0])+caja(txt(p[1]))).join('');
+const casas=num=>'<div class="casas">'+num.split('').map((d,i)=>{const k=num.length-1-i;return `<span style="--c:${['#7048e8','#1971c2','#2b8a3e','#b08900','#e8590c','#d6336c'][k]}">${d}<small>${['U','D','C','UM','DM','CM'][k]}</small></span>`}).join('')+'</div>';
+const DIB=[[null,casas('405208'),casas('372000'),caja('El 7 → <b>70.000</b>')],[null,casas('580094')+casas('508490'),null,casas('305207')]];
+const leer=i=>h.partes[i].map((p,j)=>img(p[0])+caja(txt(p[1]))+(DIB[i][j]||'')).join('');
 const quiz=()=>h.preguntas.map((q,i)=>caja(`<b>🔎 ${i+1}. ${txt(q[0])}</b><br>`+q[1].map((o,j)=>`<button style="${btn}" onclick="LEC.resp(this,${j===q[2]})">${o}</button>`).join(''))).join('');
 let paso=0;
 const orden=()=>{paso=0;return caja('<b>Toca los hechos en el orden en que pasaron.</b><br>'+[2,0,3,1].map(i=>`<button style="${btn};display:block;width:100%" onclick="LEC.orden(this,${i})">${txt(h.orden[i])}</button>`).join('')+'<p id="lec-o"></p>')};

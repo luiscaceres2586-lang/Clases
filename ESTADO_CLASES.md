@@ -2,7 +2,7 @@
 
 Motor/prompt vigente: **45.0**. Generado por `tools/actualizar_clases.py`.
 
-**0** al día · **19** protegidas (constructor del repo) · **30** en formato antiguo / otra plantilla · **0** rechazadas
+**0** al día · **19** protegidas (constructor del repo) · **31** en formato antiguo / otra plantilla · **0** rechazadas
 
 | Clase | Motor | Estado | Nota |
 |---|---|---|---|
@@ -55,3 +55,4 @@ Motor/prompt vigente: **45.0**. Generado por `tools/actualizar_clases.py`.
 | `respaldos/plantilla/2026-12-29_b7d464a/periodo-1/aritmetica-4/semana1_mat4_p1.html` | anterior | 📜 formato antiguo | sin bloque de datos: recrearla con el prompt vigente (no se puede actualizar sola) |
 | `respaldos/plantilla/2026-12-30_1e9e046/periodo-1/aritmetica-4/semana1_mat4_p1.html` | anterior | 📜 formato antiguo | sin bloque de datos: recrearla con el prompt vigente (no se puede actualizar sola) |
 | `respaldos/plantilla/2026-12-30_796799e/periodo-1/aritmetica-4/semana1_mat4_p1.html` | anterior | 📜 formato antiguo | sin bloque de datos: recrearla con el prompt vigente (no se puede actualizar sola) |
+| `respaldos/plantilla/2027-01-01_cefa120/periodo-1/aritmetica-4/semana1_mat4_p1.html` | anterior | 📜 formato antiguo | sin bloque de datos: recrearla con el prompt vigente (no se puede actualizar sola) |

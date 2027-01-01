@@ -80,3 +80,17 @@ html body #stage-inner button:not(:disabled){box-shadow:inset 0 2px 0 rgba(255,2
 .casas small{display:block;font:800 .65rem/1.4 system-ui;background:#fff;color:#1d2160}`;
 document.head.appendChild(s);
 })();
+
+/* Lectura en las clases del otro motor: pone el nombre del estudiante y el dibujo de cada parte. */
+(function(){
+var caja=document.getElementById('stage');if(!caja)return;
+var x=null,z=null;try{x=JSON.parse(localStorage.getItem('aula_sesion_v1')||'null')}catch(e){}try{z=JSON.parse(sessionStorage.getItem('clase_contexto')||'null')}catch(e){}
+var yo=String((x&&(x.nombre||x.apodo))||(z&&z.studentName)||new URLSearchParams(location.search).get('est')||'Invitado').trim().split(' ')[0];yo=!yo||yo==='Invitado'?'Detective':yo[0].toUpperCase()+yo.slice(1).toLowerCase();
+function pintar(){
+ var h=caja.querySelector('h2');if(!h)return;
+ var it=document.createTreeWalker(caja,NodeFilter.SHOW_TEXT),n;while((n=it.nextNode()))if(n.nodeValue.indexOf('{yo}')>=0)n.nodeValue=n.nodeValue.split('{yo}').join(yo);
+ var m=h.textContent.match(/El robo de los puntos · (\d)/);
+ if(m&&!caja.querySelector('.dibujo-lec')){var i=document.createElement('img');i.className='dibujo-lec';i.alt='Escena de la historia';i.src='../../recursos/imagenes/lectura/s3'+'abc'[m[1]-1]+'.svg';i.style.cssText='display:block;width:100%;max-width:440px;margin:6px auto;border-radius:16px';h.after(i)}
+}
+new MutationObserver(pintar).observe(caja,{childList:true,subtree:true});pintar();
+})();

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<script src="../../recursos/js/aula-sync.js?v=20261231a"></script>
+<script src="../../recursos/js/aula-sync.js?v=20261231b"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Semana 3 · Suma y Resta de Grandes Números · Aritmética 4° · Período 1</title>
@@ -517,6 +517,20 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
    "id": "t09"
   },
   {
+   "type": "info",
+   "titulo": "🕳️ Restar cuando hay ceros",
+   "texto": "Si la columna de arriba tiene 0, no puede prestar todavía. Primero ella le pide a su vecina de la izquierda, se convierte en 10, presta 1 y queda en 9. Así se repite columna por columna hasta llegar a la que necesitaba.",
+   "ejemplo": "5.000.000 − 1.275.490 = 3.724.510. Comprobación: 3.724.510 + 1.275.490 = 5.000.000.",
+   "id": "t10"
+  },
+  {
+   "type": "info",
+   "titulo": "🧭 Resolver un problema en 4 pasos",
+   "texto": "Primero lee y subraya lo que te preguntan. Segundo, decide: si juntas es suma; si quitas o comparas es resta. Tercero, calcula alineando por la derecha. Cuarto, comprueba y escribe la respuesta con palabras.",
+   "ejemplo": "Había 850.000 y llegan 125.000: se junta, entonces 850.000 + 125.000 = 975.000.",
+   "id": "t11"
+  },
+  {
    "type": "drag",
    "titulo": "Arrastra a su grupo",
    "zonas": [
@@ -561,7 +575,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
      "porQue": "Va en «Resta»."
     }
    ],
-   "id": "t10"
+   "id": "t12"
   },
   {
    "type": "minijuego",
@@ -624,7 +638,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
      "porQue": "Respuesta correcta: 350.000."
     }
    ],
-   "id": "t11"
+   "id": "t13"
   },
   {
    "type": "sopa",
@@ -634,15 +648,15 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
    "palabras": [
     {
      "palabra": "SUMA",
-     "pista": "Palabra de la clase con 4 letras"
+     "pista": "Juntar cantidades"
     },
     {
      "palabra": "RESTA",
-     "pista": "Palabra de la clase con 5 letras"
+     "pista": "Quitar o comparar"
     },
     {
      "palabra": "LLEVADA",
-     "pista": "Cuando una columna suma 10 o más, se escribe la cifra de las unidades y se lleva 1 a la co"
+     "pista": "El 1 que pasa a la izquierda"
     },
     {
      "palabra": "PRUEBA",
@@ -653,7 +667,218 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
      "pista": "Palabra de la clase con 7 letras"
     }
    ],
-   "id": "t12"
+   "id": "t14"
+  },
+  {
+   "type": "info",
+   "titulo": "📖 El robo de los puntos · 1",
+   "texto": "Al abrir el Banco del Dojo, {yo} encontró la pantalla parpadeando. Ayer había 3.480.250 puntos y anoche entraron 1.275.900 más. Para saber cuánto debía haber, {yo} escribió un número debajo del otro, unidades con unidades, y sumó de derecha a izquierda, llevando 1 cada vez que pasaba de 9. El resultado fue 4.756.150. Pero la pantalla mostraba otra cosa…",
+   "ejemplo": "",
+   "id": "t15"
+  },
+  {
+   "type": "info",
+   "titulo": "📖 El robo de los puntos · 2",
+   "texto": "En el suelo había un recibo arrugado: «Retiro: 2.458.915». La Sombra del Banco había estado allí. {yo} restó 4.756.150 − 2.458.915. Cuando la cifra de arriba no alcanzaba, pedía prestado 10 a la columna vecina, que quedaba con 1 menos. Quedaban 2.297.235. Justo entonces, se apagó la luz.",
+   "ejemplo": "",
+   "id": "t16"
+  },
+  {
+   "type": "info",
+   "titulo": "📖 El robo de los puntos · 3",
+   "texto": "A oscuras, una voz susurró: «Si no compruebas, te engañaré». {yo} no tembló. Sumó lo que quedaba con lo retirado: 2.297.235 + 2.458.915 = 4.756.150. ¡Coincidía! La voz rio: «¿Y más o menos cuánto queda?». {yo} redondeó: cerca de 2.300.000. La puerta de la bóveda empezó a abrirse y detrás se veían dos ojos amarillos…",
+   "ejemplo": "",
+   "id": "t17"
+  },
+  {
+   "type": "fill",
+   "titulo": "🔎 ¿Qué descubrió el detective?",
+   "items": [
+    {
+     "antes": "Anoche entraron al banco ",
+     "ans": [
+      "1.275.900",
+      "1275900"
+     ],
+     "despues": ".",
+     "porQue": "Está en la primera parte de la historia."
+    },
+    {
+     "antes": "Antes del robo debía haber ",
+     "ans": [
+      "4.756.150",
+      "4756150"
+     ],
+     "despues": ".",
+     "porQue": "3.480.250 + 1.275.900."
+    },
+    {
+     "antes": "Después del retiro quedaban ",
+     "ans": [
+      "2.297.235",
+      "2297235"
+     ],
+     "despues": ".",
+     "porQue": "4.756.150 − 2.458.915."
+    }
+   ],
+   "id": "t18"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "🧩 Relaciona la historia",
+   "intro": "Une cada momento con la operación.",
+   "ejemplo": "Entraron puntos → Sumar",
+   "pares": [
+    {
+     "izq": "Entraron puntos anoche",
+     "der": "Sumar",
+     "porQue": "Entraron puntos anoche: Sumar."
+    },
+    {
+     "izq": "La Sombra retiró puntos",
+     "der": "Restar",
+     "porQue": "La Sombra retiró puntos: Restar."
+    },
+    {
+     "izq": "Revisar que no haya engaño",
+     "der": "Sumar lo que queda y lo retirado",
+     "porQue": "Revisar que no haya engaño: Sumar lo que queda y lo retirado."
+    },
+    {
+     "izq": "Decir cuánto queda más o menos",
+     "der": "Redondear",
+     "porQue": "Decir cuánto queda más o menos: Redondear."
+    }
+   ],
+   "id": "t19"
+  },
+  {
+   "type": "drag",
+   "titulo": "🕵️ ¿Pasó en la historia?",
+   "zonas": [
+    {
+     "id": "si",
+     "nombre": "Sí pasó"
+    },
+    {
+     "id": "no",
+     "nombre": "No pasó"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Se encontró un recibo",
+     "z": "si",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "Se apagó la luz",
+     "z": "si",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "La pantalla se rompió en dos",
+     "z": "no",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "Había ojos amarillos",
+     "z": "si",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "Quedaron cero puntos",
+     "z": "no",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "El profesor hizo el retiro",
+     "z": "no",
+     "porQue": "Vuelve a leer la historia."
+    }
+   ],
+   "id": "t20"
+  },
+  {
+   "type": "fill",
+   "titulo": "✏️ Entrenamiento de cálculo",
+   "items": [
+    {
+     "antes": "2.650.480 + 1.349.520 = ",
+     "ans": [
+      "4.000.000",
+      "4000000"
+     ],
+     "despues": ".",
+     "porQue": "Suma llevando de derecha a izquierda."
+    },
+    {
+     "antes": "6.000.000 − 2.500.750 = ",
+     "ans": [
+      "3.499.250",
+      "3499250"
+     ],
+     "despues": ".",
+     "porQue": "Resta pidiendo prestado a través de los ceros."
+    },
+    {
+     "antes": "1.999.999 + 1 = ",
+     "ans": [
+      "2.000.000",
+      "2000000"
+     ],
+     "despues": ".",
+     "porQue": "Cada 9 pasa a 0 y lleva 1."
+    },
+    {
+     "antes": "7.826.340 − 2.458.915 = ",
+     "ans": [
+      "5.367.425",
+      "5367425"
+     ],
+     "despues": ".",
+     "porQue": "Pide prestado donde no alcance."
+    }
+   ],
+   "id": "t21"
+  },
+  {
+   "type": "drag",
+   "titulo": "📏 Estima antes de calcular",
+   "zonas": [
+    {
+     "id": "a",
+     "nombre": "Cerca de 4.000.000"
+    },
+    {
+     "id": "b",
+     "nombre": "Cerca de 2.000.000"
+    }
+   ],
+   "chips": [
+    {
+     "t": "2.100.000 + 1.890.000",
+     "z": "a",
+     "porQue": "Redondea cada número y opera."
+    },
+    {
+     "t": "5.020.000 − 990.000",
+     "z": "a",
+     "porQue": "Redondea cada número y opera."
+    },
+    {
+     "t": "6.100.000 − 4.080.000",
+     "z": "b",
+     "porQue": "Redondea cada número y opera."
+    },
+    {
+     "t": "1.010.000 + 980.000",
+     "z": "b",
+     "porQue": "Redondea cada número y opera."
+    }
+   ],
+   "id": "t22"
   },
   {
    "type": "quiz",
@@ -908,7 +1133,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
      ]
     }
    ],
-   "id": "t13"
+   "id": "t23"
   },
   {
    "type": "evalFinal",
@@ -1349,7 +1574,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
      ]
     }
    ],
-   "id": "t14"
+   "id": "t24"
   },
   {
    "type": "final",
@@ -1360,7 +1585,7 @@ input[type=text]{font:inherit;font-size:1.05rem;padding:8px 10px;border:3px soli
     "➕ Alinear y sumar con llevadas"
    ],
    "siguiente": "Sigue practicando en tu cuaderno.",
-   "id": "t15"
+   "id": "t25"
   }
  ]
 }
@@ -3497,6 +3722,6 @@ if (TEST && TEST.sinIntro) $('fx-intro').hidden = true;
 <script src="../../recursos/js/aula-visual.js?v=20261210a"></script>
 <script src="../../recursos/js/aula-heroes.js?v=20261212a"></script>
 <script src="../../recursos/js/aula-guias.js?v=20261212b"></script>
-<script src="../../recursos/js/aula-cine.js?v=5"></script>
+<script src="../../recursos/js/aula-cine.js?v=7"></script>
 </body>
 </html>

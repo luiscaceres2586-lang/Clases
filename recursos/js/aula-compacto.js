@@ -15,9 +15,9 @@
     c + ' .aviso-mejor-nota{margin-block:6px}' +
     c + ' .guia-escena{margin:4px 0!important;border-width:14px 18px!important;padding:2px 4px!important}' +
     c + ' .guia-escena img{max-height:56px}' +
-    c + ' .banner-sin-guardar{margin:0 0 4px!important;border-width:14px 18px 10px!important;padding:0!important;font-size:.78rem;line-height:1.3}' +
-    c + ' div:has(>div>p+p+p){margin-bottom:6px!important;padding:6px 12px!important}' +
-    c + ' div:has(>div>p+p+p) p{margin:0}' +
+    c + ' .banner-sin-guardar{margin:0 0 4px!important;border-width:16px 18px 12px!important;padding:2px 10px!important;font-size:.78rem;line-height:1.3}' +
+    c + ' div[style*="#fff8dc,#ffecb3"]{margin-bottom:6px!important;padding:6px 12px!important}' +
+    c + ' div[style*="#fff8dc,#ffecb3"] p{margin:0}' +
     c + ' .guia-escena+div{margin-bottom:4px!important}' +
     '</style>');
 })();

@@ -67,7 +67,7 @@
     try {
       var h = document.querySelector('.am-nota') || document.getElementById('hud-nota'); if (!h || typeof calcIntento !== 'function') return;
       var r = h.getBoundingClientRect(), b = document.getElementById('nota-intento');
-      if (!((st.vidasUsadas || 0) > 0 && !st.notaAjustada && r.width)) { if (b) b.remove(); return; }
+      if (!(((st.vidasUsadas || 0) > 0 || (st.intentos > 1 && calcTotal() > calcIntento() + .001)) && !st.notaAjustada && r.width)) { if (b) b.remove(); return; }
       if (!b) {
         b = document.createElement('small'); b.id = 'nota-intento';
         b.style.cssText = 'position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);white-space:nowrap;font:800 9px/1.1 system-ui,sans-serif;background:#1b1446;color:#fff;border:1px solid #ffd54a;border-radius:99px;padding:1px 8px;pointer-events:none;z-index:2147482000';
@@ -177,7 +177,7 @@
   /* Envío de «última hora» con sendBeacon: el navegador lo completa aunque la pestaña se cierre, y no se pierde
      si justo había otro envío en curso. Las claves siguen marcadas hasta que un envío normal lo confirme (repetirlo no daña: el servidor fusiona). */
   function salida() {
-    if (hidratando || fin || bloqueado || sinHidratar) return;
+    if (pausado || hidratando || fin || bloqueado || sinHidratar) return;
     var claves = sucias(); if (!claves.length) return;
     var sx = ses(); if (!sx) return;
     var resumen = null; try { if (typeof window.AULA_RESUMEN === 'function') resumen = window.AULA_RESUMEN() || null; } catch (e) {}
@@ -195,7 +195,7 @@
   }
 
   function empujar(urgente) {
-    if (hidratando || fin || bloqueado) return Promise.resolve();
+    if (pausado || hidratando || fin || bloqueado) return Promise.resolve();
     if (sinHidratar) return reintentar();
     if (enVuelo) { programar(2000); return Promise.resolve(); }
     var claves = sucias().filter(function (x) { return !(bloqueadas[x] && bloqueadas[x] > Date.now()); });
@@ -268,6 +268,14 @@
       }
     });
   }
+  /* Para el panel de la clase: pausar el envío (antes de borrar una nota) y enviar ya con respuesta real */
+  var pausado = false;
+  function libre() { return new Promise(function (ok) { var n = 0; (function ver() { if (!enVuelo || ++n > 200) return ok(); setTimeout(ver, 150); })(); }); }
+  window.AulaSync.pausar = function (v) { pausado = !!v; if (pausado) { clearTimeout(timer); timer = null; venceEn = 0; return libre(); } return Promise.resolve(); };
+  window.AulaSync.ahora = function () {
+    pausado = false; clearTimeout(timer); timer = null; venceEn = 0;
+    return libre().then(function () { return empujar(false); }).then(libre).then(function () { return !sucias().length && !sinHidratar && !fin; });
+  };
   function pendiente(v) { try { window.__aulaSyncPendiente = !!v; } catch (e) {} }
 
   /* ---------- traer el avance del servidor ---------- */

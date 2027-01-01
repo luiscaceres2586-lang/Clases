@@ -2206,7 +2206,7 @@
 },
 {
 "u": "recursos/js/aula-compacto.js",
-"s": 1482
+"s": 1509
 },
 {
 "u": "recursos/js/aula-config.js",
@@ -2302,7 +2302,7 @@
 },
 {
 "u": "recursos/js/aula-sync.js",
-"s": 36171
+"s": 36975
 },
 {
 "u": "recursos/js/aula-telemetria.js",
@@ -2382,7 +2382,7 @@
 },
 {
 "u": "recursos/js/panel-clase.js",
-"s": 11954
+"s": 13852
 },
 {
 "u": "recursos/js/plantilla-maestra.js",

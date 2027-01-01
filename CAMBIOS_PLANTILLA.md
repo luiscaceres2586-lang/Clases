@@ -1,5 +1,12 @@
 # Cambios de la clase guía
 
+## 01/01/2027: panel del Sensei más seguro (todas las clases que lo usan)
+- El panel guarda su propia mejor nota: reiniciar ya no la borra de la pantalla en ninguna clase.
+- «Servidor actualizado» solo aparece si el envío llegó. Antes de borrar una nota se pausa el guardado.
+- Reiniciar limpia minijuegos y cuadernos de la semana y recarga la clase (teoría obligatoria desde cero).
+- Una sola etiqueta «Intento» arriba y una en la barra lateral.
+- Aviso rojo sin texto tapado y botones bloqueados mientras el panel trabaja.
+
 ## 30/12/2026: panel del Sensei y diapositivas compactas (todas las clases)
 - Sale el bloque de usuario y contraseña. La clave docente solo se pide al borrar una nota.
 - «Reiniciar desde cero» conserva la nota más alta y actualiza el servidor; «Borrar la nota» deja todo en cero.

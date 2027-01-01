@@ -281,6 +281,20 @@
     });
     return o;
   }
+  /* Vidas que el docente devolvió: se aplican SIEMPRE una sola vez, aunque este equipo tenga cambios sin enviar
+     (si no, ese avance local —que gana— volvería a dejar las vidas gastadas). rec.vr = { n: n.º de reposición, tot: vidas devueltas en total } */
+  function aplicarRepuestas(rec) {
+    try {
+      var vr = rec && rec.vr; if (!vr) return false;
+      var n = Number(vr.n) || 0, visto = Number(leer('aula_vr:' + claveL) || 0); if (n <= visto) return false;
+      var tot = Number(vr.tot) || 0, delta = Math.max(0, tot - Number(leer('aula_vq:' + claveL) || 0)), cambio = false;
+      Object.keys(renombrar(rec.k || {}, rec.n, nombreReal())).forEach(function (x) {
+        var v = leer(x); if (!v || v.charAt(0) !== '{') return; var o; try { o = JSON.parse(v); } catch (e) { return; }
+        if (o && typeof o === 'object' && Number(o.vidasUsadas) > 0) { o.vidasUsadas = Math.max(0, Number(o.vidasUsadas) - delta); try { LS.setItem(x, JSON.stringify(o)); cambio = true; } catch (e2) {} }
+      });
+      escribir('aula_vr:' + claveL, String(n)); escribir('aula_vq:' + claveL, String(tot)); return cambio;
+    } catch (e) { return false; }
+  }
   function aplicar(rec, clave) {
     /* El docente reinició esta clase: se borra el avance guardado en este equipo (solo las claves que el servidor indica) */
     if (rec.reset && Array.isArray(rec.borrar)) rec.borrar.forEach(function (x) { x = String(x); if (x.indexOf('aula_') !== 0) { try { quitar(x); } catch (e) {} } });
@@ -313,9 +327,9 @@
     hidratando = true; veloOn('☁️ Cargando tu avance…');
     llamar('estadoCargar', { clave: claveL }, { timeout: 5000 }).then(function (j) {
       if (!j.datos) return false;
-      var rec = JSON.parse(j.datos);
-      if (String(rec.t) === leer('aula_t:' + claveL)) return false;     // ya tengo lo último
-      if (estabaSucio && !rec.reset) return false;                         // cambios sin enviar ganan, salvo si el docente reinició la clase
+      var rec = JSON.parse(j.datos), rep = aplicarRepuestas(rec);
+      if (String(rec.t) === leer('aula_t:' + claveL)) return rep;       // ya tengo lo último
+      if (estabaSucio && !rec.reset) return rep;                           // cambios sin enviar ganan, salvo si el docente reinició la clase
       if (rec.reset) estabaSucio = false;
       aplicar(rec, claveL); guardarSucias([]);
       return true;

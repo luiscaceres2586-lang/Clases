@@ -48,3 +48,9 @@ Los datos llegan cuando el estudiante tiene internet: quien trabaja sin conexió
 ## Pruebas
 `node herramientas/pruebas/probar_docente.js` y `node herramientas/pruebas/probar_control_docente.js` simulan el servidor de Google y comprueban todas las acciones (sin tocar tu hoja).
 Para ver el panel con estudiantes inventados: `node herramientas/pruebas/servidor_http.js` y abre `docente/centro.html?api=http://localhost:8787` (usuario `profe`, clave `ClaveDePrueba-2026`).
+
+
+## Vidas devueltas que sí llegan (diciembre 2026)
+`docVidas` ahora deja además una marca (`vr`) en el avance de la clase. El equipo del estudiante la aplica **una sola vez** al abrir la clase con internet,
+**aunque tenga avance sin enviar** (antes, ese avance local ganaba y las vidas volvían a quedar gastadas). Probado con las clases reales de los dos motores
+(`herramientas/pruebas/probar_control_docente.js` comprueba el servidor; el cliente está en `recursos/js/aula-sync.js`, función `aplicarRepuestas`).

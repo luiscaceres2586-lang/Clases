@@ -634,7 +634,8 @@ function _guardarEstadoItem(j, it) {
   for (x in b) if (typeof b[x] === 'string' && x.length <= 200) k[x] = b[x];
   var nom = typeof nuevo.n === 'string' ? nuevo.n.slice(0, 120) : '';
   if (!nom && it.merge && previo) { try { nom = String((JSON.parse(previo) || {}).n || ''); } catch (e3) { nom = ''; } }
-  var t = ahora(), txt = JSON.stringify({ t: t, n: nom, k: k });
+  var vr = null; if (previo) { try { vr = (JSON.parse(previo) || {}).vr || null; } catch (e4) { vr = null; } }   // reposición de vidas del docente: no se pierde al guardar el estudiante
+  var t = ahora(), obj = { t: t, n: nom, k: k }; if (vr) obj.vr = vr; var txt = JSON.stringify(obj);
   if (txt.length > CFG.MAX_ESTADO_CHARS) throw new ErrorApi('Los datos de progreso son demasiado grandes.', 'tamano');
   if (fila) { h.getRange(fila, 3, 1, 2).setValues([[txt, horaStr()]]); }
   else {
@@ -820,6 +821,7 @@ function accionDocVidas(req) {
       if (o && typeof o === 'object' && typeof o.vidasUsadas === 'number' && o.vidasUsadas > 0) { o.vidasUsadas = Math.max(0, o.vidasUsadas - cant); k[x] = JSON.stringify(o); cambiadas++; }
     }
     if (!cambiadas) throw new ErrorApi('Ese estudiante no ha usado vidas en esa clase: ya tiene todas.', 'sin_cambio');
+    var vr = rec.vr || { n: 0, tot: 0 }; vr.n = (Number(vr.n) || 0) + 1; vr.tot = (Number(vr.tot) || 0) + cant; rec.vr = vr;   // el equipo del estudiante la aplica UNA vez al abrir la clase, aunque tenga avance sin enviar
     rec.k = k; rec.t = ahora(); he.getRange(fila, 3, 1, 2).setValues([[JSON.stringify(rec), horaStr()]]);
     var j = cargarJugador(id); if (j) registrarAvance(j, '-', 'Docente devolvió ' + cant + ' vida(s) en ' + stem, 0);
     return { ok: true, mensaje: 'Listo: se devolvieron hasta ' + cant + ' vida(s). El estudiante las ve al abrir la clase con internet.' };

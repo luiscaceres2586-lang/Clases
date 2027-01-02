@@ -5,7 +5,7 @@
 
    Cómo se usa: una sola línea, como PRIMERA etiqueta dentro de <head> de
    cada índice de curso y de cada clase (semana):
-        <script src="../aula-sync.js?v=3"></script>
+        <script src="../aula-sync.js?v=20270101a"></script>
 
    Qué hace:
    · Lee la sesión que el estudiante abrió en la portada (apodo + PIN).

@@ -5,7 +5,7 @@
 
    Cómo se usa: una sola línea, como PRIMERA etiqueta dentro de <head> de
    cada índice de curso y de cada clase (semana):
-        <script src="../aula-sync.js?v=20261230a"></script>
+        <script src="../aula-sync.js?v=20270101a"></script>
 
    Qué hace:
    · Lee la sesión que el estudiante abrió en la portada (apodo + PIN).
@@ -47,7 +47,7 @@
         .catch(function (e) {
           clearTimeout(tm);
           /* servidor "ocupado" (muchos a la vez): no se ejecutó nada, así que es seguro esperar un rato al azar y repetir */
-          if (e && e.codigo === 'ocupado' && k < 3 && !op.keepalive) return new Promise(function (ok) { setTimeout(ok, 1200 + Math.random() * 2500 * k); }).then(function () { return una(k + 1); });
+          if (e && e.codigo === 'ocupado' && k < 5 && !op.keepalive) return new Promise(function (ok) { setTimeout(ok, 1200 + Math.random() * 1800 * k); }).then(function () { return una(k + 1); });
           throw e;
         });
     }
@@ -152,6 +152,7 @@
     if (fin) return;
     var espera = ms || 8000;
     if (espera < 5000) espera = Math.max(espera, ultEnvio + GAP - Date.now());   // respeta la pausa mínima desde el último envío
+    espera += Math.random() * (espera < 5000 ? 1500 : 5000);   // 30 celulares no envían en el mismo instante
     var vence = Date.now() + espera;
     if (timer && venceEn <= vence) return;            // ya hay un envío programado que llega antes
     clearTimeout(timer); venceEn = vence;
@@ -256,6 +257,7 @@
       fallos++; ultimoError = (e && (e.codigo || e.message)) || 'error';
       if (e && e.codigo === 'sesion') { fin = true; aviso('⚠️ Tu sesión venció: entra de nuevo por la portada', 'mal'); }
       else if (esRed(e)) aviso('⚠️ Sin conexión · tu avance está a salvo en este equipo y se guardará al volver', 'mal');
+      else if (ultimoError === 'ocupado') aviso('⏳ Pendiente de enviar · no cierres la clase', 'mal');
       else aviso('⚠️ No se pudo guardar (' + ultimoError + '). Avísale al profe', 'mal', 6000);
     }).then(function () {
       enVuelo = false; pendiente(false);

@@ -19,5 +19,12 @@ function primeroRed(r) {
 self.addEventListener('fetch', function (e) {
   var r = e.request; if (r.method !== 'GET') return;
   var u = new URL(r.url); if (u.origin !== self.location.origin) return;
+  /* scripts y estilos con versión (?v=): salen del equipo al instante y se refrescan por detrás */
+  if (/\.(js|css)$/i.test(u.pathname) && u.searchParams.has('v')) {
+    var red = fetch(r).then(function (x) { return guarda(r, x); });
+    e.waitUntil(red.catch(function () {}));
+    e.respondWith(caches.match(r).then(function (m) { return m || red.catch(function () { return enCache(r); }); }));
+    return;
+  }
   e.respondWith(/\.(png|webp|gif|jpe?g|svg|woff2?|ico)$/i.test(u.pathname) ? primeroCache(r) : primeroRed(r));
 });

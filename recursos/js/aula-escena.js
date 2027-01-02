@@ -88,6 +88,8 @@ var ultima='';new MutationObserver(function(){var c=D.getElementById('slide-coun
 /* ---------- escena 3D ---------- */
 var red=clase||matchMedia('(prefers-reduced-motion: reduce)').matches&&ls('aula_efectos')!=='1',quieto=ls('aula_efectos')==='0'||red;
 if(!window.WebGL2RenderingContext)return;
+/* Sala de informática: sin escena 3D en las clases ni en PC (ahorra red, memoria y gráfica). Se activa con aula_efectos=1. */
+if(ls('aula_efectos')!=='1'&&(clase||matchMedia('(pointer:fine)').matches))return;
 if(!window.THREE){var sc=D.createElement('script');sc.src=new URL('three.min.js',yo.src).href;sc.onload=montar;D.head.appendChild(sc)}else montar();
 function montar(){
 var T=window.THREE,R;

@@ -2,6 +2,7 @@
 (function(){
 var D=document,T=window.THREE,box=D.getElementById('ptMundos'),jugar=D.getElementById('ptJugar');
 if(!T||!box||!jugar)return;
+var ef;try{ef=localStorage.getItem('aula_efectos')}catch(e){}if(ef!=='1'&&matchMedia('(pointer:fine)').matches)return;
 var R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
 var st=D.createElement('style');st.textContent=
 '#p3{position:relative;width:100vw;left:calc(50% - 50vw);height:clamp(360px,calc(100vh - 290px),620px);margin-top:-24px;z-index:2;touch-action:pan-y}#p3 canvas{display:block}'+

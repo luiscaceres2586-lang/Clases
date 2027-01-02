@@ -5,7 +5,7 @@
 
    Cómo se usa: una sola línea, como PRIMERA etiqueta dentro de <head> de
    cada índice de curso y de cada clase (semana):
-        <script src="../aula-sync.js?v=20270101a"></script>
+        <script src="../aula-sync.js?v=20270101b"></script>
 
    Qué hace:
    · Lee la sesión que el estudiante abrió en la portada (apodo + PIN).
@@ -62,6 +62,8 @@
     guardar: function (clave, objeto) { return llamar('estadoGuardar', { clave: 'c.' + clave, datos: JSON.stringify({ k: { obj: JSON.stringify(objeto) } }) }).catch(function () { return { ok: false }; }); },
     cargar: function (clave) { return llamar('estadoCargar', { clave: 'c.' + clave }).then(function (j) { var r = j.datos ? JSON.parse(j.datos) : null; return r && r.k && r.k.obj ? JSON.parse(r.k.obj) : null; }).catch(function () { return null; }); }
   };
+  /* Equipos de pocos recursos: sin desenfoques de vidrio ni fondos en movimiento */
+  try { var liv = document.createElement('style'); liv.textContent = '*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}@media (pointer:fine){.jf-escena::before{animation:none!important}}'; (document.head || document.documentElement).appendChild(liv); } catch (e) {}
   /* Nota del intento en curso (tras usar una vida), en pequeño bajo la nota que se conserva */
   setInterval(function () {
     try {

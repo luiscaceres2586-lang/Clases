@@ -89,8 +89,8 @@ var yo=String((x&&(x.nombre||x.apodo))||(z&&z.studentName)||new URLSearchParams(
 function pintar(){
  var h=caja.querySelector('h2');if(!h)return;
  var it=document.createTreeWalker(caja,NodeFilter.SHOW_TEXT),n;while((n=it.nextNode()))if(n.nodeValue.indexOf('{yo}')>=0)n.nodeValue=n.nodeValue.split('{yo}').join(yo);
- var m=h.textContent.match(/El robo de los puntos · (\d)/);
- if(m&&!caja.querySelector('.dibujo-lec')){var i=document.createElement('img');i.className='dibujo-lec';i.alt='Escena de la historia';i.src='../../recursos/imagenes/lectura/s3'+'abc'[m[1]-1]+'.svg';i.style.cssText='display:block;width:100%;max-width:440px;margin:6px auto;border-radius:16px';h.after(i)}
+ var m=h.textContent.match(/📖 .* · (\d)/),w=(location.pathname.match(/semana(\d+)_/)||[])[1];
+ if(m&&!caja.querySelector('.dibujo-lec')){var i=document.createElement('img');i.className='dibujo-lec';i.alt='Escena de la historia';i.src='../../recursos/imagenes/lectura/s'+w+'abc'[m[1]-1]+'.svg';i.style.cssText='display:block;width:100%;max-width:440px;margin:6px auto;border-radius:16px';h.after(i)}
 }
 new MutationObserver(pintar).observe(caja,{childList:true,subtree:true});pintar();
 })();

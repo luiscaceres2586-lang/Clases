@@ -444,6 +444,20 @@
    "id": "t09"
   },
   {
+   "type": "info",
+   "titulo": "⚠️ Con la resta y la división no funciona",
+   "texto": "La propiedad conmutativa y la asociativa sirven para sumar y multiplicar. En la resta y en la división, cambiar el orden o la agrupación cambia el resultado. Por eso allí hay que respetar el orden.",
+   "ejemplo": "9 − 4 = 5, pero 4 − 9 no da 5. (20 − 8) − 2 = 10, pero 20 − (8 − 2) = 14.",
+   "id": "t10"
+  },
+  {
+   "type": "info",
+   "titulo": "🧠 Buscar parejas que faciliten",
+   "texto": "Antes de calcular, mira todos los números y busca parejas que den 10, 100 o 1.000. Júntalas primero: el orden lo permite la conmutativa y la agrupación la permite la asociativa.",
+   "ejemplo": "38 + 47 + 62 = (38 + 62) + 47 = 100 + 47 = 147. Y 125 × 37 × 8 = (125 × 8) × 37 = 37.000.",
+   "id": "t11"
+  },
+  {
    "type": "drag",
    "titulo": "Arrastra a su grupo",
    "zonas": [
@@ -488,7 +502,7 @@
      "porQue": "Va en «Asociativa»."
     }
    ],
-   "id": "t10"
+   "id": "t12"
   },
   {
    "type": "minijuego",
@@ -551,7 +565,7 @@
      "porQue": "Respuesta correcta: n."
     }
    ],
-   "id": "t11"
+   "id": "t13"
   },
   {
    "type": "sopa",
@@ -580,7 +594,218 @@
      "pista": "Palabra de la clase con 6 letras"
     }
    ],
-   "id": "t12"
+   "id": "t14"
+  },
+  {
+   "type": "info",
+   "titulo": "📖 La fábrica embrujada · 1",
+   "texto": "{yo} llegó de noche a la fábrica de galletas. Las máquinas se movían solas. En una pared decía: «6 filas de 4 galletas». Fénec contó 4 filas de 6 y creyó que faltaban. {yo} sonrió: al cambiar el orden de los factores el producto no cambia, 6 × 4 = 4 × 6 = 24. Era la propiedad conmutativa. La primera máquina se detuvo.",
+   "ejemplo": "",
+   "id": "t15"
+  },
+  {
+   "type": "info",
+   "titulo": "📖 La fábrica embrujada · 2",
+   "texto": "En el segundo salón había una puerta con clave: 25 × 7 × 4. El reloj corría. {yo} no empezó por la izquierda: juntó primero 25 × 4 = 100 y luego 100 × 7 = 700. Cambió el orden y la agrupación sin cambiar el resultado. La puerta crujió… y detrás alguien masticaba.",
+   "ejemplo": "",
+   "id": "t16"
+  },
+  {
+   "type": "info",
+   "titulo": "📖 La fábrica embrujada · 3",
+   "texto": "Una sombra gritó: «¡Si también puedes cambiar una resta, te dejo pasar!». Era una trampa. {yo} probó: 10 − 3 = 7, pero 3 − 10 no da 7. La resta no es conmutativa. La sombra retrocedió, encendió la luz y apareció el ladrón de galletas, con migas en los bigotes…",
+   "ejemplo": "",
+   "id": "t17"
+  },
+  {
+   "type": "fill",
+   "titulo": "🔎 ¿Qué pasó en la fábrica?",
+   "items": [
+    {
+     "antes": "6 × 4 es igual a 4 × ",
+     "ans": [
+      "6",
+      "6"
+     ],
+     "despues": ".",
+     "porQue": "Conmutativa: cambia el orden."
+    },
+    {
+     "antes": "La clave de la puerta fue ",
+     "ans": [
+      "700",
+      "700"
+     ],
+     "despues": ".",
+     "porQue": "25 × 4 = 100 y 100 × 7."
+    },
+    {
+     "antes": "La operación de la trampa fue la ",
+     "ans": [
+      "resta",
+      "resta"
+     ],
+     "despues": ".",
+     "porQue": "La resta no es conmutativa."
+    }
+   ],
+   "id": "t18"
+  },
+  {
+   "type": "enlazar",
+   "titulo": "🧩 Relaciona la historia",
+   "intro": "Une cada momento con su idea.",
+   "ejemplo": "6 × 4 = 4 × 6 → Conmutativa",
+   "pares": [
+    {
+     "izq": "La primera máquina",
+     "der": "Cambiar el orden",
+     "porQue": "La primera máquina: Cambiar el orden."
+    },
+    {
+     "izq": "La puerta con clave",
+     "der": "Agrupar para dar 100",
+     "porQue": "La puerta con clave: Agrupar para dar 100."
+    },
+    {
+     "izq": "La trampa de la sombra",
+     "der": "La resta no permite cambiar",
+     "porQue": "La trampa de la sombra: La resta no permite cambiar."
+    },
+    {
+     "izq": "El final",
+     "der": "El ladrón tenía migas",
+     "porQue": "El final: El ladrón tenía migas."
+    }
+   ],
+   "id": "t19"
+  },
+  {
+   "type": "drag",
+   "titulo": "🕵️ ¿Pasó en la historia?",
+   "zonas": [
+    {
+     "id": "a",
+     "nombre": "Sí pasó"
+    },
+    {
+     "id": "b",
+     "nombre": "No pasó"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Las máquinas se movían solas",
+     "z": "a",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "La clave daba 700",
+     "z": "a",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "La puerta era de chocolate",
+     "z": "b",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "La sombra puso una trampa",
+     "z": "a",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "Fénec se fue a dormir",
+     "z": "b",
+     "porQue": "Vuelve a leer la historia."
+    },
+    {
+     "t": "La resta pasó la prueba",
+     "z": "b",
+     "porQue": "Vuelve a leer la historia."
+    }
+   ],
+   "id": "t20"
+  },
+  {
+   "type": "fill",
+   "titulo": "✏️ Cálculo mental rápido",
+   "items": [
+    {
+     "antes": "2 × 48 × 50 = ",
+     "ans": [
+      "4.800",
+      "4800"
+     ],
+     "despues": ".",
+     "porQue": "2 × 50 = 100."
+    },
+    {
+     "antes": "73 + 58 + 27 = ",
+     "ans": [
+      "158",
+      "158"
+     ],
+     "despues": ".",
+     "porQue": "73 + 27 = 100."
+    },
+    {
+     "antes": "5 × 39 × 20 = ",
+     "ans": [
+      "3.900",
+      "3900"
+     ],
+     "despues": ".",
+     "porQue": "5 × 20 = 100."
+    },
+    {
+     "antes": "199 + 86 + 1 = ",
+     "ans": [
+      "286",
+      "286"
+     ],
+     "despues": ".",
+     "porQue": "199 + 1 = 200."
+    }
+   ],
+   "id": "t21"
+  },
+  {
+   "type": "drag",
+   "titulo": "⚖️ ¿Se puede cambiar el orden?",
+   "zonas": [
+    {
+     "id": "a",
+     "nombre": "Da lo mismo"
+    },
+    {
+     "id": "b",
+     "nombre": "Cambia"
+    }
+   ],
+   "chips": [
+    {
+     "t": "8 + 15 y 15 + 8",
+     "z": "a",
+     "porQue": "Calcula los dos lados."
+    },
+    {
+     "t": "12 − 5 y 5 − 12",
+     "z": "b",
+     "porQue": "Calcula los dos lados."
+    },
+    {
+     "t": "7 × 9 y 9 × 7",
+     "z": "a",
+     "porQue": "Calcula los dos lados."
+    },
+    {
+     "t": "20 ÷ 4 y 4 ÷ 20",
+     "z": "b",
+     "porQue": "Calcula los dos lados."
+    }
+   ],
+   "id": "t22"
   },
   {
    "type": "quiz",
@@ -835,7 +1060,7 @@
      ]
     }
    ],
-   "id": "t13"
+   "id": "t23"
   },
   {
    "type": "evalFinal",
@@ -1276,7 +1501,7 @@
      ]
     }
    ],
-   "id": "t14"
+   "id": "t24"
   },
   {
    "type": "final",
@@ -1287,7 +1512,7 @@
     "🔄 Propiedad conmutativa"
    ],
    "siguiente": "Sigue practicando en tu cuaderno.",
-   "id": "t15"
+   "id": "t25"
   }
  ]
 }

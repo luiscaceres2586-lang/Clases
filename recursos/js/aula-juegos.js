@@ -17,7 +17,7 @@ let ab,meta,arm,pos,nr,obj,ch,par;
 const J={
  /* 1 · ábaco */
  abaco(){ab=[0,0,0,0,0,0];meta=azar([305207,48060,700415,90909,512003]);return caja(`Forma el número <b>${pun(meta)}</b> poniendo cuentas.<div id="jg-ab">${J.pintaAb()}</div>${pie}`)},
- pintaAb(){const v=+ab.join('');return fila(ab.map((d,i)=>casa(i,`${bt('+',`JG.cuenta(${i},1)`,'width:100%;margin:2px 0')}<div style="height:126px;display:flex;flex-direction:column-reverse;align-items:center">${`<i style="width:24px;height:12px;margin:1px;border-radius:8px;background:${COL[i]}"></i>`.repeat(d)}</div><b>${d}</b>${bt('−',`JG.cuenta(${i},-1)`,'width:100%;margin:2px 0')}`)).join(''))+`<b style="font-size:1.6rem">${pun(v)}</b><br><i>${letras(v)}</i>`},
+ pintaAb(){const v=+ab.join('');return fila(ab.map((d,i)=>casa(i,`${bt('+',`JG.cuenta(${i},1)`,'width:100%;margin:2px 0')}<div style="height:64px;display:flex;flex-direction:column-reverse;align-items:center">${`<i style="width:24px;height:5px;flex:0 0 5px;margin:1px;border-radius:8px;background:${COL[i]}"></i>`.repeat(d)}</div><b>${d}</b>${bt('−',`JG.cuenta(${i},-1)`,'width:100%;margin:2px 0')}`)).join(''))+`<b style="font-size:1.6rem">${pun(v)}</b><br><i>${letras(v)}</i>`},
  cuenta(i,s){ab[i]=Math.max(0,Math.min(9,ab[i]+s));$('jg-ab').innerHTML=J.pintaAb();msg(+ab.join('')===meta?'🏆 ¡Número formado!':'',true)},
  /* 2 · fichas */
  fichas(){nr=azar([305200,412058,90640,607309]);arm=[];return caja(`Arma con fichas: <b>«${letras(nr)}»</b><div id="jg-ar">${J.pintaAr()}</div>${pie}`)},
@@ -56,4 +56,36 @@ function enganchar(){
   const x=document.createElement('button');x.textContent='Volver a leer';x.style.cssText=B;x.onclick=()=>d.remove();d.firstChild.appendChild(x);document.body.appendChild(d)};
  window.nextSlide.jg=1;
 }
+})();
+
+/* Mejoras visuales: guía delgada, tarjetas limpias, respuesta visible y ejemplo dibujado. */
+(function(){
+const s=document.createElement('style');
+s.textContent=`
+html body #stage-inner aside.guia-escena{border:0!important;border-left:5px solid #7048e8!important;border-image:none!important;background:#fff!important;border-radius:10px!important;padding:4px 8px!important;min-height:0!important;margin:2px 0 6px!important;box-shadow:0 2px 8px rgba(29,33,96,.12)!important;font-size:.85rem!important}
+html body #stage-inner aside.guia-escena::before,html body #stage-inner aside.guia-escena::after{display:none!important}
+html body #stage-inner aside.guia-escena img{width:38px!important;height:38px!important;min-width:0!important}
+html body #stage-inner :is(.mc,#v51 .v-c){border:2px solid #d9dcf5!important;border-image:none!important;background:#fff!important;border-radius:14px!important}
+html body #stage-inner #v51 .v-c::before,html body #stage-inner #v51 .v-c::after{display:none!important}
+#jg-m.jg-bien{background:#d3f9d8;border-radius:10px;padding:6px;animation:jgBien .5s}
+#jg-m.jg-bien::before{content:"🥷✨ "}
+#jg-m.jg-mal{background:#ffe3e3;border-radius:10px;padding:6px;animation:jgMal .4s}
+@keyframes jgBien{50%{transform:scale(1.08)}}
+@keyframes jgMal{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#jg-dib{display:flex;gap:3px;margin:6px 0;text-align:center}
+#jg-dib>div{flex:1;font:800 .62rem/1.5 system-ui;color:#1d2160}
+#jg-dib b{display:block;font-size:1.5rem;color:#fff;border-radius:8px}`;
+document.head.appendChild(s);
+const C=['#d6336c','#e8590c','#b08900','#2b8a3e','#1971c2','#7048e8'];
+setInterval(function(){
+ const m=document.getElementById('jg-m');
+ if(m&&m.textContent!==m.dataset.t){m.dataset.t=m.textContent;m.className='';void m.offsetWidth;if(m.textContent)m.className=m.style.color==='rgb(27, 122, 52)'?'jg-bien':'jg-mal'}
+ let sl;try{sl=SL[st.slide]}catch(e){return}
+ const si=sl&&sl.type==='info'&&/Leer, escribir|Descomponer/.test(sl.title||''),d=document.getElementById('jg-dib');
+ if(!si){if(d)d.remove();return}
+ const caja=[].filter.call(document.getElementById('stage-inner').children,e=>e.offsetHeight>200)[0];if(!caja||(d&&caja.contains(d)))return;if(d)d.remove();
+ const n=document.createElement('div');n.id='jg-dib';
+ n.innerHTML='345678'.split('').map((x,i)=>`<div><b style="background:${C[i]}">${x}</b>↓<br>${(x*10**(5-i)).toLocaleString('de-DE')}</div>`).join('');
+ const t=caja.querySelector('h2,.slide-title');t?t.after(n):caja.prepend(n);
+},300);
 })();
